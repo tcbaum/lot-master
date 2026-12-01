@@ -1826,8 +1826,8 @@
       "status": "A",
       "brochure": "brochures/lineage-series-e-30dc.pdf",
       "stock": "3598",
-      "webPrice": 151694,
-      "unlockPrice": 149994,
+      "webPrice": 151695,
+      "unlockPrice": 149995,
       "availability": "on-order",
       "liveYear": "2027"
     },
@@ -2332,9 +2332,9 @@
         "King Bed"
       ],
       "stock": "3657",
-      "webPrice": 89251,
+      "webPrice": 89255,
       "unlockPrice": "",
-      "availability": "on-order",
+      "availability": "active",
       "liveYear": "2027"
     },
     {
@@ -3316,7 +3316,7 @@
       "stock": "3448",
       "webPrice": 15495,
       "unlockPrice": 14995,
-      "availability": "active",
+      "availability": "pending",
       "liveYear": "2027",
       "lotArrivalDate": "2026-07-29"
     },
@@ -4013,7 +4013,7 @@
       "stock": "3660",
       "webPrice": 51751,
       "unlockPrice": "",
-      "availability": "on-order",
+      "availability": "active",
       "liveYear": "2027"
     },
     {
