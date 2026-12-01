@@ -895,7 +895,8 @@
       "webPrice": 121995,
       "unlockPrice": "",
       "availability": "active",
-      "liveYear": "2027"
+      "liveYear": "2027",
+      "lotArrivalDate": "2026-11-25"
     },
     {
       "id": "alliance-paradigm-375rd",
@@ -2335,7 +2336,8 @@
       "webPrice": 89255,
       "unlockPrice": "",
       "availability": "active",
-      "liveYear": "2027"
+      "liveYear": "2027",
+      "lotArrivalDate": "2026-11-28"
     },
     {
       "id": "grand-design-reflection-travel-trailer-342bhts",
@@ -4014,7 +4016,8 @@
       "webPrice": 51751,
       "unlockPrice": "",
       "availability": "active",
-      "liveYear": "2027"
+      "liveYear": "2027",
+      "lotArrivalDate": "2026-11-28"
     },
     {
       "id": "winnebago-access-32jw",
