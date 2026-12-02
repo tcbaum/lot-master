@@ -2853,12 +2853,10 @@
         "Washer/Dryer Prep",
         "Queen Bed"
       ],
-      "stock": "3495",
-      "webPrice": 68195,
-      "unlockPrice": 66995,
-      "availability": "pending",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-08-01"
+      "stock": "",
+      "webPrice": "",
+      "unlockPrice": "",
+      "availability": ""
     },
     {
       "id": "grand-design-reflection-150-series-299mb",
@@ -3187,12 +3185,10 @@
         "50 Amp w/ 2nd A/C Prep",
         "Sleeps 10"
       ],
-      "stock": "3560",
-      "webPrice": 45195,
-      "unlockPrice": 43995,
-      "availability": "pending",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-10-14"
+      "stock": "",
+      "webPrice": "",
+      "unlockPrice": "",
+      "availability": ""
     },
     {
       "id": "grand-design-transcend-315rkt",
@@ -3242,11 +3238,12 @@
         "50 Amp w/ 2nd A/C Prep",
         "Sleeps 10"
       ],
-      "stock": "3635",
-      "webPrice": 62969,
+      "stock": "3634",
+      "webPrice": 62511,
       "unlockPrice": "",
-      "availability": "on-order",
-      "liveYear": "2027"
+      "availability": "active",
+      "liveYear": "2027",
+      "lotArrivalDate": "2026-11-30"
     },
     {
       "id": "grand-design-transcend-335bht",
@@ -3356,10 +3353,12 @@
         "Sleeps 5",
         "13.5K A/C"
       ],
-      "stock": "",
-      "webPrice": "",
-      "unlockPrice": "",
-      "availability": ""
+      "stock": "3483",
+      "webPrice": 16795,
+      "unlockPrice": 15995,
+      "availability": "active",
+      "lotArrivalDate": "2026-08-08",
+      "liveYear": "2027"
     },
     {
       "id": "grand-design-transcend-one-151rb",
@@ -3866,7 +3865,7 @@
       "stock": "3659",
       "webPrice": 49763,
       "unlockPrice": "",
-      "availability": "on-order",
+      "availability": "active",
       "liveYear": "2027"
     },
     {
