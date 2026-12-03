@@ -3215,7 +3215,8 @@
       "webPrice": 63270,
       "unlockPrice": "",
       "availability": "active",
-      "liveYear": "2027"
+      "liveYear": "2027",
+      "lotArrivalDate": "2026-12-01"
     },
     {
       "id": "grand-design-transcend-325bht",
@@ -3298,7 +3299,8 @@
       "webPrice": 65390,
       "unlockPrice": "",
       "availability": "active",
-      "liveYear": "2027"
+      "liveYear": "2027",
+      "lotArrivalDate": "2026-12-02"
     },
     {
       "id": "grand-design-transcend-lite-121rbl",
@@ -3866,7 +3868,8 @@
       "webPrice": 49763,
       "unlockPrice": "",
       "availability": "active",
-      "liveYear": "2027"
+      "liveYear": "2027",
+      "lotArrivalDate": "2026-12-01"
     },
     {
       "id": "winnebago-access-24rl",
