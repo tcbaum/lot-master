@@ -3212,9 +3212,9 @@
         "Sleeps 4"
       ],
       "stock": "3633",
-      "webPrice": 63103,
+      "webPrice": 63270,
       "unlockPrice": "",
-      "availability": "on-order",
+      "availability": "active",
       "liveYear": "2027"
     },
     {
@@ -3295,9 +3295,9 @@
         "Washer/Dryer Prep"
       ],
       "stock": "3656",
-      "webPrice": 65191,
+      "webPrice": 65390,
       "unlockPrice": "",
-      "availability": "on-order",
+      "availability": "active",
       "liveYear": "2027"
     },
     {
@@ -3312,10 +3312,10 @@
       "length": "TBD",
       "imagePath": "grand-design-transcend-lite/transcend-lite-121rbl.png",
       "status": "A",
-      "stock": "3448",
-      "webPrice": 15495,
+      "stock": "3446",
+      "webPrice": 15595,
       "unlockPrice": 14995,
-      "availability": "pending",
+      "availability": "active",
       "liveYear": "2027",
       "lotArrivalDate": "2026-07-29"
     },
