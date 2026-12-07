@@ -445,6 +445,25 @@ img[data-loading]{background:linear-gradient(90deg,var(--card-2) 25%,color-mix(i
 .pulse-icon-on-order .dash-pulse-icon-box{animation:pulseInboundDrop .52s cubic-bezier(.22,1,.36,1) .24s both}
 .pulse-icon-priority .dash-pulse-icon-box{animation:pulsePriorityAlert 1.6s cubic-bezier(.4,0,.2,1) .26s 2 both}
 .pulse-icon-pending .dash-pulse-icon-box{animation:pulseContractStamp .48s cubic-bezier(.2,.9,.3,1.2) .28s both}
+.pulse-icon-used .dash-pulse-icon-box{animation:pulseUsedRoll .55s cubic-bezier(.22,1,.36,1) .3s both}
+@keyframes pulseUsedRoll{from{transform:translateX(-7px);opacity:0}to{transform:none;opacity:1}}
+/* Used units */
+.stock-tabs{margin:0 0 12px}
+.seg-count{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:18px;padding:0 6px;border-radius:999px;background:var(--card-2);border:1px solid var(--line);font-size:11px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.seg-tab.active .seg-count{color:var(--brand-ink)}
+.chip-n{font-variant-numeric:tabular-nums;opacity:.8;margin-left:2px}
+.used-type-ico{color:var(--muted)!important;font-size:12px;font-weight:600}
+.unit-fig .used-type-ico svg,.dash-mini-fig .used-type-ico svg,.modal-fig .used-type-ico svg{width:48px;height:48px;stroke-width:1.5;opacity:.8}
+.dash-mini-fig .used-type-ico svg{width:38px;height:38px}
+.modal-fig .used-type-ico.lg svg{width:76px;height:76px}
+.unit-fig:has(> .used-type-ico){height:104px}
+.used-lib-tag{position:absolute;left:8px;top:8px;font-size:10.5px;font-weight:700;letter-spacing:.02em;padding:2px 8px;border-radius:999px;background:var(--card);color:var(--muted);border:1px solid var(--line)}
+.used-price{color:var(--mint-ink);font-weight:700;font-variant-numeric:tabular-nums}
+.used-price-web{color:var(--brand-ink);font-weight:700;font-variant-numeric:tabular-nums}
+.used-lib-note{font-size:12.5px;color:var(--amber-ink);background:var(--amber-soft);border-radius:10px;padding:9px 12px;margin:12px 0 4px;line-height:1.4}
+.used-kv{margin-top:14px}
+.used-photos{width:100%;justify-content:center;margin-top:16px;text-decoration:none}
+.used-note{font-size:12.5px;text-align:center;margin:8px 0 0}
 @keyframes pulseFreshBloom{0%{transform:scale(.6) translateY(3px);opacity:0}60%{transform:scale(1.18) translateY(-1px);opacity:1}100%{transform:none;opacity:1}}
 @keyframes pulseInboundDrop{0%{transform:translateX(-6px);opacity:0}65%{transform:translateX(1.5px);opacity:1}100%{transform:none;opacity:1}}
 @keyframes pulsePriorityAlert{0%,100%{transform:none}18%{transform:scale(1.16) rotate(-5deg)}36%{transform:scale(1.12) rotate(5deg)}54%{transform:scale(1.15) rotate(-3deg)}72%{transform:scale(1.02)}}
@@ -1283,6 +1302,10 @@ const I = {
   plug:'<path d="M9 2v6M15 2v6"/><path d="M6 8h12v3a6 6 0 0 1-12 0V8z"/><path d="M12 17v5"/>',
   leaf:'<path d="M11 20A7 7 0 0 1 4 13C4 8 8 4 20 3c1 12-4 17-9 17z"/><path d="M8 16c2-4 5-6 9-7"/>',
   fridge:'<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M6 10h12M9.5 5.5v1.5M9.5 13v2.5"/>',
+  rvTT:'<path d="M3 15V8a2 2 0 0 1 2-2h12a3 3 0 0 1 3 3v6z"/><path d="M20 13h2.5"/><circle cx="9" cy="17" r="2"/><path d="M7 10h3M13 10h4"/>',
+  rvFW:'<path d="M2 15v-4h5V6h12a2 2 0 0 1 2 2v7z"/><path d="M7 11V9"/><circle cx="12" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M11 9.5h6"/>',
+  rvMH:'<path d="M2 15V7a2 2 0 0 1 2-2h12l5 5v5z"/><path d="M16 5v5h5"/><path d="M5 9h7"/><circle cx="6" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
+  extLink:'<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
   truck:'<path d="M3 4h11v10H3z"/><path d="M14 8h3.5l2.5 3v3H14z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>',
   clipboard:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1H9z"/><path d="M9 12.5l2 2 4-4"/>',
   // Dashboard rail category icons: Fresh (sprout + sparkle), Inbound (hauler + incoming arrow),
@@ -2377,6 +2400,11 @@ function reconcileGithubInventory(payload){
     if(JSON.stringify(state.brochures||{})!==JSON.stringify(payload.brochures)) changed=true;
     state.brochures=payload.brochures;
   }
+  {  // used units: inventory only, replaced wholesale on every sync (they carry no study history)
+    const used=Array.isArray(payload.usedUnits)?payload.usedUnits.filter(u=>u&&u.stock):[];
+    if(JSON.stringify(state.usedUnits||[])!==JSON.stringify(used)) changed=true;
+    state.usedUnits=used;
+  }
   state.units = next.concat(userUnits.filter(u=>!seenIds.has(u.id)));
   saveState();
   if(idsRepaired){ remoteSyncStatus.idsRepaired=idsRepaired; if(supabaseClient&&authUser) pushLocalToRemote(); }
@@ -2855,13 +2883,16 @@ function freshUnits(){
 // Dashboard "View all": jump to Browse with only that availability showing, everything else cleared
 function viewAllPulseCategory(cat){
   const f=bf(); f.layouts=[]; f.lenMin=f.lenMax=f.wtMin=f.wtMax=null; f.hideInactives=false; f.age='all'; browseOpenRange=null;
+  if(cat==='used'){ browseStock='used'; usedFilt={q:'',cat:''}; go('browse'); return; }
+  browseStock='new';
   if(cat==='priority'){ f.availability='active'; f.age='priority'; } else f.availability=cat;
   filt.q=''; filt.cat=''; filt.line=''; browseNav={mf:null,brand:null,line:null};
   saveState(); go('browse');
 }
 window.viewAllPulseCategory=viewAllPulseCategory;
 window.unitDaysOnLot=unitDaysOnLot; window.unitAgeTier=unitAgeTier; window.unitAgeBadgeHtml=unitAgeBadgeHtml;
-function dashPulseColHtml(title,iconKey,colorToken,softToken,units,cat){
+function dashPulseColHtml(title,iconKey,colorToken,softToken,units,cat,cardFn){
+  cardFn=cardFn||dashMiniCardHtml;
   if(!units.length) return '';
   const more=units.length>PULSE_CAP, remaining=units.length-PULSE_CAP;
   return `<section class="dash-pulse-col" data-cat="${cat}">
@@ -2874,7 +2905,7 @@ function dashPulseColHtml(title,iconKey,colorToken,softToken,units,cat){
     </div>
     <div class="dash-pulse-trackwrap">
       <button class="carousel-arrow pulse-arrow prev" onclick="pulseTrackScroll(this,-1)" aria-label="Scroll ${esc(title)} left" tabindex="-1">${svg(I.chevL)}</button>
-      <div class="dash-pulse-track" tabindex="0" role="region" aria-label="${esc(title)} floorplans, scrollable">${units.slice(0,PULSE_CAP).map(dashMiniCardHtml).join('')}${more?`<button class="dash-mini-card dash-mini-endcap" onclick="viewAllPulseCategory('${cat}')" aria-label="View all ${units.length} units in Browse"><span class="dash-endcap-icon">${svg(I.browse)}</span><span class="dash-endcap-title">+${remaining} more</span><span class="dash-endcap-sub">${cat==='active'?'See the full lot in Browse':cat==='priority'?'See all '+units.length+' oldest units':'View all '+units.length+' in Browse'}</span></button>`:''}</div>
+      <div class="dash-pulse-track" tabindex="0" role="region" aria-label="${esc(title)} floorplans, scrollable">${units.slice(0,PULSE_CAP).map(cardFn).join('')}${more?`<button class="dash-mini-card dash-mini-endcap" onclick="viewAllPulseCategory('${cat}')" aria-label="View all ${units.length} units in Browse"><span class="dash-endcap-icon">${svg(I.browse)}</span><span class="dash-endcap-title">+${remaining} more</span><span class="dash-endcap-sub">${cat==='active'?'See the full lot in Browse':cat==='priority'?'See all '+units.length+' oldest units':'View all '+units.length+' in Browse'}</span></button>`:''}</div>
       <button class="carousel-arrow pulse-arrow next" onclick="pulseTrackScroll(this,1)" aria-label="Scroll ${esc(title)} right" tabindex="-1">${svg(I.chevR)}</button>
     </div></section>`;
 }
@@ -2900,10 +2931,11 @@ function dashboardPulseHtml(){
   const stkNum=u=>parseInt(String(u.stock||'').replace(/\D/g,''),10)||0;
   const byYearStock=(x,y)=>(Number(unitYear(y))||0)-(Number(unitYear(x))||0)||stkNum(y)-stkNum(x);
   const by=a=>state.units.filter(u=>u.availability===a).sort(byYearStock);
-  const act=freshUnits(), pri=priorityUnits(), ord=by('on-order'), pen=by('pending');
-  if(!act.length&&!pri.length&&!ord.length&&!pen.length) return '';
+  const act=freshUnits(), pri=priorityUnits(), ord=by('on-order'), pen=by('pending'), used=usedOnLot();
+  if(!act.length&&!pri.length&&!ord.length&&!pen.length&&!used.length) return '';
+  if(used.length) ensureUsedImages();
   // One full-width row per category, always in this order: Fresh, Inbound, Priority, Under Contract (empty rails omitted).
-  return `<div class="dash-pulse-section">${dashPulseColHtml('Fresh on the Lot','fresh','--mint','--mint-soft',act,'active')}${dashPulseColHtml('Inbound Pipeline','inbound','--sky','--sky-soft',ord,'on-order')}${dashPulseColHtml('Priority (300d+)','priority','--clay','--clay-soft',pri,'priority')}${dashPulseColHtml('Under Contract','contract','--amber','--amber-soft',pen,'pending')}</div>`;
+  return `<div class="dash-pulse-section">${dashPulseColHtml('Fresh on the Lot','fresh','--mint','--mint-soft',act,'active')}${dashPulseColHtml('Inbound Pipeline','inbound','--sky','--sky-soft',ord,'on-order')}${dashPulseColHtml('Priority (300d+)','priority','--clay','--clay-soft',pri,'priority')}${dashPulseColHtml('Under Contract','contract','--amber','--amber-soft',pen,'pending')}${dashPulseColHtml('Used on the Lot','rvTT','--brand','--brand-soft',used,'used',usedMiniCardHtml)}</div>`;
 }
 window.dashboardPulseHtml=dashboardPulseHtml;
 function viewDashboard(){
@@ -4105,6 +4137,7 @@ function browseEmptyHtml(){
 }
 function browseSearchActive(){ const f=bf(); return !!(filt.q||f.layouts.length||f.availability!=='all'||f.age!=='all'); }   // search text, a Layout chip, or an availability route from the Dashboard shows a flat result list, not the drill-down
 function viewBrowse(){
+  if(browseStock==='used'&&usedUnitsList().length) return viewBrowseUsed();
   if(!state.units.length) return `<div class="view-head"><div><h1>Browse</h1></div></div>
     <div class="panel"><div class="empty"><div class="ec">${svg(I.browse)}</div><h3>${emptySyncCopy().title}</h3><p>${emptySyncCopy().body}</p>${emptySyncActionsHtml()}</div></div>`;
   const list=filteredUnits();
@@ -4114,6 +4147,7 @@ function viewBrowse(){
   <div class="browse-split" id="bsplit">
     <div class="browse-controls">
       <div class="view-head browse-head"><h1>Browse the lot</h1><span id="browseResetSlot">${browseResetHtml()}</span></div>
+      ${stockToggleHtml()}
       <div class="search">${svg(I.browse)}<input id="bq" type="search" placeholder="Search brand, model, features, stock #..." value="${esc(filt.q)}" aria-label="Search the lot"></div>
       ${browseFiltersHtml()}
     </div>
@@ -4295,7 +4329,19 @@ function browseFloorplanGrid(units){
 }
 // flat "fast-lookup" results when search text or a type filter is active — grouped
 // by Manufacturer > Brand, still in training-priority order; bypasses the drill panel
+// A text search on the New side also lists matching used units underneath (they never join the drill-down)
 function browseSearchResults(list){
+  const extra=usedSearchExtraHtml();
+  if(!list.length&&extra) return extra;
+  return browseSearchResultsNew(list)+extra;
+}
+function usedSearchExtraHtml(){
+  const f=bf(); if(!filt.q||f.availability!=='all'||f.age!=='all'||f.layouts.length) return '';
+  const q=norm(filt.q), m=usedUnitsList().filter(u=>norm([u.year,u.make,u.model,u.floorplan,u.stock,usedTypeLabel(u),'used'].join(' ')).includes(q));
+  if(!m.length) return '';
+  return `<div class="bsearch-group"><h3 class="bsearch-head">Used <span>${m.length} match${m.length!==1?'es':''}</span></h3><div class="inv-grid">${m.map(usedCardHtml).join('')}</div></div>`;
+}
+function browseSearchResultsNew(list){
   if(bf().age!=='all'&&!filt.q&&!bf().layouts.length){   // lot-age view: one list, oldest on the lot first (what a manager works down)
     if(!list.length) return browseEmptyHtml();
     const sorted=list.slice().sort((a,b)=>(unitDaysOnLot(b)||0)-(unitDaysOnLot(a)||0));
@@ -4551,6 +4597,157 @@ function unitCard(u){
       <div class="unit-tags">${(u.tags||[]).slice(0,4).map(t=>`<span class="tag">${CAT_LABEL[t]}</span>`).join('')}</div>
     </div></button>`;
 }
+/* ---------- Used units: inventory only (no Study, pitch checks or readiness) ----------
+   inventory.json "usedUnits" is rebuilt by the pricing sync from the live sheet's used rows on every run, with each
+   unit's clearcreekrvs.com listing link. Floorplan image, in order: an upload at used-floorplans/<stock #>.png or .jpg
+   (the data Action converts it and lists it in floorplans-web/manifest.json), else the library floorplan of a matching
+   Grand Design / Alliance / Winnebago model (labelled "may differ"), else an icon for the RV type. */
+let browseStock='new';                 // Browse shows 'new' or 'used'
+let usedFilt={q:'',cat:''};
+const USED_FP_DIR='used-floorplans';
+const USED_CATS=[['tt','Travel Trailers'],['fw','Fifth Wheels'],['mh','Motorhomes'],['other','Other']];
+function usedUnitsList(){ return Array.isArray(state.usedUnits)?state.usedUnits:[]; }
+function usedCat(u){ const c=String(u&&u.category||''); if(/fifth/.test(c)) return 'fw'; if(/class|motor/.test(c)) return 'mh'; if(/trailer|toy/.test(c)) return 'tt'; return 'other'; }
+function usedTypeLabel(u){
+  const c=String(u&&u.category||'').trim(); if(!c) return 'RV';
+  return c.split('-').map(w=>w.length===1?w.toUpperCase():w[0].toUpperCase()+w.slice(1)).join(' ');   // travel-trailer -> Travel Trailer, class-c -> Class C
+}
+function usedIcon(u){ return {tt:I.rvTT,fw:I.rvFW,mh:I.rvMH}[usedCat(u)]||I.rvTT; }
+function usedTitle(u){ return [u.year,u.make,u.model].filter(Boolean).join(' '); }
+function usedStkNum(u){ return parseInt(String(u&&u.stock||'').replace(/\D/g,''),10)||0; }
+function usedLibraryMatch(u){
+  const mk=nrm(u&&u.make), fp=nrm(u&&u.floorplan);
+  if(!fp||!/^(granddesign|alliance|winnebago)$/.test(mk)) return null;
+  const cands=state.units.filter(x=>nrm(x.manufacturer)===mk&&nrm(x.model)===fp&&unitImg(x));
+  if(!cands.length) return null;
+  const line=nrm(u.model);
+  return cands.find(x=>line&&(line.includes(nrm(x.productLine))||nrm(x.productLine).includes(line)))||cands[0];
+}
+function usedImg(u){
+  const stk=String(u&&u.stock||'').replace(/\D/g,''); if(!stk) return null;
+  if(fpManifest) for(const ext of ['png','jpg','jpeg','PNG','JPG','JPEG']){
+    const p=`${USED_FP_DIR}/${stk}.${ext}`;
+    if(fpManifest[p]) return {url:`${GITHUB_CONFIG.baseUrl}/${p}`, own:true};
+  }
+  const lib=usedLibraryMatch(u);
+  return lib?{url:unitImg(lib), own:false, lib}:null;
+}
+function usedFigInner(u){
+  const im=usedImg(u);
+  if(!im) return `<div class="noimg used-type-ico">${svg(usedIcon(u))}<span>${esc(usedTypeLabel(u))}</span></div>`;
+  return `${ghImg(im.url,'loading="lazy"')}${im.own?'':'<span class="used-lib-tag">Similar floorplan</span>'}`;
+}
+// The image list loads in the background; once it arrives, swap uploaded floorplans into cards already on screen.
+function ensureUsedImages(){
+  if(fpManifest||!usedUnitsList().length) return;
+  loadFloorplanManifest().then(m=>{
+    if(!m||!Object.keys(m).length) return;
+    document.querySelectorAll('[data-used-fig]').forEach(el=>{
+      const u=usedUnitsList().find(x=>String(x.stock)===el.dataset.usedFig); if(u) el.innerHTML=usedFigInner(u);
+    });
+    hydrateImages(document);
+  });
+}
+function usedPriceHtml(u){
+  const w=u.webPrice, k=u.unlockPrice;
+  if(!w&&!k) return '';
+  if(w&&k&&w!==k) return `<span class="used-price-web">${esc(formatPrice(w))}</span><span class="used-price">${esc(formatPrice(k))}</span>`;
+  return `<span class="used-price">${esc(formatPrice(k||w))}</span>`;
+}
+function usedCardHtml(u){
+  const stk=esc(u.stock);
+  return `<button class="unit-card used-card" data-stock="${stk}" onclick="openUsedDetail('${jsq(u.stock)}')">
+    <div class="unit-fig" data-used-fig="${stk}">${usedFigInner(u)}</div>
+    <div class="unit-body">
+      <div class="unit-mfg">Used · ${esc(usedTypeLabel(u))}</div>
+      <div class="unit-model">${esc(usedTitle(u))}</div>
+      ${u.floorplan?`<div class="unit-line">${esc(u.floorplan)}</div>`:''}
+      <div class="unit-pricing">${usedPriceHtml(u)}${availabilityChip(u)}<span class="unit-stock-pill">Stk #${stk}</span>${unitAgeBadgeHtml(u)}</div>
+    </div></button>`;
+}
+function usedMiniCardHtml(u){
+  const title=esc(usedTitle(u)), stk=esc(u.stock);
+  const price=u.unlockPrice||u.webPrice;
+  return `<button class="dash-mini-card" onclick="openUsedDetail('${jsq(u.stock)}')" aria-label="Used ${title}">
+    <div class="dash-mini-fig" data-used-fig="${stk}">${usedFigInner(u)}</div>
+    <div class="dash-mini-body">
+      <div class="dash-mini-title" title="${title}">${title}</div>
+      <div class="dash-mini-sub">${esc(u.floorplan||usedTypeLabel(u))}</div>
+      <div class="dash-mini-meta"><span class="dash-mini-pills"><span class="unit-stock-pill">Stk #${stk}</span>${unitAgeBadgeHtml(u)}</span>${price?`<span class="dash-mini-price">${esc(formatPrice(price))}</span>`:''}</div>
+    </div></button>`;
+}
+// Dashboard rail: used units for sale now (active), newest stock # first
+function usedOnLot(){ return usedUnitsList().filter(u=>u.availability==='active').sort((a,b)=>usedStkNum(b)-usedStkNum(a)); }
+function filteredUsed(){
+  const q=norm(usedFilt.q);
+  const rank={active:0,pending:1,'on-order':2};
+  return usedUnitsList().filter(u=>{
+    if(usedFilt.cat&&usedCat(u)!==usedFilt.cat) return false;
+    if(q&&!norm([u.year,u.make,u.model,u.floorplan,u.stock,usedTypeLabel(u),'used'].join(' ')).includes(q)) return false;
+    return true;
+  }).sort((a,b)=>((rank[a.availability]??3)-(rank[b.availability]??3))||(usedStkNum(b)-usedStkNum(a)));
+}
+function stockToggleHtml(){
+  const n=usedUnitsList().length; if(!n&&browseStock!=='used') return '';
+  const tab=(v,label)=>`<button class="seg-tab${browseStock===v?' active':''}" role="tab" aria-selected="${browseStock===v}" onclick="setBrowseStock('${v}')">${label}</button>`;
+  return `<div class="seg-tabs stock-tabs" role="tablist" aria-label="New or used units">${tab('new','New')}${tab('used',`Used <span class="seg-count">${n}</span>`)}</div>`;
+}
+function setBrowseStock(v){ browseStock=v==='used'?'used':'new'; render(); }
+function setUsedCat(c){ usedFilt.cat=c; const p=$('#usedPanel'); if(!p){ render(); return; }
+  document.querySelectorAll('#usedCats .chip').forEach(b=>{ const on=b.dataset.cat===c; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
+  p.innerHTML=usedResultsHtml(filteredUsed()); hydrateImages(p); }
+function usedResultsHtml(list){
+  if(!list.length) return `<div class="panel"><div class="empty"><div class="ec">${svg(I.rvTT)}</div><h3>No used units match</h3><p>Try another search or type.</p></div></div>`;
+  return `<div class="bsearch-group"><h3 class="bsearch-head">Used <span>${list.length} unit${list.length!==1?'s':''} · newest stock # first</span></h3><div class="inv-grid">${list.map(usedCardHtml).join('')}</div></div>`;
+}
+function viewBrowseUsed(){
+  ensureUsedImages();
+  const all=usedUnitsList(), counts={};
+  for(const u of all){ const c=usedCat(u); counts[c]=(counts[c]||0)+1; }
+  const chip=(k,label,n)=>`<button class="chip${usedFilt.cat===k?' on':''}" data-cat="${k}" aria-pressed="${usedFilt.cat===k}" onclick="setUsedCat('${k}')">${label} <span class="chip-n">${n}</span></button>`;
+  return `<div class="browse-used">
+    <div class="browse-controls">
+      <div class="view-head browse-head"><h1>Browse the lot</h1></div>
+      ${stockToggleHtml()}
+      <div class="search">${svg(I.browse)}<input id="bqUsed" type="search" placeholder="Search make, model, floorplan, stock #..." value="${esc(usedFilt.q)}" aria-label="Search used units"></div>
+      <div class="filter-row" id="usedCats" role="group" aria-label="RV type">${chip('','All',all.length)}${USED_CATS.filter(([k])=>counts[k]).map(([k,l])=>chip(k,l,counts[k])).join('')}</div>
+    </div>
+    <div id="usedPanel">${usedResultsHtml(filteredUsed())}</div>
+  </div>`;
+}
+function openUsedDetail(stock){
+  const u=usedUnitsList().find(x=>String(x.stock)===String(stock)); if(!u) return;
+  detailId=null;
+  const im=usedImg(u), t=usedTitle(u), d=unitDaysOnLot(u), stk=jsq(u.stock);
+  const status={active:'For sale',pending:'Pending (under contract)','on-order':'On order'}[u.availability]||'Not listed';
+  $('#modalBox').innerHTML=`
+    <div class="modal-fig">
+      <div class="modal-image-viewport"><div class="slide-active${im?' can-zoom':''}"${im?` onclick="openUsedZoom('${stk}')"`:''}>${im?ghImg(im.url,`alt="Floorplan: ${esc(t)}"`):`<div class="noimg used-type-ico lg">${svg(usedIcon(u))}<div>No floorplan image yet</div></div>`}</div></div>
+      ${im?`<button class="modal-zoom-pill" onclick="openUsedZoom('${stk}')" aria-label="Open floorplan full screen to zoom">${svg(I.zoom)} Tap to zoom</button>`:''}
+      <button class="modal-x" onclick="closeDetail()" aria-label="Close">${svg(I.x)}</button></div>
+    <div class="modal-body">
+      <div class="unit-mfg">Used · ${esc(usedTypeLabel(u))}</div>
+      <h2 style="font-size:22px;margin-top:2px">${esc(t)}</h2>
+      ${u.floorplan?`<div class="muted">${esc(u.floorplan)}</div>`:''}
+      ${im&&!im.own?`<p class="used-lib-note">Floorplan shown is the ${esc(unitYear(im.lib))} ${esc(im.lib.productLine||'')} ${esc(im.lib.model)} from our new lineup. This ${esc(u.year||'')} unit may differ.</p>`:''}
+      <dl class="kv used-kv">
+        ${u.webPrice?`<dt>Web Price</dt><dd class="used-price-web">${esc(formatPrice(u.webPrice))}</dd>`:''}
+        ${u.unlockPrice&&u.unlockPrice!==u.webPrice?`<dt>Unlock Price</dt><dd class="used-price">${esc(formatPrice(u.unlockPrice))}</dd>`:''}
+        <dt>Stock #</dt><dd>${esc(u.stock)}</dd>
+        <dt>Status</dt><dd>${esc(status)}</dd>
+        ${d!=null?(()=>{ const tr=unitAgeTier(d); return `<dt>Lot Age</dt><dd><span class="age-val"><span class="unit-age-pill ${tr.cls}">${d} day${d!==1?'s':''}</span><span class="muted">since ${esc(fmtArrival(u))}</span></span></dd>`; })():''}
+      </dl>
+      <a class="btn btn-primary used-photos" href="${esc(u.url||'https://www.clearcreekrvs.com/inventory/used')}" target="_blank" rel="noopener">${svg(I.extLink)} See photos</a>
+      <p class="muted used-note">Photos and full specs are on Clear Creek's website.</p>
+    </div>`;
+  $('#modalBack').classList.add('show');
+}
+function openUsedZoom(stock){
+  const u=usedUnitsList().find(x=>String(x.stock)===String(stock)); const im=u&&usedImg(u); if(!im) return;
+  openZoom(hydratedUrlCache.get(im.url)||fpWebp(im.url)||im.url, usedTitle(u));
+}
+window.setBrowseStock=setBrowseStock; window.setUsedCat=setUsedCat; window.openUsedDetail=openUsedDetail; window.openUsedZoom=openUsedZoom;
+
 function filteredUnits(){
   const q=norm(filt.q);
   return state.units.filter(u=>{
@@ -4562,6 +4759,7 @@ function filteredUnits(){
 }
 function wireBrowse(){
   const bq=$('#bq'); if(bq){ bq.oninput=e=>{filt.q=e.target.value; refreshBrowsePanel(null);}; }
+  const bu=$('#bqUsed'); if(bu){ bu.oninput=e=>{ usedFilt.q=e.target.value; const p=$('#usedPanel'); if(p){ p.innerHTML=usedResultsHtml(filteredUsed()); hydrateImages(p); } }; }
 }
 function setCat(c){ bf().layouts=c?[c]:[]; saveState(); render(); }   // legacy entry point; type chips merged into Layout
 
