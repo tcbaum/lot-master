@@ -445,6 +445,13 @@ img[data-loading]{background:linear-gradient(90deg,var(--card-2) 25%,color-mix(i
 .pulse-icon-on-order .dash-pulse-icon-box{animation:pulseInboundDrop .52s cubic-bezier(.22,1,.36,1) .24s both}
 .pulse-icon-priority .dash-pulse-icon-box{animation:pulsePriorityAlert 1.6s cubic-bezier(.4,0,.2,1) .26s 2 both}
 .pulse-icon-pending .dash-pulse-icon-box{animation:pulseContractStamp .48s cubic-bezier(.2,.9,.3,1.2) .28s both}
+.lot-pin{display:inline-flex;align-items:center;justify-content:center;flex:none}
+.lot-pin.on{width:22px;height:22px;border-radius:999px;background:var(--mint-soft);color:var(--mint-ink)}
+.lot-pin.on svg{width:13px;height:13px;stroke-width:2.4}
+.lot-pin.off{height:20px;padding:0 7px;border-radius:999px;background:var(--amber-soft);color:var(--amber-ink);font-size:11px;font-weight:700;white-space:nowrap}
+.lot-status{display:inline-flex;align-items:center;gap:5px;font-weight:600}
+.lot-status.on{color:var(--mint-ink)} .lot-status.off{color:var(--amber-ink)}
+.lot-status svg{width:15px;height:15px}
 .pulse-icon-used .dash-pulse-icon-box{animation:pulseUsedRoll .55s cubic-bezier(.22,1,.36,1) .3s both}
 @keyframes pulseUsedRoll{from{transform:translateX(-7px);opacity:0}to{transform:none;opacity:1}}
 /* Used units */
@@ -2350,7 +2357,58 @@ function unitAgeTier(days){
   return {label:'Priority',cls:'age-priority',tier:'priority'};
 }
 function fmtArrival(u){ const d=arrivalLocalDay(u&&u.lotArrivalDate); return d?d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):''; }
+/* ---------- Lot Map presence ----------
+   The sync-lot-map Edge Function reads the dealership's Lot Map every 15 minutes and stores, per stock #, only whether
+   the unit is in its spot (on_lot) or listed off it. The app reads that list on launch, every 5 minutes while open and
+   when it comes back to the front. A unit the map doesn't list shows nothing. */
+const LOT_PRESENCE_POLL_MS=5*60*1000;
+let lotPresenceTimer=null, lotPresenceBusy=false;
+async function syncLotPresence(){
+  if(lotPresenceBusy) return; lotPresenceBusy=true;
+  try{
+    const get=async path=>{ const r=await fetchWithTimeoutRaw(`${SUPABASE_URL}/rest/v1/${path}`,{headers:{apikey:SUPABASE_ANON_KEY}}); if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); };
+    const [rows,meta]=await Promise.all([get('lot_presence?select=stock,on_lot'),get('lot_map_sync?select=synced_at,file_modified')]);
+    if(!Array.isArray(rows)) return;
+    const map={}; for(const r of rows) if(r&&r.stock) map[String(r.stock)]=!!r.on_lot;
+    const changed=JSON.stringify((state.lotPresence||{}).map||{})!==JSON.stringify(map);
+    state.lotPresence={map, mapModified:(meta&&meta[0]&&meta[0].file_modified)||null, checkedAt:Date.now()};
+    saveState();
+    if(changed&&(route==='dashboard'||route==='browse')&&!$('#modalBack.show')) render();
+  }catch(_){ /* offline or not set up yet: keep the last known status */ }
+  finally{ lotPresenceBusy=false; }
+}
+function startLotPresence(){
+  syncLotPresence();
+  clearInterval(lotPresenceTimer);
+  lotPresenceTimer=setInterval(()=>{ if(document.visibilityState==='visible') syncLotPresence(); },LOT_PRESENCE_POLL_MS);
+  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&Date.now()-((state.lotPresence||{}).checkedAt||0)>60000) syncLotPresence(); });
+}
+async function fetchWithTimeoutRaw(url,init,ms=10000){
+  const ctl=new AbortController(), t=setTimeout(()=>ctl.abort(),ms);
+  try{ return await fetch(url,{...init,signal:ctl.signal,cache:'no-store'}); } finally{ clearTimeout(t); }
+}
+// true = in its spot, false = off its spot, null = not on the map (or no data yet)
+function lotPresenceOf(u){
+  const m=state.lotPresence&&state.lotPresence.map, stk=String(u&&u.stock||'').replace(/\D/g,'');
+  if(!m||!stk||!(stk in m)) return null;
+  return m[stk];
+}
+function lotPinHtml(u){
+  if(!u||(u.availability!=='active'&&u.availability!=='pending')) return '';
+  const p=lotPresenceOf(u); if(p==null) return '';
+  return p?`<span class="lot-pin on" role="img" aria-label="On lot" title="On lot">${svg(I.pin)}</span>`
+          :`<span class="lot-pin off" title="Off lot">Off lot</span>`;
+}
+function fmtMapTime(iso){ const d=iso?new Date(iso):null; if(!d||isNaN(d)) return ''; return d.toLocaleString([], {month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}); }
+function lotPresenceRowHtml(u){
+  const p=lotPresenceOf(u); if(p==null) return '';
+  const t=fmtMapTime(state.lotPresence&&state.lotPresence.mapModified);
+  return `<dt>Lot Map</dt><dd><span class="lot-status ${p?'on':'off'}">${p?svg(I.pin)+'On lot':'Off lot'}</span>${t?`<span class="muted"> · map updated ${esc(t)}</span>`:''}</dd>`;
+}
 function unitAgeBadgeHtml(u){
+  return unitAgeOnlyHtml(u)+lotPinHtml(u);
+}
+function unitAgeOnlyHtml(u){
   const days=unitDaysOnLot(u); if(days==null) return '';
   const t=unitAgeTier(days);
   return `<span class="unit-age-pill ${t.cls}" title="${t.label}: ${days} day${days!==1?'s':''} on lot (since ${esc(fmtArrival(u))})" aria-label="${days} days on lot, ${t.label}">${days}d</span>`;
@@ -4734,6 +4792,7 @@ function openUsedDetail(stock){
         ${u.webPrice?`<dt>Web Price</dt><dd class="used-price-web">${esc(formatPrice(u.webPrice))}</dd>`:''}
         ${u.unlockPrice&&u.unlockPrice!==u.webPrice?`<dt>Unlock Price</dt><dd class="used-price">${esc(formatPrice(u.unlockPrice))}</dd>`:''}
         <dt>Stock #</dt><dd>${esc(u.stock)}</dd>
+        ${lotPresenceRowHtml(u)}
         <dt>Status</dt><dd>${esc(status)}</dd>
         ${d!=null?(()=>{ const tr=unitAgeTier(d); return `<dt>Lot Age</dt><dd><span class="age-val"><span class="unit-age-pill ${tr.cls}">${d} day${d!==1?'s':''}</span><span class="muted">since ${esc(fmtArrival(u))}</span></span></dd>`; })():''}
       </dl>
@@ -4812,6 +4871,7 @@ function openDetail(id){ detailId=id; activeBrowseTab='specs'; const u=state.uni
           ${u.webPrice?`<dt>Web Price</dt><dd style="color:var(--sky);font-weight:700">${esc(formatPrice(u.webPrice))}</dd>`:''}
           ${u.unlockPrice?`<dt>Unlock Price</dt><dd style="color:var(--mint-ink);font-weight:700">${esc(formatPrice(u.unlockPrice))}</dd>`:''}
           ${u.stock?`<dt>Stock #</dt><dd>${esc(u.stock)}</dd>`:''}
+          ${lotPresenceRowHtml(u)}
           ${unitDaysOnLot(u)!=null?(()=>{ const d=unitDaysOnLot(u), t=unitAgeTier(d); return `<dt>Lot Age</dt><dd><span class="age-val"><span class="unit-age-pill ${t.cls}">${d} day${d!==1?'s':''}</span><span class="muted">${t.label} · since ${esc(fmtArrival(u))}</span></span></dd>`; })():''}
           ${u.vin?`<dt>VIN</dt><dd style="font-family:var(--display);font-size:13px">${esc(u.vin)}</dd>`:''}
         </dl>
@@ -5885,6 +5945,7 @@ function hideSplash(){
   // with nothing to merge remote progress into, that pull is a silent no-op that
   // never gets retried. Re-running the pull once inventory has actually settled
   // closes that gap regardless of which of the two finishes first.
+  startLotPresence();
   syncInventory().then(()=>{ if(authUser) pullRemoteToLocal().then(()=>{ if(route==='dashboard'||route==='settings') render(); }); });
 })();
 window.go=go;window.setDashBudget=setDashBudget;window.startDashSession=startDashSession;window.startFirstTraining=startFirstTraining;window.showAchievements=showAchievements;window.reveal=reveal;window.rate=rate;window.pick=pick;window.triggerHaptic=triggerHaptic;
