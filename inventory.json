@@ -2727,9 +2727,9 @@
         "Queen Bed"
       ],
       "stock": "3638",
-      "webPrice": 75353,
+      "webPrice": 75349,
       "unlockPrice": "",
-      "availability": "on-order",
+      "availability": "active",
       "liveYear": "2027"
     },
     {
@@ -3344,8 +3344,8 @@
       "length": "15' 10\"",
       "imagePath": "grand-design-transcend-lite/transcend-lite-121rbl.png",
       "status": "A",
-      "stock": "3446",
-      "webPrice": 15595,
+      "stock": "3448",
+      "webPrice": 15495,
       "unlockPrice": 14995,
       "availability": "active",
       "liveYear": "2027",
@@ -4756,7 +4756,7 @@
       "category": "travel-trailer",
       "webPrice": 29995,
       "unlockPrice": 29995,
-      "availability": "on-order",
+      "availability": "active",
       "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2025-grand-design-transcend-xplor-3623",
       "firstSeen": "2026-12-07T19:17:50.597Z"
     },
