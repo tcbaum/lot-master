@@ -7,6 +7,14 @@ Sheets read (header row first, matched by name):
   INV.MANAGER   Manufacturer | Brand | Model | Type | Year | Weight | Length | Status
   Key Features  Manufacturer | Brand | Model | KF1..KF6
   Brochures     Manufacturer | Brand | Model | ... | Brochure   (a PDF name under brochures/, no .pdf)
+  Specs         Manufacturer | Brand | Model | Sleeps | Slides | Hitch | GVWR | Awning | Fresh | Gray | Black | Features
+                (optional; any blank cell is simply not set. Features = extra search words, separated by ;)
+
+Brochure specs
+  Grand Design floorplan PDFs carry real text: a spec row (length, UVW, hitch, GVWR, awning, fresh/gray/black tanks,
+  sleeps) and a "Floorplan Specific" list. Those fill each unit's "specs" and "fpFeatures" automatically; a Specs-sheet
+  value wins over the brochure. Length and weight still come from INV.MANAGER; where the brochure disagrees, the run
+  summary lists it so the sheet can be corrected.
 
 Rules
   - A unit is identified by Manufacturer + Brand + Model.
@@ -15,7 +23,7 @@ Rules
   - New units are added next to their brand's other units, with the image path and id pattern of their siblings.
   - Units no longer in the sheet are KEPT (deleting one would wipe reps' study history) and listed in the summary.
 """
-import json, os, re, sys
+import json, os, re, subprocess, sys
 from datetime import datetime, timezone
 
 import openpyxl
@@ -66,6 +74,69 @@ def rows(ws):
     return out
 
 
+GD_ROW = re.compile(r"^\s*(?P<model>\S+)\s+(?P<len>\d+[’'](?:\s*\d+(?:\.\d+)?[”\"])?)\s+(?P<uvw>[\d,]+|TBD)\s+(?P<hitch>[\d,]+|TBD)\s+"
+                    r"(?P<gvwr>[\d,]+|TBD)\s+(?P<awn>.+?)\s+(?P<f>\d+)\s*\(Gal\.?\)\s*(?P<g>\d+)\s*\(Gal\.?\)\s*(?P<w>\d+)\s*"
+                    r"\(Gal\.?\)\s+(?P<sl>\d+|TBD)")
+
+
+def brochure_specs(pdf, model):
+    """Spec row + floorplan-specific bullets from a Grand Design single-floorplan PDF, or None."""
+    try:
+        text = subprocess.run(["pdftotext", "-layout", pdf, "-"], capture_output=True, text=True, timeout=30).stdout
+    except (OSError, subprocess.SubprocessError):
+        return None
+    lines = text.splitlines()
+    row = None
+    for l in lines:
+        m = GD_ROW.match(l)
+        if m and m["model"].upper() == model.upper():     # a shared sheet (Transcend Lite on the One's PDF) is a different unit: skip
+            row = m
+            break
+    if not row:
+        return None
+    n = lambda v: None if v == "TBD" else int(v.replace(",", ""))
+    ln = row["len"].replace("’", "'").replace("”", '"')
+    ln = re.sub(r"(\d+)'\s*(\d+)\"", lambda q: f"{q.group(1)}' {q.group(2)}\"", ln)
+    specs = {"sleeps": n(row["sl"]), "hitch": n(row["hitch"]), "gvwr": n(row["gvwr"]),
+             "awning": re.sub(r"\s*,\s*", " + ", row["awn"].replace("’", "'").replace("”", "\"").strip()),
+             "fresh": int(row["f"]), "gray": int(row["g"]), "black": int(row["w"])}
+    feats = []
+    hi = next((i for i, l in enumerate(lines) if re.search(r"FLOORPL\s?AN\s+SPECIFIC", l, re.I)), None)
+    if hi is not None:
+        col = max(0, re.search(r"FLOORPL", lines[hi]).start() - 4)
+        right = " ".join(l[col:].strip() for l in lines[hi + 1:] if len(l) > col)
+        for x in right.split("•"):
+            x = re.sub(r"\s+", " ", x).strip(" .")
+            x = re.sub(r"\s+(?:NEW\b.*|\d{2,4}[A-Z]{2,5})$", "", x)          # page-footer / next-column bleed
+            if x and len(x) <= 120 and not re.search(r"without notice|total length", x, re.I):
+                feats.append(x)
+    return {"length": ln, "weight": n(row["uvw"]), "specs": {k: v for k, v in specs.items() if v not in (None, "")},
+            "fpFeatures": feats}
+
+
+# Alliance brand brochures list every floorplan as a block: MODEL / length / dry weight / hitch weight / gvwr / f/g/b tanks
+AL_BLOCK = re.compile(r"(?P<model>[A-Z0-9]{3,8})(?:[ \t]+[A-Z][A-Z \-]{0,20}?)?\s*\n\s*length\s+(?P<ft>\d+)'\s*-?\s*(?P<inch>\d+)\"\s*\n"
+                      r"\s*dry weight\s+(?P<dw>[\d,]+|TBD)\s*(?:LBS)?\s*\n\s*hitch weight\s+(?P<hw>[\d,]+|TBD)\s*(?:LBS)?\s*\n"
+                      r"\s*gvwr\s+(?P<gv>[\d,]+|TBD)\s*(?:LBS)?\s*\n\s*f/g/b tanks\s+(?P<f>\d+)\s*/\s*(?P<g>\d+)\s*/\s*(?P<b>\d+)", re.I)
+_al_cache = {}
+
+
+def alliance_specs(pdf, model):
+    """Spec block for one floorplan from an Alliance brand brochure, or None."""
+    if pdf not in _al_cache:
+        try:
+            text = subprocess.run(["pdftotext", "-raw", pdf, "-"], capture_output=True, text=True, timeout=60).stdout
+        except (OSError, subprocess.SubprocessError):
+            text = ""
+        n = lambda v: None if v.upper() == "TBD" else int(v.replace(",", ""))
+        _al_cache[pdf] = {m["model"].upper(): {
+            "length": f"{m['ft']}' {m['inch']}\"" if m["inch"] != "0" else f"{m['ft']}'", "weight": n(m["dw"]),
+            "specs": {k: v for k, v in {"hitch": n(m["hw"]), "gvwr": n(m["gv"]), "fresh": int(m["f"]),
+                                         "gray": int(m["g"]), "black": int(m["b"])}.items() if v is not None},
+            "fpFeatures": []} for m in AL_BLOCK.finditer(text)}
+    return _al_cache[pdf].get(model.upper())
+
+
 def key(get):
     return (clean(get("manufacturer")), clean(get("brand")), clean(get("model")))
 
@@ -91,6 +162,20 @@ def main(xlsx, inv_path):
             name = clean(get("brochure"))
             if name:
                 broch[key(get)] = f"brochures/{name}.pdf"
+
+    spec_rows = {}
+    if "Specs" in wb.sheetnames:
+        for r, get, col in rows(wb["Specs"]):
+            vals = {}
+            for f in ("sleeps", "slides", "hitch", "gvwr", "fresh", "gray", "black"):
+                v = number(get(f))
+                if isinstance(v, int):
+                    vals[f] = v
+            aw = clean(get("awning"))
+            if aw:
+                vals["awning"] = aw.replace("’", "'")
+            feats = clean(get("features"))
+            spec_rows[key(get)] = (vals, [x.strip() for x in feats.split(";") if x.strip()] if feats else [])
 
     added, updated, kf_changed = [], [], []
     seen = set()
@@ -139,8 +224,40 @@ def main(xlsx, inv_path):
             u["keyFeatures"] = new_kf
             kf_changed.append(k)
 
+    # brochure + Specs sheet -> specs / fpFeatures (Grand Design PDFs read automatically)
+    spec_changed, mismatches = [], []
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # repo root (brochures/ lives there)
+    for k, u in by_key.items():
+        b = None
+        pdf = os.path.join(root, u.get("brochure") or "")
+        if u.get("manufacturer") == "Grand Design" and u.get("brochure") and os.path.isfile(pdf):
+            b = brochure_specs(pdf, u["model"])
+        elif u.get("manufacturer") == "Alliance" and u.get("brochure") and os.path.isfile(pdf):
+            b = alliance_specs(pdf, u["model"])
+        specs = dict(b["specs"]) if b else {}
+        feats = list(b["fpFeatures"]) if b else []
+        if k in spec_rows:
+            specs.update(spec_rows[k][0])
+            feats += [f for f in spec_rows[k][1] if f not in feats]
+        if b:
+            if b["weight"] and u.get("weight") != b["weight"]:
+                mismatches.append((k, f"weight {u.get('weight')} (sheet) vs {b['weight']} (brochure UVW)"))
+            if not same_len(length(u.get("length")), b["length"]):
+                mismatches.append((k, f"length {u.get('length')} (sheet) vs {b['length']} (brochure)"))
+        new_specs = specs or None
+        if u.get("specs") != new_specs or (u.get("fpFeatures") or []) != feats:
+            if new_specs:
+                u["specs"] = new_specs
+            else:
+                u.pop("specs", None)
+            if feats:
+                u["fpFeatures"] = feats
+            else:
+                u.pop("fpFeatures", None)
+            spec_changed.append(k)
+
     missing = [k for k in by_key if k not in seen]
-    if added or updated or kf_changed:
+    if added or updated or kf_changed or spec_changed:
         inv["unitCount"] = len(units)
         inv["version"] = f"inv-{datetime.now(timezone.utc):%Y.%m}-{len(units)}-brochures"
         with open(inv_path, "w", encoding="utf-8") as fh:
@@ -149,7 +266,8 @@ def main(xlsx, inv_path):
 
     name = lambda k: f"{k[0]} {k[1]} {k[2]}"
     lines = ["### inventory.json from inv.xlsx", "",
-             f"- {len(units)} units · {len(added)} added · {len(updated)} spec updates · {len(kf_changed)} key-feature updates"]
+             f"- {len(units)} units · {len(added)} added · {len(updated)} spec updates · {len(kf_changed)} key-feature updates"
+             f" · {sum(1 for u in units if u.get('specs'))} with brochure specs ({len(spec_changed)} changed)"]
     if added:
         lines += ["", "**Added**"] + [f"- {name(k)}" + ("" if by_key[k].get("imagePath") else " (no image path)") for k in added]
         no_img = [k for k in added if by_key[k].get("imagePath") and not os.path.exists(by_key[k]["imagePath"])]
@@ -157,6 +275,9 @@ def main(xlsx, inv_path):
             lines += ["", "**Floorplan image still to upload**"] + [f"- `{by_key[k]['imagePath']}`" for k in no_img]
     if missing:
         lines += ["", "**In the app but not in the sheet (kept, not deleted)**"] + [f"- {name(k)}" for k in missing]
+    if mismatches:
+        lines += ["", f"<details><summary>Sheet differs from the brochure ({len(mismatches)})</summary>", ""] + \
+                 [f"- {name(k)}: {m}" for k, m in mismatches] + ["", "</details>"]
     if updated:
         lines += ["", "<details><summary>Spec changes</summary>", ""] + \
                  [f"- {name(k)}: " + "; ".join(c) for k, c in updated] + ["", "</details>"]
