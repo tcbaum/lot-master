@@ -56,15 +56,22 @@ jobs:
         run: |
           git config user.name "lot-master-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add inventory.json brochure-pages floorplans-web
-          if git diff --cached --quiet; then
-            echo "Nothing changed." | tee -a "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          git commit -m "Update Lot Master data from uploads"
-          # the pricing sync may have committed meanwhile: replay on top of it, then push
           for i in 1 2 3; do
-            git pull --rebase --quiet origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
-            sleep 5
+            git add inventory.json brochure-pages floorplans-web
+            if git diff --cached --quiet; then
+              echo "Nothing changed." | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            git commit -q -m "Update Lot Master data from uploads"
+            git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            # main moved meanwhile (another upload, or the pricing sync): rather than merging generated files (which
+            # conflicts when two uploads overlap), start again from the latest main and rebuild everything on top of it
+            echo "main moved; rebuilding on the latest version (try $i)"
+            git fetch -q origin "${GITHUB_REF_NAME}"
+            git reset -q --hard "origin/${GITHUB_REF_NAME}"
+            if [ -f inv.xlsx ]; then python scripts/build_inventory.py inv.xlsx inventory.json > /dev/null; fi
+            python scripts/build_brochure_pages.py brochures brochure-pages > /dev/null
+            python scripts/build_floorplan_images.py . floorplans-web > /dev/null
+            sleep 3
           done
           echo "Push failed after 3 tries" >&2; exit 1

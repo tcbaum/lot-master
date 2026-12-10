@@ -1943,7 +1943,8 @@
       "unlockPrice": "",
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-12-05"
+      "lotArrivalDate": "2026-12-05",
+      "imagePath": "lineage-series-vp/lineage-series-vp-lvp1.png"
     },
     {
       "id": "grand-design-lineage-series-vp-lvp2",
@@ -1955,7 +1956,8 @@
       "price": null,
       "weight": null,
       "length": "20' 11\"",
-      "status": "A"
+      "status": "A",
+      "imagePath": "lineage-series-vp/lineage-series-vp-lvp2.png"
     },
     {
       "id": "grand-design-momentum-g-class-320g",
