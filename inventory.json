@@ -1208,7 +1208,8 @@
       "webPrice": 68253,
       "unlockPrice": "",
       "availability": "active",
-      "liveYear": "2027"
+      "liveYear": "2027",
+      "lotArrivalDate": "2026-12-03"
     },
     {
       "id": "grand-design-imagine-2700bs",
@@ -1941,7 +1942,8 @@
       "webPrice": 171668,
       "unlockPrice": "",
       "availability": "active",
-      "liveYear": "2027"
+      "liveYear": "2027",
+      "lotArrivalDate": "2026-12-05"
     },
     {
       "id": "grand-design-lineage-series-vp-lvp2",
@@ -2727,7 +2729,8 @@
       "webPrice": 75349,
       "unlockPrice": "",
       "availability": "active",
-      "liveYear": "2027"
+      "liveYear": "2027",
+      "lotArrivalDate": "2026-12-08"
     },
     {
       "id": "grand-design-reflection-100-series-32bh",
@@ -4638,7 +4641,8 @@
       "unlockPrice": 29995,
       "availability": "active",
       "url": "https://www.clearcreekrvs.com/inventory/used/2025-forest-river-rockwood-travel-trailer-2109s",
-      "firstSeen": "2026-12-07T19:17:50.597Z"
+      "firstSeen": "2026-12-07T19:17:50.597Z",
+      "lotArrivalDate": "2026-11-20"
     },
     {
       "stock": "3655",
@@ -4651,7 +4655,8 @@
       "unlockPrice": 25995,
       "availability": "on-order",
       "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2023-k-z-connect-se-3655",
-      "firstSeen": "2026-12-07T19:17:50.597Z"
+      "firstSeen": "2026-12-07T19:17:50.597Z",
+      "lotArrivalDate": "2026-11-16"
     },
     {
       "stock": "3651",
@@ -4664,7 +4669,8 @@
       "unlockPrice": 21995,
       "availability": "active",
       "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2024-forest-river-cherokee-grey-wolf-3651",
-      "firstSeen": "2026-12-07T19:17:50.597Z"
+      "firstSeen": "2026-12-07T19:17:50.597Z",
+      "lotArrivalDate": "2026-11-13"
     },
     {
       "stock": "3650",
@@ -4677,7 +4683,8 @@
       "unlockPrice": 34995,
       "availability": "active",
       "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2025-forest-river-wildwood-3650",
-      "firstSeen": "2026-12-07T19:17:50.597Z"
+      "firstSeen": "2026-12-07T19:17:50.597Z",
+      "lotArrivalDate": "2026-11-13"
     },
     {
       "stock": "3649",
@@ -4690,7 +4697,8 @@
       "unlockPrice": 25995,
       "availability": "active",
       "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2025-forest-river-shasta-3649",
-      "firstSeen": "2026-12-07T19:17:50.597Z"
+      "firstSeen": "2026-12-07T19:17:50.597Z",
+      "lotArrivalDate": "2026-11-13"
     },
     {
       "stock": "3648",
@@ -4703,7 +4711,8 @@
       "unlockPrice": 34995,
       "availability": "active",
       "url": "https://www.clearcreekrvs.com/inventory/used/fifth-wheel-2021-grand-design-reflection-3648",
-      "firstSeen": "2026-12-07T19:17:50.597Z"
+      "firstSeen": "2026-12-07T19:17:50.597Z",
+      "lotArrivalDate": "2026-11-13"
     },
     {
       "stock": "3645",
@@ -4716,7 +4725,8 @@
       "unlockPrice": 59995,
       "availability": "active",
       "url": "https://www.clearcreekrvs.com/inventory/used/fifth-wheel-2023-forest-river-sierra-luxury-3645",
-      "firstSeen": "2026-12-07T19:17:50.597Z"
+      "firstSeen": "2026-12-07T19:17:50.597Z",
+      "lotArrivalDate": "2026-11-06"
     },
     {
       "stock": "3629",
@@ -4742,7 +4752,8 @@
       "unlockPrice": 27995,
       "availability": "active",
       "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2025-grand-design-transcend-xplor-3624",
-      "firstSeen": "2026-12-07T19:17:50.597Z"
+      "firstSeen": "2026-12-07T19:17:50.597Z",
+      "lotArrivalDate": "2026-12-08"
     },
     {
       "stock": "3623",
@@ -4755,7 +4766,8 @@
       "unlockPrice": 29995,
       "availability": "active",
       "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2025-grand-design-transcend-xplor-3623",
-      "firstSeen": "2026-12-07T19:17:50.597Z"
+      "firstSeen": "2026-12-07T19:17:50.597Z",
+      "lotArrivalDate": "2026-12-08"
     },
     {
       "stock": "3579",
@@ -4768,7 +4780,8 @@
       "unlockPrice": 20995,
       "availability": "active",
       "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2024-dutchmen-coleman-3579",
-      "firstSeen": "2026-12-07T19:17:50.597Z"
+      "firstSeen": "2026-12-07T19:17:50.597Z",
+      "lotArrivalDate": "2026-09-25"
     },
     {
       "stock": "3554",
@@ -4781,7 +4794,8 @@
       "unlockPrice": 26900,
       "availability": "active",
       "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2024-heartland-eddie-bauer-3554",
-      "firstSeen": "2026-12-07T19:17:50.597Z"
+      "firstSeen": "2026-12-07T19:17:50.597Z",
+      "lotArrivalDate": "2026-09-14"
     },
     {
       "stock": "3548",
@@ -4794,7 +4808,8 @@
       "unlockPrice": 22995,
       "availability": "active",
       "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2022-k-z-connect-se-3548",
-      "firstSeen": "2026-12-07T19:17:50.597Z"
+      "firstSeen": "2026-12-07T19:17:50.597Z",
+      "lotArrivalDate": "2026-09-10"
     },
     {
       "stock": "3542",
@@ -4807,7 +4822,8 @@
       "unlockPrice": 38995,
       "availability": "active",
       "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2026-forest-river-no-boundaries-3542",
-      "firstSeen": "2026-12-07T19:17:50.597Z"
+      "firstSeen": "2026-12-07T19:17:50.597Z",
+      "lotArrivalDate": "2026-09-04"
     },
     {
       "stock": "3506",
@@ -4820,7 +4836,8 @@
       "unlockPrice": 32995,
       "availability": "active",
       "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2023-keystone-cruiser-aire-3506",
-      "firstSeen": "2026-12-07T19:17:50.597Z"
+      "firstSeen": "2026-12-07T19:17:50.597Z",
+      "lotArrivalDate": "2026-08-10"
     },
     {
       "stock": "3500",
@@ -4833,7 +4850,8 @@
       "unlockPrice": 28995,
       "availability": "active",
       "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2023-rockwood-rockwood-3500",
-      "firstSeen": "2026-12-07T19:17:50.597Z"
+      "firstSeen": "2026-12-07T19:17:50.597Z",
+      "lotArrivalDate": "2026-08-05"
     },
     {
       "stock": "3499",
@@ -4846,7 +4864,8 @@
       "unlockPrice": 84995,
       "availability": "active",
       "url": "https://www.clearcreekrvs.com/inventory/used/fifth-wheel-2025-brinkley-model-z-3499",
-      "firstSeen": "2026-12-07T19:17:50.597Z"
+      "firstSeen": "2026-12-07T19:17:50.597Z",
+      "lotArrivalDate": "2026-08-04"
     },
     {
       "stock": "3474",
@@ -4859,7 +4878,8 @@
       "unlockPrice": 25995,
       "availability": "active",
       "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2024-forest-river-tracer-3474",
-      "firstSeen": "2026-12-07T19:17:50.597Z"
+      "firstSeen": "2026-12-07T19:17:50.597Z",
+      "lotArrivalDate": "2026-06-26"
     },
     {
       "stock": "3468",
@@ -4872,7 +4892,8 @@
       "unlockPrice": 33995,
       "availability": "active",
       "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2021-keystone-bullet-premier-ultra-lite-series-3468",
-      "firstSeen": "2026-12-07T19:17:50.597Z"
+      "firstSeen": "2026-12-07T19:17:50.597Z",
+      "lotArrivalDate": "2026-06-26"
     },
     {
       "stock": "3428",
@@ -4885,7 +4906,8 @@
       "unlockPrice": 11995,
       "availability": "active",
       "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2022-viking-viking-3428",
-      "firstSeen": "2026-12-07T19:17:50.597Z"
+      "firstSeen": "2026-12-07T19:17:50.597Z",
+      "lotArrivalDate": "2026-05-20"
     },
     {
       "stock": "3298",
@@ -4898,7 +4920,8 @@
       "unlockPrice": 22995,
       "availability": "active",
       "url": "https://www.clearcreekrvs.com/inventory/used/2024-palomino-puma-travel-trailer-22fkc",
-      "firstSeen": "2026-12-07T19:17:50.597Z"
+      "firstSeen": "2026-12-07T19:17:50.597Z",
+      "lotArrivalDate": "2026-01-14"
     },
     {
       "stock": "3161",
@@ -4911,7 +4934,8 @@
       "unlockPrice": 54995,
       "availability": "active",
       "url": "https://www.clearcreekrvs.com/inventory/used/2024-forest-river-sunseeker-le-class-c-2550dsle",
-      "firstSeen": "2026-12-07T19:17:50.597Z"
+      "firstSeen": "2026-12-07T19:17:50.597Z",
+      "lotArrivalDate": "2025-09-08"
     }
   ]
 }
