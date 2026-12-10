@@ -1196,6 +1196,123 @@ html.vt-nav #bottomNav{view-transition-name:lm-bnav}
   #view.stagger > *{ animation:none; }
   ::view-transition-old(*),::view-transition-new(*),::view-transition-group(*){ animation:none!important; }
 }
+/* ---------- Lot map ---------- */
+.lotmap{display:flex;flex-direction:column;gap:10px}
+.lm-head{margin-bottom:0}
+.lm-sub{font-size:13px;margin-top:2px}
+.lm-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.lm-search{flex:1 1 240px;margin:0}
+.lm-filters{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:2px 1px}
+.lm-filters::-webkit-scrollbar{display:none}
+.lm-filters .chip{flex-shrink:0;white-space:nowrap}
+.lm-stage{display:flex;flex-direction:column;gap:10px}
+.lm-viewport{position:relative;height:calc(var(--vh-full,100vh) - 300px);min-height:380px;border-radius:var(--radius-lg);overflow:hidden;
+  border:1px solid var(--line);background:color-mix(in srgb,var(--page) 80%,var(--line));touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.lm-viewport:active{cursor:grabbing}
+.lm-svg{width:100%;height:100%;display:block}
+/* plan surfaces (all from theme tokens, so light and dark both work) */
+.lm-ground{fill:color-mix(in srgb,var(--page) 78%,var(--line))}
+.lm-road{fill:color-mix(in srgb,var(--text) 62%,var(--page))}
+html[data-theme="dark"] .lm-road{fill:color-mix(in srgb,var(--page) 55%,#000)}
+.lm-lane{stroke:var(--amber);stroke-width:2;stroke-dasharray:18 14;opacity:.75}
+.lm-grass{fill:color-mix(in srgb,var(--mint) 30%,var(--page))}
+.lm-drive{fill:color-mix(in srgb,var(--page) 78%,var(--line))}
+.lm-roadname{fill:#fff;font:700 13px var(--display);letter-spacing:.12em}
+.lm-entry path{stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.lm-entry text{fill:#fff;font:700 12px var(--display)}
+.lm-bldg rect{fill:var(--card-2);stroke:var(--line);stroke-width:2;filter:drop-shadow(0 4px 6px rgba(10,47,82,.18))}
+.lm-bldg text{fill:var(--text);font:700 14px var(--display);letter-spacing:.02em}
+.lm-bldg.muted text{fill:var(--muted)}
+.lm-park rect{fill:none;stroke:var(--muted);stroke-width:1.5;opacity:.6}
+.lm-park text,.lm-hint{fill:var(--muted);font:600 11px var(--display)}
+.lm-pad{fill:color-mix(in srgb,var(--brand-soft) 75%,transparent);stroke:color-mix(in srgb,var(--brand) 18%,transparent);stroke-width:1}
+.lm-pad.used{fill:color-mix(in srgb,var(--amber-soft) 70%,transparent);stroke:color-mix(in srgb,var(--amber) 25%,transparent)}
+.lm-zone{fill:color-mix(in srgb,var(--amber) 9%,transparent);stroke:color-mix(in srgb,var(--amber) 45%,transparent);stroke-width:1.5;stroke-dasharray:6 6}
+.lm-zone-t{fill:var(--amber-ink);font:800 12px var(--display);letter-spacing:.14em}
+.lm-rowmark circle{fill:var(--brand-fill);stroke:var(--card);stroke-width:1.5;filter:drop-shadow(0 2px 3px rgba(10,47,82,.25))}
+.lm-rowmark text{fill:#fff;font:800 10px var(--display)}
+.lm-rowmark{cursor:pointer}
+.lm-rowcap{fill:var(--muted);font:600 8.5px var(--display)}
+.lm-north circle{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+.lm-north path{fill:var(--brand-ink)}
+.lm-north text{fill:var(--muted);font:800 11px var(--display)}
+/* stalls */
+.lm-st{cursor:pointer;outline:none}
+.lm-st .bg{fill:var(--card);stroke:var(--line);stroke-width:1.2;transition:opacity .15s ease}
+.lm-st .lm-t1{fill:var(--text);font:700 10.5px var(--display)}
+.lm-st .lm-t1.soft{fill:var(--muted);font-weight:600}
+.lm-st .lm-t2{fill:var(--muted);font:600 8.5px var(--display)}
+.lm-st .stripe.sp-here{fill:var(--brand-fill)}
+.lm-st .stripe.sp-away{fill:var(--muted)}
+.lm-st .stripe.sp-arrived,.lm-st .stripe.sp-incoming,.lm-st .stripe.sp-parts{fill:var(--sky)}
+.lm-st .stripe.sp-sold{fill:var(--clay)}
+.lm-st .stripe.sp-repair,.lm-st .stripe.sp-move{fill:var(--amber)}
+.lm-st .stripe.sp-photos{fill:var(--brand-fill)}
+.lm-st.st-away .bg{fill:color-mix(in srgb,var(--card) 55%,transparent);stroke:var(--muted);stroke-dasharray:5 4}
+.lm-st.st-incoming .bg{fill:color-mix(in srgb,var(--sky-soft) 70%,transparent);stroke:var(--sky);stroke-dasharray:5 4}
+.lm-st.st-arrived .bg{fill:var(--sky-soft);stroke:var(--sky)}
+.lm-st.st-reserved .bg,.lm-st.st-open .bg{fill:transparent;stroke:var(--muted);stroke-dasharray:2 4}
+.lm-st.st-empty .bg{fill:transparent;stroke:color-mix(in srgb,var(--line) 70%,transparent);stroke-dasharray:2 4}
+.lm-st.st-empty{cursor:default}
+.lm-st.ss-sold .bg{fill:var(--clay-soft)}
+.lm-st.ss-repair .bg,.lm-st.ss-move .bg{fill:var(--amber-soft)}
+.lm-st.ss-parts .bg{fill:var(--sky-soft)}
+.lm-dot{fill:var(--amber);stroke:var(--card);stroke-width:1}
+.lm-st.dim{opacity:.22}
+.lm-st.hit .bg{stroke:var(--brand-ink);stroke-width:1.8}
+.lm-st.sel .bg{stroke:var(--brand-ink);stroke-width:2.5;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--brand-ink) 55%,transparent))}
+.lm-st:focus-visible .bg{stroke:var(--brand-ink);stroke-width:2.5}
+/* overlay controls */
+.lm-zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.lm-zoom button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 92%,transparent);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--text);display:grid;place-items:center;box-shadow:var(--shadow);cursor:pointer}
+.lm-zoom button svg{width:20px;height:20px}
+.lm-zoom button:focus-visible{outline:3px solid var(--brand-ink);outline-offset:2px}
+.lm-tip{position:absolute;max-width:270px;padding:8px 10px;border-radius:10px;background:var(--card);color:var(--text);border:1px solid var(--line);
+  box-shadow:var(--shadow-lg);font-size:12.5px;line-height:1.35;pointer-events:none;opacity:0;transition:opacity .12s ease;z-index:3}
+.lm-tip.show{opacity:1}
+.lm-card{position:absolute;left:10px;right:10px;bottom:10px;max-height:62%;overflow:auto;background:color-mix(in srgb,var(--card) 96%,transparent);
+  backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));border:1px solid var(--line);border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-lg);padding:14px 16px;z-index:4;animation:lmUp .2s ease}
+@keyframes lmUp{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion: reduce){ .lm-card{animation:none} .lm-tip,.lm-st .bg{transition:none} }
+.lm-card-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:0;color:var(--muted);display:grid;place-items:center;border-radius:10px;cursor:pointer}
+.lm-card-x svg{width:20px;height:20px}
+.lm-card-where{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-ink)}
+.lm-card-h{font-size:17px;margin:3px 44px 2px 0;outline:none}
+.lm-card-line{font-size:13px}
+.lm-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.lm-chip{font-size:12px;font-weight:600;padding:4px 9px;border-radius:999px;background:var(--card-2);color:var(--text);border:1px solid var(--line)}
+.lm-chip.c-here{background:var(--mint-soft);color:var(--mint-ink);border-color:transparent}
+.lm-chip.c-away,.lm-chip.c-repair,.lm-chip.c-move{background:var(--amber-soft);color:var(--amber-ink);border-color:transparent}
+.lm-chip.c-sold{background:var(--clay-soft);color:var(--clay-ink);border-color:transparent}
+.lm-chip.c-incoming,.lm-chip.c-arrived,.lm-chip.c-parts{background:var(--sky-soft);color:var(--brand-ink);border-color:transparent}
+.lm-card-sec{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 0 4px}
+.lm-todo{margin:0;padding-left:18px;font-size:13.5px}
+.lm-note{margin:0;font-size:13.5px;color:var(--text)}
+.lm-card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.lm-open{min-height:44px;text-decoration:none}
+.lm-tip-link{display:inline-flex;align-items:center;gap:5px;color:var(--brand-ink);font-weight:600;margin-top:3px}
+.lm-tip-link svg{width:14px;height:14px}
+.lm-key summary{cursor:pointer;font-weight:600;font-size:13.5px;color:var(--brand-ink);padding:6px 2px;min-height:44px;display:flex;align-items:center}
+.lm-keygrid{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12.5px;color:var(--text);padding:4px 2px 8px}
+.lm-keygrid span{display:inline-flex;align-items:center;gap:7px}
+.lm-keygrid .k{width:22px;height:13px;border-radius:4px;display:inline-block;border:1.5px solid var(--line);background:var(--card);position:relative}
+.k-here{box-shadow:inset 4px 0 0 var(--brand-fill)}
+.k-away{border-style:dashed!important;border-color:var(--muted)!important;background:transparent!important}
+.k-incoming{border-style:dashed!important;border-color:var(--sky)!important;background:var(--sky-soft)!important}
+.k-arrived{border-color:var(--sky)!important;background:var(--sky-soft)!important}
+.k-open{border-style:dotted!important;border-color:var(--muted)!important;background:transparent!important}
+.k-sold{background:var(--clay-soft)!important;box-shadow:inset 4px 0 0 var(--clay)}
+.k-repair{background:var(--amber-soft)!important;box-shadow:inset 4px 0 0 var(--amber)}
+.k-parts{background:var(--sky-soft)!important;box-shadow:inset 4px 0 0 var(--sky)}
+.k-move{background:var(--amber-soft)!important;box-shadow:inset 4px 0 0 var(--amber)}
+.k-photos{box-shadow:inset 4px 0 0 var(--brand-fill)}
+.k-dot{width:11px!important;height:11px!important;border-radius:50%!important;background:var(--amber)!important;border-color:var(--card)!important}
+@media (min-width:820px){
+  .lm-viewport{height:calc(var(--vh-full,100vh) - 230px)}
+  .lm-card{left:auto;right:64px;top:10px;bottom:auto;width:340px;max-height:calc(100% - 20px)}
+}
 </style>
 </head>
 <body>
@@ -1352,6 +1469,7 @@ const I = {
   desk:'<path d="M3 11h18"/><path d="M5 11v10M19 11v10"/><path d="M14 11v5h5"/><rect x="8" y="3" width="8" height="5" rx="1"/><path d="M12 8v3"/>',
   box:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
   spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17v4M17 19h4"/>',
+  map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
   speech:'<path d="M21 11.5a8 8 0 0 1-8.5 8 9 9 0 0 1-3.8-.8L3 21l1.9-5.7A8 8 0 0 1 4 11.5 8 8 0 0 1 12.5 4 8 8 0 0 1 21 11.5z"/>',
 };
 const svg = (p,sw=2) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
@@ -2432,6 +2550,16 @@ async function syncLotPresence(){
     state.lotPresence={map, mapModified:(meta&&meta[0]&&meta[0].file_modified)||null, checkedAt:Date.now()};
     saveState();
     if(changed&&(route==='dashboard'||route==='browse')&&!$('#modalBack.show')) render();
+    try{   // the Map tab's spot layout (same sync, separate table); missing table or offline = keep the last copy
+      const lay=await get('lot_map_layout?select=layout,synced_at,file_modified&id=eq.1');
+      const row=Array.isArray(lay)&&lay[0];
+      if(row&&row.layout&&Array.isArray(row.layout.spots)){
+        const lchanged=JSON.stringify(((state.lotLayout||{}).layout)||null)!==JSON.stringify(row.layout);
+        state.lotLayout={layout:row.layout, syncedAt:row.synced_at||null, fileModified:row.file_modified||null};
+        saveState();
+        if(route==='map'){ if(!$('#lotmap')) render(); else if(lchanged) lotRedraw(); }
+      }
+    }catch(_){}
   }catch(_){ /* offline or not set up yet: keep the last known status */ }
   finally{ lotPresenceBusy=false; }
 }
@@ -2441,6 +2569,318 @@ function startLotPresence(){
   lotPresenceTimer=setInterval(()=>{ if(document.visibilityState==='visible') syncLotPresence(); },LOT_PRESENCE_POLL_MS);
   document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&Date.now()-((state.lotPresence||{}).checkedAt||0)>60000) syncLotPresence(); });
 }
+/* ---------- Lot Map tab ----------
+   A top-down plan of the sales lot drawn from the dealership's "2026 Lot Map.xlsm" (sheet "LOT Map", rows 1-46). The
+   sync-lot-map Edge Function reads the sheet every 15 minutes and stores its layout in lot_map_layout: every spot with
+   its rectangle in sheet pixels (so sizes and placement follow the sheet exactly, and a spot added or moved on the
+   sheet moves here too), stock #, on/off, fill-colour status, to-do letters, note and shipment-tracking link, plus the
+   zone headers and the sales office box. Around it the app adds the real lot's context: CR 207 on the west, the road
+   along the north with the entrance above sheet columns AA-AB. */
+const LOT_OX=86, LOT_OY=92;                                  // room for CR 207 (west) and the road (north)
+const LOT_STATUS={   // sheet fill colors (its own legend)
+  sold:{label:'Sold, replace with stock # posted',short:'Sold'},
+  out:{label:'Out of stock / not in inventory',short:'Not in stock'},
+  parts:{label:'Holding for parts warranty',short:'Parts hold'},
+  repair:{label:'Pulled for repair',short:'Repair'},
+  move:{label:'Needs to be organized and moved',short:'Needs moving'},
+  photos:{label:'Needs interior photos',short:'Needs photos'},
+};
+const LOT_TODO={P:'Photos',C:'Needs cleaning',I:'Info needed / incorrect',R:'Repair',M:'MSRP sheet',X:'Spec sheet','#':'Stock sticker',
+  B:'Used buyers guide sheet',O:'Pre-owned disclosure',U:'Used camp-ready sheet',Q:'Pre-qual QR code',MAP:'Shipment tracking'};
+const LOT_BRANDS=[[/^(TRAN)\b/,'Transcend'],[/^(IMAG|IMG|IMXLS|IMGXL|IMAGINE)\b/,'Imagine'],[/^REF\b/,'Reflection'],[/^AVE\b/,'Avenue'],
+  [/^P-DIGM\b/,'Paradigm'],[/^MOM\b/,'Momentum'],[/^INFL\b/,'Influence'],[/^SOL\b/,'Solitude'],[/^DELTA\b/,'Delta'],[/^WBMM\b/,'Micro Minnie'],
+  [/^WB THRIV/,'Thrive'],[/^WB ACCES/,'Access'],[/^LIN\b/,'Lineage'],[/^AURUM\b/,'Aurum'],[/^VALOR\b/,'Valor'],[/^FOUNDATI/,'Foundation']];
+let lotMapCam=null, lotMapSel=null, lotMapQuery='', lotMapFilter='all';
+function lotLayout(){ const l=state.lotLayout&&state.lotLayout.layout; return l&&Array.isArray(l.spots)?l:null; }
+function lotAllSpots(){ const l=lotLayout(); return l?l.spots:[]; }
+function lotSpots(){ return lotAllSpots().filter(s=>!s.empty); }
+function lotSpotByCell(){ const m={}; for(const s of lotAllSpots()) m[s.cell]=s; return m; }
+function lotPlanW(){ const l=lotLayout(); return LOT_OX+(l?l.width:1000)+40; }
+function lotPlanH(){ const l=lotLayout(); return LOT_OY+(l?l.height:800)+40; }
+function lotUnitFor(stock){
+  if(!stock) return null; const st=String(stock);
+  const u=state.units.find(x=>String(x.stock||'').trim()===st); if(u) return {kind:'new',u};
+  const v=usedUnitsList().find(x=>String(x.stock)===st); return v?{kind:'used',u:v}:null;
+}
+function lotLineOf(model){ const m=String(model||'').toUpperCase(); for(const [re,name] of LOT_BRANDS) if(re.test(m)) return name; return ''; }
+function lotModelCode(s){
+  const hit=s&&lotUnitFor(s.belongs);
+  if(hit&&hit.kind==='new') return hit.u.model;
+  const w=String(s&&s.model||'').split(' '); return w[w.length-1]||'';
+}
+// spot -> state: here | away | arrived | incoming | reserved | open | empty
+function lotSpotState(s){
+  if(!s||s.empty) return 'empty';
+  if(s.onSpot) return 'here';
+  if(s.reserved){ if(!s.belongs) return 'reserved'; const hit=lotUnitFor(s.belongs); return hit&&hit.kind==='new'&&hit.u.availability==='active'?'arrived':'incoming'; }
+  if(s.belongs) return 'away';
+  return 'open';
+}
+const LOT_STATE_LABEL={here:'In its spot',away:'Off its spot',arrived:'Arrived, not in its spot yet',incoming:'Incoming',reserved:'Reserved spot',open:'Open: model not in stock',empty:'Open space'};
+function lotSpotMatches(s){
+  const st=lotSpotState(s);
+  if(lotMapFilter==='off'&&st!=='away') return false;
+  if(lotMapFilter==='incoming'&&!(st==='incoming'||st==='arrived'||st==='reserved')) return false;
+  if(lotMapFilter==='todo'&&!(s&&(s.note||(s.todo||[]).length||s.status))) return false;
+  if(lotMapFilter==='repair'&&!(s&&(s.status==='repair'||s.status==='parts'||(s.todo||[]).includes('R')))) return false;
+  const q=lotMapQuery.trim().toLowerCase(); if(!q) return true;
+  if(!s||s.empty) return false;
+  const hit=lotUnitFor(s.belongs);
+  const hay=[s.belongs,s.stock,s.model,s.note,hit&&hit.u.model,hit&&(hit.u.productLine||hit.u.brand),lotLineOf(s.model)].filter(Boolean).join(' ').toLowerCase();
+  return q.split(/\s+/).every(w=>hay.includes(w.replace(/^#/,'')));
+}
+function lotFiltering(){ return lotMapFilter!=='all'||!!lotMapQuery.trim(); }
+function lotEsc(s){ return esc(String(s==null?'':s)); }
+// zone groups: each header and the spots below it in the same column, down to the next header
+function lotGroups(){
+  const l=lotLayout(); if(!l) return [];
+  const heads=(l.heads||[]).slice().sort((a,b)=>a.x-b.x||a.y-b.y);
+  const groups=heads.map(h=>({h,spots:[]}));
+  for(const s of l.spots){
+    const g=groups.filter(g=>g.h.c===s.c&&g.h.r<s.r).sort((a,b)=>b.h.r-a.h.r)[0];
+    if(g) g.spots.push(s);
+  }
+  // number them like the plan reads: the upper lot left to right, then the lower (used) rows
+  const top=groups.filter(g=>g.h.r<30).sort((a,b)=>a.h.x-b.h.x||a.h.y-b.h.y), low=groups.filter(g=>g.h.r>=30).sort((a,b)=>a.h.x-b.h.x);
+  return top.concat(low).map((g,i)=>{ g.n=i+1; return g; });
+}
+function lotGroupCaption(g){
+  const count={}; let used=0, fresh=0;
+  for(const s of g.spots){ if(s.empty) continue; const hit=lotUnitFor(s.belongs);
+    if(hit&&hit.kind==='used') used++; else if(hit) fresh++;
+    const line=hit?(hit.kind==='used'?'Used':(hit.u.productLine||'')):lotLineOf(s.model); if(line) count[line]=(count[line]||0)+1; }
+  g.used=used>fresh;
+  return Object.entries(count).sort((a,b)=>b[1]-a[1]).slice(0,2).map(e=>e[0].replace(/ (Travel[- ]Trailer|Fifth Wheel|Series)$/,'')).join(' · ');
+}
+function lotStallSvg(s){
+  const st=lotSpotState(s), x=LOT_OX+s.x+1.5, y=LOT_OY+s.y+1.5, w=s.w-3, h=s.h-3, tall=s.tall;
+  const status=s.status, flag=!s.empty&&(s.note||(s.todo||[]).length||status==='photos');
+  const dim=lotFiltering()&&!lotSpotMatches(s);
+  const cls=`lm-st st-${st}${status?' ss-'+status:''}${dim?' dim':''}${lotMapSel===s.cell?' sel':''}${lotFiltering()&&!dim&&!s.empty?' hit':''}`;
+  const top=s.belongs||'';
+  const right={here:lotModelCode(s),away:'Off spot',arrived:'Arrived',incoming:'Incoming',reserved:'Reserved',open:status==='out'?'Not in stock':'Open',empty:''}[st];
+  const left=top||(s.empty?'':lotModelCode(s));
+  const name=s.empty?'Open space':`${top?'Stock '+top+', ':''}${lotModelCode(s)}, ${LOT_STATE_LABEL[st]}${status?', '+LOT_STATUS[status].short:''}${flag?', has notes':''}`;
+  const stripe=status&&status!=='out'?status:st;
+  const showStripe=!s.empty&&!['open','reserved','empty'].includes(stripe);
+  let text='';
+  if(tall){ if(left) text=`<text class="lm-t1" x="${x+w/2}" y="${y+h/2}" transform="rotate(-90 ${x+w/2} ${y+h/2})" text-anchor="middle" dominant-baseline="central">${lotEsc(left)}</text>`; }
+  else if(left){
+    text=`<text class="lm-t1${top?'':' soft'}" x="${x+7}" y="${y+h/2}" dominant-baseline="central">${lotEsc(left)}</text>`+(right&&w>70?`<text class="lm-t2" x="${x+w-6}" y="${y+h/2}" text-anchor="end" dominant-baseline="central">${lotEsc(right)}</text>`:'');
+  }
+  return `<g class="${cls}" data-cell="${s.cell}" tabindex="${s.empty?-1:0}" role="${s.empty?'img':'button'}" aria-label="${lotEsc(name)}">
+    <rect class="bg" x="${x}" y="${y}" width="${w}" height="${h}" rx="3.5"/>
+    ${showStripe?(tall?`<rect class="stripe sp-${stripe}" x="${x}" y="${y}" width="${w}" height="3.5" rx="1.5"/>`:`<rect class="stripe sp-${stripe}" x="${x}" y="${y}" width="3.5" height="${h}" rx="1.5"/>`):''}
+    ${text}
+    ${flag?`<circle class="lm-dot" cx="${x+w-3.5}" cy="${y+3.5}" r="3"/>`:''}
+  </g>`;
+}
+function lotPlanSvg(){
+  const l=lotLayout(); if(!l) return '';
+  const W=lotPlanW(), H=lotPlanH(), out=[];
+  const cols=l.cols||[], ex=LOT_OX+((cols[26]||l.width*0.56)+(cols[28]||l.width*0.6))/2;   // entrance above sheet columns AA-AB
+  out.push(`<rect class="lm-ground" x="0" y="0" width="${W}" height="${H}"/>
+    <rect class="lm-road" x="0" y="0" width="${W}" height="48"/><line class="lm-lane" x1="52" y1="24" x2="${W}" y2="24"/>
+    <rect class="lm-road" x="0" y="0" width="48" height="${H}"/><line class="lm-lane" x1="24" y1="52" x2="24" y2="${H}"/>
+    <rect class="lm-grass" x="48" y="48" width="${W-48}" height="10" rx="5"/><rect class="lm-grass" x="48" y="48" width="10" height="${H-48}" rx="5"/>
+    <rect class="lm-drive" x="${ex-34}" y="44" width="68" height="18"/>
+    <text class="lm-roadname" x="24" y="${H/2}" transform="rotate(-90 24 ${H/2})" text-anchor="middle" dominant-baseline="central">CR 207</text>
+    <g class="lm-entry"><path d="M${ex} 10 v40 M${ex-8} 42 l8 10 l8 -10"/><text x="${ex+14}" y="24" dominant-baseline="central">Entrance</text></g>`);
+  // zone pads (behind the spots) and numbered markers on the zone headers
+  const groups=lotGroups(), marks=[];
+  for(const g of groups){
+    const cap=lotGroupCaption(g), sp=g.spots; if(!sp.length) continue;
+    const x0=Math.min(...sp.map(s=>s.x)), x1=Math.max(...sp.map(s=>s.x+s.w)), y1=Math.max(...sp.map(s=>s.y+s.h));
+    out.push(`<rect class="lm-pad${g.used?' used':''}" x="${LOT_OX+x0-6}" y="${LOT_OY+g.h.y-1}" width="${x1-x0+12}" height="${y1-g.h.y+7}" rx="9"/>`);
+    const cy=LOT_OY+g.h.y+g.h.h/2, cx=LOT_OX+g.h.x+12;
+    marks.push(`<g class="lm-rowmark" data-group="${g.n}"><circle cx="${cx}" cy="${cy}" r="9"/><text x="${cx}" y="${cy}" text-anchor="middle" dominant-baseline="central">${g.n}</text></g>
+      ${cap?`<text class="lm-rowcap" x="${cx+14}" y="${cy}" dominant-baseline="central">${lotEsc(cap)}</text>`:''}`);
+  }
+  for(const b of (l.blocks||[])) out.push(`<g class="lm-bldg"><rect x="${LOT_OX+b.x+3}" y="${LOT_OY+b.y+3}" width="${b.w-6}" height="${b.h-9}" rx="8"/><text x="${LOT_OX+b.x+b.w/2}" y="${LOT_OY+b.y+b.h/2}" text-anchor="middle" dominant-baseline="central">Sales office</text></g>`);
+  for(const s of l.spots) out.push(lotStallSvg(s));
+  out.push(marks.join(''));
+  out.push(`<g class="lm-north" transform="translate(${W-34} 84)"><circle r="14"/><path d="M0 -9 L5 5 L0 2 L-5 5 Z"/><text y="-20" text-anchor="middle">N</text></g>`);
+  return out.join('');
+}
+function lotSpotWhere(cell){
+  for(const g of lotGroups()){ const i=g.spots.filter(s=>!s.empty||true).findIndex(s=>s.cell===cell); if(i>=0) return `Row ${g.n}, spot ${i+1}`; }
+  const l=lotLayout(), s=lotSpotByCell()[cell], b=l&&(l.blocks||[])[0];
+  if(s&&s.r<=5) return 'Front, by the road';
+  if(s&&b) return 'Beside the sales office';
+  return 'On the sheet at '+cell;
+}
+function lotSpotCardHtml(cell){
+  const s=lotSpotByCell()[cell]; if(!s||s.empty) return '';
+  const st=lotSpotState(s), hit=lotUnitFor(s.belongs);
+  const title=hit?(hit.kind==='new'?[unitYear(hit.u),hit.u.productLine,hit.u.model].filter(Boolean).map(esc).join(' '):esc(usedTitle(hit.u))):lotEsc(s.model);
+  const chips=[`<span class="lm-chip c-${st}">${LOT_STATE_LABEL[st]}</span>`];
+  if(s.status) chips.push(`<span class="lm-chip c-${s.status}">${LOT_STATUS[s.status].label}</span>`);
+  const todo=(s.todo||[]).filter(t=>t!=='MAP'||!s.track).map(t=>`<li><b>${lotEsc(t)}</b> ${lotEsc(LOT_TODO[t]||'')}</li>`).join('');
+  const open=hit?(hit.kind==='new'?`openDetail('${hit.u.id}')`:`openUsedDetail('${jsq(hit.u.stock)}')`):'';
+  return `<div class="lm-card" id="lmCard" role="region" aria-label="Spot details">
+    <button class="lm-card-x" onclick="lotMapSelect(null)" aria-label="Close spot details">${svg(I.x)}</button>
+    <div class="lm-card-where">${lotEsc(lotSpotWhere(cell))}</div>
+    <h3 class="lm-card-h" tabindex="-1">${s.belongs?'#'+lotEsc(s.belongs)+' · ':''}${title}</h3>
+    ${hit&&hit.kind==='new'&&hit.u.manufacturer?`<div class="muted lm-card-line">${esc(hit.u.manufacturer)}</div>`:''}
+    <div class="lm-chips">${chips.join('')}</div>
+    ${todo?`<div class="lm-card-sec">To do</div><ul class="lm-todo">${todo}</ul>`:''}
+    ${s.note?`<div class="lm-card-sec">Note on the sheet</div><p class="lm-note">${lotEsc(s.note)}</p>`:''}
+    <div class="lm-card-actions">
+      ${s.track?`<a class="btn lm-open" href="${lotEsc(s.track)}" target="_blank" rel="noopener">${svg(I.truck)} Track shipment</a>`:''}
+      ${open?`<button class="btn lm-open" onclick="${open}">${svg(I.browse)} Open unit</button>`:''}
+    </div>
+  </div>`;
+}
+function lotTipHtml(cell){
+  const s=lotSpotByCell()[cell]; if(!s||s.empty) return '';
+  const st=lotSpotState(s), hit=lotUnitFor(s.belongs);
+  const name=hit?(hit.kind==='new'?[unitYear(hit.u),hit.u.productLine,hit.u.model].filter(Boolean).join(' '):usedTitle(hit.u)):s.model;
+  const todo=(s.todo||[]).filter(t=>t!=='MAP').map(t=>LOT_TODO[t]||t);
+  return `<b>${s.belongs?'#'+lotEsc(s.belongs)+' · ':''}${lotEsc(name)}</b><br>${lotEsc(LOT_STATE_LABEL[st])}${s.status?' · '+lotEsc(LOT_STATUS[s.status].short):''}`
+    +(todo.length?`<br>To do: ${lotEsc(todo.join(', '))}`:'')+(s.note?`<br><i>${lotEsc(s.note)}</i>`:'')
+    +(s.track?`<br><span class="lm-tip-link">${svg(I.truck)} Shipment tracking: click the spot</span>`:'');
+}
+function viewMap(){
+  const l=lotLayout(), meta=state.lotLayout||{};
+  if(!l) return `<div class="view-head"><div><h1>Lot map</h1></div></div>
+    <div class="panel"><div class="empty"><div class="ec">${svg(I.map)}</div><h3>No lot map yet</h3><p>The map appears once the lot map sync has run. Check your connection and try again in a minute.</p><button class="btn" onclick="syncLotPresence()">${svg(I.refresh)} Try again</button></div></div>`;
+  const spots=lotSpots();
+  const n=spots.filter(s=>s.onSpot).length, away=spots.filter(s=>lotSpotState(s)==='away').length, inc=spots.filter(s=>['incoming','arrived'].includes(lotSpotState(s))).length;
+  const filters=[['all','All'],['off','Off spot'],['incoming','Incoming'],['repair','Repair'],['todo','Notes & to-dos']];
+  const when=meta.syncedAt?new Date(meta.syncedAt).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
+  return `<div class="lotmap" id="lotmap">
+    <div class="view-head lm-head"><div><h1>Lot map</h1><div class="muted lm-sub">${n} in their spots · ${away} off spot · ${inc} incoming${when?` · synced ${esc(when)}`:''}</div></div></div>
+    <div class="lm-tools">
+      <div class="search lm-search">${svg(I.browse)}<input id="lmq" type="search" placeholder="Find stock # or model" value="${esc(lotMapQuery)}" aria-label="Find a unit on the lot"></div>
+      <div class="lm-filters" role="group" aria-label="Show">${filters.map(([k,t])=>`<button class="chip${lotMapFilter===k?' on':''}" aria-pressed="${lotMapFilter===k}" onclick="lotMapSetFilter('${k}')">${t}</button>`).join('')}</div>
+    </div>
+    <div class="lm-stage">
+      <div class="lm-viewport" id="lmViewport">
+        <svg class="lm-svg" id="lmSvg" viewBox="0 0 ${lotPlanW()} ${lotPlanH()}" aria-label="Sales lot map"><g id="lmCam">${lotPlanSvg()}</g></svg>
+        <div class="lm-zoom" role="group" aria-label="Map zoom">
+          <button onclick="lotMapZoom(1.4)" aria-label="Zoom in">${svg(I.plus)}</button>
+          <button onclick="lotMapZoom(1/1.4)" aria-label="Zoom out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+          <button onclick="lotMapFit()" aria-label="Show the whole lot">${svg(I.map)}</button>
+        </div>
+        <div class="lm-tip" id="lmTip" role="tooltip"></div>
+        ${lotMapSel?lotSpotCardHtml(lotMapSel):''}
+      </div>
+      <details class="lm-key"><summary>Map key</summary>
+        <div class="lm-keygrid">
+          <span><i class="k k-here"></i>In its spot</span><span><i class="k k-away"></i>Off its spot</span><span><i class="k k-incoming"></i>Incoming</span><span><i class="k k-arrived"></i>Arrived, not placed</span>
+          <span><i class="k k-open"></i>Reserved / not in stock</span><span><i class="k k-sold"></i>Sold</span><span><i class="k k-repair"></i>Repair</span><span><i class="k k-parts"></i>Parts hold</span><span><i class="k k-move"></i>Needs moving</span><span><i class="k k-photos"></i>Needs photos</span>
+          <span><i class="k k-dot"></i>Notes, to-dos or tracking (tap the spot)</span>
+        </div></details>
+    </div>
+  </div>`;
+}
+/* Camera: the SVG viewBox is the visible window onto the plan (plan units), kept at the viewport's aspect ratio. */
+function lotVpSize(){ const vp=$('#lmViewport'); const r=vp?vp.getBoundingClientRect():{width:800,height:600}; return {w:r.width||800,h:r.height||600}; }
+function lotCamFit(mode){
+  const W=lotPlanW(), H=lotPlanH(), {w,h}=lotVpSize(), a=w/h;
+  if(mode==='height'&&W/H>a){ const ch=H, cw=ch*a; return {x:0,y:0,w:cw,h:ch}; }   // phones: whole height, pan sideways
+  if(W/H>a){ const cw=W, ch=cw/a; return {x:0,y:(H-ch)/2,w:cw,h:ch}; }
+  const ch=H, cw=ch*a; return {x:(W-cw)/2,y:0,w:cw,h:ch};
+}
+function lotCamClamp(c){
+  const W=lotPlanW(), H=lotPlanH(), {w,h}=lotVpSize(), a=w/h, full=lotCamFit();
+  c.w=Math.max(120,Math.min(full.w,c.w)); c.h=c.w/a;
+  if(c.w>=W) c.x=(W-c.w)/2; else c.x=Math.max(0,Math.min(W-c.w,c.x));
+  if(c.h>=H) c.y=(H-c.h)/2; else c.y=Math.max(0,Math.min(H-c.h,c.y));
+  return c;
+}
+function lotCamApply(){ const s=$('#lmSvg'); if(s&&lotMapCam) s.setAttribute('viewBox',`${lotMapCam.x} ${lotMapCam.y} ${lotMapCam.w} ${lotMapCam.h}`); }
+function lotSvgPoint(cx,cy){ const vp=$('#lmViewport'), r=vp.getBoundingClientRect(), c=lotMapCam; return {x:c.x+(cx-r.left)/r.width*c.w, y:c.y+(cy-r.top)/r.height*c.h}; }
+function lotZoomAt(f,px,py){ const c=lotMapCam, nw=c.w/f, r=nw/c.w; lotMapCam=lotCamClamp({x:px-(px-c.x)*r,y:py-(py-c.y)*r,w:nw,h:c.h*r}); lotCamApply(); }
+function lotMapZoom(f){ const c=lotMapCam; lotZoomAt(f,c.x+c.w/2,c.y+c.h/2); }
+function lotMapFit(){ lotMapCam=lotCamClamp(lotCamFit()); lotCamApply(); }
+function lotFocusCell(cell,span){
+  const s=lotSpotByCell()[cell]; if(!s) return;
+  const x=LOT_OX+s.x+s.w/2, y=LOT_OY+s.y+s.h/2, {w,h}=lotVpSize(), a=w/h, side=w>=700;
+  const cw=Math.min(lotMapCam.w,span||(side?900:520)), ch=cw/a;
+  lotMapCam=lotCamClamp({x:x-cw*(side?.3:.5),y:y-ch*(side?.5:.3),w:cw,h:ch}); lotCamApply();   // keep the spot clear of the details card
+}
+function lotMapSelect(cell,opts){
+  const prev=lotMapSel; lotMapSel=cell;
+  const box=$('#lmViewport'); if(!box) return;
+  const old=$('#lmCard'); if(old) old.remove();
+  document.querySelectorAll('#lmCam .lm-st.sel').forEach(g=>g.classList.remove('sel'));
+  if(cell){
+    const g=document.querySelector(`#lmCam [data-cell="${cell}"]`); if(g) g.classList.add('sel');
+    box.insertAdjacentHTML('beforeend',lotSpotCardHtml(cell));
+    if(opts&&opts.focus) lotFocusCell(cell);
+    const h=$('#lmCard .lm-card-h'); if(h) h.focus({preventScroll:true});
+  } else if(prev){ const g=document.querySelector(`#lmCam [data-cell="${prev}"]`); if(g) g.focus({preventScroll:true}); }
+}
+function lotMapSetFilter(k){ lotMapFilter=k; lotRedraw(); }
+function lotRedraw(){
+  const cam=$('#lmCam'); if(!cam) return;
+  cam.innerHTML=lotPlanSvg();
+  document.querySelectorAll('.lm-filters .chip').forEach(b=>{ const on=b.getAttribute('onclick').includes(`'${lotMapFilter}'`); b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
+}
+function lotSizeViewport(){
+  const vp=$('#lmViewport'); if(!vp) return;
+  const nav=$('#bottomNav'), navH=nav&&getComputedStyle(nav).display!=='none'?nav.getBoundingClientRect().height:0;
+  const top=vp.getBoundingClientRect().top+(appScroller().scrollTop||0);
+  vp.style.height=Math.max(380,window.innerHeight-top-navH-16)+'px';
+}
+window.addEventListener('resize',()=>{ if(route==='map'&&lotMapCam){ lotSizeViewport(); lotMapCam=lotCamClamp(lotMapCam); lotCamApply(); } });
+function wireMap(){
+  const vp=$('#lmViewport'); if(!vp) return;
+  lotSizeViewport();
+  if(!lotMapCam) lotMapCam=lotCamClamp(lotCamFit(lotVpSize().w<700?'height':'fit'));
+  else lotMapCam=lotCamClamp(lotMapCam);
+  lotCamApply();
+  const q=$('#lmq');
+  if(q) q.oninput=e=>{ lotMapQuery=e.target.value; lotRedraw(); if(/^\s*#?\d{3,5}\s*$/.test(lotMapQuery)){ const first=lotSpots().find(s=>lotSpotMatches(s)); if(first) lotFocusCell(first.cell); } };
+  if(q) q.onkeydown=e=>{ if(e.key==='Enter'){ const first=lotSpots().find(s=>lotSpotMatches(s)); if(first) lotMapSelect(first.cell,{focus:true}); } };
+  const pts=new Map(); let start=null, moved=false, pinch=null, lastTap=0;
+  vp.onpointerdown=e=>{
+    if(e.target.closest('.lm-card,.lm-zoom')) return;
+    vp.setPointerCapture&&vp.setPointerCapture(e.pointerId);
+    pts.set(e.pointerId,{x:e.clientX,y:e.clientY}); moved=false;
+    if(pts.size===1) start={x:e.clientX,y:e.clientY,cam:{...lotMapCam},target:e.target};
+    if(pts.size===2){ const [a,b]=[...pts.values()]; pinch={d:Math.hypot(a.x-b.x,a.y-b.y),cam:{...lotMapCam}}; }
+  };
+  vp.onpointermove=e=>{
+    if(!pts.has(e.pointerId)){
+      if(e.pointerType==='mouse'){ const g=e.target.closest&&e.target.closest('.lm-st'), tip=$('#lmTip'); if(!tip) return;
+        const html=g&&g.dataset.cell?lotTipHtml(g.dataset.cell):'';
+        if(html){ tip.innerHTML=html; tip.classList.add('show'); const r=vp.getBoundingClientRect(); tip.style.left=Math.max(8,Math.min(r.width-270,e.clientX-r.left+14))+'px'; tip.style.top=Math.min(r.height-90,e.clientY-r.top+14)+'px'; } else tip.classList.remove('show'); }
+      return;
+    }
+    pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    const r=vp.getBoundingClientRect();
+    if(pts.size===2&&pinch){
+      const [a,b]=[...pts.values()], d=Math.hypot(a.x-b.x,a.y-b.y);
+      lotMapCam={...pinch.cam}; const mid=lotSvgPoint((a.x+b.x)/2,(a.y+b.y)/2); lotZoomAt(d/pinch.d,mid.x,mid.y); moved=true; return;
+    }
+    if(start){ const dx=e.clientX-start.x, dy=e.clientY-start.y; if(Math.hypot(dx,dy)>6) moved=true;
+      if(moved){ lotMapCam=lotCamClamp({...start.cam,x:start.cam.x-dx/r.width*start.cam.w,y:start.cam.y-dy/r.height*start.cam.h}); lotCamApply(); } }
+  };
+  const end=e=>{
+    const was=pts.has(e.pointerId); pts.delete(e.pointerId);
+    if(pts.size<2) pinch=null;
+    if(was&&!moved&&start&&pts.size===0){
+      const now=Date.now(), g=start.target.closest&&start.target.closest('.lm-st'), rm=start.target.closest&&start.target.closest('.lm-rowmark');
+      if(now-lastTap<300&&!g){ const p=lotSvgPoint(e.clientX,e.clientY); lotZoomAt(1.8,p.x,p.y); }   // double-tap open ground: zoom in
+      else if(g&&g.dataset.cell&&!(lotSpotByCell()[g.dataset.cell]||{}).empty) lotMapSelect(g.dataset.cell);
+      else if(rm){ const grp=lotGroups().find(x=>x.n===+rm.dataset.group); if(grp&&grp.spots.length) lotFocusCell(grp.spots[Math.floor(grp.spots.length/3)].cell,360); }
+      lastTap=now;
+    }
+    if(pts.size===0) start=null;
+  };
+  vp.onpointerup=end; vp.onpointercancel=end;
+  vp.onpointerleave=()=>{ const t=$('#lmTip'); if(t) t.classList.remove('show'); };
+  vp.onwheel=e=>{ e.preventDefault(); const p=lotSvgPoint(e.clientX,e.clientY); lotZoomAt(e.deltaY<0?1.15:1/1.15,p.x,p.y); };
+  vp.onkeydown=e=>{
+    const g=e.target.closest&&e.target.closest('.lm-st');
+    if(g&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); lotMapSelect(g.dataset.cell); }
+    if(e.key==='Escape'&&lotMapSel){ e.preventDefault(); lotMapSelect(null); }
+  };
+}
+window.syncLotPresence=syncLotPresence; window.lotMapZoom=lotMapZoom; window.lotMapFit=lotMapFit; window.lotMapSelect=lotMapSelect; window.lotMapSetFilter=lotMapSetFilter;
+
 async function fetchWithTimeoutRaw(url,init,ms=10000){
   const ctl=new AbortController(), t=setTimeout(()=>ctl.abort(),ms);
   try{ return await fetch(url,{...init,signal:ctl.signal,cache:'no-store'}); } finally{ clearTimeout(t); }
@@ -2761,6 +3201,7 @@ const NAV=[
   {id:'dashboard',label:'Dashboard',icon:I.dash},
   {id:'study',label:'Study',icon:I.study},
   {id:'browse',label:'Browse',icon:I.browse},
+  {id:'map',label:'Map',icon:I.map},
   {id:'settings',label:'Settings',icon:I.settings},
 ];
 let route='dashboard';
@@ -2836,12 +3277,14 @@ function render(){
   if(route==='dashboard') v.innerHTML+=viewDashboard();
   else if(route==='study') v.innerHTML+=session?viewStudyStage():viewStudySetup();
   else if(route==='browse') v.innerHTML+=viewBrowse();
+  else if(route==='map') v.innerHTML+=viewMap();
   else if(route==='settings') v.innerHTML+=viewSettings();
   // staggered card reveal when first arriving at the dashboard (skipped during a
   // cross-fade so the transition snapshot shows fully-rendered cards)
   v.classList.toggle('stagger', route==='dashboard' && !inVT && !prefersReduced() && lastRendered!=='dashboard');
   if(route==='study'&&session&&(session.mode==='adaptive'||session.mode==='flashcard'||session.mode==='mc')) wireFlashcardGestures();
   if(route==='browse') wireBrowse();
+  if(route==='map') wireMap();
   duoSync();
   if(route==='browse') fitBrowseLogoRow();
   wireCenterLift();
