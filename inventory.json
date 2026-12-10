@@ -49,7 +49,15 @@
       "webPrice": 269048,
       "unlockPrice": "",
       "availability": "on-order",
-      "liveYear": "2027"
+      "liveYear": "2027",
+      "keyFeatures": [
+        "Front bath | 37\"×37\" shower, washer and dryer",
+        "King bed | Queen optional, 32\" TV",
+        "Swivel 50\" TV and fireplace",
+        "Leather sleeper sofa and theater seats",
+        "23 cu ft residential fridge | Dishwasher, coffee bar",
+        "Convertible dining table | Exterior TV, quad-step entry"
+      ]
     },
     {
       "id": "alliance-avenue-fifth-wheel-32rls",
@@ -65,12 +73,12 @@
       "status": "A",
       "brochure": "brochures/alliance-avenue.pdf",
       "keyFeatures": [
-        "Rear Living",
-        "Island Kitchen",
-        "Sleeper Sofa",
-        "Theater Seats",
-        "Washer/Dryer Prep",
-        "King Bed"
+        "Rear living | 76\" tri-fold sofa",
+        "Kitchen island | 16 cu ft fridge",
+        "68\" dual recliner theater seat",
+        "Floating dinette | Movable ottoman with storage",
+        "Fireplace | 50\" TV with hidden storage",
+        "Washer/dryer prep | Queen, king optional"
       ],
       "stock": "3503",
       "webPrice": 94039,
@@ -100,12 +108,12 @@
       "status": "A",
       "brochure": "brochures/alliance-avenue.pdf",
       "keyFeatures": [
-        "Rear Living",
-        "76\" Tri-fold Sofa",
-        "50\" Smart TV",
-        "Dual Awnings",
-        "Washer/Dryer Prep",
-        "King Bed"
+        "Rear living | 76\" tri-fold sofa",
+        "Kitchen island | 16 cu ft fridge",
+        "68\" dual recliner theater seat",
+        "Floating dinette | Movable ottoman with storage",
+        "Fireplace | 50\" TV with hidden storage",
+        "Dual awnings | Plus W/D prep"
       ],
       "specs": {
         "fresh": 98,
@@ -127,12 +135,12 @@
       "status": "A",
       "brochure": "brochures/alliance-avenue.pdf",
       "keyFeatures": [
-        "Rear Kitchen",
-        "U-Shaped Kitchen",
-        "Central Lounge",
-        "Recliners & Tri-fold Sofas",
-        "Washer/Dryer Prep",
-        "King Bed"
+        "Rear kitchen | 16 cu ft fridge, pantry",
+        "Two tri-fold sofas",
+        "Dual recliner theater seat",
+        "Fireplace | 48\" fireplace, 65\" TV",
+        "Floating dinette",
+        "Washer/dryer prep | Queen, king optional"
       ],
       "specs": {
         "hitch": 2400,
@@ -156,12 +164,12 @@
       "status": "A",
       "brochure": "brochures/alliance-avenue.pdf",
       "keyFeatures": [
-        "Dual Bedroom",
-        "Private Rear Suite with Loft",
-        "Private Half-Bath",
-        "U-Shaped Kitchen",
-        "Washer/Dryer Prep",
-        "King Bed"
+        "Rear bunk suite | 54\"×74\" loft bed over a 60\"×70\" bed",
+        "Half bath | In the rear suite",
+        "Two entry doors",
+        "Outdoor griddle and fridge",
+        "Tri-fold sofa and dual recliners | 50\" TV and fireplace",
+        "Washer/dryer prep | Queen, king optional"
       ],
       "specs": {
         "hitch": 2400,
@@ -185,12 +193,12 @@
       "status": "A",
       "brochure": "brochures/alliance-avenue.pdf",
       "keyFeatures": [
-        "Mid-bunk",
-        "Mid-Bonus Room",
-        "Bunk Above & Trundle",
-        "Flipout Sofa & Desk",
-        "Washer/Dryer Prep",
-        "King Bed"
+        "Mid bonus room | Flip-out sofa, bunk above, trundle",
+        "50\" TV and desk | In the bonus room",
+        "Rear living | 76\" tri-fold sofa",
+        "Kitchen island | Fireplace with 50\" TV",
+        "Outdoor griddle and fridge",
+        "Washer/dryer prep | Queen, king optional"
       ],
       "specs": {
         "hitch": 2486,
@@ -214,12 +222,12 @@
       "status": "A",
       "brochure": "brochures/alliance-avenue.pdf",
       "keyFeatures": [
-        "Rear Living",
-        "Island Kitchen",
-        "Floating Dinette",
-        "Tri-fold Sofa & Dual Recliner",
-        "Dedicated Hutch",
-        "Olympic Queen Bed"
+        "Rear living | 76\" tri-fold sofa",
+        "Kitchen island | 16 cu ft fridge",
+        "68\" dual recliner theater seat",
+        "Floating dinette | Movable ottoman with storage",
+        "Fireplace | 50\" TV with hidden storage",
+        "Olympic queen | 66\"×80\", hutch by the door"
       ]
     },
     {
@@ -236,12 +244,12 @@
       "status": "A",
       "brochure": "brochures/alliance-avenue.pdf",
       "keyFeatures": [
-        "Rear Living",
-        "Island Kitchen",
-        "Floating Dinette",
-        "Tri-fold Sofa & Dual Recliner",
-        "Washer/Dryer Prep",
-        "King Bed"
+        "Rear living | 76\" tri-fold sofa",
+        "Kitchen island | 16 cu ft fridge",
+        "68\" dual recliner theater seat",
+        "Floating dinette | Movable ottoman with storage",
+        "Fireplace | 50\" TV with hidden storage",
+        "Washer/dryer prep | Queen, king optional"
       ],
       "specs": {
         "hitch": 1124,
@@ -265,12 +273,12 @@
       "status": "A",
       "brochure": "brochures/alliance-avenue.pdf",
       "keyFeatures": [
-        "Family Bunkhouse",
-        "Island Kitchen",
-        "Dual Recliner Theater Seats",
-        "Flip Bunk | Cube Sofa | Pull-out Trundle",
-        "Washer/Dryer Prep",
-        "50\" Smart TV w/ Hidden Storage"
+        "Rear bunk room | 36\"×72\" flip bunk, cube sofa, trundle, 40\"×72\" bunk",
+        "Full outdoor kitchen | 40\" TV",
+        "Kitchen island | Fireplace with 50\" TV",
+        "68\" dual recliner theater seat",
+        "Washer/dryer prep",
+        "Olympic queen | 66\"×80\""
       ],
       "specs": {
         "hitch": 1158,
@@ -294,12 +302,12 @@
       "status": "A",
       "brochure": "brochures/alliance-avenue.pdf",
       "keyFeatures": [
-        "Mid-Living",
-        "L-Shaped Counter Space",
-        "Dual Recliner Theater Seats",
-        "Dedicated Hutch",
-        "Washer/Dryer Prep",
-        "50\" Smart TV"
+        "68\" dual recliner theater seat",
+        "50\" smart TV",
+        "Rear kitchen | L-shaped counter",
+        "Outdoor griddle and fridge",
+        "Washer/dryer prep | In the wardrobe",
+        "Olympic queen | 66\"×80\""
       ],
       "stock": "3647",
       "webPrice": 63495,
@@ -329,12 +337,12 @@
       "status": "A",
       "brochure": "brochures/alliance-avenue.pdf",
       "keyFeatures": [
-        "Rear Living",
-        "Island Kitchen",
-        "Floating Dinette",
-        "Fireplace w/ Hutch Bar",
-        "Washer/Dryer Prep",
-        "65\" Smart TV"
+        "Rear living | 76\" tri-fold sofa, theater option",
+        "Kitchen island",
+        "Fireplace and hutch bar",
+        "65\" smart TV | Storage below",
+        "Floating dinette",
+        "Olympic queen | 66\"×80\", W/D prep"
       ],
       "stock": "",
       "webPrice": "",
@@ -362,12 +370,12 @@
       "status": "A",
       "brochure": "brochures/alliance-avenue.pdf",
       "keyFeatures": [
-        "Rear Entertainment",
-        "Hidden Pantry",
-        "L-Shaped Sofa",
-        "Dinette/Desk",
-        "Washer Dryer Prep",
-        "Olympic Queen Bed"
+        "Rear entertainment | Hide-a-bed and reclining theater seat",
+        "Swivel 50\" TV and fireplace",
+        "Swivel table | Flip-up storage",
+        "Hidden pantry",
+        "Movable ottoman",
+        "Olympic queen | 66\"×80\", W/D prep"
       ],
       "specs": {
         "hitch": 1470,
@@ -391,12 +399,12 @@
       "status": "A",
       "brochure": "brochures/alliance-avenue.pdf",
       "keyFeatures": [
-        "Rear Kitchen",
-        "Rear Desk",
-        "50\" Motorized TV",
-        "Dual Awnings",
-        "Washer/Dryer Prep",
-        "Olympic Queen Bed"
+        "Rear kitchen | Island, 10 cu ft fridge",
+        "Fireplace | 50\" TV",
+        "68\" dual recliner theater seat",
+        "Floating dinette",
+        "Hutch and pantry",
+        "Olympic queen | 66\"×80\", W/D prep"
       ],
       "specs": {
         "hitch": 1490,
@@ -420,12 +428,12 @@
       "status": "A",
       "brochure": "brochures/alliance-avenue.pdf",
       "keyFeatures": [
-        "Rear Living",
-        "Island Kitchen",
-        "Tri-fold Sofa | Dual Recliner",
-        "50\" Smart TV w/ Hidden Storage",
-        "Washer/Dryer Prep",
-        "Olympic Queen Bed"
+        "Rear living | 76\" tri-fold sofa",
+        "Kitchen island",
+        "Fireplace | 50\" TV with hidden storage",
+        "68\" dual recliner theater seat",
+        "Floating dinette | Movable ottoman",
+        "Olympic queen | 66\"×80\", W/D prep"
       ],
       "specs": {
         "hitch": 1500,
@@ -449,12 +457,12 @@
       "status": "A",
       "brochure": "brochures/alliance-avenue.pdf",
       "keyFeatures": [
-        "Bunk House",
-        "Double-Bunk",
-        "L-Shaped Dinette",
-        "Outdoor Kitchen",
-        "Washer/Dryer Prep",
-        "Olympic Queen Bed"
+        "Rear bunks | 32\"×72\" top, 40\"×72\" lower, drawers below",
+        "Adventure door | Straight into the bunk room",
+        "Outdoor griddle and fridge",
+        "L-dinette",
+        "68\" dual recliner theater seat | 50\" TV",
+        "Olympic queen | 66\"×80\", W/D prep"
       ],
       "specs": {
         "hitch": 1500,
@@ -478,12 +486,12 @@
       "status": "A",
       "brochure": "brochures/alliance-avenue.pdf",
       "keyFeatures": [
-        "Bunk House",
-        "U-Shaped Kitchen",
-        "Flip Bunk | Cube Sofa | Trundle",
-        "Outdoor Kitchen",
-        "Washer/Dryer Prep",
-        "Olympic Queen Bed"
+        "Rear bunk room | 36\"×72\" flip bunk, cube sofa, trundle, 40\"×72\" bunks",
+        "Outdoor griddle and fridge",
+        "79\" theater sofa",
+        "Floating dinette | 50\" TV",
+        "Pantry with drawers",
+        "Olympic queen | 66\"×80\", W/D prep"
       ],
       "stock": "3452",
       "webPrice": 84192,
@@ -513,12 +521,12 @@
       "status": "A",
       "brochure": "brochures/alliance-delta.pdf",
       "keyFeatures": [
-        "Rear Living",
-        "Booth Dinette",
-        "Theater Seating",
-        "L-Shaped Kitchen",
-        "Outdoor Griddle",
-        "Queen Bed"
+        "Rear dinette | Big rear window",
+        "Theater seat/sofa",
+        "Two entry doors",
+        "Fireplace | 40\" TV",
+        "Outdoor griddle | 6' folding table",
+        "62 cu ft drop-frame storage"
       ],
       "stock": "3492",
       "webPrice": 57714,
@@ -547,7 +555,12 @@
       "imagePath": "alliance-delta/delta-258fk.png",
       "brochure": "brochures/alliance-delta.pdf",
       "keyFeatures": [
-        "Front Kitchen"
+        "Front kitchen | Pantry",
+        "Theater seat/sofa",
+        "Rear bedroom | 60\"×80\"",
+        "Fireplace | 40\" TV",
+        "Pull-out dinette table",
+        "Pull-out pantry"
       ],
       "specs": {
         "fresh": 45,
@@ -569,12 +582,12 @@
       "status": "A",
       "brochure": "brochures/alliance-delta.pdf",
       "keyFeatures": [
-        "Rear Bath",
-        "Theater Seating",
-        "Dinette Table",
-        "L-Shaped Kitchen",
-        "Outdoor Griddle",
-        "Queen Bed"
+        "Full-width rear bath | 30\"×36\" shower",
+        "Theater seat | Tri-fold sofa optional",
+        "Dinette | Table and chairs optional",
+        "Pull-out pantry trays",
+        "Outdoor griddle",
+        "62 cu ft drop-frame storage"
       ],
       "stock": "3491",
       "webPrice": 55852,
@@ -604,12 +617,12 @@
       "status": "A",
       "brochure": "brochures/alliance-delta.pdf",
       "keyFeatures": [
-        "Rear Kitchen",
-        "Ample Countertop Space",
-        "Dinette Booth",
-        "L-Shaped Kitchen",
-        "Outdoor Griddle",
-        "Queen Bed"
+        "Rear kitchen",
+        "Fireplace | In the bedroom",
+        "Theater seat",
+        "Dinette | Table and chairs optional",
+        "Pull-out pantry and hutch",
+        "Outdoor griddle"
       ],
       "stock": "",
       "webPrice": "",
@@ -637,12 +650,12 @@
       "status": "A",
       "brochure": "brochures/alliance-delta.pdf",
       "keyFeatures": [
-        "Bunk House",
-        "Theater Seating",
-        "Dinette Booth",
-        "L-Shaped Kitchen",
-        "Outdoor Griddle",
-        "Queen Bed"
+        "Rear bunks | 46\"×74\", mini fridge",
+        "Two entry doors",
+        "Theater seat | Tri-fold sofa optional",
+        "Fireplace | 40\" TV",
+        "Pull-out pantry trays",
+        "Outdoor griddle"
       ],
       "specs": {
         "hitch": 724,
@@ -666,12 +679,12 @@
       "status": "A",
       "brochure": "brochures/alliance-delta.pdf",
       "keyFeatures": [
-        "Rear Kitchen",
-        "L-Shaped Couch",
-        "Dinette Table",
-        "Pull-Out Pantry",
-        "Dual-Living Slides",
-        "Queen Bed"
+        "Rear kitchen | L-shaped counter",
+        "L-shaped sofa | Theater seat and tri-fold sofa",
+        "Dinette | Opposing slide",
+        "Fireplace | 55\" TV",
+        "Pull-out pantry trays",
+        "62 cu ft drop-frame storage"
       ],
       "stock": "3639",
       "webPrice": 55995,
@@ -700,12 +713,12 @@
       "status": "A",
       "brochure": "brochures/alliance-delta.pdf",
       "keyFeatures": [
-        "Bunk House",
-        "L-Shaped Dinette",
-        "Double-Bunk",
-        "Pass-Thru Bathroom",
-        "Dual-Entry",
-        "Queen Bed"
+        "Rear bunks | 46\"×74\", wardrobe",
+        "L-dinette | Ottoman",
+        "Two entry doors",
+        "Theater seat | Tri-fold sofa optional",
+        "Fireplace | 40\" TV",
+        "Outdoor griddle"
       ],
       "specs": {
         "hitch": 872,
@@ -729,12 +742,12 @@
       "status": "A",
       "brochure": "brochures/alliance-delta.pdf",
       "keyFeatures": [
-        "Rear Living",
-        "Theater Seating",
-        "Dinette Booth",
-        "Dedicated Hutch",
-        "50\" TV with Fireplace",
-        "Queen Bed"
+        "Rear living | Tri-fold sofa",
+        "Kitchen island",
+        "Theater seat",
+        "Fireplace | 50\" TV",
+        "Hutch and pantry",
+        "Dinette | Table and chairs optional"
       ],
       "specs": {
         "hitch": 802,
@@ -758,12 +771,12 @@
       "status": "A",
       "brochure": "brochures/alliance-delta.pdf",
       "keyFeatures": [
-        "Bunk House",
-        "Flip Bunk | Cube Sofa",
-        "Dinette Booth",
-        "Tri-Fold Sofa",
-        "U-Shaped Kitchen",
-        "Queen Bed"
+        "Rear bunk room | 36\"×72\" flip bunk, cube sofa, 40\"×72\" bunks",
+        "Outdoor griddle | Mini fridge",
+        "Tri-fold sofa",
+        "Dinette | 50\" TV",
+        "Pull-out pantry",
+        "62 cu ft drop-frame storage"
       ],
       "stock": "3607",
       "webPrice": 71615,
@@ -793,12 +806,12 @@
       "status": "A",
       "brochure": "brochures/alliance-delta.pdf",
       "keyFeatures": [
-        "Mid Living",
-        "Spacious Rear Kitchen",
-        "Theater Seating",
-        "Pull-Out Dinette",
-        "18K A/C",
-        "Queen Bed"
+        "Rear kitchen",
+        "Theater seat",
+        "Pull-out dinette table and chairs",
+        "Fireplace | 40\" TV",
+        "60\"×80\" queen",
+        "Closet and pantry"
       ],
       "stock": "3609",
       "webPrice": 40995,
@@ -828,12 +841,12 @@
       "status": "A",
       "brochure": "brochures/alliance-delta.pdf",
       "keyFeatures": [
-        "Front Kitchen",
-        "Rear Bath",
-        "Theater Seating",
-        "Ample Counter Space",
-        "Couples Wardrobe",
-        "Queen Bed"
+        "Front kitchen | Pantry",
+        "Rear bedroom | 60\"×80\"",
+        "Rear bath | 30\"×36\" shower",
+        "Theater seat | Tri-fold sofa optional",
+        "Entertainment center and dresser",
+        "Couples layout"
       ],
       "specs": {
         "fresh": 45,
@@ -855,12 +868,12 @@
       "status": "A",
       "brochure": "brochures/alliance-delta.pdf",
       "keyFeatures": [
-        "Rear Kitchen",
-        "Theater Seating",
-        "Dinette",
-        "Pass-Thru Bathroom",
-        "18K A/C",
-        "Queen Bed"
+        "Rear kitchen",
+        "Two entry doors",
+        "Theater seat",
+        "Dinette | 40\" TV",
+        "Pull-out pantry trays",
+        "60\"×80\" queen"
       ],
       "specs": {
         "hitch": 616,
@@ -884,12 +897,12 @@
       "status": "A",
       "brochure": "brochures/alliance-delta.pdf",
       "keyFeatures": [
-        "Rear Entertainment",
-        "Theater Seating",
+        "Rear entertainment | Fireplace and 50\" TV",
+        "Theater seat",
         "Dinette",
-        "50\" TV",
-        "18K A/C",
-        "Queen Bed"
+        "Pull-out pantry trays",
+        "60\"×80\" queen",
+        "Linen and wardrobe"
       ],
       "stock": "3432",
       "webPrice": 47684,
@@ -919,12 +932,12 @@
       "status": "A",
       "brochure": "brochures/alliance-delta.pdf",
       "keyFeatures": [
-        "L Kitchen",
-        "Thater Seating",
-        "Dinette",
-        "Ample Counter Space",
-        "18K A/C",
-        "Queen Bed"
+        "Rear L-shaped kitchen",
+        "Theater seat | Tri-fold sofa optional",
+        "Dinette | 40\" TV",
+        "Hutch and pantry",
+        "60\"×80\" queen",
+        "Linen and wardrobe"
       ],
       "specs": {
         "hitch": 696,
@@ -948,12 +961,12 @@
       "status": "A",
       "brochure": "brochures/alliance-delta.pdf",
       "keyFeatures": [
-        "Bunk House",
-        "Private Bedroom",
-        "Thater Seating",
-        "Dinette",
-        "Dual Entry",
-        "Queen Bed"
+        "Rear bunks | Two 46\"×74\" bunks",
+        "Private front bedroom",
+        "Two entry doors",
+        "Theater seat | Tri-fold sofa optional",
+        "Dinette | 40\" TV",
+        "Flip-up counter extension"
       ],
       "stock": "3608",
       "webPrice": 44495,
@@ -1003,12 +1016,12 @@
       "status": "A",
       "brochure": "brochures/alliance-paradigm.pdf",
       "keyFeatures": [
-        "Rear Living",
-        "Sleeper Sofa",
-        "Turn Table Dinette",
-        "Theater Seating",
-        "W/D Prep",
-        "King Bed"
+        "Rear living | Sleeper sofa",
+        "Kitchen island | Dishwasher prep, 19 cu ft residential fridge",
+        "Swivel 50\" TV and fireplace",
+        "Dual recliner and turntable dinette",
+        "48\"×30\" shower",
+        "King bed | Large closet with W/D prep"
       ],
       "stock": "3589",
       "webPrice": 129642,
@@ -1038,12 +1051,12 @@
       "status": "A",
       "brochure": "brochures/alliance-paradigm.pdf",
       "keyFeatures": [
-        "Rear Kitchen",
-        "Ample Counter Space",
-        "Turn Table Dinette",
-        "Theater Seating | Sleeper Sofa",
-        "W/D Prep",
-        "King Bed"
+        "Rear kitchen | Trash chute",
+        "Sleeper sofa and dual recliner",
+        "Fireplace | 65\" TV",
+        "Turntable dinette",
+        "19 cu ft residential fridge",
+        "King option | Large closet with W/D prep"
       ],
       "stock": "3248",
       "webPrice": 90295,
@@ -1073,12 +1086,12 @@
       "status": "A",
       "brochure": "brochures/alliance-paradigm.pdf",
       "keyFeatures": [
-        "Rear Living",
-        "Sleeper Sofa | Dual Recliner",
-        "Turn Table Dinette",
-        "Hidden Pantry",
-        "W/D Prep",
-        "King Bed"
+        "Rear living | Sleeper sofa",
+        "Kitchen island | Dishwasher prep, hidden pantry",
+        "Swivel 50\" TV and fireplace",
+        "Dual recliner and turntable dinette",
+        "61\"×30\" shower",
+        "King bed | Large closet with W/D prep"
       ],
       "specs": {
         "hitch": 2706,
@@ -1102,12 +1115,12 @@
       "status": "A",
       "brochure": "brochures/alliance-paradigm.pdf",
       "keyFeatures": [
-        "Front Bath",
-        "Spa Bathroom | Walk-In Closet",
-        "His & Hers Wardrobe",
-        "Bath and a Half",
-        "W/D Prep",
-        "King Bed"
+        "Front bath | Dual sinks, walk-in closet",
+        "Bath and a half",
+        "Washer/dryer prep | In the front bath",
+        "Rear living | Sleeper sofa, swivel 50\" TV",
+        "Kitchen island | Dishwasher prep",
+        "Turntable dinette | Dual recliner"
       ],
       "stock": "3611",
       "webPrice": 121995,
@@ -1136,12 +1149,12 @@
       "status": "A",
       "brochure": "brochures/alliance-paradigm.pdf",
       "keyFeatures": [
-        "Rear Den",
-        "Entertainment Space",
-        "Dual Sleeper Sofa | Theater Seating",
-        "XL Kitchen",
-        "W/D Prep",
-        "King Bed"
+        "Rear den | Two sleeper sofas, dual recliner",
+        "55\" TV | Rear wall",
+        "Kitchen island | Dishwasher prep",
+        "Turntable dinette",
+        "61\"×30\" shower",
+        "King bed | Large closet with W/D prep"
       ],
       "specs": {
         "hitch": 2032,
@@ -1165,12 +1178,12 @@
       "status": "A",
       "brochure": "brochures/alliance-paradigm.pdf",
       "keyFeatures": [
-        "Rear Kitchen",
-        "Ample Counter Space",
-        "Sleeper Sofa | Dual Recliner",
-        "Walk-In Closet",
-        "W/D Prep",
-        "King Bed"
+        "Rear kitchen | Dishwasher prep, trash chute",
+        "Sofa sleeper and dual recliner | 55\" TV, fireplace",
+        "Front bath | 61\"×30\" shower, walk-in closet",
+        "Bath and a half",
+        "Turntable dinette and love seat",
+        "Washer/dryer prep"
       ],
       "specs": {
         "hitch": 3035,
@@ -1194,12 +1207,12 @@
       "status": "A",
       "brochure": "brochures/alliance-paradigm.pdf",
       "keyFeatures": [
-        "Front Living",
-        "L-Shape Sofa",
-        "Turn Table Dinette",
-        "Waterfall Countertops",
-        "W/D Prep",
-        "King Bed"
+        "Front living | Two sleeper sofas, dual recliner, 65\" TV",
+        "Rear bedroom | Double vanity, W/D prep",
+        "Half bath | Mid coach",
+        "Kitchen island | Dishwasher prep",
+        "Turntable dinette",
+        "19 cu ft residential fridge"
       ],
       "specs": {
         "hitch": 2952,
@@ -1223,12 +1236,12 @@
       "status": "A",
       "brochure": "brochures/alliance-paradigm.pdf",
       "keyFeatures": [
-        "Side Patio",
-        "Ample Counter Space",
-        "Sleeper Sofa | Theater Seating",
-        "Outdoor Patio Kitchen",
-        "W/D Prep",
-        "King Bed"
+        "Side patio | Picture window, outdoor fridge, pull-out grill",
+        "Drop-down TV | Faces the patio",
+        "Rear living | Sleeper sofa and theater seat",
+        "Swivel 50\" TV and fireplace",
+        "Turntable dinette | Hidden pantry",
+        "King option | Large closet with W/D prep"
       ],
       "stock": "",
       "webPrice": "",
@@ -1256,12 +1269,12 @@
       "status": "A",
       "brochure": "brochures/alliance-paradigm.pdf",
       "keyFeatures": [
-        "Dual Suite",
-        "Sleeper Sofa | Dual Recliner",
-        "Loft",
-        "2 Full Bathrooms",
-        "W/D Prep",
-        "King Bed"
+        "Two bedrooms, two full baths",
+        "Loft | 65\"×101\" above the rear bedroom",
+        "Sofa sleeper and dual recliner | 50\" TV, fireplace",
+        "Turntable dinette",
+        "Trash chute",
+        "King option | Large closet with W/D prep"
       ],
       "stock": "3590",
       "webPrice": 150827,
@@ -1302,7 +1315,15 @@
         "fresh": 98,
         "gray": 106,
         "black": 106
-      }
+      },
+      "keyFeatures": [
+        "14' garage | Two 60\" Happijac roll-over sofas, 60\"×88\" bed above",
+        "Loft | 38\"×72\" bunk open to the garage, 40\" TV",
+        "Dual 30 gal fuel tanks",
+        "L-shaped sofa | Fireplace with 50\" TV",
+        "Power tilt king | Queen optional",
+        "Washer/dryer prep"
+      ]
     },
     {
       "id": "grand-design-foundation-42gd",
