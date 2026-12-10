@@ -2918,7 +2918,7 @@
       "price": null,
       "weight": 12500,
       "length": "34' 4\"",
-      "imagePath": "grand-design-solitude-1of2/solitude-310gk.png",
+      "imagePath": "grand-design-solitude/solitude-310gk.png",
       "status": "A",
       "brochure": "brochures/solitude-310gk.pdf",
       "keyFeatures": [
@@ -2935,7 +2935,7 @@
       "price": null,
       "weight": 13800,
       "length": "37' 10\"",
-      "imagePath": "grand-design-solitude-1of2/solitude-370dv.png",
+      "imagePath": "grand-design-solitude/solitude-370dv.png",
       "status": "A",
       "brochure": "brochures/solitude-370dv.pdf"
     },
@@ -2949,7 +2949,7 @@
       "price": null,
       "weight": 15400,
       "length": "42' 6\"",
-      "imagePath": "grand-design-solitude-1of2/solitude-376rd.png",
+      "imagePath": "grand-design-solitude/solitude-376rd.png",
       "status": "A",
       "brochure": "brochures/solitude-376rd.pdf"
     },
@@ -2963,7 +2963,7 @@
       "price": null,
       "weight": 15000,
       "length": "41' 4\"",
-      "imagePath": "grand-design-solitude-1of2/solitude-380fl.png",
+      "imagePath": "grand-design-solitude/solitude-380fl.png",
       "status": "A",
       "brochure": "brochures/solitude-380fl.pdf",
       "stock": "",
@@ -2981,7 +2981,7 @@
       "price": null,
       "weight": 15200,
       "length": "41' 4\"",
-      "imagePath": "grand-design-solitude-1of2/solitude-382wb.png",
+      "imagePath": "grand-design-solitude/solitude-382wb.png",
       "status": "A",
       "brochure": "brochures/solitude-382wb.pdf"
     },
@@ -2995,7 +2995,7 @@
       "price": null,
       "weight": 15600,
       "length": "42' 11\"",
-      "imagePath": "grand-design-solitude-2of2/solitude-388mbs.png",
+      "imagePath": "grand-design-solitude/solitude-388mbs.png",
       "status": "D"
     },
     {
@@ -3008,7 +3008,7 @@
       "price": null,
       "weight": 15000,
       "length": "42' 5\"",
-      "imagePath": "grand-design-solitude-2of2/solitude-390rk.png",
+      "imagePath": "grand-design-solitude/solitude-390rk.png",
       "status": "A",
       "brochure": "brochures/solitude-390rk.pdf"
     },
@@ -3022,7 +3022,7 @@
       "price": null,
       "weight": 19000,
       "length": "42' 10\"",
-      "imagePath": "grand-design-solitude-2of2/solitude-414ljmj.png",
+      "imagePath": "grand-design-solitude/solitude-414ljmj.png",
       "status": "A",
       "brochure": "brochures/solitude-414ljmj.pdf",
       "stock": "3547",
@@ -3042,7 +3042,7 @@
       "price": null,
       "weight": 15500,
       "length": "41' 8\"",
-      "imagePath": "grand-design-solitude-2of2/solitude-417kb.png",
+      "imagePath": "grand-design-solitude/solitude-417kb.png",
       "status": "A",
       "brochure": "brochures/solitude-417kb.pdf",
       "stock": "3614",
@@ -3062,7 +3062,7 @@
       "price": null,
       "weight": null,
       "length": "36' 11\"",
-      "imagePath": "grand-design-solitude-1of2/solitude-320rk.png",
+      "imagePath": "grand-design-solitude/solitude-320rk.png",
       "status": "A",
       "keyFeatures": null,
       "brochure": null
@@ -3077,7 +3077,7 @@
       "price": null,
       "weight": null,
       "length": "42' 10\"",
-      "imagePath": "grand-design-solitude-1of2/solitude-394ro.png",
+      "imagePath": "grand-design-solitude/solitude-394ro.png",
       "status": "A",
       "keyFeatures": null,
       "brochure": null
