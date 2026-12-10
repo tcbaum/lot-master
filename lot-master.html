@@ -920,8 +920,8 @@ img[data-loading]{background:linear-gradient(90deg,var(--card-2) 25%,color-mix(i
 .zoom-msg a svg{width:16px;height:16px}
 @media (prefers-reduced-motion: reduce){ .zoom-back.is-brochure .zoom-img[data-loading]{animation:none} }
 .modal-image-viewport .slide-active.can-zoom{cursor:zoom-in}
-.modal-zoom-pill{position:absolute;top:12px;left:12px;z-index:3;display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);font:600 11.5px/1 var(--body,inherit);cursor:pointer;opacity:.94;transition:border-color .15s,color .15s}
-.modal-zoom-pill:hover{border-color:var(--brand);color:var(--brand-ink)} .modal-zoom-pill svg{width:14px;height:14px}
+.modal-zoom-pill{position:absolute;top:12px;left:12px;z-index:3;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);font:600 11.5px/1 var(--body,inherit);cursor:pointer;opacity:.94;transition:border-color .15s,color .15s}
+.modal-zoom-pill:hover{border-color:var(--brand);color:var(--brand-ink)} .modal-zoom-pill svg{width:16px;height:16px}
 #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);z-index:90;
   background:var(--ink);color:#fff;padding:12px 20px;border-radius:11px;font-weight:600;font-size:14px;
   box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:.22s;display:flex;align-items:center;gap:10px}
@@ -2919,7 +2919,7 @@ function dashMiniCardHtml(u){
   const sub=[u.manufacturer,u.productLine].filter(Boolean).map(esc).join(' · ');
   const price=u.unlockPrice?formatPrice(u.unlockPrice):(u.webPrice?formatPrice(u.webPrice):'');
   const stk=String(u.stock||'').trim();
-  return `<button class="dash-mini-card" onclick="openDetail('${u.id}')" aria-label="${title}">
+  return `<button class="dash-mini-card" data-uid="${u.id}" onclick="openDetail('${u.id}')" aria-label="${title}">
     <div class="dash-mini-fig">${im?ghImg(im,'loading="lazy"'):`<div class="noimg">${svg(I.bed)}<span>No image</span></div>`}</div>
     <div class="dash-mini-body">
       <div class="dash-mini-title" title="${title}">${title}</div>
@@ -2953,7 +2953,7 @@ function dashPulseColHtml(title,iconKey,colorToken,softToken,units,cat,cardFn){
   cardFn=cardFn||dashMiniCardHtml;
   if(!units.length) return '';
   const more=units.length>PULSE_CAP, remaining=units.length-PULSE_CAP;
-  return `<section class="dash-pulse-col" data-cat="${cat}">
+  return `<section class="dash-pulse-col" data-cat="${cat}" data-pool="pulse:${cat}" data-pool-label="${esc(title)}">
     <div class="dash-pulse-header">
       <div class="dash-pulse-title-wrap">
         <button type="button" class="dash-pulse-icon-btn pulse-icon-${cat}" style="--cat-c:var(${colorToken});--cat-s:var(${softToken})" onclick="replayPulseIcon(this)" aria-label="${esc(title)}: replay icon animation"><span class="dash-pulse-icon-box" aria-hidden="true">${svg(I[iconKey])}</span></button>
@@ -2985,11 +2985,16 @@ function pulseTrackScroll(btn,dir){
   track.scrollBy({left:dir*step*2, behavior:prefersReduced()?'auto':'smooth'});
 }
 window.pulseTrackScroll=pulseTrackScroll;
-function dashboardPulseHtml(){
+// The Dashboard rails' unit lists, by rail category (also the swipe pool when a unit is opened from a rail)
+function pulseLists(){
   const stkNum=u=>parseInt(String(u.stock||'').replace(/\D/g,''),10)||0;
   const byYearStock=(x,y)=>(Number(unitYear(y))||0)-(Number(unitYear(x))||0)||stkNum(y)-stkNum(x);
   const by=a=>state.units.filter(u=>u.availability===a).sort(byYearStock);
-  const act=freshUnits(), pri=priorityUnits(), ord=by('on-order'), pen=by('pending'), used=usedOnLot();
+  return {active:freshUnits(), priority:priorityUnits(), 'on-order':by('on-order'), pending:by('pending')};
+}
+function dashboardPulseHtml(){
+  const L=pulseLists();
+  const act=L.active, pri=L.priority, ord=L['on-order'], pen=L.pending, used=usedOnLot();
   if(!act.length&&!pri.length&&!ord.length&&!pen.length&&!used.length) return '';
   if(used.length) ensureUsedImages();
   // One full-width row per category, always in this order: Fresh, Inbound, Priority, Under Contract (empty rails omitted).
@@ -3044,10 +3049,10 @@ function viewDashboard(){
   ${dashboardPulseHtml()}
   <div class="panel">
     <div class="panel-head"><h3>Your training queue</h3><span class="sub">${queue.length} floorplan${queue.length!==1?'s':''} · due first, then weakest</span></div>
-    <div class="panel-pad">
+    <div class="panel-pad" data-pool="dom" data-pool-label="Training queue">
       ${queue.length? queue.slice(0,6).map(u=>{
         const isDue=isReviewDue(u.srs,now), m=unitMastery(u), im=unitImg(u);
-        return `<div class="weak-row" onclick="openDetail('${u.id}')" style="cursor:pointer">
+        return `<div class="weak-row" data-uid="${u.id}" onclick="openDetail('${u.id}')" style="cursor:pointer">
           <div class="weak-thumb">${im?`${ghImg(im,'loading="lazy"')}`:svg(I.bed)}</div>
           <div class="weak-meta"><div class="weak-title">${esc(unitTitle(u))}</div>
           <div class="weak-sub">${esc(u.manufacturer||'')}${u.productLine?' · '+esc(u.productLine):''} · ${m.score}% ${esc(m.level)}</div></div>
@@ -4781,7 +4786,7 @@ function openUsedDetail(stock){
   $('#modalBox').innerHTML=`
     <div class="modal-fig">
       <div class="modal-image-viewport"><div class="slide-active${im?' can-zoom':''}"${im?` onclick="openUsedZoom('${stk}')"`:''}>${im?ghImg(im.url,`alt="Floorplan: ${esc(t)}"`):`<div class="noimg used-type-ico lg">${svg(usedIcon(u))}<div>No floorplan image yet</div></div>`}</div></div>
-      ${im?`<button class="modal-zoom-pill" onclick="openUsedZoom('${stk}')" aria-label="Open floorplan full screen to zoom">${svg(I.zoom)} Tap to zoom</button>`:''}
+      ${im?`<button class="modal-zoom-pill" onclick="openUsedZoom('${stk}')" aria-label="Zoom floorplan" title="Zoom floorplan">${svg(I.zoom)}</button>`:''}
       <button class="modal-x" onclick="closeDetail()" aria-label="Close">${svg(I.x)}</button></div>
     <div class="modal-body">
       <div class="unit-mfg">Used · ${esc(usedTypeLabel(u))}</div>
@@ -4839,10 +4844,10 @@ function openDetail(id){ detailId=id; activeBrowseTab='specs'; const u=state.uni
       <div class="modal-image-viewport" id="modalImgViewport">
         <div class="slide-active${im?' can-zoom':''}"${im?' onclick="openDetailZoom(event)"':''}>${im?`${ghImg(im,`alt="Floorplan: ${esc((u.year||'')+' '+u.model)}"`)}`:`<div class="noimg">${svg(I.img)}<div>No floorplan image</div></div>`}</div>
       </div>
-      ${im?`<button class="modal-zoom-pill" onclick="openDetailZoom(event)" aria-label="Open floorplan full screen to zoom">${svg(I.zoom)} Tap to zoom</button>`:''}
+      ${im?`<button class="modal-zoom-pill" onclick="openDetailZoom(event)" aria-label="Zoom floorplan" title="Zoom floorplan">${svg(I.zoom)}</button>`:''}
       ${multi?`<button class="modal-nav prev" onclick="navigateToSibling(-1)" aria-label="Previous unit">${svg(I.chevL)}</button>
       <button class="modal-nav next" onclick="navigateToSibling(1)" aria-label="Next unit">${svg(I.chevR)}</button>
-      <div class="modal-count">${sibsSameLine?esc(classifyUnit(u).line)+' · ':'Filtered results · '}${idx+1} / ${sibs.length}</div>`:''}
+      <div class="modal-count">${detailPoolLabel(u)?esc(detailPoolLabel(u))+' · ':sibsSameLine?esc(classifyUnit(u).line)+' · ':'Filtered results · '}${idx+1} / ${sibs.length}</div>`:''}
       <button class="modal-x" onclick="closeDetail()" aria-label="Close">${svg(I.x)}</button></div>
     <div class="modal-body">
       <div class="flex" style="justify-content:space-between;align-items:flex-start">
@@ -4924,7 +4929,28 @@ function lineSiblings(u){ const c=classifyUnit(u); return state.units.filter(x=>
 // (the same signal duoSync() already reads), so take it straight from the DOM rather than
 // recomputing a separate, filter-blind list. Falls back to the old same-line behavior when
 // the unit wasn't opened from a Browse card list at all (Dashboard mini-cards, weak-row).
+/* The pool a unit was opened from. A tap on any card inside a [data-pool] container (a Dashboard rail, the training
+   queue) records that container's whole list, so arrows/swipe step through what the user was looking at, not the unit's
+   brand line. data-pool="pulse:<cat>" = that rail's full list (not just the cards shown); "dom" = the cards in it, in
+   order. Taps outside such containers clear it, leaving Browse's live results (#bpanel) or the line as before. */
+let detailPool=null;   // {ids:[...], route}
+document.addEventListener('click',e=>{
+  const card=e.target&&e.target.closest&&e.target.closest('[data-uid]'); if(!card) return;
+  const host=card.closest('[data-pool]');
+  if(!host){ detailPool=null; return; }
+  const kind=host.dataset.pool||'';
+  let ids;
+  if(kind.startsWith('pulse:')){ const list=pulseLists()[kind.slice(6)]; ids=list?list.map(u=>u.id):null; }
+  if(!ids) ids=[...host.querySelectorAll('[data-uid]')].map(el=>el.dataset.uid);
+  ids=[...new Set(ids)];
+  detailPool=ids.includes(card.dataset.uid)?{ids,route,label:host.dataset.poolLabel||''}:null;
+},true);
+function detailPoolLabel(u){ return (detailPool&&detailPool.route===route&&detailPool.ids.includes(u.id)&&detailPool.label)||''; }
 function detailSiblings(u){
+  if(detailPool&&detailPool.route===route&&detailPool.ids.includes(u.id)){
+    const list=detailPool.ids.map(id=>state.units.find(x=>x.id===id)).filter(Boolean);
+    if(list.length) return list;
+  }
   const panel=$('#bpanel');
   if(panel){
     const ids=[...panel.querySelectorAll('.unit-card')].map(el=>el.dataset.uid);
