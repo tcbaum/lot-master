@@ -1204,11 +1204,10 @@
         "Kitchen Island",
         "Queen Bed"
       ],
-      "stock": "3595",
-      "webPrice": 50545,
-      "unlockPrice": 49995,
+      "stock": "3667",
+      "webPrice": 68253,
+      "unlockPrice": "",
       "availability": "active",
-      "lotArrivalDate": "2026-11-23",
       "liveYear": "2027"
     },
     {
@@ -1418,12 +1417,10 @@
         "Ample Counter Space",
         "Queen Bed"
       ],
-      "stock": "3458",
-      "webPrice": 29045,
-      "unlockPrice": 28495,
-      "availability": "pending",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-06-30"
+      "stock": "",
+      "webPrice": "",
+      "unlockPrice": "",
+      "availability": ""
     },
     {
       "id": "grand-design-imagine-aim-20bha",
@@ -2778,7 +2775,7 @@
       "stock": "3242",
       "webPrice": 50395,
       "unlockPrice": 48995,
-      "availability": "active",
+      "availability": "pending",
       "liveYear": "2026",
       "lotArrivalDate": "2025-11-21"
     },
@@ -3366,10 +3363,10 @@
       "keyFeatures": null,
       "brochure": null,
       "lotArrivalDate": "2026-11-21",
-      "stock": "3640",
+      "stock": "3641",
       "webPrice": 24033,
       "unlockPrice": "",
-      "availability": "pending",
+      "availability": "active",
       "liveYear": "2027"
     },
     {
@@ -4743,7 +4740,7 @@
       "category": "travel-trailer",
       "webPrice": 27995,
       "unlockPrice": 27995,
-      "availability": "on-order",
+      "availability": "active",
       "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2025-grand-design-transcend-xplor-3624",
       "firstSeen": "2026-12-07T19:17:50.597Z"
     },
@@ -4823,19 +4820,6 @@
       "unlockPrice": 32995,
       "availability": "active",
       "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2023-keystone-cruiser-aire-3506",
-      "firstSeen": "2026-12-07T19:17:50.597Z"
-    },
-    {
-      "stock": "3504",
-      "year": "2024",
-      "make": "Forest River",
-      "model": "Wildwood",
-      "floorplan": "22ERAS",
-      "category": "travel-trailer",
-      "webPrice": 29995,
-      "unlockPrice": 29995,
-      "availability": "pending",
-      "url": "https://www.clearcreekrvs.com/inventory/used",
       "firstSeen": "2026-12-07T19:17:50.597Z"
     },
     {
