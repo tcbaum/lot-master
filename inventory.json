@@ -60,7 +60,7 @@
       "year": 2027,
       "price": null,
       "weight": 10960,
-      "length": "35'",
+      "length": "34' 11\"",
       "imagePath": "alliance-avenue-5th-wheel/avenue-5th-wheel-32rls.png",
       "status": "A",
       "brochure": "brochures/alliance-avenue.pdf",
@@ -77,7 +77,14 @@
       "unlockPrice": 92939,
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-08-11"
+      "lotArrivalDate": "2026-08-11",
+      "specs": {
+        "hitch": 2000,
+        "gvwr": 13995,
+        "fresh": 98,
+        "gray": 106,
+        "black": 53
+      }
     },
     {
       "id": "alliance-avenue-fifth-wheel-34rls",
@@ -99,7 +106,12 @@
         "Dual Awnings",
         "Washer/Dryer Prep",
         "King Bed"
-      ]
+      ],
+      "specs": {
+        "fresh": 98,
+        "gray": 106,
+        "black": 53
+      }
     },
     {
       "id": "alliance-avenue-fifth-wheel-35rks",
@@ -121,7 +133,14 @@
         "Recliners & Tri-fold Sofas",
         "Washer/Dryer Prep",
         "King Bed"
-      ]
+      ],
+      "specs": {
+        "hitch": 2400,
+        "gvwr": 14995,
+        "fresh": 98,
+        "gray": 106,
+        "black": 53
+      }
     },
     {
       "id": "alliance-avenue-fifth-wheel-38dbl",
@@ -143,7 +162,14 @@
         "U-Shaped Kitchen",
         "Washer/Dryer Prep",
         "King Bed"
-      ]
+      ],
+      "specs": {
+        "hitch": 2400,
+        "gvwr": 15995,
+        "fresh": 98,
+        "gray": 106,
+        "black": 106
+      }
     },
     {
       "id": "alliance-avenue-fifth-wheel-39mbr",
@@ -165,7 +191,14 @@
         "Flipout Sofa & Desk",
         "Washer/Dryer Prep",
         "King Bed"
-      ]
+      ],
+      "specs": {
+        "hitch": 2486,
+        "gvwr": 15995,
+        "fresh": 98,
+        "gray": 106,
+        "black": 53
+      }
     },
     {
       "id": "alliance-avenue-travel-trailer-298rl",
@@ -209,7 +242,14 @@
         "Tri-fold Sofa & Dual Recliner",
         "Washer/Dryer Prep",
         "King Bed"
-      ]
+      ],
+      "specs": {
+        "hitch": 1124,
+        "gvwr": 11950,
+        "fresh": 71,
+        "gray": 106,
+        "black": 53
+      }
     },
     {
       "id": "alliance-avenue-travel-trailer-333bh",
@@ -231,7 +271,14 @@
         "Flip Bunk | Cube Sofa | Pull-out Trundle",
         "Washer/Dryer Prep",
         "50\" Smart TV w/ Hidden Storage"
-      ]
+      ],
+      "specs": {
+        "hitch": 1158,
+        "gvwr": 11950,
+        "fresh": 71,
+        "gray": 106,
+        "black": 53
+      }
     },
     {
       "id": "alliance-avenue-all-access-series-23ml",
@@ -259,7 +306,14 @@
       "unlockPrice": "",
       "availability": "active",
       "lotArrivalDate": "2026-11-10",
-      "liveYear": "2027"
+      "liveYear": "2027",
+      "specs": {
+        "hitch": 1200,
+        "gvwr": 10995,
+        "fresh": 48,
+        "gray": 106,
+        "black": 53
+      }
     },
     {
       "id": "alliance-avenue-all-access-series-25rl",
@@ -285,7 +339,14 @@
       "stock": "",
       "webPrice": "",
       "unlockPrice": "",
-      "availability": ""
+      "availability": "",
+      "specs": {
+        "hitch": 1350,
+        "gvwr": 10995,
+        "fresh": 48,
+        "gray": 106,
+        "black": 53
+      }
     },
     {
       "id": "alliance-avenue-all-access-series-26re",
@@ -307,7 +368,14 @@
         "Dinette/Desk",
         "Washer Dryer Prep",
         "Olympic Queen Bed"
-      ]
+      ],
+      "specs": {
+        "hitch": 1470,
+        "gvwr": 11495,
+        "fresh": 48,
+        "gray": 106,
+        "black": 53
+      }
     },
     {
       "id": "alliance-avenue-all-access-series-27rk",
@@ -318,7 +386,7 @@
       "year": 2027,
       "price": null,
       "weight": 9375,
-      "length": "31' 0\"",
+      "length": "31' 1\"",
       "imagePath": "alliance-all-access-5th-wheel/alliance-avenue-all-access-27rk.png",
       "status": "A",
       "brochure": "brochures/alliance-avenue.pdf",
@@ -329,7 +397,14 @@
         "Dual Awnings",
         "Washer/Dryer Prep",
         "Olympic Queen Bed"
-      ]
+      ],
+      "specs": {
+        "hitch": 1490,
+        "gvwr": 11495,
+        "fresh": 48,
+        "gray": 106,
+        "black": 53
+      }
     },
     {
       "id": "alliance-avenue-all-access-series-29rl",
@@ -351,7 +426,14 @@
         "50\" Smart TV w/ Hidden Storage",
         "Washer/Dryer Prep",
         "Olympic Queen Bed"
-      ]
+      ],
+      "specs": {
+        "hitch": 1500,
+        "gvwr": 11895,
+        "fresh": 48,
+        "gray": 106,
+        "black": 53
+      }
     },
     {
       "id": "alliance-avenue-all-access-series-29bh",
@@ -373,7 +455,14 @@
         "Outdoor Kitchen",
         "Washer/Dryer Prep",
         "Olympic Queen Bed"
-      ]
+      ],
+      "specs": {
+        "hitch": 1500,
+        "gvwr": 11895,
+        "fresh": 48,
+        "gray": 106,
+        "black": 53
+      }
     },
     {
       "id": "alliance-avenue-all-access-series-30bh",
@@ -401,7 +490,14 @@
       "unlockPrice": 83392,
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-06-29"
+      "lotArrivalDate": "2026-06-29",
+      "specs": {
+        "hitch": 1600,
+        "gvwr": 11995,
+        "fresh": 48,
+        "gray": 106,
+        "black": 53
+      }
     },
     {
       "id": "alliance-delta-252rl",
@@ -429,7 +525,14 @@
       "unlockPrice": 56614,
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-07-30"
+      "lotArrivalDate": "2026-07-30",
+      "specs": {
+        "hitch": 687,
+        "gvwr": 8450,
+        "fresh": 45,
+        "gray": 90,
+        "black": 45
+      }
     },
     {
       "id": "alliance-delta-258fk",
@@ -445,7 +548,12 @@
       "brochure": "brochures/alliance-delta.pdf",
       "keyFeatures": [
         "Front Kitchen"
-      ]
+      ],
+      "specs": {
+        "fresh": 45,
+        "gray": 90,
+        "black": 45
+      }
     },
     {
       "id": "alliance-delta-262rb",
@@ -473,7 +581,14 @@
       "unlockPrice": 54902,
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-08-03"
+      "lotArrivalDate": "2026-08-03",
+      "specs": {
+        "hitch": 673,
+        "gvwr": 8250,
+        "fresh": 45,
+        "gray": 90,
+        "black": 45
+      }
     },
     {
       "id": "alliance-delta-274rkw",
@@ -499,7 +614,14 @@
       "stock": "",
       "webPrice": "",
       "unlockPrice": "",
-      "availability": ""
+      "availability": "",
+      "specs": {
+        "hitch": 870,
+        "gvwr": 9250,
+        "fresh": 45,
+        "gray": 90,
+        "black": 45
+      }
     },
     {
       "id": "alliance-delta-281bh",
@@ -521,7 +643,14 @@
         "L-Shaped Kitchen",
         "Outdoor Griddle",
         "Queen Bed"
-      ]
+      ],
+      "specs": {
+        "hitch": 724,
+        "gvwr": 8850,
+        "fresh": 45,
+        "gray": 90,
+        "black": 45
+      }
     },
     {
       "id": "alliance-delta-284rk",
@@ -548,7 +677,14 @@
       "webPrice": 55995,
       "unlockPrice": "",
       "availability": "on-order",
-      "liveYear": "2027"
+      "liveYear": "2027",
+      "specs": {
+        "hitch": 870,
+        "gvwr": 9450,
+        "fresh": 45,
+        "gray": 90,
+        "black": 45
+      }
     },
     {
       "id": "alliance-delta-291bh",
@@ -570,7 +706,14 @@
         "Pass-Thru Bathroom",
         "Dual-Entry",
         "Queen Bed"
-      ]
+      ],
+      "specs": {
+        "hitch": 872,
+        "gvwr": 9250,
+        "fresh": 45,
+        "gray": 82,
+        "black": 45
+      }
     },
     {
       "id": "alliance-delta-292rl",
@@ -592,7 +735,14 @@
         "Dedicated Hutch",
         "50\" TV with Fireplace",
         "Queen Bed"
-      ]
+      ],
+      "specs": {
+        "hitch": 802,
+        "gvwr": 9450,
+        "fresh": 45,
+        "gray": 90,
+        "black": 45
+      }
     },
     {
       "id": "alliance-delta-321bh",
@@ -620,7 +770,14 @@
       "unlockPrice": 71015,
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-10-23"
+      "lotArrivalDate": "2026-10-23",
+      "specs": {
+        "hitch": 872,
+        "gvwr": 10450,
+        "fresh": 45,
+        "gray": 90,
+        "black": 45
+      }
     },
     {
       "id": "alliance-delta-ultra-lite-ml216",
@@ -648,7 +805,14 @@
       "unlockPrice": "",
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-11-04"
+      "lotArrivalDate": "2026-11-04",
+      "specs": {
+        "hitch": 589,
+        "gvwr": 7450,
+        "fresh": 45,
+        "gray": 45,
+        "black": 45
+      }
     },
     {
       "id": "alliance-delta-ultra-lite-fk218",
@@ -670,7 +834,12 @@
         "Ample Counter Space",
         "Couples Wardrobe",
         "Queen Bed"
-      ]
+      ],
+      "specs": {
+        "fresh": 45,
+        "gray": 82,
+        "black": 45
+      }
     },
     {
       "id": "alliance-delta-ultra-lite-rk234",
@@ -692,7 +861,14 @@
         "Pass-Thru Bathroom",
         "18K A/C",
         "Queen Bed"
-      ]
+      ],
+      "specs": {
+        "hitch": 616,
+        "gvwr": 7450,
+        "fresh": 45,
+        "gray": 74,
+        "black": 45
+      }
     },
     {
       "id": "alliance-delta-ultra-lite-re250",
@@ -720,7 +896,14 @@
       "unlockPrice": 46684,
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-06-17"
+      "lotArrivalDate": "2026-06-17",
+      "specs": {
+        "hitch": 675,
+        "gvwr": 8450,
+        "fresh": 45,
+        "gray": 82,
+        "black": 45
+      }
     },
     {
       "id": "alliance-delta-ultra-lite-lk254",
@@ -730,7 +913,7 @@
       "type": "Travel Trailer",
       "year": 2027,
       "price": null,
-      "weight": 6230,
+      "weight": 6017,
       "length": "29' 11\"",
       "imagePath": "alliance-delta-ultra-lite/delta-ultra-lite-lk254.png",
       "status": "A",
@@ -742,7 +925,14 @@
         "Ample Counter Space",
         "18K A/C",
         "Queen Bed"
-      ]
+      ],
+      "specs": {
+        "hitch": 696,
+        "gvwr": 8450,
+        "fresh": 45,
+        "gray": 82,
+        "black": 45
+      }
     },
     {
       "id": "alliance-delta-ultra-lite-bh255",
@@ -770,7 +960,14 @@
       "unlockPrice": "",
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-10-28"
+      "lotArrivalDate": "2026-10-28",
+      "specs": {
+        "hitch": 670,
+        "gvwr": 8450,
+        "fresh": 45,
+        "gray": 82,
+        "black": 45
+      }
     },
     {
       "id": "alliance-delta-ultra-lite-bh271",
@@ -818,7 +1015,14 @@
       "unlockPrice": 128892,
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-10-19"
+      "lotArrivalDate": "2026-10-19",
+      "specs": {
+        "hitch": 2674,
+        "gvwr": 16000,
+        "fresh": 98,
+        "gray": 106,
+        "black": 53
+      }
     },
     {
       "id": "alliance-paradigm-312rk",
@@ -846,7 +1050,14 @@
       "unlockPrice": 88895,
       "availability": "active",
       "liveYear": "2026",
-      "lotArrivalDate": "2025-11-25"
+      "lotArrivalDate": "2025-11-25",
+      "specs": {
+        "hitch": 2772,
+        "gvwr": 16000,
+        "fresh": 98,
+        "gray": 106,
+        "black": 53
+      }
     },
     {
       "id": "alliance-paradigm-340rl",
@@ -868,7 +1079,14 @@
         "Hidden Pantry",
         "W/D Prep",
         "King Bed"
-      ]
+      ],
+      "specs": {
+        "hitch": 2706,
+        "gvwr": 16500,
+        "fresh": 98,
+        "gray": 106,
+        "black": 53
+      }
     },
     {
       "id": "alliance-paradigm-373fb",
@@ -896,7 +1114,13 @@
       "unlockPrice": "",
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-11-25"
+      "lotArrivalDate": "2026-11-25",
+      "specs": {
+        "gvwr": 18000,
+        "fresh": 98,
+        "gray": 106,
+        "black": 106
+      }
     },
     {
       "id": "alliance-paradigm-375rd",
@@ -918,7 +1142,14 @@
         "XL Kitchen",
         "W/D Prep",
         "King Bed"
-      ]
+      ],
+      "specs": {
+        "hitch": 2032,
+        "gvwr": 18000,
+        "fresh": 98,
+        "gray": 106,
+        "black": 53
+      }
     },
     {
       "id": "alliance-paradigm-382rk",
@@ -929,7 +1160,7 @@
       "year": 2027,
       "price": null,
       "weight": 14812,
-      "length": "41' 4\"",
+      "length": "41' 6\"",
       "imagePath": "alliance-paradigm/paradigm-382rk.png",
       "status": "A",
       "brochure": "brochures/alliance-paradigm.pdf",
@@ -940,7 +1171,14 @@
         "Walk-In Closet",
         "W/D Prep",
         "King Bed"
-      ]
+      ],
+      "specs": {
+        "hitch": 3035,
+        "gvwr": 18000,
+        "fresh": 98,
+        "gray": 106,
+        "black": 106
+      }
     },
     {
       "id": "alliance-paradigm-386fl",
@@ -962,7 +1200,14 @@
         "Waterfall Countertops",
         "W/D Prep",
         "King Bed"
-      ]
+      ],
+      "specs": {
+        "hitch": 2952,
+        "gvwr": 19000,
+        "fresh": 98,
+        "gray": 106,
+        "black": 53
+      }
     },
     {
       "id": "alliance-paradigm-388sp",
@@ -988,7 +1233,14 @@
       "stock": "",
       "webPrice": "",
       "unlockPrice": "",
-      "availability": ""
+      "availability": "",
+      "specs": {
+        "hitch": 3112,
+        "gvwr": 19000,
+        "fresh": 98,
+        "gray": 106,
+        "black": 53
+      }
     },
     {
       "id": "alliance-paradigm-395ds",
@@ -1016,7 +1268,14 @@
       "unlockPrice": 149627,
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-10-21"
+      "lotArrivalDate": "2026-10-21",
+      "specs": {
+        "hitch": 3179,
+        "gvwr": 18000,
+        "fresh": 98,
+        "gray": 159,
+        "black": 106
+      }
     },
     {
       "id": "alliance-valor-44v14",
@@ -1036,7 +1295,14 @@
       "unlockPrice": 153745,
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-06-24"
+      "lotArrivalDate": "2026-06-24",
+      "specs": {
+        "hitch": 3253,
+        "gvwr": 21000,
+        "fresh": 98,
+        "gray": 106,
+        "black": 106
+      }
     },
     {
       "id": "grand-design-foundation-42gd",
@@ -1055,7 +1321,15 @@
       "unlockPrice": 94995,
       "availability": "active",
       "liveYear": "2026",
-      "lotArrivalDate": "2026-03-05"
+      "lotArrivalDate": "2026-03-05",
+      "keyFeatures": [
+        "Lofted deck | Off the back, sliding door",
+        "70\"×80\" king | Front bedroom",
+        "Washer/dryer prep",
+        "Kitchen island | Dishwasher, 18.6 cu ft fridge",
+        "Trundle bed sofa | Faces the entertainment wall",
+        "Two entry doors"
+      ]
     },
     {
       "id": "grand-design-imagine-2300mk",
@@ -1065,25 +1339,41 @@
       "type": "Travel Trailer",
       "year": 2027,
       "price": null,
-      "weight": 6012,
+      "weight": 6218,
       "length": "26' 6\"",
       "imagePath": "grand-design-imagine-1of2/imagine-2300mk.png",
       "status": "A",
       "brochure": "brochures/imagine-2300mk.pdf",
       "keyFeatures": [
-        "Mid Kitchen",
-        "U-Shaped Kitchen",
-        "Rear Bathroom",
-        "Theater Seating",
-        "Pull-Out Pantry",
-        "Queen Bed"
+        "Full-width rear bath | Spans the back of the coach",
+        "Oversized mid kitchen | Flip-up counter extension",
+        "Pull-out pantry | Built-in drawers",
+        "Theater dinette | U-shaped dinette optional",
+        "Exterior trash access | 20\"×20\" baggage door",
+        "Shortest Imagine | 26' 6\", 6,218 lb dry"
       ],
       "stock": "3517",
       "webPrice": 40695,
       "unlockPrice": 39995,
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-08-21"
+      "lotArrivalDate": "2026-08-21",
+      "specs": {
+        "sleeps": 4,
+        "hitch": 672,
+        "gvwr": 7850,
+        "awning": "18'",
+        "fresh": 45,
+        "gray": 82,
+        "black": 45,
+        "slides": 1
+      },
+      "fpFeatures": [
+        "Built-In Kitchen Dinette",
+        "Built-In Pantry w/ Pull-Out Drawers",
+        "Full Width Bathroom Spanning Rear of the Coach",
+        "Private Master Suite Featuring Residential Queen Bed"
+      ]
     },
     {
       "id": "grand-design-imagine-2470bh",
@@ -1093,25 +1383,41 @@
       "type": "Travel Trailer",
       "year": 2027,
       "price": null,
-      "weight": 6406,
+      "weight": 6689,
       "length": "29'",
       "imagePath": "grand-design-imagine-1of2/imagine-2470bh.png",
       "status": "A",
       "brochure": "brochures/imagine-2470bh.pdf",
       "keyFeatures": [
-        "Bunkhouse",
-        "Ample Counter Space",
-        "U-Shaped Dinette",
-        "Bar-Seating",
-        "Outdoor Kitchen",
-        "Queen Bed"
+        "Rear bunks | 47\"×76\" double over double, privacy curtains",
+        "Oversized kitchen | Flip-up counter extension",
+        "Pull-out pantry | Built-in drawers",
+        "U-shaped dinette | Removable ottoman, theater dinette optional",
+        "Outdoor griddle | Plus a 1.6 cu ft outdoor fridge",
+        "Private queen suite | 60\"×80\" queen up front"
       ],
       "stock": "3488",
       "webPrice": 48195,
       "unlockPrice": 46995,
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-07-28"
+      "lotArrivalDate": "2026-07-28",
+      "specs": {
+        "sleeps": 6,
+        "hitch": 749,
+        "gvwr": 7850,
+        "awning": "21'",
+        "fresh": 45,
+        "gray": 82,
+        "black": 45,
+        "slides": 1
+      },
+      "fpFeatures": [
+        "Built-In Kitchen Dinette",
+        "Built-In Pantry w/ Pull-Out Drawers",
+        "Dual Double Bunks in Rear of the Couch",
+        "Private Master Suite Featuring Residential Queen Bed"
+      ]
     },
     {
       "id": "grand-design-imagine-2500rl",
@@ -1121,25 +1427,40 @@
       "type": "Travel Trailer",
       "year": 2027,
       "price": null,
-      "weight": 6569,
-      "length": "29' 7\"",
+      "weight": 6623,
+      "length": "29' 10\"",
       "imagePath": "grand-design-imagine-1of2/imagine-2500rl.png",
       "status": "A",
       "brochure": "brochures/imagine-2500rl.pdf",
       "keyFeatures": [
-        "Rear Living",
-        "Theater Seating",
-        "U-Shaped Dinette",
-        "Pass-Thru Bathroom",
-        "Dual-Entry",
-        "Queen Bed"
+        "Rear living | Tri-fold sofa, theater seating optional",
+        "Walk-through bath | Frees up floor space",
+        "Two entry doors | One to the bedroom, one to living",
+        "U-shaped dinette | Removable ottoman on the slide",
+        "Private queen suite | 60\"×80\" queen up front"
       ],
       "lotArrivalDate": "2026-11-10",
       "stock": "3616",
       "webPrice": 50895,
       "unlockPrice": 49995,
       "availability": "active",
-      "liveYear": "2027"
+      "liveYear": "2027",
+      "specs": {
+        "sleeps": 6,
+        "hitch": 748,
+        "gvwr": 7850,
+        "awning": "21'",
+        "fresh": 45,
+        "gray": 82,
+        "black": 45,
+        "slides": 1
+      },
+      "fpFeatures": [
+        "Coach Under 6,000 lbs Featuring a Rear Living Floorplan",
+        "Spacious Dining Options with Large U-shaped Dinette Featuring a Removable Ottoman on Slide Wall",
+        "Additional Floor Space Due to the Walk- Through Style Bathroom",
+        "2 Separate Entrance and Exit Points in the Bedroom and Living Area for Increased Privacy"
+      ]
     },
     {
       "id": "grand-design-imagine-2600rb",
@@ -1149,25 +1470,41 @@
       "type": "Travel Trailer",
       "year": 2027,
       "price": null,
-      "weight": 6487,
+      "weight": 6533,
       "length": "29' 8\"",
       "imagePath": "grand-design-imagine-1of2/imagine-2600rb.png",
       "status": "A",
       "brochure": "brochures/imagine-2600rb.pdf",
       "keyFeatures": [
-        "Rear Bathroom",
-        "Theater Seating",
-        "U-Shaped Dinette",
-        "Solid Doors",
-        "Outdoor Griddle",
-        "Queen Bed"
+        "Full-width rear bath | Spans the back of the coach",
+        "36\" solid bath door | Blocks bath and bedroom noise",
+        "TV faces the seating | Across from sofa and dinette",
+        "Tri-fold sofa | Theater seating optional",
+        "U-shaped dinette | Removable ottoman",
+        "Outdoor griddle"
       ],
       "stock": "3558",
       "webPrice": 45695,
       "unlockPrice": 44995,
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-10-05"
+      "lotArrivalDate": "2026-10-05",
+      "specs": {
+        "sleeps": 6,
+        "hitch": 754,
+        "gvwr": 7850,
+        "awning": "21'",
+        "fresh": 45,
+        "gray": 82,
+        "black": 45,
+        "slides": 1
+      },
+      "fpFeatures": [
+        "Spacious Dining Options with Large U-shaped Dinette Featuring a Removable Ottoman on Slide Wall",
+        "Optimal Entertainment Placement with TV Positioned Directly Across from Seating Options",
+        "Upgraded 36\" Solid Door to Combat Bathroom and Bedroom Noise",
+        "Large Bathroom Spanning the Rear Width of the Coach"
+      ]
     },
     {
       "id": "grand-design-imagine-2620fk",
@@ -1181,7 +1518,32 @@
       "length": "29' 11\"",
       "imagePath": "grand-design-imagine-1of2/imagine-2620fk.png",
       "status": "A",
-      "brochure": "brochures/imagine-2620fk.pdf"
+      "brochure": "brochures/imagine-2620fk.pdf",
+      "keyFeatures": [
+        "Front kitchen | Laminated front window with built-in shade",
+        "Grand king bed | 66\"×80\", in its own slide",
+        "Washer/dryer prep",
+        "Theater seating | Sleeper sofa optional",
+        "Built-in desk",
+        "Pet dish station | Built into the kitchen"
+      ],
+      "specs": {
+        "sleeps": 2,
+        "hitch": 940,
+        "gvwr": 9995,
+        "awning": "20'",
+        "fresh": 45,
+        "gray": 90,
+        "black": 45,
+        "slides": 2
+      },
+      "fpFeatures": [
+        "Beautiful laminated front window with integrated shade",
+        "Grand King Bed",
+        "Spacious front kitchen with expansive storage",
+        "Washer and Dryer Prep",
+        "Direct view entertainment"
+      ]
     },
     {
       "id": "grand-design-imagine-2670mk",
@@ -1191,25 +1553,42 @@
       "type": "Travel Trailer",
       "year": 2027,
       "price": null,
-      "weight": 6884,
-      "length": "32'",
+      "weight": 7475,
+      "length": "32' 3\"",
       "imagePath": "grand-design-imagine-1of2/imagine-2670mk.png",
       "status": "A",
       "brochure": "brochures/imagine-2670mk.pdf",
       "keyFeatures": [
-        "Mid Kitchen",
-        "Rear-Desk",
-        "Booth-Dinette",
-        "Theater Seating",
-        "Kitchen Island",
-        "Queen Bed"
+        "Kitchen island | Mid kitchen with rear pantry",
+        "Outdoor kitchen | Griddle, prep center, 1.6 cu ft fridge",
+        "Fireplace | Telescoping TV above it",
+        "Rear desk | Work from home, overhead cabinets",
+        "Booth dinette and tri-fold sofa | Theater seating optional",
+        "His and her wardrobes | With drawers, front queen suite"
       ],
       "stock": "3667",
       "webPrice": 68253,
       "unlockPrice": "",
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-12-03"
+      "lotArrivalDate": "2026-12-03",
+      "specs": {
+        "sleeps": 6,
+        "hitch": 785,
+        "gvwr": 10195,
+        "awning": "21'",
+        "fresh": 45,
+        "gray": 82,
+        "black": 45,
+        "slides": 1
+      },
+      "fpFeatures": [
+        "Additional Entertainment Capabilities with Large Outdoor Kitchen and Prep Center",
+        "TV Telescoping Above Fireplace",
+        "Spacious All-in-One Bath with Linen Storage",
+        "Private Master Suite Featuring His and Her Wardrobe with Drawers",
+        "Perfect \"Work from Home\" Coach with a Spacious Desk and Overhead Cabinet Storage"
+      ]
     },
     {
       "id": "grand-design-imagine-2700bs",
@@ -1219,25 +1598,41 @@
       "type": "Travel Trailer",
       "year": 2027,
       "price": null,
-      "weight": 7138,
+      "weight": 7180,
       "length": "31' 8\"",
       "imagePath": "grand-design-imagine-2of2/imagine-2700bs.png",
       "status": "A",
       "brochure": "brochures/imagine-2700bs.pdf",
       "keyFeatures": [
-        "Bedroom-Slide",
-        "L-Shaped Kitchen",
-        "Theater Seating",
-        "Pass-Thru Bathroom",
-        "Washer/Dryer Prep",
-        "King Bed"
+        "King bed in a slide | 70\"×80\", storage inside",
+        "Rear kitchen | Pull-out pantry trays",
+        "Washer/dryer prep | Front wardrobe wall",
+        "Theater seating | Tri-fold sofa optional",
+        "Flip-up dinette | Hidden 40\" telescoping TV"
       ],
       "stock": "3594",
       "webPrice": 50845,
       "unlockPrice": 49995,
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-11-06"
+      "lotArrivalDate": "2026-11-06",
+      "specs": {
+        "sleeps": 2,
+        "hitch": 760,
+        "gvwr": 10195,
+        "awning": "22'",
+        "fresh": 45,
+        "gray": 90,
+        "black": 45,
+        "slides": 2
+      },
+      "fpFeatures": [
+        "King Bed w/ Interior Storage",
+        "Pantry Pull Out Trays",
+        "Washer/Dryer Prep",
+        "Hidden 40\" TV",
+        "Flip Up Dinette"
+      ]
     },
     {
       "id": "grand-design-imagine-2800bh",
@@ -1247,18 +1642,35 @@
       "type": "Travel Trailer",
       "year": 2027,
       "price": null,
-      "weight": 6996,
-      "length": "31' 9\"",
+      "weight": 7185,
+      "length": "32'",
       "imagePath": "grand-design-imagine-2of2/imagine-2800bh.png",
       "status": "A",
       "brochure": "brochures/imagine-2800bh.pdf",
       "keyFeatures": [
-        "Bunkhouse",
-        "Theater Seating",
-        "U-Shaped Dinette",
-        "Solid Doors",
-        "Dual-Entry",
-        "Queen Bed"
+        "Sleeps 10 | Most in the Imagine line",
+        "Rear bunks | 47\"×76\" double over double, bike storage below",
+        "Two entry doors | Bedroom and living stay private",
+        "Bath and fridge open with slides in",
+        "36\" solid bath door | Blocks bath and bedroom noise",
+        "Outdoor griddle | Plus a 1.6 cu ft outdoor fridge"
+      ],
+      "specs": {
+        "sleeps": 10,
+        "hitch": 746,
+        "gvwr": 10195,
+        "awning": "19'",
+        "fresh": 45,
+        "gray": 82,
+        "black": 45,
+        "slides": 1
+      },
+      "fpFeatures": [
+        "Entertainment Center Optimally Positioned Across from Seating Options",
+        "Upgraded 36\" Solid Door to Combat Bathroom and Bedroom Noise",
+        "Increased Bedroom and Living Space Privacy w/ Separate Entrance and Exit",
+        "Access to both the Bathroom and Refrigerator While the Slides are in",
+        "2 Double Bunks in the Rear of the Coach w/ Underneath Storage"
       ]
     },
     {
@@ -1269,25 +1681,43 @@
       "type": "Travel Trailer",
       "year": 2027,
       "price": null,
-      "weight": 7215,
-      "length": "32'",
+      "weight": 7510,
+      "length": "32' 3\"",
       "imagePath": "grand-design-imagine-2of2/imagine-2810bh.png",
       "status": "A",
       "brochure": "brochures/imagine-2810bh.pdf",
       "keyFeatures": [
-        "Bunkhouse",
-        "Private Bunk Room",
-        "Quad-Theater Seating",
-        "Solid Doors",
-        "Oversize Bathroom",
-        "Queen Bed"
+        "Bunk room in a slide | 36\" flip-top bunk over a tri-fold sofa",
+        "Fold-top desk | In the bunk room",
+        "Quad theater seating",
+        "U-shaped kitchen | Pull-out pantry, extra counter",
+        "Entry hutch seat | Shoe storage",
+        "Exterior pull-out trash"
       ],
       "stock": "3551",
       "webPrice": 53145,
       "unlockPrice": 52495,
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-09-12"
+      "lotArrivalDate": "2026-09-12",
+      "specs": {
+        "sleeps": 5,
+        "hitch": 771,
+        "gvwr": 10195,
+        "awning": "21'",
+        "fresh": 45,
+        "gray": 82,
+        "black": 45,
+        "slides": 2
+      },
+      "fpFeatures": [
+        "Bunk Room W/ Fold Top Desk",
+        "Tri-fold Bunk Bed",
+        "Quad Theatre Seating for Maximum Lounging",
+        "Entry Door Hutch Seating w/ Shoe Storage",
+        "Exterior Pull Out Trash",
+        "U-Shaped Kitchen for Extra Countertop Space"
+      ]
     },
     {
       "id": "grand-design-imagine-2970rl",
@@ -1297,23 +1727,40 @@
       "type": "Travel Trailer",
       "year": 2027,
       "price": null,
-      "weight": 7880,
-      "length": "33' 11\"",
+      "weight": 7810,
+      "length": "34' 2\"",
       "imagePath": "grand-design-imagine-2of2/imagine-2970rl.png",
       "status": "A",
       "brochure": "brochures/imagine-2970rl.pdf",
       "keyFeatures": [
-        "Rear Living",
-        "Kitchen Island",
-        "Tri-fold Sofa",
-        "Theater Seating",
-        "Ample Pantry Space",
-        "Queen Bed"
+        "Rear living | Tri-fold sofa",
+        "Kitchen island | Kitchen in its own slide",
+        "Residential pantry | Plus a kitchen hutch",
+        "Theater seating and freestanding dinette",
+        "Dual awnings | 10' and 11'",
+        "50-amp, 2nd A/C ready | Wired and framed"
       ],
       "stock": "",
       "webPrice": "",
       "unlockPrice": "",
-      "availability": ""
+      "availability": "",
+      "specs": {
+        "sleeps": 6,
+        "hitch": 830,
+        "gvwr": 10195,
+        "awning": "10' + 11'",
+        "fresh": 45,
+        "gray": 90,
+        "black": 45,
+        "slides": 2
+      },
+      "fpFeatures": [
+        "Residentially Sized Pantry Giving a Chefs Kitchen Feel with the Center Island",
+        "Wired and Framed for a 2nd AC if desired, with 50 amp Service",
+        "Kitchen Hutch Creating Additional High and Low Storage",
+        "Private Master Suite Featuring His and Her Wardrobe with Pull Out Drawers",
+        "Extended Entertaining Capabilities with Dual Exterior Awnings"
+      ]
     },
     {
       "id": "grand-design-imagine-aim-15rba",
@@ -1329,17 +1776,34 @@
       "status": "A",
       "brochure": "brochures/imagine-aim-15rba.pdf",
       "keyFeatures": [
-        "Rear-Bathroom",
-        "Booth Dinette",
-        "Ample Pantry Space",
-        "LED TV",
-        "Bedroom Wardrobe",
-        "Murphy Bed"
+        "Lightest Imagine | 3,547 lb dry, no slide",
+        "Murphy bed | Queen folds down over a roll-over sofa",
+        "Full-width rear bath",
+        "Booth dinette | Door side, faces the campsite",
+        "Dual bedroom wardrobes",
+        "Interior/exterior table"
       ],
       "stock": "",
       "webPrice": "",
       "unlockPrice": "",
-      "availability": ""
+      "availability": "",
+      "specs": {
+        "sleeps": 3,
+        "hitch": 392,
+        "gvwr": 4795,
+        "awning": "12'",
+        "fresh": 37,
+        "gray": 45,
+        "black": 37,
+        "slides": 0
+      },
+      "fpFeatures": [
+        "Queen Murphy Bed Assembly w/ Roll- Over Sofa Perfect for Entertainment Viewing",
+        "Dedicated Booth Dinette on Door Side for Optimal Campsite Viewing",
+        "Dual Bedroom Wardrobe Cabinets to Accommodate Extended Stay",
+        "Full Width Bathroom Spanning the Rear of the Coach",
+        "Devoted Pantry Cabinet for All Desired Camping Goods"
+      ]
     },
     {
       "id": "grand-design-imagine-aim-16mla",
@@ -1355,19 +1819,35 @@
       "status": "A",
       "brochure": "brochures/imagine-aim-16mla.pdf",
       "keyFeatures": [
-        "Mid-Living",
-        "Rear Bathroom",
-        "Rollover Sofa",
-        "LED TV",
-        "Bedroom Wardrobe",
-        "Queen Bed"
+        "Roll-over sleeper sofa | In the slide, removable table",
+        "60\"×80\" queen | Front bedroom",
+        "Walk-in shower | Oversized vanity",
+        "Extra counter space | Pull-out drawers, overhead cabinets",
+        "Shoe storage | By the door",
+        "Interior/exterior table"
       ],
       "stock": "3596",
       "webPrice": 30845,
       "unlockPrice": 29995,
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-10-27"
+      "lotArrivalDate": "2026-10-27",
+      "specs": {
+        "sleeps": 3,
+        "hitch": 432,
+        "gvwr": 4795,
+        "awning": "12' 6\"",
+        "fresh": 37,
+        "gray": 45,
+        "black": 37,
+        "slides": 1
+      },
+      "fpFeatures": [
+        "Roller-Over Sleeper Sofa w/Removable Table Overlooking Entertainment",
+        "Abundant Counter Top Surface for Food Prep and Serving Area",
+        "Ample Overhead Cabinets and Pullout Drawers to Accommodate Storage Needs",
+        "Spacious Bathroom w/Walk-In Shower and Oversized Vanity"
+      ]
     },
     {
       "id": "grand-design-imagine-aim-17mka",
@@ -1383,19 +1863,32 @@
       "status": "A",
       "brochure": "brochures/imagine-aim-17mka.pdf",
       "keyFeatures": [
-        "Mid-Kitchen",
-        "Ample Counter Space",
-        "Theater Seating",
-        "LED TV",
-        "Bedroom Wardrobe",
-        "Murphy Bed"
+        "Mid kitchen | Full-length counter, extra drawers",
+        "Theater dinette | In the slide, U-shaped dinette optional",
+        "Murphy bed | Front, with a pet dish and drawer",
+        "Rear bath | Linen cabinet",
+        "Interior/exterior table"
       ],
       "stock": "3636",
       "webPrice": 33645,
       "unlockPrice": 32995,
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-11-23"
+      "lotArrivalDate": "2026-11-23",
+      "specs": {
+        "gvwr": 6395,
+        "awning": "14'",
+        "fresh": 37,
+        "gray": 45,
+        "black": 37,
+        "slides": 1
+      },
+      "fpFeatures": [
+        "Centrally Placed Theater Dinette in Main Slide",
+        "Additional Storage Drawers",
+        "Murphy Bed Convenience",
+        "Full Coverage Countertop, Creating Additional Storage"
+      ]
     },
     {
       "id": "grand-design-imagine-aim-19mla",
@@ -1405,23 +1898,39 @@
       "type": "Travel Trailer",
       "year": 2027,
       "price": null,
-      "weight": 4306,
+      "weight": 4361,
       "length": "22'",
       "imagePath": "grand-design-imagine-aim/imagine-aim-19mla.png",
       "status": "A",
       "brochure": "brochures/imagine-aim-19mla.pdf",
       "keyFeatures": [
-        "Mid-Living",
-        "Theater Seating",
-        "Desk Space",
-        "LED TV",
-        "Ample Counter Space",
-        "Queen Bed"
+        "60\" theater seating | Faces the TV",
+        "60\"×80\" queen | Front bedroom",
+        "Desk space",
+        "Rear kitchen",
+        "Shoe cubby | By the door",
+        "No slide | 22', 4,361 lb dry"
       ],
       "stock": "",
       "webPrice": "",
       "unlockPrice": "",
-      "availability": ""
+      "availability": "",
+      "specs": {
+        "sleeps": 2,
+        "hitch": 478,
+        "gvwr": 6395,
+        "awning": "15'",
+        "fresh": 37,
+        "gray": 45,
+        "black": 37,
+        "slides": 0
+      },
+      "fpFeatures": [
+        "60\" Double Theatre Seating",
+        "Desk Space",
+        "True 60 X 80 Queen Bed",
+        "Shoe Cubby"
+      ]
     },
     {
       "id": "grand-design-imagine-aim-20bha",
@@ -1431,25 +1940,42 @@
       "type": "Travel Trailer",
       "year": 2027,
       "price": null,
-      "weight": 4462,
+      "weight": 4538,
       "length": "23' 10\"",
       "imagePath": "grand-design-imagine-aim/imagine-aim-20bha.png",
       "status": "A",
       "brochure": "brochures/imagine-aim-20bha.pdf",
       "keyFeatures": [
-        "Bunkhouse",
-        "Booth Dinette/Theater Seating",
-        "Ample Pantry Space",
-        "LED TV",
-        "Bedroom Wardrobe",
-        "Queen Bed"
+        "Rear bunks | 46\"×76\" double over double",
+        "Booth dinette | Theater dinette optional",
+        "60\"×80\" queen | Front bedroom",
+        "Extra kitchen storage | Pull-out drawers",
+        "Shoe cubby | By the door",
+        "No slide | Sleeps 5, 4,538 lb dry"
       ],
       "stock": "3509",
       "webPrice": 31195,
       "unlockPrice": 29995,
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-09-12"
+      "lotArrivalDate": "2026-09-12",
+      "specs": {
+        "sleeps": 5,
+        "hitch": 468,
+        "gvwr": 6395,
+        "awning": "16'",
+        "fresh": 37,
+        "gray": 45,
+        "black": 37,
+        "slides": 0
+      },
+      "fpFeatures": [
+        "True 60 X 80 Queen Bed",
+        "Sleeps 5-7",
+        "Extra Kitchen Storage",
+        "Shoe Cubby",
+        "Double Over Double Bunks"
+      ]
     },
     {
       "id": "grand-design-imagine-aim-21mba",
@@ -1465,19 +1991,34 @@
       "status": "A",
       "brochure": "brochures/imagine-aim-21mba.pdf",
       "keyFeatures": [
-        "Bunkhouse",
-        "U-Shaped Dinette",
-        "Ample Counter Space",
-        "LED TV",
-        "Outdoor Kitchen",
-        "Murphy Bed"
+        "Rear bunks | 47\"×76\" double over double, privacy curtains",
+        "Murphy bed | Front, with a pet dish and drawer",
+        "U-shaped dinette | In the slide, theater dinette optional",
+        "Outdoor griddle | Plus a 1.6 cu ft outdoor fridge",
+        "Walk-in shower | All-in-one bath",
+        "Dedicated pantry"
       ],
       "stock": "3584",
       "webPrice": 35945,
       "unlockPrice": 34995,
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-10-16"
+      "lotArrivalDate": "2026-10-16",
+      "specs": {
+        "gvwr": 6395,
+        "awning": "18'",
+        "fresh": 37,
+        "gray": 45,
+        "black": 37,
+        "slides": 1
+      },
+      "fpFeatures": [
+        "Murphy Bed Convenience",
+        "Double-Over-Double Bunks",
+        "Dedicated Pantry Perfect for Extended Outings",
+        "Oversized All-In-One Bathroom w/ Walk- In Shower",
+        "Outside Kitchen Station w/ Cooking Griddle and Mini-Refer"
+      ]
     },
     {
       "id": "grand-design-imagine-xls-22bhe",
@@ -1488,17 +2029,34 @@
       "year": 2027,
       "price": null,
       "weight": 5698,
-      "length": "24' 4\"",
+      "length": "25' 4\"",
       "imagePath": "grand-design-imagine-xls/imagine-xls-22bhe.png",
       "status": "A",
       "brochure": "brochures/imagine-xls-22bhe.pdf",
       "keyFeatures": [
-        "Bunkhouse Entertainment",
-        "Dual Slides",
-        "Rollover Sofa",
-        "Private Bunkroom",
-        "Oversized Pantry",
-        "Murphy Bed"
+        "Bunk slide | 30\" flip-top bunk over a 30\" bunk",
+        "Two slides under 26'",
+        "Murphy bed | Folds down over a roll-over sofa",
+        "Booth dinette | In the slide, theater dinette optional",
+        "Oversized pantry | Shelf and pull-out drawers",
+        "Flip-up counter extension"
+      ],
+      "specs": {
+        "sleeps": 5,
+        "hitch": 653,
+        "gvwr": 6995,
+        "awning": "18'",
+        "fresh": 37,
+        "gray": 45,
+        "black": 37,
+        "slides": 2
+      },
+      "fpFeatures": [
+        "Sub 26' Bunkhouse Configuration w/ Dual Slides for Increased Interior Living Space",
+        "Murphy Bed Convenience",
+        "Plush Rollover Sofa for Entertainment Viewing",
+        "Spacious Private Bedroom",
+        "Oversized Pantry w/ Shelf and Pull-out Drawers for All Your Camping Needs"
       ]
     },
     {
@@ -1509,25 +2067,42 @@
       "type": "Travel Trailer",
       "year": 2027,
       "price": null,
-      "weight": 5423,
-      "length": "25' 11\"",
+      "weight": 5358,
+      "length": "26' 1\"",
       "imagePath": "grand-design-imagine-xls/imagine-xls-22mle.png",
       "status": "A",
       "brochure": "brochures/imagine-xls-22mle.pdf",
       "keyFeatures": [
-        "Mid-Living",
-        "Booth Dinette",
-        "Theater Seating",
-        "LED TV",
-        "Oversized Pantry",
-        "Queen Bed"
+        "Theater seating | In the galley slide, tri-fold sofa optional",
+        "Rear kitchen | Corner layout",
+        "Booth dinette | Marine-grade strutted pedestal",
+        "Open queen bedroom | 60\"×80\", privacy curtain",
+        "Oversized pantry | Pull-out drawers",
+        "Wall-mounted LED TV"
       ],
       "stock": "3427",
       "webPrice": 36645,
       "unlockPrice": 35995,
       "availability": "active",
       "liveYear": "2026",
-      "lotArrivalDate": "2026-06-11"
+      "lotArrivalDate": "2026-06-11",
+      "specs": {
+        "sleeps": 4,
+        "hitch": 664,
+        "gvwr": 6995,
+        "awning": "18'",
+        "fresh": 37,
+        "gray": 45,
+        "black": 37,
+        "slides": 1
+      },
+      "fpFeatures": [
+        "Centrally Placed Seating with the Theater Seat in Gallery Slide",
+        "Additional Seating with the Booth Dinette Using Marine Grade Strutted Pedestal",
+        "Wall Mounted LED TV",
+        "Open Bedroom Concept w/ 60x80 Residential Mattress",
+        "Additional Kitchen Storage with Oversized Pantry and Pull Out Drawers"
+      ]
     },
     {
       "id": "grand-design-imagine-xls-22rbe",
@@ -1538,24 +2113,41 @@
       "year": 2027,
       "price": null,
       "weight": 5379,
-      "length": "25' 8\"",
+      "length": "25' 11\"",
       "imagePath": "grand-design-imagine-xls/imagine-xls-22rbe.png",
       "status": "A",
       "brochure": "brochures/imagine-xls-22rbe.pdf",
       "keyFeatures": [
-        "Rear-Bathroom",
-        "Single Slide",
-        "Theater Seating",
-        "LED TV",
-        "Ample Counter Space",
-        "Queen Bed"
+        "Full-width rear bath",
+        "Theater dinette | Removable table, U-shaped dinette optional",
+        "Private queen suite | 60\"×80\"",
+        "Flip-up counter extension",
+        "LED TV on a telescoping arm",
+        "Interior/exterior table"
       ],
       "stock": "3444",
       "webPrice": 38545,
       "unlockPrice": 37495,
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-08-10"
+      "lotArrivalDate": "2026-08-10",
+      "specs": {
+        "sleeps": 4,
+        "hitch": 618,
+        "gvwr": 6995,
+        "awning": "18'",
+        "fresh": 37,
+        "gray": 82,
+        "black": 37,
+        "slides": 1
+      },
+      "fpFeatures": [
+        "Ample Seating with Theater Seat Featuring a Removable Table",
+        "Private Master Suite Featuring Residential Queen Bed",
+        "Full Width Bathroom Spanning the Rear of the Coach",
+        "Ample Countertop Space and Storage",
+        "Wall Mounted LED TV on Telescoping Arm"
+      ]
     },
     {
       "id": "grand-design-imagine-xls-23lde",
@@ -1565,25 +2157,40 @@
       "type": "Travel Trailer",
       "year": 2027,
       "price": null,
-      "weight": 5831,
-      "length": "28' 2\"",
+      "weight": 5711,
+      "length": "28' 5\"",
       "imagePath": "grand-design-imagine-xls/imagine-xls-23lde.png",
       "status": "A",
       "brochure": "brochures/imagine-xls-23lde.pdf",
       "keyFeatures": [
-        "Living Dining Entertainment",
-        "Theater Seating",
-        "Booth Dinette",
-        "LED TV",
-        "Pass-Thru Bathroom",
-        "Queen Bed"
+        "Walk-through bath | Between bedroom and living",
+        "Galley slide | Theater seating, fridge and pantry",
+        "Booth dinette | Big window on the campsite",
+        "Rear kitchen",
+        "60\"×80\" queen | Front bedroom"
       ],
       "stock": "3451",
       "webPrice": 38045,
       "unlockPrice": 36995,
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-07-20"
+      "lotArrivalDate": "2026-07-20",
+      "specs": {
+        "sleeps": 4,
+        "hitch": 650,
+        "gvwr": 6995,
+        "awning": "20'",
+        "fresh": 37,
+        "gray": 82,
+        "black": 37,
+        "slides": 1
+      },
+      "fpFeatures": [
+        "Galley Slideout w/ Built-in Pantry, Refer, and Theater Seat",
+        "Booth Dinette w/ Marine Grade Strutted Pedestal",
+        "Oversized Dinette Window for Campsite Viewing",
+        "Spacious Walk-thru Bathroom"
+      ]
     },
     {
       "id": "grand-design-imagine-xls-25dbe",
@@ -1599,12 +2206,29 @@
       "status": "A",
       "brochure": "brochures/imagine-xls-25dbe.pdf",
       "keyFeatures": [
-        "Bunkhouse Entertainment",
-        "Theater Seating",
-        "U-Shaped Dinette",
-        "Private Sleeping",
-        "Outdoor Kitchen",
-        "Queen Bed"
+        "Rear bunks | 46\"×76\" double over double, privacy curtains",
+        "Sleeps 7 | Most in the XLS line",
+        "Outdoor griddle | Plus a 1.6 cu ft outdoor fridge",
+        "U-shaped dinette | In the slide",
+        "Theater seating | Tri-fold sofa optional",
+        "Pantry with built-in drawers | Pet dish by the bed"
+      ],
+      "specs": {
+        "sleeps": 7,
+        "hitch": 656,
+        "gvwr": 7995,
+        "awning": "22'",
+        "fresh": 37,
+        "gray": 82,
+        "black": 37,
+        "slides": 1
+      },
+      "fpFeatures": [
+        "Private Master Suite",
+        "Outside Kitchen w/ Cooktop Griddle and Mini Refer",
+        "U-Shaped Dinette Perfect for Larger Gatherings",
+        "Residential Inspired Pantry w/ Built-in Drawers",
+        "Choice of Theater Seating or Tri-fold Sofa to Maximize Your Lounging Needs"
       ]
     },
     {
@@ -1615,25 +2239,42 @@
       "type": "Travel Trailer",
       "year": 2027,
       "price": null,
-      "weight": 6186,
+      "weight": 6034,
       "length": "29' 9\"",
       "imagePath": "grand-design-imagine-xls/imagine-xls-25rle.png",
       "status": "A",
       "brochure": "brochures/imagine-xls-25rle.pdf",
       "keyFeatures": [
-        "Rear Living Entertainment",
-        "U-Shaped Kitchen",
-        "Theater Seating",
-        "Booth Dinette",
-        "Master Wardrobe",
-        "Queen Bed"
+        "Rear booth dinette | Rear window view",
+        "Two entry doors",
+        "Oversized U-shaped kitchen | Pull-out pantry",
+        "60\" theater seating | In the slide, tri-fold optional",
+        "Wardrobe charging center | USB-C and 110V outlets",
+        "Dimmable LED lighting | Plus motion floor night lights"
       ],
       "stock": "3235",
       "webPrice": 35995,
       "unlockPrice": 34895,
       "availability": "active",
       "liveYear": "2026",
-      "lotArrivalDate": "2025-11-19"
+      "lotArrivalDate": "2025-11-19",
+      "specs": {
+        "sleeps": 3,
+        "hitch": 595,
+        "gvwr": 7995,
+        "awning": "22'",
+        "fresh": 37,
+        "gray": 45,
+        "black": 37,
+        "slides": 1
+      },
+      "fpFeatures": [
+        "Oversized U-Shape Kitchen",
+        "LED Interior Strip Lighting w/ Dimmer Switch",
+        "Master Bedroom Wardrobe Charging Centers w/ USB-C and 110V Outlets",
+        "Motion Floor Night Lights",
+        "Dedicated Lounging Theater Seat and Dinette Space"
+      ]
     },
     {
       "id": "grand-design-influence-2903rl",
@@ -1649,12 +2290,29 @@
       "status": "A",
       "brochure": "brochures/influence-2903rl.pdf",
       "keyFeatures": [
-        "Rear Living",
-        "Ample Counter Space",
-        "Theater Seating | Tri-Fold Sofa",
-        "Kitchen Island",
-        "Master Wardrobe",
-        "King Bed"
+        "Rear living | Tri-fold sofa, fireplace with 40\" TV",
+        "Kitchen island | Massive counter space, pet dish",
+        "Bath with two doors | Sunken shower for headroom",
+        "Front bedroom windshield | Extra natural light",
+        "Theater seating | Freestanding dinette, booth optional",
+        "Washer/dryer prep | Queen, king optional"
+      ],
+      "specs": {
+        "sleeps": 4,
+        "hitch": 2400,
+        "gvwr": 18000,
+        "awning": "11' + 16'",
+        "fresh": 81,
+        "gray": 106,
+        "black": 53,
+        "slides": 3
+      },
+      "fpFeatures": [
+        "Entertainment Center with Fireplace",
+        "Massive Countertop Space in Kitchen",
+        "Double Entry into Bathroom",
+        "Sunken Shower for added Headroom",
+        "Front Bedroom Windshield for added Natural Light"
       ]
     },
     {
@@ -1671,19 +2329,36 @@
       "status": "A",
       "brochure": "brochures/influence-3003rl.pdf",
       "keyFeatures": [
-        "Rear Living",
-        "Theater Seating | Tri-Fold Sofa",
-        "Kitchen Island",
-        "Sunken Shower",
-        "Washer/Dryer Prep",
-        "King Bed"
+        "Rear living | Tri-fold sofa, fireplace with 40\" TV",
+        "Kitchen island | Massive counter space, pet dish",
+        "Oversized bedroom | His and her wardrobes, slide-top dresser",
+        "Pass-through hamper | Opens from bedroom and bath",
+        "Sunken shower | Extra headroom",
+        "Washer/dryer prep | Front closet"
       ],
       "stock": "3612",
       "webPrice": 127284,
       "unlockPrice": "",
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-10-27"
+      "lotArrivalDate": "2026-10-27",
+      "specs": {
+        "sleeps": 4,
+        "hitch": 2500,
+        "gvwr": 18000,
+        "awning": "11' + 15' 5\"",
+        "fresh": 83,
+        "gray": 106,
+        "black": 53,
+        "slides": 3
+      },
+      "fpFeatures": [
+        "Entertainment Center w/ Fireplace",
+        "Massive Countertop Space in Kitchen",
+        "Sunken Shower for Added Headroom",
+        "Oversized Bedroom w/ His & Her Wardrobe and W/D Prep",
+        "Pass-Thru Hamper w/ Access From Bedroom & Bathroom"
+      ]
     },
     {
       "id": "grand-design-influence-3203gk",
@@ -1699,12 +2374,29 @@
       "status": "A",
       "brochure": "brochures/influence-3203gk.pdf",
       "keyFeatures": [
-        "Rear Kitchen",
-        "Wrap-around Kitchen",
-        "L-Shaped Sofa",
-        "XL Bathroom",
-        "Washer/Dryer Prep",
-        "King Bed"
+        "Rear kitchen | Two full pantries",
+        "L-shaped sofa | Two recliners, 50\" TV",
+        "Bed and bath slide | Extra room in both",
+        "Walk-in closet | Stackable W/D prep, built-in hamper",
+        "Sunken shower | Extra headroom",
+        "Freestanding dinette | Booth optional, outdoor TV prep"
+      ],
+      "specs": {
+        "sleeps": 3,
+        "hitch": 2500,
+        "gvwr": 18000,
+        "awning": "18' + 11'",
+        "fresh": 81,
+        "gray": 106,
+        "black": 53,
+        "slides": 3
+      },
+      "fpFeatures": [
+        "Large L-Shape Sofa w, 2 Recliners",
+        "Huge Kitchen with 2 Full Pantries for Endless Storage",
+        "Large Bath/Bed Slide for Added Space in the Bedroom and Bathroom",
+        "Sunken Shower for Added Headroom",
+        "Large Walk in Closet with Stackable Washer/Dryer Prep and built in Hamper"
       ]
     },
     {
@@ -1721,12 +2413,29 @@
       "status": "A",
       "brochure": "brochures/influence-3503gk.pdf",
       "keyFeatures": [
-        "Rear Living",
-        "Theater Seating | Tri-Fold Sofa",
-        "Kitchen Island",
-        "XL Bathroom",
-        "Washer/Dryer Prep",
-        "King Bed"
+        "Rear living | Tri-fold sofa, fireplace with 40\" TV",
+        "Massive bed slide | Oversized bedroom",
+        "Kitchen island | Massive counter space, pet dish",
+        "Bath with two doors | Sunken shower",
+        "Theater seating | Freestanding dinette, booth optional",
+        "Washer/dryer prep | Slide-top dresser"
+      ],
+      "specs": {
+        "sleeps": 4,
+        "hitch": 2670,
+        "gvwr": 18000,
+        "awning": "18' + 11'",
+        "fresh": 81,
+        "gray": 106,
+        "black": 53,
+        "slides": 3
+      },
+      "fpFeatures": [
+        "Oversized Bedroom w/ Massive Bed Slide",
+        "Entertainment Center with Fireplace",
+        "Massive Countertop Space in Kitchen",
+        "Double Entry into Bathroom",
+        "Sunken Shower for Added Headroom"
       ]
     },
     {
@@ -1743,19 +2452,40 @@
       "status": "A",
       "brochure": "brochures/influence-3705rd.pdf",
       "keyFeatures": [
-        "Rear Den",
-        "L-Shaped Sofa",
-        "Theater Seating | Desk",
-        "XL Bathroom",
-        "Washer/Dryer Prep",
-        "King Bed"
+        "Rear den | 65\" TV lift and fireplace",
+        "Oversized L-shaped sofa | Storage ottoman",
+        "Residential desk | Beside the theater seating",
+        "Swivel dinette",
+        "Big bedroom | Built-in nightstands, W/D prep",
+        "Large pantry | Oversized bath vanity"
       ],
       "stock": "3613",
       "webPrice": 147172,
       "unlockPrice": "",
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-11-12"
+      "lotArrivalDate": "2026-11-12",
+      "specs": {
+        "sleeps": 4,
+        "gvwr": 18000,
+        "awning": "18' + 17'",
+        "fresh": 83,
+        "gray": 106,
+        "black": 106,
+        "slides": 3
+      },
+      "fpFeatures": [
+        "True Residential King Bed 76x80”",
+        "Built in Night Stands next to Bed",
+        "Oversized L-Shape Sofa",
+        "Residential Desk",
+        "Oversized Bathroom Vanity",
+        "Washer/Dryer Prep",
+        "Rear Entertainment with built in telescoping TV",
+        "Large Kitchen Pantry",
+        "Tremendous Storage",
+        "Fireplace"
+      ]
     },
     {
       "id": "grand-design-influence-3804ds",
@@ -1771,17 +2501,34 @@
       "status": "A",
       "brochure": "brochures/influence-3804ds.pdf",
       "keyFeatures": [
-        "Dual Suite",
-        "L-Shaped Sofa",
-        "Dinette",
-        "Bath and a Half",
-        "XL Bathroom",
-        "King Bed"
+        "Two bedrooms, two full baths",
+        "Loft | Above the rear bedroom",
+        "L-shaped sofa | Two recliners, 50\" TV",
+        "Front bedroom windshield | Extra natural light",
+        "Sunken shower | Extra headroom",
+        "Washer/dryer prep | In the rear bedroom"
       ],
       "stock": "",
       "webPrice": "",
       "unlockPrice": "",
-      "availability": ""
+      "availability": "",
+      "specs": {
+        "sleeps": 7,
+        "hitch": 3000,
+        "gvwr": 19000,
+        "awning": "11' + 15' 5\"",
+        "fresh": 83,
+        "gray": 106,
+        "black": 106,
+        "slides": 4
+      },
+      "fpFeatures": [
+        "Two Full Bedrooms AND Bathrooms",
+        "Loft for Additional Sleeping and/or Storage Above Rear Bedroom",
+        "Large L-Shape Sofa w/ 2 Recliners and Space for Whole Family",
+        "Front Bedroom Windshield for Added Natural Light",
+        "Sunken Shower for Added Headroom"
+      ]
     },
     {
       "id": "grand-design-influence-3904bh",
@@ -1797,19 +2544,37 @@
       "status": "A",
       "brochure": "brochures/influence-3904bh.pdf",
       "keyFeatures": [
-        "Bunkhouse",
-        "L-Shaped Sofa",
-        "U-Shaped Kitchen",
-        "Bath and a Half",
-        "Washer/Dryer Prep",
-        "King Bed"
+        "Rear bunk room | 52\"×72\" bunk, 30\"×70\" fold-down bunk, tri-fold sofa",
+        "Half bath | Door straight to the campsite",
+        "Outdoor kitchen | Griddle and 3.2 cu ft fridge",
+        "101\" U-shaped dinette",
+        "L-shaped sofa | Pull-out pop-up ottoman",
+        "Entertainment wall | Hidden smart storage"
       ],
       "stock": "3465",
       "webPrice": 111295,
       "unlockPrice": 109995,
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-07-07"
+      "lotArrivalDate": "2026-07-07",
+      "specs": {
+        "sleeps": 9,
+        "hitch": 2700,
+        "gvwr": 19000,
+        "awning": "14' 5\" + 7'",
+        "fresh": 83,
+        "gray": 106,
+        "black": 106,
+        "slides": 4
+      },
+      "fpFeatures": [
+        "L-Shape sofa with Pull Out Pop Up Ottoman",
+        "Huge 101” U-Shape Dinette",
+        "Large Entertainment wall with hidden storage",
+        "Large outside kitchen with fridge and cooktop",
+        "Work Station",
+        "½ bath access directly to camp side"
+      ]
     },
     {
       "id": "grand-design-lineage-series-e-30dc",
@@ -1828,7 +2593,15 @@
       "webPrice": 151695,
       "unlockPrice": 149995,
       "availability": "on-order",
-      "liveYear": "2027"
+      "liveYear": "2027",
+      "keyFeatures": [
+        "70\"×80\" king | Rear bedroom",
+        "Power theater seating",
+        "Booth dinette",
+        "Induction cooktop | 12V fridge",
+        "Washer/dryer combo prep | Plus a separate dryer prep",
+        "40\" exterior TV | Optional"
+      ]
     },
     {
       "id": "grand-design-lineage-series-f-31zw",
@@ -1846,7 +2619,15 @@
       "webPrice": 336771,
       "unlockPrice": "",
       "availability": "on-order",
-      "liveYear": "2027"
+      "liveYear": "2027",
+      "keyFeatures": [
+        "70\"×80\" king | Rear bedroom",
+        "Power theater seating",
+        "Booth dinette",
+        "Washer/dryer prep",
+        "Full rear wardrobe",
+        "40\" exterior TV | Optional"
+      ]
     },
     {
       "id": "grand-design-lineage-series-f-31zw5",
@@ -1878,7 +2659,15 @@
       "unlockPrice": 179999,
       "availability": "active",
       "liveYear": "2026",
-      "lotArrivalDate": "2026-04-09"
+      "lotArrivalDate": "2026-04-09",
+      "keyFeatures": [
+        "70\"×80\" king | In a slide",
+        "Power theater seating",
+        "Cab-over front bunk",
+        "Booth dinette | Optional",
+        "Full rear wardrobe",
+        "40\" exterior TV | Optional"
+      ]
     },
     {
       "id": "grand-design-lineage-series-m-25tk",
@@ -1897,7 +2686,15 @@
       "unlockPrice": 144999,
       "availability": "active",
       "liveYear": "2026",
-      "lotArrivalDate": "2025-12-08"
+      "lotArrivalDate": "2025-12-08",
+      "keyFeatures": [
+        "Twin-to-king beds | Tilt-a-beds in the rear",
+        "Power theater seating | In the slide",
+        "Cab-over front bunk",
+        "Booth dinette | Optional",
+        "10 cu ft fridge | Plus pantry",
+        "40\" exterior TV | Optional"
+      ]
     },
     {
       "id": "grand-design-lineage-series-vt-lvt1",
@@ -1944,7 +2741,15 @@
       "availability": "active",
       "liveYear": "2027",
       "lotArrivalDate": "2026-12-05",
-      "imagePath": "lineage-series-vp/lineage-series-vp-lvp1.png"
+      "imagePath": "lineage-series-vp/lineage-series-vp-lvp1.png",
+      "keyFeatures": [
+        "LiftSuite bed | Extends at the rear",
+        "Aquahaven shower",
+        "Convection air fryer microwave",
+        "Lagun table | Swivels by the cab seats",
+        "Undermount cooktop | 5 cu ft fridge",
+        "Swing-arm TV"
+      ]
     },
     {
       "id": "grand-design-lineage-series-vp-lvp2",
@@ -1957,7 +2762,15 @@
       "weight": null,
       "length": "20' 11\"",
       "status": "A",
-      "imagePath": "lineage-series-vp/lineage-series-vp-lvp2.png"
+      "imagePath": "lineage-series-vp/lineage-series-vp-lvp2.png",
+      "keyFeatures": [
+        "Rear lounge | 3 belted seats, transitional table",
+        "Aquahaven shower",
+        "Convection air fryer microwave",
+        "Lagun table | Swivels by the cab seats",
+        "Undermount cooktop | 5 cu ft fridge",
+        "Swing-arm TV"
+      ]
     },
     {
       "id": "grand-design-momentum-g-class-320g",
@@ -1970,7 +2783,15 @@
       "weight": 13100,
       "length": "36' 3\"",
       "imagePath": "grand-design-momentum-g-class-5th-wheel/momentum-g-class-320g.png",
-      "status": "A"
+      "status": "A",
+      "keyFeatures": [
+        "11' garage | Ramp door patio",
+        "LiftSuite bed | Optional, with underside lights",
+        "Overhead bed | Above the garage",
+        "Theater seating | 40\" TV in the entertainment center",
+        "Washer/dryer prep | In the garage",
+        "60\"×80\" queen | King optional"
+      ]
     },
     {
       "id": "grand-design-momentum-g-class-325g",
@@ -1983,7 +2804,15 @@
       "weight": 12603,
       "length": "35' 6\"",
       "imagePath": "grand-design-momentum-g-class-5th-wheel/momentum-g-class-325g.png",
-      "status": "A"
+      "status": "A",
+      "keyFeatures": [
+        "16' 3\" garage | Ramp door patio",
+        "Rollover sofa and euro chairs | In the garage",
+        "LiftSuite bed | Optional",
+        "Kitchen island | Flip-up counter extension",
+        "60 gal fuel station",
+        "60\"×80\" queen | King optional"
+      ]
     },
     {
       "id": "grand-design-momentum-g-class-350g",
@@ -2002,7 +2831,15 @@
       "unlockPrice": 94395,
       "availability": "active",
       "liveYear": "2026",
-      "lotArrivalDate": "2026-04-30"
+      "lotArrivalDate": "2026-04-30",
+      "keyFeatures": [
+        "14' 6\" garage | Ramp door patio",
+        "Overhead bed | Above the garage",
+        "Theater seating | 40\" TV",
+        "Kitchen island | Pantry",
+        "Washer/dryer prep | In the garage",
+        "60\"×80\" queen"
+      ]
     },
     {
       "id": "grand-design-momentum-g-class-363g",
@@ -2020,7 +2857,15 @@
       "webPrice": 147455,
       "unlockPrice": "",
       "availability": "on-order",
-      "liveYear": "2027"
+      "liveYear": "2027",
+      "keyFeatures": [
+        "13' garage | Happi-Jac rollover sofas optional",
+        "Tri-fold sofa and theater seating",
+        "50\" TV",
+        "Overhead bed | Above the garage",
+        "Washer/dryer prep",
+        "60\"×80\" queen | King optional"
+      ]
     },
     {
       "id": "grand-design-momentum-g-class-394g",
@@ -2033,7 +2878,15 @@
       "weight": 16400,
       "length": "44' 11\"",
       "imagePath": "grand-design-momentum-g-class-5th-wheel/momentum-g-class-394g.png",
-      "status": "A"
+      "status": "A",
+      "keyFeatures": [
+        "15' garage | Ramp door patio",
+        "L-shaped sofa | 40\" TV",
+        "Swivel dinette | Doubles as a desk",
+        "Theater seating",
+        "Kitchen island | Pull-out counter extension",
+        "Washer/dryer prep | In the garage"
+      ]
     },
     {
       "id": "grand-design-momentum-g-class-travel-trailer-21g",
@@ -2046,7 +2899,15 @@
       "weight": 7280,
       "length": "26' 11\"",
       "imagePath": "grand-design-momentum-g-class-travel-trailer/g-class-travel-trailer-21g.png",
-      "status": "A"
+      "status": "A",
+      "keyFeatures": [
+        "14' garage | Ramp door patio",
+        "Happi-Jac rollover sofas | Optional, with top bed",
+        "Euro chairs | Flip-up pet dish",
+        "60\"×80\" queen | In a slide",
+        "40\" TV",
+        "8 cu ft fridge"
+      ]
     },
     {
       "id": "grand-design-momentum-g-class-travel-trailer-25g",
@@ -2059,7 +2920,15 @@
       "weight": 8600,
       "length": "30' 11\"",
       "imagePath": "grand-design-momentum-g-class-travel-trailer/g-class-travel-trailer-25g.png",
-      "status": "A"
+      "status": "A",
+      "keyFeatures": [
+        "Garage | Happi-Jac rollover sofas optional",
+        "Euro chairs | Flip-up pet dish",
+        "60\"×80\" queen | In a slide",
+        "40\" TV",
+        "Outdoor cooktop",
+        "8 cu ft fridge"
+      ]
     },
     {
       "id": "grand-design-momentum-g-class-travel-trailer-27g",
@@ -2072,7 +2941,15 @@
       "weight": 8650,
       "length": "32' 3\"",
       "imagePath": "grand-design-momentum-g-class-travel-trailer/g-class-travel-trailer-27g.png",
-      "status": "A"
+      "status": "A",
+      "keyFeatures": [
+        "14' 1\" garage | Ramp door patio",
+        "Happi-Jac rollover sofas | Optional, with top bed",
+        "Euro chairs | Flip-up pet dish",
+        "60\"×80\" queen | Front wardrobes",
+        "Spice rack",
+        "8 cu ft fridge"
+      ]
     },
     {
       "id": "grand-design-momentum-g-class-travel-trailer-29gs",
@@ -2085,7 +2962,15 @@
       "weight": 9720,
       "length": "34' 6\"",
       "imagePath": "grand-design-momentum-g-class-travel-trailer/g-class-travel-trailer-29gs.png",
-      "status": "A"
+      "status": "A",
+      "keyFeatures": [
+        "Separate garage | Sliding door",
+        "Theater seating | In the slide",
+        "Two entry doors",
+        "Happi-Jac rollover sofas | Optional",
+        "Flip-up counter extension",
+        "60\"×80\" queen"
+      ]
     },
     {
       "id": "grand-design-momentum-g-class-travel-trailer-31g",
@@ -2098,7 +2983,15 @@
       "weight": 9700,
       "length": "35' 11\"",
       "imagePath": "grand-design-momentum-g-class-travel-trailer/g-class-travel-trailer-31g.png",
-      "status": "A"
+      "status": "A",
+      "keyFeatures": [
+        "13' garage | Ramp door patio",
+        "Theater seating | In the slide",
+        "Two entry doors",
+        "Happi-Jac rollover sofas | Optional",
+        "Pantry",
+        "60\"×80\" queen"
+      ]
     },
     {
       "id": "grand-design-momentum-mav-travel-trailer-17mav",
@@ -2111,7 +3004,15 @@
       "weight": 5542,
       "length": "22' 11\"",
       "imagePath": "grand-design-momentum-mav/mav-17mav.png",
-      "status": "A"
+      "status": "A",
+      "keyFeatures": [
+        "Ramp door patio | Pull-down screen",
+        "Fold-up dinette",
+        "79\" wide floor",
+        "8 cu ft fridge",
+        "Front bath",
+        "No slide"
+      ]
     },
     {
       "id": "grand-design-momentum-mav-travel-trailer-22mav",
@@ -2124,7 +3025,15 @@
       "weight": 5900,
       "length": "26' 6\"",
       "imagePath": "grand-design-momentum-mav/mav-22mav.png",
-      "status": "A"
+      "status": "A",
+      "keyFeatures": [
+        "Queen Murphy bed",
+        "Rollover sofa and table | Top bed above",
+        "15' 8\" of cargo floor",
+        "Euro chairs",
+        "Ramp door patio | Pull-down screen",
+        "17' awning"
+      ]
     },
     {
       "id": "grand-design-momentum-mav-travel-trailer-24mav",
@@ -2149,7 +3058,15 @@
       "weight": 6900,
       "length": "32' 2\"",
       "imagePath": "grand-design-momentum-mav/mav-27mav.png",
-      "status": "A"
+      "status": "A",
+      "keyFeatures": [
+        "Rollover sofa and table | Top bed above",
+        "60\"×80\" front queen",
+        "Ramp door patio | Pull-down screen",
+        "8 cu ft fridge",
+        "Unobstructed pass-through storage",
+        "19' awning"
+      ]
     },
     {
       "id": "grand-design-momentum-mav-travel-trailer-28mav",
@@ -2169,7 +3086,32 @@
       "availability": "active",
       "liveYear": "2027",
       "lotArrivalDate": "2026-10-21",
-      "status": "A"
+      "status": "A",
+      "keyFeatures": [
+        "Electric Happijac bunks | In the garage",
+        "Theater seating and U-shaped dinette | In the slide",
+        "Garage kitchenette",
+        "Walk-around queen | Hidden nightstands",
+        "Outdoor camp kitchen",
+        "Rear patio storage"
+      ],
+      "specs": {
+        "sleeps": 6,
+        "hitch": 1200,
+        "gvwr": 11000,
+        "awning": "19'",
+        "fresh": 90,
+        "gray": 74,
+        "black": 37
+      },
+      "fpFeatures": [
+        "Walk around queen bed w/hidden nightstands",
+        "Huge U-shape dinette",
+        "Large hidden pantry storage",
+        "Outside camp kitchen",
+        "Double happijac beds that move up for incredible storage",
+        "Rear patio storage"
+      ]
     },
     {
       "id": "grand-design-momentum-mav-travel-trailer-30mav",
@@ -2197,7 +3139,15 @@
       "weight": 15910,
       "length": "39' 11\"",
       "imagePath": "grand-design-momentum-luxury-1of2/momentum-luxury-344m.png",
-      "status": "A"
+      "status": "A",
+      "keyFeatures": [
+        "11' garage | LiftSuite optional, tie-downs",
+        "All-recline sofa | 50\" TV, smart storage wall",
+        "Hybrid desk/dinette",
+        "20 cu ft fridge",
+        "Overhead bed | Above the garage",
+        "60\"×80\" queen | King optional"
+      ]
     },
     {
       "id": "grand-design-momentum-luxury-351ms",
@@ -2210,7 +3160,15 @@
       "weight": 15760,
       "length": "39' 11\"",
       "imagePath": "grand-design-momentum-luxury-1of2/momentum-luxury-351ms.png",
-      "status": "A"
+      "status": "A",
+      "keyFeatures": [
+        "11' garage | LiftSuite optional",
+        "Super sofa",
+        "Kitchen island",
+        "Fireplace | TV above it",
+        "Washer/dryer prep | Front closet",
+        "Slide-top dresser | TV prep above"
+      ]
     },
     {
       "id": "grand-design-momentum-luxury-381ms",
@@ -2223,7 +3181,15 @@
       "weight": 17722,
       "length": "43' 11\"",
       "imagePath": "grand-design-momentum-luxury-1of2/momentum-luxury-381ms.png",
-      "status": "A"
+      "status": "A",
+      "keyFeatures": [
+        "15' garage | LiftSuite optional",
+        "Super sofa",
+        "Kitchen island",
+        "Fireplace | TV above it",
+        "Washer/dryer prep | Front closet",
+        "20 cu ft fridge"
+      ]
     },
     {
       "id": "grand-design-momentum-luxury-392m",
@@ -2236,7 +3202,15 @@
       "weight": 18114,
       "length": "45' 11\"",
       "imagePath": "grand-design-momentum-luxury-1of2/momentum-luxury-392m.png",
-      "status": "A"
+      "status": "A",
+      "keyFeatures": [
+        "17' garage | Two LiftSuites optional",
+        "All-recline sofa | 50\" TV",
+        "Hybrid desk/dinette",
+        "20 cu ft fridge",
+        "Washer/dryer prep",
+        "60\"×80\" queen | King optional"
+      ]
     },
     {
       "id": "grand-design-momentum-luxury-395mt",
@@ -2256,7 +3230,32 @@
       "unlockPrice": 144995,
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-07-01"
+      "lotArrivalDate": "2026-07-01",
+      "keyFeatures": [
+        "14' garage | LiftSuite optional",
+        "All-recline sofa | 50\" TV, hideaway entertainment wall",
+        "Theater seating and hybrid desk/dinette",
+        "Full-swivel kitchen table | Pull-out counter",
+        "Washer/dryer prep | Elegant dresser",
+        "60 gal fuel station"
+      ],
+      "specs": {
+        "sleeps": 7,
+        "hitch": 3760,
+        "gvwr": 23500,
+        "awning": "14' + 11' + 12'",
+        "fresh": 140,
+        "gray": 78,
+        "black": 78
+      },
+      "fpFeatures": [
+        "Hideaway Entertainment Wall",
+        "Full-Swivel Kitchen Table",
+        "Elegant Dresser",
+        "Optimal Linen Deep Storage",
+        "Deep Utensil Drawer Storage",
+        "Pull-Out Counter Top"
+      ]
     },
     {
       "id": "grand-design-momentum-luxury-396db",
@@ -2269,7 +3268,15 @@
       "weight": 19100,
       "length": "46' 4\"",
       "imagePath": "grand-design-momentum-luxury-2of2/momentum-luxury-396db.png",
-      "status": "A"
+      "status": "A",
+      "keyFeatures": [
+        "10' 10\" garage | LiftSuite optional",
+        "All-recline sofa | 50\" TV",
+        "Theater seating and hybrid desk/dinette",
+        "Pull-out counter extension",
+        "Washer/dryer prep",
+        "60 gal fuel station"
+      ]
     },
     {
       "id": "grand-design-momentum-luxury-399m",
@@ -2282,7 +3289,15 @@
       "weight": 19170,
       "length": "44' 10\"",
       "imagePath": "grand-design-momentum-luxury-2of2/momentum-luxury-399m.png",
-      "status": "A"
+      "status": "A",
+      "keyFeatures": [
+        "Side patio | Griddle, 65\" TV, 1.7 cu ft fridge",
+        "12' 6\" garage | LiftSuite optional",
+        "All-recline sofa",
+        "Hybrid desk/dinette",
+        "Washer/dryer prep",
+        "60 gal fuel station"
+      ]
     },
     {
       "id": "grand-design-reflection-travel-trailer-317rsts",
@@ -2298,19 +3313,35 @@
       "status": "A",
       "brochure": "brochures/reflection-travel-trailer-317rsts.pdf",
       "keyFeatures": [
-        "Rear Living",
-        "Theater Seating",
-        "Tri-Fold Sofa",
-        "Kitchen Island",
-        "Washer/Dryer Prep",
-        "Queen Bed"
+        "Rear living | Tri-fold sofa with adjustable headrests",
+        "Kitchen island | 16 cu ft fridge",
+        "Full outdoor kitchen | Griddle, 4.1 cu ft fridge, TV",
+        "Theater seating and dinette | Opposing slides",
+        "Washer/dryer prep | In the bedroom",
+        "Hidden pantry | Behind the 40\" TV"
       ],
       "stock": "3439",
       "webPrice": 67695,
       "unlockPrice": 66995,
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-06-15"
+      "lotArrivalDate": "2026-06-15",
+      "specs": {
+        "sleeps": 4,
+        "hitch": 1145,
+        "gvwr": 10995,
+        "awning": "12'",
+        "fresh": 55,
+        "gray": 78,
+        "black": 39,
+        "slides": 2
+      },
+      "fpFeatures": [
+        "Drop-Frame Chassis w/ Enlarged Pass- Thru Storage Area",
+        "Redesigned Bedroom w/ Nightstand",
+        "Washer/Dryer Prep in Bedroom",
+        "Full Outside Kitchen w/ TV"
+      ]
     },
     {
       "id": "grand-design-reflection-travel-trailer-322fkts",
@@ -2326,19 +3357,36 @@
       "status": "A",
       "brochure": "brochures/reflection-travel-trailer-322fkts.pdf",
       "keyFeatures": [
-        "Front Kitchen",
-        "Bar Seating",
-        "Ample Pantry space",
-        "Dual Vanity",
-        "Washer/Dryer Prep",
-        "King Bed"
+        "Front kitchen | Reflection's first front windshield, blackout shade",
+        "Big rear bath | 48\" shower, dual vanity",
+        "Washer/dryer prep | In the bath",
+        "Queen in a slide | King optional, outside storage door",
+        "Two pantries | Lots of counter space",
+        "Theater seating | U-shaped dinette optional"
       ],
       "stock": "3657",
       "webPrice": 89255,
       "unlockPrice": "",
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-11-28"
+      "lotArrivalDate": "2026-11-28",
+      "specs": {
+        "sleeps": 3,
+        "hitch": 1195,
+        "gvwr": 10995,
+        "awning": "20'",
+        "fresh": 54,
+        "gray": 71,
+        "black": 39,
+        "slides": 2
+      },
+      "fpFeatures": [
+        "Reflections 1st Front Windshield w/ Blackout Roller Shade and Custom Interior Window Trim",
+        "Full Pass-Through Storage w/ Diamond Plate Flooring",
+        "Large Bathroom w/ 48\" Shower, Dual Vanity and Washer/Dryer Prep",
+        "Bed Slide w/ King Bed Optional and Exterior Storage Door",
+        "Two Pantries and Tremendous Amount of Countertop Space"
+      ]
     },
     {
       "id": "grand-design-reflection-travel-trailer-342bhts",
@@ -2354,12 +3402,33 @@
       "status": "A",
       "brochure": "brochures/reflection-travel-trailer-342bhts.pdf",
       "keyFeatures": [
-        "Bunkhouse",
-        "Flip Bunk | Cube Sofa | Trundle",
-        "Kitchen Island",
-        "Outdoor Kitchen",
-        "Washer/Dryer Prep",
-        "Queen Bed"
+        "Rear bunk room | 44\" bunk, trundle bed, 36\" flip-top bunk",
+        "Kitchen island | 16 cu ft fridge",
+        "Outdoor kitchen | Griddle",
+        "Theater seating and dinette | Tri-fold sofa optional",
+        "Washer/dryer prep | In the bath",
+        "One-touch auto-leveling"
+      ],
+      "specs": {
+        "sleeps": 4,
+        "hitch": 1140,
+        "gvwr": 11295,
+        "awning": "10' 6\" + 10'",
+        "fresh": 54,
+        "gray": 86,
+        "black": 43,
+        "slides": 3
+      },
+      "fpFeatures": [
+        "Rear Bunkhouse",
+        "44\"x74\" Bunk",
+        "70\" Sofa Bed w/ 36\" x 72\" Flip Up Bunk",
+        "Residential Queen Bed (60x80\")",
+        "Silverware Storage Drawer",
+        "One-Touch Auto-Leveling",
+        "Built-In Trash Can Storage",
+        "16 Cu. Ft. Refrigerator",
+        "One-Touch Auto-Leveling"
       ]
     },
     {
@@ -2376,19 +3445,35 @@
       "status": "A",
       "brochure": "brochures/reflection-travel-trailer-345rlts.pdf",
       "keyFeatures": [
-        "Rear Living",
-        "Theater Seating | Tri-fold sofe",
-        "Kitchen Island",
-        "Bedroom Slide",
-        "Washer/Dryer Prep",
-        "Kind Bed"
+        "Rear living | Tri-fold sofa, opposing flush-floor slides",
+        "Kitchen island | 16 cu ft fridge, pantry",
+        "Queen in a slide | King optional",
+        "His and her closets | Stackable W/D prep",
+        "Theater seating and dinette",
+        "Upgraded kitchen appliances"
       ],
       "stock": "3567",
       "webPrice": 70945,
       "unlockPrice": 69995,
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-10-14"
+      "lotArrivalDate": "2026-10-14",
+      "specs": {
+        "sleeps": 6,
+        "hitch": 1415,
+        "gvwr": 11995,
+        "awning": "10' 6\" + 14'",
+        "fresh": 54,
+        "gray": 78,
+        "black": 39,
+        "slides": 3
+      },
+      "fpFeatures": [
+        "Drop Frame Chassis with Enlarged Pass- Thru Storage Area",
+        "Rear Living with Opposing Flush Floor Slides",
+        "Full His & Her Closet and Stackable W/D Prep in Wardrobe Across from Closet",
+        "Upgraded Kitchen Appliances"
+      ]
     },
     {
       "id": "grand-design-reflection-303rls",
@@ -2404,19 +3489,35 @@
       "status": "A",
       "brochure": "brochures/reflection-5th-wheel-303rls.pdf",
       "keyFeatures": [
-        "Rear Living",
-        "Trifold Sofa",
-        "Theater Seating",
-        "40\" TV",
-        "Wardrobe Slide",
-        "Queen Bed"
+        "Rear living | Tri-fold sofa, overhead storage",
+        "Kitchen island | 16 cu ft fridge, pantry",
+        "Fireplace | 40\" TV above it",
+        "Theater seating and dinette | In the door-side slide",
+        "Wardrobe slide | More bedroom storage",
+        "Over 23' of LED awnings"
       ],
       "stock": "3529",
       "webPrice": 70145,
       "unlockPrice": 68995,
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-08-25"
+      "lotArrivalDate": "2026-08-25",
+      "specs": {
+        "sleeps": 4,
+        "hitch": 1985,
+        "gvwr": 11995,
+        "awning": "13' + 10' 6\"",
+        "fresh": 74,
+        "gray": 87,
+        "black": 47,
+        "slides": 3
+      },
+      "fpFeatures": [
+        "Entertainment Center w/ 40\" TV & Fireplace",
+        "Rear Lounge with Overhead Storage",
+        "Awning with LED Lights (Over 23' Total)",
+        "Wardrobe Slide for More Bedroom Storage"
+      ]
     },
     {
       "id": "grand-design-reflection-311bhs",
@@ -2432,12 +3533,29 @@
       "status": "A",
       "brochure": "brochures/reflection-5th-wheel-311bhs.pdf",
       "keyFeatures": [
-        "Bunkhouse",
-        "Bunkroom Sofa",
-        "Theater Seating",
-        "Kitchen Island",
-        "Wardrobe Slide",
-        "Queen Bed"
+        "Rear bunk room | 44\" bunk, 34\" flip-top bunk over a tri-fold sofa",
+        "Bath and a half",
+        "Full outdoor kitchen | Sink, microwave, fridge, griddle",
+        "Kitchen island | Enlarged pantry",
+        "Theater seating and dinette | Tri-fold sofa optional",
+        "6,000 lb axles | 6-point auto-leveling"
+      ],
+      "specs": {
+        "sleeps": 6,
+        "hitch": 2450,
+        "gvwr": 13995,
+        "awning": "13' + 10' 6\"",
+        "fresh": 74,
+        "gray": 87,
+        "black": 87,
+        "slides": 4
+      },
+      "fpFeatures": [
+        "Outdoor Kitchen Including Sink, Microwave, Refer, Griddle and Overhead Cabinets",
+        "Bath and a Half Floorplan",
+        "Ample Storage w/ Enlarged Pantry",
+        "One-Touch Auto Leveling (6 point)",
+        "6,000 lb Axles"
       ]
     },
     {
@@ -2448,18 +3566,35 @@
       "type": "Fifth Wheel",
       "year": 2027,
       "price": null,
-      "weight": 11200,
+      "weight": 11280,
       "length": "37'",
       "imagePath": "grand-design-reflection-5th-wheel-1of2/reflection-5th-wheel-324mbs.png",
       "status": "A",
       "brochure": "brochures/reflection-5th-wheel-324mbs.pdf",
       "keyFeatures": [
-        "Mid-Bunk",
-        "92\" U-Shaped Dinette",
-        "Theater Seating",
-        "Kitchen Island",
-        "Versatile Bunkroom",
-        "Queen Bed"
+        "Mid bunk room | 36\" top and 44\" bottom bunk, full-size dresser",
+        "92\" U-shaped rear lounge",
+        "78\" theater seating",
+        "Swivel 40\" TV | Seen from every seat",
+        "Outdoor kitchen | Griddle and 1.6 cu ft fridge",
+        "Bed, bath, bunks and fridge open with slides in"
+      ],
+      "specs": {
+        "sleeps": 6,
+        "hitch": 2000,
+        "gvwr": 13995,
+        "awning": "19'",
+        "fresh": 74,
+        "gray": 78,
+        "black": 39,
+        "slides": 3
+      },
+      "fpFeatures": [
+        "Access to Bedroom, Bathroom, Bunkroom & 16 Cubic Ft. Fridge w/Slides in",
+        "Swivel 40\" TV Visible From All Seating Locations",
+        "Increased Kitchen Countertop, Upgraded Stove/Range & Larger Fireplace",
+        "Outdoor Kitchen w/Griddle & Fridge",
+        "Versatile Bunk Room w/ Full Size Dresser"
       ]
     },
     {
@@ -2470,25 +3605,42 @@
       "type": "Fifth Wheel",
       "year": 2027,
       "price": null,
-      "weight": 11200,
+      "weight": 11475,
       "length": "35' 7\"",
       "imagePath": "grand-design-reflection-5th-wheel-2of2/reflection-5th-wheel-337rls.png",
       "status": "A",
       "brochure": "brochures/reflection-5th-wheel-337rls.pdf",
       "keyFeatures": [
-        "Rear Living",
-        "Trifold Sofa",
-        "Theater Seating",
-        "Kitchen Island",
-        "Swivel TV",
-        "King Bed"
+        "Rear living | Tri-fold sofa",
+        "Kitchen island | Spacious pantry",
+        "Swivel 40\" TV | Seen from every seat",
+        "Queen in a slide | King optional, W/D prep in the closet",
+        "7 living-room windows",
+        "Over 26' of awning"
       ],
       "stock": "3445",
       "webPrice": 75695,
       "unlockPrice": 74995,
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-06-15"
+      "lotArrivalDate": "2026-06-15",
+      "specs": {
+        "sleeps": 4,
+        "hitch": 2475,
+        "gvwr": 13995,
+        "awning": "16' + 10' 6\"",
+        "fresh": 74,
+        "gray": 79,
+        "black": 39,
+        "slides": 3
+      },
+      "fpFeatures": [
+        "Swivel 40\" TV Visible From All Seating Locations",
+        "Large Bedroom Closet with Shelves & W/D Prep",
+        "Spacious Kitchen Pantry",
+        "7 Windows in Living Space Provides Natural Lighting",
+        "Over 26' of Awning Space for Entertaining Purposes"
+      ]
     },
     {
       "id": "grand-design-reflection-340rks",
@@ -2504,12 +3656,27 @@
       "status": "A",
       "brochure": "brochures/reflection-5th-wheel-340rks.pdf",
       "keyFeatures": [
-        "Rear Kitchen",
-        "Ample Countertop Space",
-        "L-Shaped Furniture",
-        "Dinette",
-        "Washer/Dryer Prep",
-        "King Bed"
+        "Rear kitchen | Most countertop in its class, per Grand Design",
+        "L-shaped sofa | Stays put when the slides move",
+        "65\" TV",
+        "Storage ottoman",
+        "Queen in a slide | King optional",
+        "Washer/dryer prep"
+      ],
+      "specs": {
+        "sleeps": 6,
+        "gvwr": 14995,
+        "awning": "17'",
+        "fresh": 74,
+        "gray": 78,
+        "black": 39,
+        "slides": 4
+      },
+      "fpFeatures": [
+        "Rear Kitchen w/ Most Functional Countertop in it's Class",
+        "L-Shaped Furniture That Doesn't Move When Slides Are Operated",
+        "Newly Designed Bedroom & Bathroom",
+        "65\" TV"
       ]
     },
     {
@@ -2526,19 +3693,36 @@
       "status": "A",
       "brochure": "brochures/reflection-5th-wheel-350rds.pdf",
       "keyFeatures": [
-        "Rear Den",
-        "L-Shaped Sofa",
-        "Dinette/Desk",
-        "65\" TV",
-        "Washer/Dryer Prep",
-        "King Bed"
+        "Rear den | 65\" TV and fireplace on the back wall",
+        "L-shaped sleeper sofa | Stays put in storage mode",
+        "Dinette doubles as a desk",
+        "Largest door-side windows in its class",
+        "Queen in a slide | King optional",
+        "Washer/dryer prep"
       ],
       "stock": "3569",
       "webPrice": 88145,
       "unlockPrice": 86995,
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-10-29"
+      "lotArrivalDate": "2026-10-29",
+      "specs": {
+        "sleeps": 4,
+        "hitch": 2700,
+        "gvwr": 14995,
+        "awning": "16'",
+        "fresh": 74,
+        "gray": 78,
+        "black": 39,
+        "slides": 3
+      },
+      "fpFeatures": [
+        "Rear Den with Opposing Slides",
+        "L-Shaped Sofa - Doesn't need to move when in storage mode",
+        "Rear Entertainment Wall with 65\" Smart TV",
+        "Largest Door Side Windows in it's Class",
+        "Newly Designed Bedroom & Bathroom"
+      ]
     },
     {
       "id": "grand-design-reflection-360fls",
@@ -2548,18 +3732,34 @@
       "type": "Fifth Wheel",
       "year": 2026,
       "price": null,
-      "weight": 12388,
+      "weight": 12692,
       "length": "39' 2\"",
       "imagePath": "grand-design-reflection-5th-wheel-2of2/reflection-5th-wheel-360fls.png",
       "status": "A",
       "brochure": "brochures/reflection-5th-wheel-360fls.pdf",
       "keyFeatures": [
-        "Front Living",
-        "Kitchen Island",
-        "Dual Entry",
-        "Kitchen Island",
-        "Washer/Dryer Prep",
-        "King Bed"
+        "Front living | Two tri-fold sofas and theater seating",
+        "50\" pop-up TV",
+        "Two entry doors | Kitchen and bedroom without opening slides",
+        "Kitchen island | Pantry and TV-prep hutch",
+        "Rear bedroom | Three wardrobes, W/D prep, king optional",
+        "Dinette | In its own slide"
+      ],
+      "specs": {
+        "sleeps": 6,
+        "hitch": 2745,
+        "gvwr": 14995,
+        "awning": "19'",
+        "fresh": 74,
+        "gray": 78,
+        "black": 39,
+        "slides": 5
+      },
+      "fpFeatures": [
+        "Adjusted entertainment seating with opposing sleeper sofas, redesigned end tables, and pop-up television",
+        "Dual solid step entry with access to kitchen and bedroom without opening slides",
+        "Island kitchen with TV prep in hutch, pantry, and wall shelf for maximum storage",
+        "Redesigned bedroom with three wardrobe spaces, washer/dryer prep, and king bed option"
       ]
     },
     {
@@ -2576,12 +3776,29 @@
       "status": "A",
       "brochure": "brochures/reflection-5th-wheel-362tbs.pdf",
       "keyFeatures": [
-        "Top Bunk",
-        "Dual Bedroom",
-        "Queen Bunk",
-        "Closed Access",
-        "Half-Bath",
-        "Queen Bed"
+        "Two bedrooms | Rear room: 60\"×80\" queen under a 54\"×74\" bunk",
+        "Half bath | In the rear bedroom",
+        "Kitchen island | Flush-floor slides",
+        "Outdoor kitchen | Griddle and 4.1 cu ft fridge",
+        "Bed, bath and fridge open with slides in",
+        "Over 23' of awning"
+      ],
+      "specs": {
+        "sleeps": 8,
+        "hitch": 2400,
+        "gvwr": 14995,
+        "awning": "13' + 10' 6\"",
+        "fresh": 74,
+        "gray": 79,
+        "black": 79,
+        "slides": 4
+      },
+      "fpFeatures": [
+        "2 Bedrooms - Great For Adult/Teenage Guests and/or A Full-time Roommate",
+        "Bunkroom Features A True 60 x 80 Queen Bed, Wardrobe Closet & 1/2 Bath",
+        "Spacious Kitchen Features Flush Floor Slides, Trash Can Pull-Out Drawer & Silverware/Spice Drawers",
+        "Access Bedroom, Bathroom and Fridge With Slides In Closed Position",
+        "Outdoor Kitchen with Griddle Mini Fridge and Over 23' of Awning"
       ]
     },
     {
@@ -2592,18 +3809,34 @@
       "type": "Fifth Wheel",
       "year": 2026,
       "price": null,
-      "weight": 12900,
+      "weight": 13275,
       "length": "41' 1\"",
       "imagePath": "grand-design-reflection-5th-wheel-2of2/reflection-5th-wheel-367bhs.png",
       "status": "A",
       "brochure": "brochures/reflection-5th-wheel-367bhs.pdf",
       "keyFeatures": [
-        "Bunkhouse",
-        "Large Pantry Space",
-        "Middle Room",
-        "Upper Bunk",
-        "Washer/Dryer Prep",
-        "King Bed"
+        "Middle room | Tri-fold sofa, desk, 64\"×88\" upper bed",
+        "Sleeps 8 to 10",
+        "Rear living | Tri-fold sofa, fireplace and 40\" TV",
+        "Kitchen island | Large pantry",
+        "Outdoor kitchen | Griddle and 4.1 cu ft fridge",
+        "Queen in a slide | King optional, W/D prep"
+      ],
+      "specs": {
+        "sleeps": 8,
+        "hitch": 2770,
+        "gvwr": 14995,
+        "awning": "21' + 10' 6\"",
+        "fresh": 74,
+        "gray": 78,
+        "black": 39,
+        "slides": 4
+      },
+      "fpFeatures": [
+        "Versatile Middle Room w/ Desk & Upper Bed (Sleeps 4)",
+        "Large Pantry Cabinet",
+        "Floorplan Sleeps Up To 10",
+        "Entertainment Center w/ 40\" TV & Fireplace"
       ]
     },
     {
@@ -2614,18 +3847,35 @@
       "type": "Fifth Wheel",
       "year": 2027,
       "price": null,
-      "weight": 7000,
+      "weight": 7260,
       "length": "26' 11\"",
       "imagePath": "grand-design-reflection-100-series/reflection-100-series-22rk.png",
       "status": "A",
       "brochure": "brochures/reflection-100-series-22rk.pdf",
       "keyFeatures": [
-        "Rear Kitchen",
-        "U-Shaped Dinette",
-        "Theater Seating",
-        "Closed Access",
-        "Washer/Dryer Prep",
-        "Queen Bed"
+        "Rear kitchen | Window over the campsite",
+        "60\" theater seating | Tri-fold sofa optional",
+        "U-shaped dinette | Extra sleeping space",
+        "Washer/dryer prep",
+        "Bath opens with the slide in",
+        "18' awning"
+      ],
+      "specs": {
+        "sleeps": 4,
+        "hitch": 1180,
+        "gvwr": 9995,
+        "awning": "18'",
+        "fresh": 55,
+        "gray": 78,
+        "black": 39,
+        "slides": 1
+      },
+      "fpFeatures": [
+        "18' Awning for Extended Hosting Capabilities",
+        "TV Visible from Theatre Seating and Dinette",
+        "Access to Bathroom With Slides In",
+        "Rear Kitchen with Window Overlooking Campsite",
+        "U-Shaped Dinette for Entertaining + Extra Sleeping Space"
       ]
     },
     {
@@ -2642,19 +3892,34 @@
       "status": "A",
       "brochure": "brochures/reflection-100-series-24rl.pdf",
       "keyFeatures": [
-        "Rear Living",
-        "Theater Seated",
-        "Dinette Booth",
-        "Hidden Pantry",
-        "Washer/Dryer Prep",
-        "Queen Bed"
+        "Rear living under 30' | 70\" theater seating, trundle bed optional",
+        "Dinette | In the slide",
+        "Hidden pantry | Adjustable TV angle",
+        "Most cabinet storage in its class, per Grand Design",
+        "Washer/dryer prep",
+        "60\"×80\" queen"
       ],
       "stock": "3213",
       "webPrice": 40995,
       "unlockPrice": 39995,
       "availability": "active",
       "liveYear": "2026",
-      "lotArrivalDate": "2025-10-11"
+      "lotArrivalDate": "2025-10-11",
+      "specs": {
+        "sleeps": 4,
+        "hitch": 1206,
+        "gvwr": 9995,
+        "awning": "19'",
+        "fresh": 55,
+        "gray": 78,
+        "black": 39,
+        "slides": 1
+      },
+      "fpFeatures": [
+        "Rear Living Under 30'",
+        "Hidden Pantry Storage w/ Adjustable TV Viewing Angle",
+        "The Most Cabinet Storage In Its Class"
+      ]
     },
     {
       "id": "grand-design-reflection-100-series-27bh",
@@ -2670,19 +3935,36 @@
       "status": "A",
       "brochure": "brochures/reflection-100-series-27bh.pdf",
       "keyFeatures": [
-        "Bunkhouse",
-        "80\" U-Shaped Dinette",
-        "Tri-Fold Sofa",
-        "Bunk Storage",
-        "Washer/Dryer Prep",
-        "Queen Bed"
+        "Rear bunks | 48\"×74\" double over double",
+        "Sleeps 10 | Just over 32'",
+        "80\" U-shaped dinette | 78\" theater seats optional",
+        "Tri-fold sofa",
+        "Large rear outside storage",
+        "Washer/dryer prep"
       ],
       "stock": "3355",
       "webPrice": 50395,
       "unlockPrice": 48995,
       "availability": "active",
       "liveYear": "2026",
-      "lotArrivalDate": "2026-03-30"
+      "lotArrivalDate": "2026-03-30",
+      "specs": {
+        "sleeps": 10,
+        "hitch": 1331,
+        "gvwr": 10195,
+        "awning": "20'",
+        "fresh": 55,
+        "gray": 78,
+        "black": 39,
+        "slides": 1
+      },
+      "fpFeatures": [
+        "Bunkhouse - Just Over 32' in Length",
+        "Thoughtful Storage Near the Bunks",
+        "Large Rear Wall Exterior Storage Compartment",
+        "Spacious 80\" U-Shaped Dinette, Provides Plenty of Room for the Entire Family",
+        "20' Awning Provides Ample Amount of Shade"
+      ]
     },
     {
       "id": "grand-design-reflection-100-series-28rl",
@@ -2697,14 +3979,30 @@
       "imagePath": "grand-design-reflection-100-series/reflection-100-series-28rl.png",
       "brochure": "brochures/reflection-100-series-28rl.pdf",
       "keyFeatures": [
-        "Rear Living",
-        "Theater Seating",
-        "Sleeper Sofa",
-        "Outdoor Kitchen",
-        "Washer/Dryer Prep",
-        "Queen Bed"
+        "Rear living | 70\" sleeper sofa",
+        "Kitchen island",
+        "Fireplace | 40\" TV on a swing arm",
+        "Outdoor kitchen | 28\" TV",
+        "Theater seating and dinette | In the slide",
+        "Under 31' | Opposing slides"
       ],
-      "status": "A"
+      "status": "A",
+      "specs": {
+        "sleeps": 4,
+        "hitch": 1452,
+        "gvwr": 10995,
+        "awning": "13'",
+        "fresh": 55,
+        "gray": 78,
+        "black": 39,
+        "slides": 2
+      },
+      "fpFeatures": [
+        "Sub 31' Layout with Opposing Slideouts for Maximum Space and Storage",
+        "Kitchen Island Providing Additional Prep and Counter Space",
+        "Entertainment Center with 40\" LED TV on Swing Arm Mount and Fireplace Make Your RV Feel as Comfortable as Home",
+        "Unobstructed Pass-Thru Storage Provides Large Amounts of Exterior Storage"
+      ]
     },
     {
       "id": "grand-design-reflection-100-series-29rl",
@@ -2720,19 +4018,35 @@
       "status": "A",
       "brochure": "brochures/reflection-100-series-29rl.pdf",
       "keyFeatures": [
-        "Rear Living",
-        "Theater Seating",
-        "Sleeper Sofa",
-        "Kitchen Island",
-        "Washer/Dryer Prep",
-        "Queen Bed"
+        "Rear living | 70\" sleeper sofa",
+        "Kitchen island | Pet dish built in",
+        "Theater seating and dinette | In the door-side slide",
+        "Pantry | In the kitchen slide",
+        "Lend-A-Hand entry grab handle",
+        "Unobstructed pass-through storage"
       ],
       "stock": "3638",
       "webPrice": 75349,
       "unlockPrice": "",
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-12-08"
+      "lotArrivalDate": "2026-12-08",
+      "specs": {
+        "sleeps": 4,
+        "hitch": 1410,
+        "gvwr": 10995,
+        "awning": "10' 6\" + 13' 6\"",
+        "fresh": 55,
+        "gray": 78,
+        "black": 39,
+        "slides": 2
+      },
+      "fpFeatures": [
+        "Opposing Slideouts for Maximum Space and Storage",
+        "Kitchen Island Providing Additional Prep and Counter Space",
+        "Unobstructed Pass-Thru Storage Provides Large Amounts of Exterior Storage",
+        "Lend-A-Hand Entry Door Grab Handle"
+      ]
     },
     {
       "id": "grand-design-reflection-100-series-32bh",
@@ -2742,18 +4056,35 @@
       "type": "Fifth Wheel",
       "year": 2027,
       "price": null,
-      "weight": 9468,
-      "length": "35' 10\"",
+      "weight": 9570,
+      "length": "35' 11\"",
       "imagePath": "grand-design-reflection-100-series/reflection-100-series-32bh.png",
       "status": "A",
       "brochure": "brochures/reflection-100-series-32bh.pdf",
       "keyFeatures": [
-        "Bunkhouse",
-        "Flip Bunk | Trundle",
-        "Dinette Booth",
-        "Outdoor Kitchen",
-        "Washer/Dryer Prep",
-        "Queen Bed"
+        "Rear bunk room | 44\" bunk, trundle, 36\" flip-top bunk",
+        "Full outdoor kitchen | Sink, griddle, 4.1 cu ft fridge",
+        "Theater seating | Faces the 40\" TV",
+        "Secure ladder | For the top bunk",
+        "Shoe storage | By the door",
+        "Washer/dryer prep"
+      ],
+      "specs": {
+        "sleeps": 7,
+        "hitch": 1480,
+        "gvwr": 11995,
+        "awning": "19'",
+        "fresh": 55,
+        "gray": 78,
+        "black": 39,
+        "slides": 2
+      },
+      "fpFeatures": [
+        "Full Outside Kitchen w/ Sink",
+        "Additional Exterior Storage Next to Outside Kitchen",
+        "Full Bunkroom w/ Secure Ladder for Top Bunk",
+        "Direct Viewing Angle to TV",
+        "Sleeping for up to 9 People"
       ]
     },
     {
@@ -2765,24 +4096,46 @@
       "year": 2027,
       "price": null,
       "weight": 8220,
-      "length": "29' 9\"",
+      "length": "28' 10\"",
       "imagePath": "grand-design-reflection-150-series/reflection-150-series-250ml.png",
       "status": "A",
       "brochure": "brochures/reflection-150-series-250ml.pdf",
       "keyFeatures": [
-        "Mid-Living",
-        "Wrap-around Kitchen",
-        "Dinette Booth",
-        "Closed Access",
-        "Washer/Dryer Prep",
-        "Queen Bed"
+        "Under 30' | Bath opens with the slide in",
+        "62\" theater seating | Faces the TV",
+        "Fireplace",
+        "Rear kitchen | Large counter",
+        "Dinette",
+        "Washer/dryer prep"
       ],
       "stock": "3242",
       "webPrice": 50395,
       "unlockPrice": 48995,
       "availability": "pending",
       "liveYear": "2026",
-      "lotArrivalDate": "2025-11-21"
+      "lotArrivalDate": "2025-11-21",
+      "specs": {
+        "sleeps": 3,
+        "hitch": 1288,
+        "gvwr": 9995,
+        "awning": "17'",
+        "fresh": 55,
+        "gray": 78,
+        "black": 39,
+        "slides": 1
+      },
+      "fpFeatures": [
+        "Suspension Package with TCS Suspension & Helux pin box",
+        "One-Touch Auto-Leveling",
+        "Expandable Solar Package",
+        "Evenflow™ Ductless Heating System",
+        "Furrion® Appliance Package",
+        "Grand Design® Compass Connect",
+        "Soft-Close Hardwood Cabinet Doors",
+        "Under 30' w/ Full Bathroom Access w/ Slides Closed",
+        "Open Living Space with Direct TV View From Main Seating Space",
+        "Large Kitchen Countertop w/ Cookie"
+      ]
     },
     {
       "id": "grand-design-reflection-150-series-260rd",
@@ -2792,25 +4145,41 @@
       "type": "Fifth Wheel",
       "year": 2027,
       "price": null,
-      "weight": 7534,
+      "weight": 8280,
       "length": "29' 10\"",
       "imagePath": "grand-design-reflection-150-series/reflection-150-series-260rd.png",
       "status": "A",
       "brochure": "brochures/reflection-150-series-260rd.pdf",
       "keyFeatures": [
-        "Rear Dining",
-        "U-Shaped Dinette",
-        "Theater Seating",
-        "Ample Counter Space",
-        "Washer/Dryer Prep",
-        "Queen Bed"
+        "Rear U-shaped dinette | Windows on the campsite",
+        "78\" theater seating",
+        "Pet friendly | Screen defender, pet dishes, leash link",
+        "Flip-up counter extension",
+        "Trash and silverware storage",
+        "Washer/dryer prep"
       ],
       "stock": "3265",
       "webPrice": 61395,
       "unlockPrice": 59995,
       "availability": "active",
       "liveYear": "2026",
-      "lotArrivalDate": "2026-01-19"
+      "lotArrivalDate": "2026-01-19",
+      "specs": {
+        "sleeps": 4,
+        "hitch": 1319,
+        "gvwr": 9995,
+        "awning": "18'",
+        "fresh": 55,
+        "gray": 71,
+        "black": 39,
+        "slides": 1
+      },
+      "fpFeatures": [
+        "Rear U-Shape Dinette with Windows Overlooking Campsite",
+        "Ample Countertop and Cabinet Storage",
+        "Pet Friendly (Screen Defender, Pet Dishes, Leash Link)",
+        "Storage Innovations with Trash Can and Silverware Storage"
+      ]
     },
     {
       "id": "grand-design-reflection-150-series-270bn",
@@ -2820,18 +4189,34 @@
       "type": "Fifth Wheel",
       "year": 2027,
       "price": null,
-      "weight": 8050,
+      "weight": 8398,
       "length": "29' 11\"",
       "imagePath": "grand-design-reflection-150-series/reflection-150-series-270bn.png",
       "status": "A",
       "brochure": "brochures/reflection-150-series-270bn.pdf",
       "keyFeatures": [
-        "Breakfast Nook",
-        "Theater Seating",
-        "Ample Counter Space",
-        "Outdoor Kitchen",
-        "Washer/Dryer Prep",
-        "Queen Bed"
+        "Breakfast nook",
+        "78\" theater seating | Across from a 40\" swing-arm TV",
+        "Outdoor kitchen | Griddle and 1.6 cu ft fridge",
+        "Rear kitchen | Pantry",
+        "Bed, bath and fridge open with the slide in",
+        "Under 30'"
+      ],
+      "specs": {
+        "sleeps": 2,
+        "hitch": 1256,
+        "gvwr": 9995,
+        "awning": "17'",
+        "fresh": 55,
+        "gray": 78,
+        "black": 39,
+        "slides": 1
+      },
+      "fpFeatures": [
+        "Sub 30' Layout with an Outdoor Kitchen",
+        "Access to Bedroom, Bathroom and Refrigerator with the Slide-Out in",
+        "Spacious Breakfast Nook Seating Area",
+        "Triple Theater Seating Conveniently Located Across from 40\" TV (On Swing Arm)"
       ]
     },
     {
@@ -2842,23 +4227,40 @@
       "type": "Fifth Wheel",
       "year": 2027,
       "price": null,
-      "weight": 9050,
+      "weight": 9402,
       "length": "34' 9\"",
       "imagePath": "grand-design-reflection-150-series/reflection-150-series-298bh.png",
       "status": "A",
       "brochure": "brochures/reflection-150-series-298bh.pdf",
       "keyFeatures": [
-        "Bunkhouse",
-        "80\" U-Shaped Dinette",
-        "Outdoor Kitchen",
-        "Closed Access",
-        "Washer/Dryer Prep",
-        "Queen Bed"
+        "Rear bunks | 30\" and 34\" top bunks, 48\" bottom",
+        "80\" U-shaped dinette | 78\" theater seats optional",
+        "Tri-fold sofa",
+        "Outdoor griddle | Plus a 1.6 cu ft outdoor fridge",
+        "16 cu ft fridge opens with the slide in",
+        "21' awning | No door-side slide in the way"
       ],
       "stock": "",
       "webPrice": "",
       "unlockPrice": "",
-      "availability": ""
+      "availability": "",
+      "specs": {
+        "sleeps": 8,
+        "hitch": 1527,
+        "gvwr": 10995,
+        "awning": "21'",
+        "fresh": 55,
+        "gray": 78,
+        "black": 39,
+        "slides": 1
+      },
+      "fpFeatures": [
+        "Access to 16 Cubic Foot 12 Volt Refrigerator w/Slide-Out In",
+        "Spacious Kitchen w/Large Countertop Space and 20 Cabinet Doors/Drawers",
+        "Large 80\" U-Shaped Dinette",
+        "Revised Outdoor Kitchen Cabinet Base w/Griddle",
+        "21' Exterior Awning Without Door-Side Slide-Out Offering a Ton of Valuable Camping Space and Versatility"
+      ]
     },
     {
       "id": "grand-design-reflection-150-series-299mb",
@@ -2873,12 +4275,12 @@
       "imagePath": "grand-design-reflection-150-series/reflection-150-series-299mb.png",
       "brochure": "brochures/reflection-150-series-299mb.pdf",
       "keyFeatures": [
-        "Mid-Bunk",
-        "Theater Seating",
-        "Flip-Up Desk",
-        "Double Bunk",
-        "Washer/Dryer Prep",
-        "Queen Bed"
+        "Mid bunk room | 36\" top and 44\" bottom bunk, flip-up desk",
+        "Smallest mid-bunk Reflection",
+        "Royal king bed | 66\"×80\"",
+        "78\" theater seating",
+        "Rear kitchen | Dinette and pantry",
+        "Coat and shoe storage | At the entry"
       ],
       "stock": "3620",
       "webPrice": 86673,
@@ -2886,7 +4288,22 @@
       "availability": "active",
       "liveYear": "2027",
       "status": "A",
-      "lotArrivalDate": "2026-11-24"
+      "lotArrivalDate": "2026-11-24",
+      "specs": {
+        "sleeps": 6,
+        "gvwr": 10995,
+        "awning": "18'",
+        "fresh": 55,
+        "gray": 78,
+        "black": 39,
+        "slides": 2
+      },
+      "fpFeatures": [
+        "Smallest Midbunk in the Reflection Line-Up",
+        "Work Space in Utility Room",
+        "Large Pantry at Entrance",
+        "Coat & Shoe Storage at Entryway"
+      ]
     },
     {
       "id": "grand-design-reflection-150-series-310rl",
@@ -2901,14 +4318,29 @@
       "imagePath": "grand-design-reflection-150-series/reflection-150-series-310rl.png",
       "brochure": "brochures/reflection-150-series-310rl.pdf",
       "keyFeatures": [
-        "Rear Living",
-        "L-Shaped Sofa",
-        "Outdoor Kitchen",
-        "Ample Counter Space",
-        "Washer/Dryer Prep",
-        "King Bed"
+        "L-shaped rear sofa | Under 35'",
+        "Royal king bed | 66\"×80\"",
+        "Full outdoor kitchen",
+        "Hidden pantry",
+        "Panoramic living-room windows",
+        "Dinette | In the door-side slide"
       ],
-      "status": "A"
+      "status": "A",
+      "specs": {
+        "sleeps": 4,
+        "gvwr": 10995,
+        "awning": "13.5'",
+        "fresh": 55,
+        "gray": 78,
+        "black": 39,
+        "slides": 2
+      },
+      "fpFeatures": [
+        "L-Shaped Sofa in an Under 35' Unit",
+        "Hidden Pantry Storage",
+        "Full Outside Kitchen",
+        "Panoramic Windows in Main Living Space"
+      ]
     },
     {
       "id": "grand-design-solitude-310gk",
@@ -2918,13 +4350,35 @@
       "type": "Fifth Wheel",
       "year": 2027,
       "price": null,
-      "weight": 12500,
+      "weight": 13200,
       "length": "34' 4\"",
       "imagePath": "grand-design-solitude/solitude-310gk.png",
       "status": "A",
       "brochure": "brochures/solitude-310gk.pdf",
       "keyFeatures": [
-        "Rear Living"
+        "Under 35' | Solitude in a shorter package",
+        "Gourmet kitchen island | Dishwasher prep, double pull-out trash",
+        "Telescoping TV | In the entertainment center",
+        "Rear living | Tri-fold sofa",
+        "Oversized bedroom | His and her wardrobes, W/D prep",
+        "Theater seating | Freestanding dinette, booth optional"
+      ],
+      "specs": {
+        "sleeps": 4,
+        "hitch": 2350,
+        "gvwr": 19000,
+        "awning": "16' + 10' 4''",
+        "fresh": 83,
+        "gray": 106,
+        "black": 53,
+        "slides": 3
+      },
+      "fpFeatures": [
+        "Sub 35' Length",
+        "Gourmet Kitchen w/ Massive Countertops & Double Pull-Out Trash",
+        "Dishwasher Prep in Kitchen Island",
+        "Entertainment Center w/ Telescoping TV",
+        "Oversized Bedroom w/ His and Her Wardrobe and W/D Prep"
       ]
     },
     {
@@ -2935,11 +4389,37 @@
       "type": "Fifth Wheel",
       "year": 2027,
       "price": null,
-      "weight": 13800,
+      "weight": 14100,
       "length": "37' 10\"",
       "imagePath": "grand-design-solitude/solitude-370dv.png",
       "status": "A",
-      "brochure": "brochures/solitude-370dv.pdf"
+      "brochure": "brochures/solitude-370dv.pdf",
+      "keyFeatures": [
+        "Dual-vanity master bath | His and her sinks and closets",
+        "Oversized living-room windows",
+        "Telescoping TV | Seen from every seat",
+        "Kitchen island | Dishwasher prep, big pantry",
+        "30' of awning",
+        "Theater seating | Freestanding dinette, booth optional"
+      ],
+      "specs": {
+        "sleeps": 4,
+        "hitch": 2700,
+        "gvwr": 19000,
+        "awning": "11' + 19'",
+        "fresh": 83,
+        "gray": 106,
+        "black": 53,
+        "slides": 3
+      },
+      "fpFeatures": [
+        "Tons of Natural Lighting with Overiszed Windows in Living Area",
+        "Extensive Countertop and Pantry Space",
+        "His and Her Bathroom Sinks and Closet Space",
+        "Telescoping TV Visible from All Seating Locations",
+        "30' of Awning Coverage",
+        "Dual Vanity Master Bath"
+      ]
     },
     {
       "id": "grand-design-solitude-376rd",
@@ -2949,11 +4429,35 @@
       "type": "Fifth Wheel",
       "year": 2027,
       "price": null,
-      "weight": 15400,
+      "weight": 15900,
       "length": "42' 6\"",
       "imagePath": "grand-design-solitude/solitude-376rd.png",
       "status": "A",
-      "brochure": "brochures/solitude-376rd.pdf"
+      "brochure": "brochures/solitude-376rd.pdf",
+      "keyFeatures": [
+        "Raised rear den | Two tri-fold sofas and theater seats",
+        "5 slides",
+        "Telescoping TV",
+        "Dual sinks | Huge master bath",
+        "Rear storage bay | Pull-out sliding tray",
+        "Kitchen island | Pet dish, freestanding dinette"
+      ],
+      "specs": {
+        "sleeps": 6,
+        "hitch": 3100,
+        "gvwr": 19000,
+        "awning": "16'",
+        "fresh": 81,
+        "gray": 106,
+        "black": 53,
+        "slides": 5
+      },
+      "fpFeatures": [
+        "Spacious 5-Slide Floorplan",
+        "Dual Sinks in Huge Master Bathroom!",
+        "Raised Rear Entertainment Area w/ Dual Hide-A-Bed Sofas and Theater Seats",
+        "Massive Rear Storage Bay w/Pullout Tray"
+      ]
     },
     {
       "id": "grand-design-solitude-380fl",
@@ -2963,7 +4467,7 @@
       "type": "Fifth Wheel",
       "year": 2027,
       "price": null,
-      "weight": 15000,
+      "weight": 15800,
       "length": "41' 4\"",
       "imagePath": "grand-design-solitude/solitude-380fl.png",
       "status": "A",
@@ -2971,7 +4475,34 @@
       "stock": "",
       "webPrice": "",
       "unlockPrice": "",
-      "availability": ""
+      "availability": "",
+      "keyFeatures": [
+        "Front living | Two tri-folds, theater seating, panoramic window",
+        "Bath and a half",
+        "Rear master bath | Dual sinks, W/D prep",
+        "Rear storage | 72\"×49\" sliding tray",
+        "Kitchen island | Pet dish",
+        "Tons of closet space"
+      ],
+      "specs": {
+        "sleeps": 6,
+        "hitch": 3052,
+        "gvwr": 19000,
+        "awning": "15' 5\" + 14' 5\"",
+        "fresh": 83,
+        "gray": 106,
+        "black": 106,
+        "slides": 5
+      },
+      "fpFeatures": [
+        "Dual Sinks in Huge Master Bathroom",
+        "Bath and a Half Floorplan",
+        "Tons of Closet Space",
+        "Front Living Area with Dual Tri-Fold Sofas, Theatre Seating and Panoramic Front Window",
+        "Tons of Rear Storage with 72\" x 49\" Sliding Tray for Easy Access",
+        "Oversized Rear Bathroom",
+        "Washer/Dryer Prep"
+      ]
     },
     {
       "id": "grand-design-solitude-382wb",
@@ -2981,11 +4512,36 @@
       "type": "Fifth Wheel",
       "year": 2027,
       "price": null,
-      "weight": 15200,
+      "weight": 15800,
       "length": "41' 4\"",
       "imagePath": "grand-design-solitude/solitude-382wb.png",
       "status": "A",
-      "brochure": "brochures/solitude-382wb.pdf"
+      "brochure": "brochures/solitude-382wb.pdf",
+      "keyFeatures": [
+        "Front living | Two tri-folds, theater seating, panoramic window",
+        "Beverage bar | Sink and beverage cooler",
+        "Rear master bath | Dual sinks, W/D prep",
+        "Rear storage | 72\"×49\" sliding tray",
+        "Kitchen island | Pet dish",
+        "Tons of closet space"
+      ],
+      "specs": {
+        "sleeps": 6,
+        "hitch": 3052,
+        "gvwr": 19000,
+        "awning": "15' 5\" + 14' 5\"",
+        "fresh": 81,
+        "gray": 106,
+        "black": 53,
+        "slides": 5
+      },
+      "fpFeatures": [
+        "Dual Sinks in Huge Master Bathroom",
+        "Tons of Rear Storage with 72\" x 49\" Sliding Tray for Easy Access",
+        "Tons of Closet Space",
+        "Front Living Area with Dual Tri-Fold Sofas, Theatre Seating and Panoramic Front Window",
+        "Beverage Bar with Sink and Cooler"
+      ]
     },
     {
       "id": "grand-design-solitude-388mbs",
@@ -3008,11 +4564,38 @@
       "type": "Fifth Wheel",
       "year": 2027,
       "price": null,
-      "weight": 15000,
+      "weight": 15800,
       "length": "42' 5\"",
       "imagePath": "grand-design-solitude/solitude-390rk.png",
       "status": "A",
-      "brochure": "brochures/solitude-390rk.pdf"
+      "brochure": "brochures/solitude-390rk.pdf",
+      "keyFeatures": [
+        "Oversized rear kitchen | Island with dishwasher prep",
+        "Two tri-fold sofas | Theater seating too",
+        "Rear storage | 72\"×49\" sliding tray",
+        "Closet space | With W/D prep",
+        "Bail-top view over the living room",
+        "Pull-out outdoor kitchen | Optional"
+      ],
+      "specs": {
+        "sleeps": 6,
+        "hitch": 2794,
+        "gvwr": 19000,
+        "awning": "16'",
+        "fresh": 83,
+        "gray": 106,
+        "black": 53,
+        "slides": 5
+      },
+      "fpFeatures": [
+        "Massive Rear Storage with 72\" x 49\" Sliding Tray for Easy Access",
+        "Dual Sinks in Huge Master Bathroom",
+        "Extended Amount of Closet Space w/ W/D Prep",
+        "Oversized Rear Kitchen",
+        "Optional Pull-Out Exterior Kitchen",
+        "2x Tri-Fold Sofa for Extra Sleeping",
+        "Bail Top Overlooking Living Room"
+      ]
     },
     {
       "id": "grand-design-solitude-414ljmj",
@@ -3032,7 +4615,32 @@
       "unlockPrice": "",
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-10-17"
+      "lotArrivalDate": "2026-10-17",
+      "keyFeatures": [
+        "Side patio | Outdoor kitchen, griddle, 50\" TV",
+        "Bunk room | Top bunk, booth dinette, its own full bath",
+        "Full-size bathtub",
+        "L-shaped sofa | Both ends recline, pop-up ottoman",
+        "Fireplace | In the bedroom",
+        "Pull-out cutting board"
+      ],
+      "specs": {
+        "sleeps": 6,
+        "hitch": 3200,
+        "gvwr": 23500,
+        "awning": "15' 5\" + 7' + 15' 5\"",
+        "fresh": 83,
+        "gray": 159,
+        "black": 106,
+        "slides": 4
+      },
+      "fpFeatures": [
+        "Full-size Residential Tub",
+        "Side Patio with Outside Kitchen and Big Screen TV",
+        "Huge Bunk room with Designated Full Bath",
+        "Fireplace in Bedroom",
+        "L-Shape Sofa with Pull Out Pop-Up Ottoman"
+      ]
     },
     {
       "id": "grand-design-solitude-417kb",
@@ -3042,7 +4650,7 @@
       "type": "Fifth Wheel",
       "year": 2027,
       "price": null,
-      "weight": 15500,
+      "weight": 15700,
       "length": "41' 8\"",
       "imagePath": "grand-design-solitude/solitude-417kb.png",
       "status": "A",
@@ -3052,7 +4660,34 @@
       "unlockPrice": 119985,
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-11-02"
+      "lotArrivalDate": "2026-11-02",
+      "keyFeatures": [
+        "Massive master suite | Front bath, W/D prep, seat",
+        "Rear kitchen | Lots of counter and pantry",
+        "Half bath",
+        "Seating for 6 | Around the TV and fireplace",
+        "Two tri-fold sofas | Extra sleeping",
+        "Pet dishes | Linoleum floors for easy cleanup"
+      ],
+      "specs": {
+        "sleeps": 6,
+        "hitch": 3290,
+        "gvwr": 19000,
+        "awning": "14' 5\" + 20'",
+        "fresh": 83,
+        "gray": 106,
+        "black": 106,
+        "slides": 4
+      },
+      "fpFeatures": [
+        "Extensive Countertop, Pantry and Dresser/Linen Storage",
+        "Cozy Seating for 6 Around TV & Fireplace",
+        "Massive Master Suite",
+        "Dedicated Pet Dishes and Linoleum Throughout Unit for Easy Clean-Up",
+        "34' 5\" of Awning Coverage",
+        "Half Bathroom",
+        "2x Tri-Fold Sofa for Additional Sleeping"
+      ]
     },
     {
       "id": "grand-design-solitude-320rk",
@@ -3066,7 +4701,14 @@
       "length": "36' 11\"",
       "imagePath": "grand-design-solitude/solitude-320rk.png",
       "status": "A",
-      "keyFeatures": null,
+      "keyFeatures": [
+        "Rear kitchen | Island with dishwasher prep",
+        "76\"×80\" king | Queen with nightstands optional",
+        "19 cu ft residential fridge | Convection air fryer microwave",
+        "Telescoping TV | Tri-fold sofa and theater seating",
+        "Washer/dryer prep",
+        "Pet dish"
+      ],
       "brochure": null
     },
     {
@@ -3081,7 +4723,14 @@
       "length": "42' 10\"",
       "imagePath": "grand-design-solitude/solitude-394ro.png",
       "status": "A",
-      "keyFeatures": null,
+      "keyFeatures": [
+        "Rear office | Electric lift desk, 65\" TV",
+        "Side patio | Outdoor kitchen, griddle, 50\" TV",
+        "Bathtub",
+        "70\"×80\" king",
+        "Dishwasher prep | Pull-out cutting board",
+        "Trundle bed sofa | 55\" TV"
+      ],
       "brochure": null
     },
     {
@@ -3098,19 +4747,35 @@
       "status": "A",
       "brochure": "brochures/transcend-245rlt.pdf",
       "keyFeatures": [
-        "Rear Living",
-        "Dual Entry",
-        "17' Power Awning",
-        "Outdoor Kitchen",
-        "50 Amp w/ 2nd A/C Prep",
-        "Sleeps 6"
+        "Rear living | 69\" EZ Glide sofa, 72\" theater seat optional",
+        "Two entry doors | One by the bedroom, one by living",
+        "Outdoor griddle | Plus a 1.7 cu ft outdoor fridge",
+        "U-shaped dinette | In the slide, pet dish by the fridge",
+        "Class-leading 17' power awning",
+        "Laundry chute | In the front bedroom"
       ],
       "stock": "3508",
       "webPrice": 40495,
       "unlockPrice": 39995,
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-08-11"
+      "lotArrivalDate": "2026-08-11",
+      "specs": {
+        "sleeps": 6,
+        "hitch": 668,
+        "gvwr": 7695,
+        "awning": "17'",
+        "fresh": 56,
+        "gray": 78,
+        "black": 39,
+        "slides": 1
+      },
+      "fpFeatures": [
+        "70\" Tri-Fold Sofa",
+        "Class-Leading 17' Power Awning",
+        "Dual Entry Doors",
+        "Exterior Camp Kitchen"
+      ]
     },
     {
       "id": "grand-design-transcend-265bht",
@@ -3126,19 +4791,37 @@
       "status": "A",
       "brochure": "brochures/transcend-265bht.pdf",
       "keyFeatures": [
-        "Mid Living",
-        "Bunkhouse",
-        "16' Power Awning",
-        "Outdoor Kitchen",
-        "50 Amp w/ 2nd A/C Prep",
-        "Sleeps 8"
+        "Rear bunk room | Double over double, step storage",
+        "60\" tri-fold sofa | Across from a 32\" TV",
+        "U-shaped dinette | In the slide, theater seats optional",
+        "Outdoor griddle | Plus a 1.7 cu ft outdoor fridge",
+        "Two entry doors",
+        "Utility center | Battery disconnect in the pass-through"
       ],
       "stock": "3631",
       "webPrice": 51992,
       "unlockPrice": "",
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-11-19"
+      "lotArrivalDate": "2026-11-19",
+      "specs": {
+        "sleeps": 8,
+        "hitch": 658,
+        "gvwr": 7995,
+        "awning": "16'",
+        "fresh": 56,
+        "gray": 78,
+        "black": 39,
+        "slides": 1
+      },
+      "fpFeatures": [
+        "U-Shaped Dinette w/ Optional Theater Seating",
+        "Bunk Room with Step Storage",
+        "Class-Leading 16' Power Awning",
+        "Utility Center in Pass-Thru with Battery Kill",
+        "Rear Outside Storage",
+        "Rear Storage Port"
+      ]
     },
     {
       "id": "grand-design-transcend-275fkt",
@@ -3154,19 +4837,36 @@
       "status": "A",
       "brochure": "brochures/transcend-275fkt.pdf",
       "keyFeatures": [
-        "Front Kitchen",
-        "Large Kitchen Pantry",
-        "Coffee Bar",
-        "Outdoor Kitchen",
-        "Grand King Bed",
-        "Washer/Dryer Prep"
+        "Front kitchen | Window with built-in shade, bar seating",
+        "Grand king bed | 66\"×80\", in its own slide",
+        "78\" theater seating | Pet dish by the fridge",
+        "Coffee bar",
+        "Washer/dryer prep | In the rear bath",
+        "Desk | Across from the bed"
       ],
       "stock": "3538",
       "webPrice": 49545,
       "unlockPrice": 48995,
       "availability": "active",
       "lotArrivalDate": "2026-09-09",
-      "liveYear": "2027"
+      "liveYear": "2027",
+      "specs": {
+        "gvwr": 8995,
+        "awning": "20'",
+        "fresh": 56,
+        "gray": 78,
+        "black": 39,
+        "slides": 2
+      },
+      "fpFeatures": [
+        "Front Window w/ Integrated Shade",
+        "Large Kitchen Pantry",
+        "Kitchen Bar Seating",
+        "Kitchen Coffee Bar",
+        "66 x 80 Grand King Bed",
+        "Exterior Camp Kitchen",
+        "Washer/Dryer Prep"
+      ]
     },
     {
       "id": "grand-design-transcend-285rkt",
@@ -3182,19 +4882,37 @@
       "status": "A",
       "brochure": "brochures/transcend-285rkt.pdf",
       "keyFeatures": [
-        "Rear Kitchen",
-        "Triple Theater Seating",
-        "Large Kitchen Pantry",
-        "Outdoor Kitchen",
-        "50 Amp w/ 2nd A/C Prep",
-        "Sleeps 2"
+        "Rear kitchen | Pantry and pull-out trash",
+        "Triple theater seating | Sleeper sofa optional",
+        "40\"×74\" dinette",
+        "Outdoor griddle | Plus a 1.7 cu ft outdoor fridge",
+        "TV faces the seating",
+        "Class-leading 17' power awning"
       ],
       "stock": "3510",
       "webPrice": 40795,
       "unlockPrice": 39995,
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-08-20"
+      "lotArrivalDate": "2026-08-20",
+      "specs": {
+        "sleeps": 2,
+        "hitch": 720,
+        "gvwr": 8800,
+        "awning": "17'",
+        "fresh": 56,
+        "gray": 78,
+        "black": 39,
+        "slides": 1
+      },
+      "fpFeatures": [
+        "Class-Leading 17' Power Awning",
+        "Triple Theater Seating",
+        "Rear Kitchen Pantry",
+        "40x74 Dinette",
+        "Outside Kitchen",
+        "Direct View Entertainment"
+      ]
     },
     {
       "id": "grand-design-transcend-295qbt",
@@ -3210,17 +4928,32 @@
       "status": "A",
       "brochure": "brochures/transcend-295qbt.pdf",
       "keyFeatures": [
-        "Queen Bunk",
-        "Theater Seating",
-        "Double Bunk over Queen",
-        "Outdoor Kitchen",
-        "50 Amp w/ 2nd A/C Prep",
-        "Sleeps 10"
+        "Rear bunk room | Residential full bed under two top bunks",
+        "Sleeps 10",
+        "Sleeper sofa | In the slide, theater seating optional",
+        "Booth dinette | Large campsite window",
+        "Outdoor griddle | Plus a 1.7 cu ft outdoor fridge",
+        "Pantry and pull-out trash"
       ],
       "stock": "",
       "webPrice": "",
       "unlockPrice": "",
-      "availability": ""
+      "availability": "",
+      "specs": {
+        "sleeps": 10,
+        "hitch": 803,
+        "gvwr": 8995,
+        "awning": "20'",
+        "fresh": 56,
+        "gray": 78,
+        "black": 39,
+        "slides": 1
+      },
+      "fpFeatures": [
+        "Two Residential-Sized Beds",
+        "Outside Kitchen with 20' Awning",
+        "Large Campsite Window"
+      ]
     },
     {
       "id": "grand-design-transcend-315rkt",
@@ -3236,19 +4969,38 @@
       "status": "A",
       "brochure": "brochures/transcend-315rkt.pdf",
       "keyFeatures": [
-        "Rear Kitchen",
-        "Breakfast Nook",
-        "Triple Theater Seating",
-        "Outdoor Kitchen",
-        "50 Amp w/ 2nd A/C Prep",
-        "Sleeps 4"
+        "Rear kitchen | Pantry and pull-out trash",
+        "King bed in a slide | 70\"×80\", panoramic window",
+        "78\" theater seating | Faces the TV",
+        "Breakfast nook | 62\" sleeper sofa optional",
+        "Washer/dryer prep | Front wardrobe wall",
+        "117 gal of gray tanks | Two 58.5 gal tanks"
       ],
       "stock": "3633",
       "webPrice": 63270,
       "unlockPrice": "",
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-12-01"
+      "lotArrivalDate": "2026-12-01",
+      "specs": {
+        "sleeps": 4,
+        "hitch": 1070,
+        "gvwr": 11000,
+        "awning": "21'",
+        "fresh": 56,
+        "gray": 117,
+        "black": 39,
+        "slides": 2
+      },
+      "fpFeatures": [
+        "Spacious Breakfast Nook Seating Area w/ Optional 62\" Sleeper Sofa",
+        "Triple Theater Seating Conveniently Located Across from TV",
+        "Panoramic Bedroom Window",
+        "Access to Bedroom, Bathroom and Refrigerator with the Slide-Out in",
+        "Exterior Camp Kitchen w/ 21' Awning for Outdoor Entertaining",
+        "King Bed",
+        "Two 58.5 gal Grey Tanks Totaling 117 Gals"
+      ]
     },
     {
       "id": "grand-design-transcend-325bht",
@@ -3264,19 +5016,36 @@
       "status": "A",
       "brochure": "brochures/transcend-325bht.pdf",
       "keyFeatures": [
-        "Rear Bunk",
-        "Sleeper Sofa",
-        "Coffee Bar",
-        "Outdoor Kitchen",
-        "50 Amp w/ 2nd A/C Prep",
-        "Sleeps 10"
+        "Rear bunkhouse | Bunk slide, 70\" sleeper sofa, 44\" bottom bunk",
+        "Sleeps 10",
+        "Coffee bar | Breakfast hutch",
+        "Two entry doors | Rear door opens at the bath",
+        "Outdoor griddle | Plus a 1.7 cu ft outdoor fridge",
+        "Air fryer microwave | 3-burner stove"
       ],
       "stock": "3634",
       "webPrice": 62511,
       "unlockPrice": "",
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-11-30"
+      "lotArrivalDate": "2026-11-30",
+      "specs": {
+        "sleeps": 10,
+        "hitch": 1086,
+        "gvwr": 11000,
+        "awning": "17'",
+        "fresh": 56,
+        "gray": 78,
+        "black": 57,
+        "slides": 2
+      },
+      "fpFeatures": [
+        "Dual Entry (Bathroom Entrance)",
+        "Interior Kitchen Package (Paper Towel Holder, Soap Dispenser, Pull-Out Trash, Ware Storage)",
+        "Exterior Camp Kitchen",
+        "Kitchen Appliance Package (Microwave w/ Air Fryer, 3 Burner Stove)",
+        "Breakfast Hutch + Coffee Bar"
+      ]
     },
     {
       "id": "grand-design-transcend-335bht",
@@ -3292,19 +5061,36 @@
       "status": "A",
       "brochure": "brochures/transcend-335bht.pdf",
       "keyFeatures": [
-        "Rear Bunk",
-        "Sleeper Sofa",
-        "U-Shaped Dinette",
-        "Washer/Dryer Prep",
-        "50 Amp w/ 2nd A/C Prep",
-        "Sleeps 12"
+        "Bunk room slide | Sleeps 5 to 6 back there",
+        "Sleeps 12 | Most in the Transcend line",
+        "Washer/dryer prep | Front wardrobe wall",
+        "U-shaped dinette and 60\" sleeper sofa | Theater seating optional",
+        "Queen in a slide | Plus a front cap closet",
+        "117 gal of gray tanks"
       ],
       "stock": "3561",
       "webPrice": 49695,
       "unlockPrice": 48995,
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-09-28"
+      "lotArrivalDate": "2026-09-28",
+      "specs": {
+        "sleeps": 12,
+        "hitch": 1056,
+        "gvwr": 11000,
+        "awning": "17'",
+        "fresh": 56,
+        "gray": 117,
+        "black": 39,
+        "slides": 3
+      },
+      "fpFeatures": [
+        "Direct View Entertainment with 32\" LED TV on Swing Arm Bracket",
+        "Slide-out Bunk Room with Comfortable Sleeping Capacity for 5-6",
+        "Bedroom Wardrobe and Front Cap Closet",
+        "Overall sleeping capacity of 10-12",
+        "Washer/Dryer Prep"
+      ]
     },
     {
       "id": "grand-design-transcend-345dqt",
@@ -3320,19 +5106,40 @@
       "status": "A",
       "brochure": "brochures/transcend-345dqt.pdf",
       "keyFeatures": [
-        "Dual Suite",
-        "Coffee Bar",
-        "Dual Entry",
-        "Rear Desk/Flex Space",
-        "Sleeps up to 8",
-        "Washer/Dryer Prep"
+        "Two queen bedrooms | 60\"×80\" each, with closets",
+        "Two entry doors | Rear door opens at the bath",
+        "Coffee bar",
+        "Rear desk | Flex space",
+        "Washer/dryer prep",
+        "U-shaped dinette and 60\" sleeper sofa | Theater seating optional"
       ],
       "stock": "3656",
       "webPrice": 65390,
       "unlockPrice": "",
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-12-02"
+      "lotArrivalDate": "2026-12-02",
+      "specs": {
+        "sleeps": 6,
+        "hitch": 1300,
+        "gvwr": 11000,
+        "awning": "20'",
+        "fresh": 56,
+        "gray": 117,
+        "black": 39,
+        "slides": 3
+      },
+      "fpFeatures": [
+        "Two 60 x 80 Residential Queen Bedrooms with Closet Storage",
+        "Kitchen Coffee Bar",
+        "Sleeps up to 8",
+        "Double Entry",
+        "Living Room Hutch Storage",
+        "Rear Desk / Flex Space",
+        "Dual Entrance w/ Bathroom Entry",
+        "Off-Doorside Storage",
+        "Washer/Dryer Prep"
+      ]
     },
     {
       "id": "grand-design-transcend-lite-121rbl",
@@ -3351,7 +5158,18 @@
       "unlockPrice": 14995,
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-07-29"
+      "lotArrivalDate": "2026-07-29",
+      "keyFeatures": [
+        "Under 2,900 lb dry | 15' 10\" long, no slide",
+        "54\"×80\" bed | Storage underneath",
+        "Rear bath",
+        "Full galley kitchen | Fridge and microwave",
+        "Shoe storage | Beside the bed",
+        "9' awning"
+      ],
+      "specs": {
+        "slides": 0
+      }
     },
     {
       "id": "grand-design-transcend-lite-131rdl",
@@ -3365,14 +5183,24 @@
       "length": "15' 10\"",
       "imagePath": "grand-design-transcend-lite/transcend-lite-131rdl.png",
       "status": "A",
-      "keyFeatures": null,
+      "keyFeatures": [
+        "Murphy bed | 60\"×80\", pet dish beside it",
+        "Under 3,000 lb dry | 15' 10\" long, no slide",
+        "Rear bath",
+        "Interior/exterior table",
+        "Solar and inverter prep | 600W solar, 2000W inverter",
+        "1.25\" receiver hitch"
+      ],
       "brochure": null,
       "lotArrivalDate": "2026-11-21",
       "stock": "3641",
       "webPrice": 24033,
       "unlockPrice": "",
       "availability": "active",
-      "liveYear": "2027"
+      "liveYear": "2027",
+      "specs": {
+        "slides": 0
+      }
     },
     {
       "id": "grand-design-transcend-lite-161dbl",
@@ -3386,14 +5214,23 @@
       "length": "23'",
       "imagePath": "grand-design-transcend-lite/transcend-lite-161dbl.png",
       "status": "A",
-      "keyFeatures": null,
+      "keyFeatures": [
+        "Rear bunks | Storage below, outside baggage door",
+        "Booth dinette | In the slide",
+        "60\"×80\" queen | Front bedroom",
+        "Sleeps 5 to 7",
+        "Solar and inverter prep | 600W solar, 2000W inverter"
+      ],
       "brochure": "brochures/transcend-one-161db.pdf",
       "lotArrivalDate": "2026-11-24",
       "stock": "3642",
       "webPrice": 28933,
       "unlockPrice": "",
       "availability": "active",
-      "liveYear": "2027"
+      "liveYear": "2027",
+      "specs": {
+        "slides": 1
+      }
     },
     {
       "id": "grand-design-transcend-lite-19bhl",
@@ -3407,14 +5244,24 @@
       "length": "26 ft",
       "imagePath": "grand-design-transcend-lite/transcend-lite-19bhl.png",
       "status": "A",
-      "keyFeatures": null,
+      "keyFeatures": [
+        "Rear bunks | 46\"×76\" double over double",
+        "Under 27'",
+        "Smart RV kitchen storage | Pull-out trash",
+        "Rear bath | Linen cabinet",
+        "Starlink prep",
+        "EZ-Antifreeze"
+      ],
       "brochure": null,
       "lotArrivalDate": "2026-11-24",
       "stock": "3643",
       "webPrice": 28933,
       "unlockPrice": "",
       "availability": "active",
-      "liveYear": "2027"
+      "liveYear": "2027",
+      "specs": {
+        "slides": 0
+      }
     },
     {
       "id": "grand-design-transcend-one-131dl",
@@ -3427,7 +5274,10 @@
       "weight": 2950,
       "length": "15' 10\"",
       "imagePath": "grand-design-transcend-one/transcend-one-131dl.png",
-      "status": "A"
+      "status": "A",
+      "specs": {
+        "slides": 0
+      }
     },
     {
       "id": "grand-design-transcend-one-151bh",
@@ -3443,19 +5293,36 @@
       "status": "A",
       "brochure": "brochures/transcend-one-151bh.pdf",
       "keyFeatures": [
-        "Bunkhouse",
-        "Jack-Knife Sofa",
-        "Camp Table",
-        "Queen Bed",
-        "Sleeps 5",
-        "13.5K A/C"
+        "Rear bunks | 28\"×67\"",
+        "66\" jack-knife sofa | Pet dish beside it",
+        "60\"×80\" queen | Hidden storage underneath",
+        "Interior/exterior table | 24\"×48\"",
+        "Solar and inverter prep | 600W solar, 2000W inverter",
+        "No slide | 19' 8\", 3,492 lb dry"
       ],
       "stock": "3483",
       "webPrice": 16795,
       "unlockPrice": 15995,
       "availability": "active",
       "lotArrivalDate": "2026-08-08",
-      "liveYear": "2027"
+      "liveYear": "2027",
+      "specs": {
+        "sleeps": 5,
+        "hitch": 442,
+        "gvwr": 4420,
+        "awning": "10'",
+        "fresh": 37,
+        "gray": 37,
+        "black": 37,
+        "slides": 0
+      },
+      "fpFeatures": [
+        "True 60 x 80 Queen Bed",
+        "2000W Inverter Prep, 600W Solar Prep, 30AMP Solar Controller Prep",
+        "24\" x 48\" Interior/Exterior Table",
+        "Full Pass Through Storage",
+        "Heated and Enclosed Underbelly w/ Dedicated Heat Duct"
+      ]
     },
     {
       "id": "grand-design-transcend-one-151rb",
@@ -3471,19 +5338,36 @@
       "status": "A",
       "brochure": "brochures/transcend-one-151rb.pdf",
       "keyFeatures": [
-        "Rear Bath",
-        "Booth Dinette",
-        "Camp Table",
-        "Murphy Queen Bed",
-        "Sleeps 4",
-        "13.5K A/C"
+        "Murphy bed | 60\"×80\" queen, pet dish below",
+        "Full-width rear bath",
+        "Booth dinette",
+        "Pull-out trash",
+        "Interior/exterior table | 24\"×48\"",
+        "Solar and inverter prep | 600W solar, 2000W inverter"
       ],
       "stock": "3481",
       "webPrice": 19995,
       "unlockPrice": 18995,
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-08-12"
+      "lotArrivalDate": "2026-08-12",
+      "specs": {
+        "sleeps": 4,
+        "hitch": 490,
+        "gvwr": 4420,
+        "awning": "10'",
+        "fresh": 37,
+        "gray": 37,
+        "black": 37,
+        "slides": 0
+      },
+      "fpFeatures": [
+        "True 60 x 80 Queen Murphy Bed",
+        "2000W Inverter Prep, 600W Solar Prep, 30AMP Solar Controller Prep",
+        "24\" x 48\" Interior/Exterior Table",
+        "Dedicated Pull Out Trash Can Storage",
+        "Heated and Enclosed Underbelly w/ Dedicated Heat Duct"
+      ]
     },
     {
       "id": "grand-design-transcend-one-161bh",
@@ -3499,19 +5383,37 @@
       "status": "A",
       "brochure": "brochures/transcend-one-161bh.pdf",
       "keyFeatures": [
-        "Bunkhouse",
-        "Murphy Queen Bed",
-        "Booth Dinette",
-        "Camp Table",
-        "Outdoor Kitchen",
-        "13.5K A/C"
+        "Rear bunks | Cabinet storage below",
+        "Murphy bed | 60\"×80\", slide works with it down",
+        "Booth dinette | In the slide",
+        "Outdoor camp kitchen | Griddle and 1.7 cu ft fridge",
+        "Pass-through storage | Plus an exterior storage port",
+        "Pot and pan drawer"
       ],
       "stock": "3563",
       "webPrice": 25685,
       "unlockPrice": 24985,
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-09-16"
+      "lotArrivalDate": "2026-09-16",
+      "specs": {
+        "sleeps": 6,
+        "hitch": 524,
+        "gvwr": 5500,
+        "awning": "16'",
+        "fresh": 37,
+        "gray": 74,
+        "black": 37,
+        "slides": 1
+      },
+      "fpFeatures": [
+        "60 x 80 Queen Murphy Bed",
+        "Standard Camp Kitchen",
+        "Pass Through Storage and Exterior Storage Port",
+        "7.7 cu. ft. 12v Refer with French Doors",
+        "Slide Operates with Murphy Bed in Down Position",
+        "Underbunk Cabinet Storage"
+      ]
     },
     {
       "id": "grand-design-transcend-one-161db",
@@ -3527,19 +5429,34 @@
       "status": "D",
       "brochure": "brochures/transcend-one-161db.pdf",
       "keyFeatures": [
-        "Bunkhouse",
-        "Booth Dinette",
-        "Camp Table",
-        "Queen Bed",
-        "Baggage Door Access",
-        "13.5K A/C"
+        "Rear bunks | Storage below, outside baggage door",
+        "Booth dinette | In the slide",
+        "60\"×80\" queen | Front bedroom",
+        "Sleeps 5 to 7",
+        "Solar and inverter prep | 600W solar, 2000W inverter"
       ],
       "stock": "3334",
       "webPrice": 23695,
       "unlockPrice": 22995,
       "availability": "active",
       "liveYear": "2026",
-      "lotArrivalDate": "2026-03-02"
+      "lotArrivalDate": "2026-03-02",
+      "specs": {
+        "sleeps": 7,
+        "hitch": 454,
+        "gvwr": 5500,
+        "awning": "15'",
+        "fresh": 37,
+        "gray": 74,
+        "black": 37,
+        "slides": 1
+      },
+      "fpFeatures": [
+        "60 x 80 Queen Bed",
+        "Sleeps 5-7",
+        "Storage Under Bunks with External Baggage Door Access",
+        "4.3 cu. ft. Refrigerator"
+      ]
     },
     {
       "id": "grand-design-transcend-xplor-18fqx",
@@ -3555,19 +5472,33 @@
       "status": "A",
       "brochure": "brochures/transcend-xplor-18fqx.pdf",
       "keyFeatures": [
-        "Sub 5000 lb UVW",
-        "Jack-Knife Sofa",
-        "Large Pantry/Closet",
-        "16' Awning",
-        "Queen Bed",
-        "15K A/C"
+        "Under 5,000 lb dry | 4,696 lb",
+        "Jack-knife sofa | In the slide, faces the TV",
+        "60\"×80\" front queen | Shoe storage",
+        "Large pantry/closet",
+        "Rear bath",
+        "EZ-Antifreeze"
       ],
       "stock": "3591",
       "webPrice": 29995,
       "unlockPrice": 28995,
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-10-27"
+      "lotArrivalDate": "2026-10-27",
+      "specs": {
+        "gvwr": 6995,
+        "awning": "16'",
+        "fresh": 56,
+        "gray": 39,
+        "black": 57,
+        "slides": 1
+      },
+      "fpFeatures": [
+        "Sub 5,000lb UVW",
+        "Direct View Entertainment Across From Slide",
+        "Large Pantry / Closet",
+        "EZ-Antifreeze"
+      ]
     },
     {
       "id": "grand-design-transcend-xplor-19bhx",
@@ -3583,17 +5514,36 @@
       "status": "A",
       "brochure": "brochures/transcend-xplor-19bhx.pdf",
       "keyFeatures": [
-        "Bunkhouse",
-        "Rear Bath",
-        "Smart RV Kitchen Storage",
-        "17' Awning",
-        "Queen Bed",
-        "15K A/C"
+        "Rear bunks | 46\"×76\" double over double",
+        "Under 27' | Sleeps 7",
+        "Smart RV kitchen storage | Pull-out trash",
+        "Rear bath | Linen cabinet",
+        "Starlink prep",
+        "EZ-Antifreeze"
       ],
       "stock": "",
       "webPrice": "",
       "unlockPrice": "",
-      "availability": ""
+      "availability": "",
+      "specs": {
+        "sleeps": 7,
+        "hitch": 782,
+        "gvwr": 6995,
+        "awning": "17'",
+        "fresh": 56,
+        "gray": 78,
+        "black": 39,
+        "slides": 0
+      },
+      "fpFeatures": [
+        "True 60 x 80 Queen Bed",
+        "Under 27'",
+        "Smart RV Kitchen Storage",
+        "Rear Bath w/ Linen Cabinet",
+        "2 46X76 Bunk Beds",
+        "Starlink Prep",
+        "EZ-Antifreeze"
+      ]
     },
     {
       "id": "grand-design-transcend-xplor-20mkx",
@@ -3609,19 +5559,36 @@
       "status": "A",
       "brochure": "brochures/transcend-xplor-20mkx.pdf",
       "keyFeatures": [
-        "Mid Kitchen",
-        "Closed-Slide Access",
-        "Theater Seating Option",
-        "17' Awning",
-        "Queen Bed",
-        "15K A/C"
+        "Mid kitchen | Lots of food prep space",
+        "U-shaped dinette | In the slide, theater seats optional",
+        "Bath and fridge open with the slide in",
+        "Class-leading 17' power awning",
+        "Utility center | In the pass-through",
+        "Pull-out trash and pet dish"
       ],
       "stock": "3600",
       "webPrice": 30895,
       "unlockPrice": 29995,
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-10-24"
+      "lotArrivalDate": "2026-10-24",
+      "specs": {
+        "sleeps": 4,
+        "hitch": 490,
+        "gvwr": 6995,
+        "awning": "17'",
+        "fresh": 56,
+        "gray": 39,
+        "black": 39,
+        "slides": 1
+      },
+      "fpFeatures": [
+        "Large Amount of Food Prep Space",
+        "Class-Leading 17' Power Awning",
+        "Utility Center in Pass-Thru",
+        "Triple Theatre Seating Option",
+        "Bathroom and Refrigerator are Accessible when Slide is closed"
+      ]
     },
     {
       "id": "grand-design-transcend-xplor-21rlx",
@@ -3637,17 +5604,34 @@
       "status": "A",
       "brochure": "brochures/transcend-xplor-21rlx.pdf",
       "keyFeatures": [
-        "L-Shaped Sofa",
-        "Desk & Ottoman",
-        "Full Pantry",
-        "Queen Bed",
-        "Sub 5,000 lb UVW",
-        "15K A/C"
+        "Rear living | 70\" bi-fold sofa, L-shaped seating",
+        "Desk and ottoman",
+        "Full pantry",
+        "Under 5,000 lb dry | 4,978 lb",
+        "60\"×80\" queen | Shoe storage",
+        "No slide"
       ],
       "stock": "",
       "webPrice": "",
       "unlockPrice": "",
-      "availability": ""
+      "availability": "",
+      "specs": {
+        "sleeps": 3,
+        "hitch": 700,
+        "gvwr": 6995,
+        "awning": "17'",
+        "fresh": 56,
+        "gray": 78,
+        "black": 39,
+        "slides": 0
+      },
+      "fpFeatures": [
+        "L-Shaped Sofa",
+        "Desk & Ottoman",
+        "Full Pantry",
+        "60x80 Queen Bed",
+        "Sub 5,000lb UVW"
+      ]
     },
     {
       "id": "grand-design-transcend-xplor-22rbx",
@@ -3663,19 +5647,36 @@
       "status": "A",
       "brochure": "brochures/transcend-xplor-22rbx.pdf",
       "keyFeatures": [
-        "Rear Bathroom",
-        "84\" Theater Seating",
-        "Outdoor Kitchen",
-        "Queen Bed",
-        "17' Awning",
-        "15K A/C"
+        "Massive rear bath",
+        "84\" U-shaped lounge | In the slide, theater seats optional",
+        "Seating faces the TV",
+        "Outdoor griddle | Plus a 1.7 cu ft outdoor fridge",
+        "Class-leading 17' power awning",
+        "Pull-out trash and pet dish"
       ],
       "stock": "3437",
       "webPrice": 30545,
       "unlockPrice": 29995,
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-07-08"
+      "lotArrivalDate": "2026-07-08",
+      "specs": {
+        "sleeps": 4,
+        "hitch": 480,
+        "gvwr": 6995,
+        "awning": "17'",
+        "fresh": 56,
+        "gray": 68,
+        "black": 39,
+        "slides": 1
+      },
+      "fpFeatures": [
+        "U-Shaped Dinette with Optional 84\" Theatre Seating",
+        "Massive Rear Bathroom",
+        "Class-Leading 17' Power Awning",
+        "Seating Across from Entertainment Center",
+        "Exterior Camp Kitchen"
+      ]
     },
     {
       "id": "grand-design-transcend-xplor-23bhx",
@@ -3691,12 +5692,30 @@
       "status": "A",
       "brochure": "brochures/transcend-xplor-23bhx.pdf",
       "keyFeatures": [
-        "Bunkhouse",
-        "Tandem Axel",
-        "Dual Entry",
-        "Queen Bed",
-        "Outdoor Kitchen",
-        "15K A/C"
+        "Rear bunks | Under-bunk storage, 52\"×22\" baggage door",
+        "Two entry doors | Rear door opens at the bath",
+        "U-shaped dinette | In the slide, theater seats optional",
+        "10.2 cu ft French-door fridge | Glass doors",
+        "Outdoor camp kitchen | 1.7 cu ft fridge",
+        "Tandem axles | Under 30'"
+      ],
+      "specs": {
+        "sleeps": 7,
+        "hitch": 550,
+        "gvwr": 6995,
+        "awning": "19'",
+        "fresh": 56,
+        "gray": 78,
+        "black": 57,
+        "slides": 1
+      },
+      "fpFeatures": [
+        "Tandem Axle - Under 30' Box",
+        "Smart RV Kitchen Storage",
+        "10.2 cu ft. Glass French Door Refrigerator",
+        "60\" x 80\" Queen Bed",
+        "Exterior Bathroom Entry",
+        "Exterior Camp Kitchen"
       ]
     },
     {
@@ -3713,19 +5732,36 @@
       "status": "A",
       "brochure": "brochures/transcend-xplor-24bhx.pdf",
       "keyFeatures": [
-        "Bunkhouse",
-        "Private Bathroom",
-        "No Slide",
-        "15' Awning",
-        "Queen Bed",
-        "15K A/C"
+        "Rear bunks | Under-bunk storage",
+        "Sleeps 8 | No slide to set up",
+        "Private bath",
+        "69\" roll-over sofa",
+        "Booth dinette",
+        "Utility center | In the pass-through"
       ],
       "stock": "3359",
       "webPrice": 26545,
       "unlockPrice": 25995,
       "availability": "active",
       "liveYear": "2026",
-      "lotArrivalDate": "2026-05-04"
+      "lotArrivalDate": "2026-05-04",
+      "specs": {
+        "sleeps": 8,
+        "hitch": 583,
+        "gvwr": 6995,
+        "awning": "15'",
+        "fresh": 56,
+        "gray": 78,
+        "black": 39,
+        "slides": 0
+      },
+      "fpFeatures": [
+        "Private Bathroom",
+        "Sleeps 8 Comfortable",
+        "Class-Leading 15' Power Awning",
+        "Utility Center in Pass-Thru",
+        "No Slideout Floorplan"
+      ]
     },
     {
       "id": "grand-design-transcend-xplor-25mlx",
@@ -3741,19 +5777,36 @@
       "status": "A",
       "brochure": "brochures/transcend-xplor-25mlx.pdf",
       "keyFeatures": [
-        "Mid Living",
-        "Closed-Slide Access",
-        "Abundant Counter Space",
-        "17' Awning",
-        "Queen Bed",
-        "15K A/C"
+        "Mid living | 60\" sleeper sofa, theater seating optional",
+        "Rear corner kitchen | Lots of counter space",
+        "Bath and fridge open with the slide in",
+        "Booth dinette | Pet dish nearby",
+        "Shoe storage | 2-tier, 8 cubbies",
+        "Pantry and coat closet | By the door"
       ],
       "stock": "3376",
       "webPrice": 33695,
       "unlockPrice": 32995,
       "availability": "active",
       "liveYear": "2026",
-      "lotArrivalDate": "2026-06-08"
+      "lotArrivalDate": "2026-06-08",
+      "specs": {
+        "sleeps": 6,
+        "hitch": 630,
+        "gvwr": 7495,
+        "awning": "17'",
+        "fresh": 56,
+        "gray": 57,
+        "black": 39,
+        "slides": 1
+      },
+      "fpFeatures": [
+        "Access to Fridge and Bathroom with Slide in",
+        "Large Amount of Counter Space",
+        "2-Tier 8 Cubby Shoe Storage",
+        "Large Windows in Living Area",
+        "Pantry/Coat Closet by Entrance Door"
+      ]
     },
     {
       "id": "grand-design-transcend-xplor-26bhx",
@@ -3769,17 +5822,33 @@
       "status": "A",
       "brochure": "brochures/transcend-xplor-26bhx.pdf",
       "keyFeatures": [
-        "Bunkhouse",
-        "Ample-Counter Space",
-        "Outdoor Kitchen",
-        "17' Awning",
-        "Queen Bed",
-        "13.5K A/C"
+        "Rear bunks | Under-bunk storage",
+        "60\" roll-over sofa | In the slide",
+        "Outdoor kitchen | Griddle under the 17' awning",
+        "Booth dinette",
+        "Front kitchen counter | Lots of storage",
+        "Pull-out trash and pet dish"
       ],
       "stock": "",
       "webPrice": "",
       "unlockPrice": "",
-      "availability": ""
+      "availability": "",
+      "specs": {
+        "sleeps": 8,
+        "hitch": 635,
+        "gvwr": 7695,
+        "awning": "17'",
+        "fresh": 56,
+        "gray": 78,
+        "black": 39,
+        "slides": 1
+      },
+      "fpFeatures": [
+        "Dual Bunk Beds with Under Bed Storage",
+        "Outside Kitchen with 17' Awning for Entertaining Purposes",
+        "60\" Roll-Over Sofa",
+        "Ample Countertop Space and Storage"
+      ]
     },
     {
       "id": "grand-design-transcend-xplor-26rbx",
@@ -3798,7 +5867,18 @@
       "unlockPrice": 34995,
       "availability": "active",
       "liveYear": "2026",
-      "lotArrivalDate": "2026-03-16"
+      "lotArrivalDate": "2026-03-16",
+      "keyFeatures": [
+        "Rear bath | Corner shower and linen",
+        "Kitchen in the slide",
+        "60\" sleeper sofa | Theater seating optional",
+        "Booth dinette | Pet dish nearby",
+        "60\"×80\" front queen",
+        "Pull-out trash"
+      ],
+      "specs": {
+        "slides": 1
+      }
     },
     {
       "id": "grand-design-transcend-xplor-27dbx",
@@ -3814,19 +5894,36 @@
       "status": "A",
       "brochure": "brochures/transcend-xplor-27dbx.pdf",
       "keyFeatures": [
-        "Bunkhouse",
-        "Dual Entry",
-        "Outdoor Kitchen",
-        "19' Awning",
-        "Queen Bed",
-        "15K A/C"
+        "Rear bunks | Under-bunk storage, 32\"×18\" baggage door",
+        "Two entry doors | Rear door opens at the bath",
+        "Fireplace | 5,000 BTU electric heater",
+        "62\" theater seating and U-shaped dinette | Sleeper sofa optional",
+        "Outdoor griddle | Plus a 1.7 cu ft outdoor fridge",
+        "Pantry and pull-out trash"
       ],
       "stock": "3610",
       "webPrice": 38895,
       "unlockPrice": 37995,
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-11-16"
+      "lotArrivalDate": "2026-11-16",
+      "specs": {
+        "sleeps": 6,
+        "hitch": 752,
+        "gvwr": 9724,
+        "awning": "19'",
+        "fresh": 56,
+        "gray": 78,
+        "black": 39,
+        "slides": 1
+      },
+      "fpFeatures": [
+        "Dual Entry with Private Access to Bathroom",
+        "Bunkhouse with Direct View Entertainment",
+        "Exterior Camp Kitchen with 1.7 Cu. Refer",
+        "Ample Exterior Rear Storage",
+        "Fireplace w/ 5,000 BTU Electric Heater"
+      ]
     },
     {
       "id": "winnebago-access-16bh",
@@ -3841,12 +5938,12 @@
       "imagePath": "winnebago-access/winnebago-access-16bh.png",
       "status": "A",
       "keyFeatures": [
-        "Bunkhouse",
-        "No Slide-Outs",
-        "Wardrobe",
-        "32\" x 74\" Bunks",
-        "10K A/C",
-        "Queen Bed"
+        "Rear bunk | 32\"×74\"",
+        "60\"×80\" front queen | Shirt closet, front overhead shelf",
+        "Rear bath | 30\"×36\" shower",
+        "Dinette | Cubbies and open storage",
+        "Big tanks for its size | 49 fresh, 40 gray, 40 black",
+        "No slide | 21' 2\", 3,770 lb dry"
       ],
       "stock": "3572",
       "webPrice": 20845,
@@ -3854,7 +5951,13 @@
       "availability": "active",
       "liveYear": "2027",
       "lotArrivalDate": "2026-09-29",
-      "brochure": "brochures/access-single-axle-brochure.pdf"
+      "brochure": "brochures/access-single-axle-brochure.pdf",
+      "specs": {
+        "slides": 0,
+        "fresh": 49,
+        "gray": 40,
+        "black": 40
+      }
     },
     {
       "id": "winnebago-access-16rb",
@@ -3869,12 +5972,12 @@
       "imagePath": "winnebago-access/winnebago-access-16rb.png",
       "status": "A",
       "keyFeatures": [
-        "Rear Bath",
-        "No Slide-Outs",
-        "Dinette Booth",
-        "Wardrobe",
-        "10K A/C",
-        "Queen Bed"
+        "66\"×74\" front bed | Shirt closet, front overhead shelf",
+        "Full-width rear bath | 30\"×36\" shower",
+        "Dinette | 38\"×64\", cubbies",
+        "Big tanks for its size | 49 fresh, 40 gray, 40 black",
+        "Baggage doors | Both sides",
+        "No slide | 21' 2\", 3,770 lb dry"
       ],
       "stock": "3571",
       "webPrice": 22095,
@@ -3882,7 +5985,13 @@
       "availability": "active",
       "liveYear": "2027",
       "brochure": "brochures/access-single-axle-brochure.pdf",
-      "lotArrivalDate": "2026-11-21"
+      "lotArrivalDate": "2026-11-21",
+      "specs": {
+        "slides": 0,
+        "fresh": 49,
+        "gray": 40,
+        "black": 40
+      }
     },
     {
       "id": "winnebago-access-18dbh",
@@ -3897,18 +6006,24 @@
       "imagePath": "winnebago-access/winnebago-access-18dbh.png",
       "status": "A",
       "keyFeatures": [
-        "Bunkhouse",
-        "No Slide-Outs",
-        "Dinette Booth",
-        "48\" x 68\" Bunks",
-        "10K A/C",
-        "Queen Bed"
+        "Rear bunks | 48\"×68\"",
+        "60\"×80\" front queen | Shirt closet",
+        "Dinette | 38\"×68\"",
+        "Rear bath | 30\"×36\" shower",
+        "Pass-through storage",
+        "Big tanks for its size | 49 fresh, 40 gray, 40 black"
       ],
       "stock": "",
       "webPrice": "",
       "unlockPrice": "",
       "availability": "",
-      "brochure": "brochures/access-single-axle-brochure.pdf"
+      "brochure": "brochures/access-single-axle-brochure.pdf",
+      "specs": {
+        "slides": 0,
+        "fresh": 49,
+        "gray": 40,
+        "black": 40
+      }
     },
     {
       "id": "winnebago-access-18rk",
@@ -3923,12 +6038,12 @@
       "imagePath": "winnebago-access/winnebago-access-18rk.png",
       "status": "A",
       "keyFeatures": [
-        "Rear Kitchen",
-        "No Slide-Outs",
-        "Dinette Booth",
-        "Flip-out Sofa",
-        "10K A/C",
-        "Queen Bed"
+        "Rear kitchen",
+        "Sofa | Faces the optional TV",
+        "Dinette | 38\"×68\"",
+        "60\"×80\" front queen | Shirt closet",
+        "Rear bath | 30\"×36\" shower",
+        "Big tanks for its size | 49 fresh, 40 gray, 40 black"
       ],
       "stock": "3605",
       "webPrice": 28195,
@@ -3936,7 +6051,13 @@
       "availability": "active",
       "liveYear": "2027",
       "lotArrivalDate": "2026-10-23",
-      "brochure": "brochures/access-single-axle-brochure.pdf"
+      "brochure": "brochures/access-single-axle-brochure.pdf",
+      "specs": {
+        "slides": 0,
+        "fresh": 49,
+        "gray": 40,
+        "black": 40
+      }
     },
     {
       "id": "winnebago-access-24rb",
@@ -3951,12 +6072,12 @@
       "imagePath": "winnebago-access/winnebago-access-24rb.png",
       "status": "A",
       "keyFeatures": [
-        "Rear Bath",
-        "Private Bedroom",
-        "Dinette Booth",
-        "Theater Seating",
-        "15K A/C",
-        "Olympic Queen Bed"
+        "Full-width rear bath | Linen closet",
+        "72\" theater seating | Tri-fold sofa optional",
+        "Fireplace | TV above it",
+        "Pantry and coffee nook",
+        "Front Olympic queen | 66\"×80\"",
+        "Dinette | In the slide"
       ],
       "brochure": "brochures/access-tandem-axle-brochure.pdf",
       "stock": "3659",
@@ -3964,7 +6085,10 @@
       "unlockPrice": "",
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-12-01"
+      "lotArrivalDate": "2026-12-01",
+      "specs": {
+        "slides": 1
+      }
     },
     {
       "id": "winnebago-access-24rl",
@@ -3979,14 +6103,17 @@
       "imagePath": "winnebago-access/winnebago-access-24rl.png",
       "status": "A",
       "keyFeatures": [
-        "Rear Living",
-        "Pass-Through Bathroom",
-        "U-Shaped Dinette",
-        "Theater Seating",
-        "15K A/C",
-        "Olympic Queen Bed"
+        "Rear dinette | Wraps the back wall",
+        "Walk-through bath | Two pocket doors",
+        "72\" theater seating | Tri-fold sofa optional",
+        "Fireplace | TV above it",
+        "Front Olympic queen | 66\"×80\"",
+        "Pantry | In the slide"
       ],
-      "brochure": "brochures/access-tandem-axle-brochure.pdf"
+      "brochure": "brochures/access-tandem-axle-brochure.pdf",
+      "specs": {
+        "slides": 1
+      }
     },
     {
       "id": "winnebago-access-25bh",
@@ -4001,12 +6128,12 @@
       "imagePath": "winnebago-access/winnebago-access-25bh.png",
       "status": "A",
       "keyFeatures": [
-        "Bunkhouse",
-        "48\" x 74\" Bunk",
-        "Dinette Booth",
-        "Theater Seating",
-        "15K A/C",
-        "Olympic Queen Bed"
+        "Rear bunks | Corner bunk room",
+        "72\" tri-fold sofa | Theater seating optional",
+        "Outdoor fridge | 1.6 cu ft, plus storage access",
+        "Dinette | 38\"×72\"",
+        "Flip-up counter extension",
+        "Front Olympic queen | 66\"×80\", sliding door"
       ],
       "stock": "3565",
       "webPrice": 35795,
@@ -4014,7 +6141,10 @@
       "availability": "active",
       "liveYear": "2027",
       "lotArrivalDate": "2026-09-28",
-      "brochure": "brochures/access-tandem-axle-brochure.pdf"
+      "brochure": "brochures/access-tandem-axle-brochure.pdf",
+      "specs": {
+        "slides": 1
+      }
     },
     {
       "id": "winnebago-access-25rk",
@@ -4036,7 +6166,10 @@
         "13.5K A/C",
         "Olympic Queen Bed"
       ],
-      "brochure": "brochures/access-tandem-axle-brochure.pdf"
+      "brochure": "brochures/access-tandem-axle-brochure.pdf",
+      "specs": {
+        "slides": 1
+      }
     },
     {
       "id": "winnebago-access-27bh",
@@ -4051,14 +6184,17 @@
       "imagePath": "winnebago-access/winnebago-access-27bh.png",
       "status": "A",
       "keyFeatures": [
-        "Bunkhouse",
-        "Dual Entry",
-        "U-Shaped Dinette",
-        "Theater Seating",
-        "15K A/C",
-        "Olympic Queen Bed"
+        "Rear bunks | 48\"×74\", bench seat",
+        "Washer/dryer prep",
+        "U-shaped dinette | 42\"×66\", in the slide",
+        "72\" tri-fold sofa | Theater seating optional",
+        "Fireplace",
+        "Outdoor fridge | 1.6 cu ft, plus storage access"
       ],
-      "brochure": "brochures/access-tandem-axle-brochure.pdf"
+      "brochure": "brochures/access-tandem-axle-brochure.pdf",
+      "specs": {
+        "slides": 1
+      }
     },
     {
       "id": "winnebago-access-32br",
@@ -4073,12 +6209,12 @@
       "imagePath": "winnebago-access/winnebago-access-32br.png",
       "status": "A",
       "keyFeatures": [
-        "Bunkhouse",
-        "Dual Entry",
-        "Dinette Booth",
-        "Theater Seating",
-        "15K A/C",
-        "Olympic Queen Bed"
+        "Rear bunk room | Two 32\"×74\" bunks",
+        "Outdoor fridge | 3.3 cu ft, plus storage access",
+        "Washer/dryer prep | In the wardrobe",
+        "Fireplace",
+        "72\" tri-fold sofa | Theater seating optional",
+        "Front Olympic queen | 66\"×80\""
       ],
       "stock": "3566",
       "webPrice": 40545,
@@ -4086,7 +6222,10 @@
       "availability": "active",
       "liveYear": "2027",
       "lotArrivalDate": "2026-09-28",
-      "brochure": "brochures/access-tandem-axle-brochure.pdf"
+      "brochure": "brochures/access-tandem-axle-brochure.pdf",
+      "specs": {
+        "slides": 1
+      }
     },
     {
       "id": "winnebago-access-28gp",
@@ -4101,12 +6240,12 @@
       "imagePath": "winnebago-access/winnebago-access-28gp.png",
       "status": "A",
       "keyFeatures": [
-        "Bunkhouse",
-        "Dual Entry",
-        "U-Shaped Dinette",
-        "Electric Fireplace",
-        "15K A/C",
-        "Olympic Queen Bed"
+        "Two bedrooms | A bed at each end",
+        "Two entry doors",
+        "U-shaped dinette | In the slide, sofa optional",
+        "Fireplace",
+        "Rear closets | Both sides of the rear bed",
+        "Mid bath"
       ],
       "brochure": "brochures/access-tandem-axle-brochure.pdf",
       "stock": "3660",
@@ -4114,7 +6253,10 @@
       "unlockPrice": "",
       "availability": "active",
       "liveYear": "2027",
-      "lotArrivalDate": "2026-11-28"
+      "lotArrivalDate": "2026-11-28",
+      "specs": {
+        "slides": 1
+      }
     },
     {
       "id": "winnebago-access-32jw",
@@ -4129,14 +6271,17 @@
       "imagePath": "winnebago-access/winnebago-access-32jw.png",
       "status": "A",
       "keyFeatures": [
-        "Dual Suite",
-        "Dual Entry",
-        "Dinette Booth",
-        "Theater Seating",
-        "15K A/C",
-        "Olympic Queen Bed"
+        "Two bedrooms | A bed at each end",
+        "Two entry doors",
+        "Sofa and dinette | In the slide, theater seating optional",
+        "Fireplace",
+        "Mid bath | Between the kitchen and front bedroom",
+        "Rear wardrobes"
       ],
-      "brochure": "brochures/access-tandem-axle-brochure.pdf"
+      "brochure": "brochures/access-tandem-axle-brochure.pdf",
+      "specs": {
+        "slides": 1
+      }
     },
     {
       "id": "winnebago-micro-minnie-1800bh",
@@ -4158,13 +6303,18 @@
       "lotArrivalDate": "2026-10-02",
       "brochure": "brochures/minnie-brochure.pdf",
       "keyFeatures": [
-        "Bunkhouse",
-        "Composite Steps",
-        "Solid Surface Countertops",
-        "Tandem Axle",
-        "13.5K A/C",
-        "Full Bed"
-      ]
+        "Rear bunks | 28\"×72\", Pack-N-Play door",
+        "54\"×74\" front bed | Divider curtain",
+        "Lightest Micro Minnie | 3,900 lb dry",
+        "Flip-up counter extension",
+        "Dinette | 32\"×74\"",
+        "Pantry | Beside the bunks"
+      ],
+      "specs": {
+        "slides": 0,
+        "hitch": 350,
+        "gvwr": 5500
+      }
     },
     {
       "id": "winnebago-micro-minnie-2000trb",
@@ -4180,13 +6330,18 @@
       "status": "A",
       "brochure": "brochures/minnie-brochure.pdf",
       "keyFeatures": [
-        "Rear Bathroom",
-        "7' Wide Body",
-        "Solid Surface Countertops",
-        "Tandem Axle",
-        "13.5K A/C",
-        "Twin Bed"
-      ]
+        "Front twin beds | Two 32\"×74\"",
+        "Rear bath | 30\"×36\" shower, wardrobe and linen",
+        "Dinette | 32\"×74\"",
+        "Pocket door | To the bath",
+        "10 cu ft fridge",
+        "No slide | 22' 4\", 4,000 lb dry"
+      ],
+      "specs": {
+        "slides": 0,
+        "hitch": 425,
+        "gvwr": 5500
+      }
     },
     {
       "id": "winnebago-micro-minnie-2000frb",
@@ -4202,13 +6357,18 @@
       "status": "A",
       "brochure": "brochures/minnie-brochure.pdf",
       "keyFeatures": [
-        "Rear Bath",
-        "7' Wide Body",
-        "Solid Surface Countertops",
-        "Tandem Axle",
-        "13.5K A/C",
-        "Full Bed"
-      ]
+        "60\"×74\" front bed | Wardrobes on both sides",
+        "Rear bath | 30\"×36\" shower, wardrobe and linen",
+        "Dinette | 32\"×74\"",
+        "Pocket door | To the bath",
+        "10 cu ft fridge",
+        "No slide | 22' 4\", 3,964 lb dry"
+      ],
+      "specs": {
+        "slides": 0,
+        "hitch": 402,
+        "gvwr": 5500
+      }
     },
     {
       "id": "winnebago-micro-minnie-2000mrb",
@@ -4230,13 +6390,18 @@
       "lotArrivalDate": "2026-10-21",
       "brochure": "brochures/minnie-brochure.pdf",
       "keyFeatures": [
-        "Rear Bath",
-        "7' Wide Body",
-        "Solid Surface Countertops",
-        "Tandem Axle",
-        "13.5K A/C",
-        "Murphy Bed"
-      ]
+        "Murphy bed | 57\"×74\", folds up to a sofa",
+        "Rear bath | 30\"×36\" shower, wardrobe and linen",
+        "Nightstands and wardrobes",
+        "Dinette | 32\"×74\"",
+        "Pocket door | To the bath",
+        "No slide | 22' 4\", 4,100 lb dry"
+      ],
+      "specs": {
+        "slides": 0,
+        "hitch": 460,
+        "gvwr": 5500
+      }
     },
     {
       "id": "winnebago-micro-minnie-2100bh",
@@ -4271,13 +6436,18 @@
       "lotArrivalDate": "2026-10-02",
       "brochure": "brochures/minnie-brochure.pdf",
       "keyFeatures": [
-        "Front Bedroom",
-        "7' Wide Body",
-        "Solid Surface Countertops",
-        "Tandem Axle",
-        "13.5K A/C",
-        "Twin Bed"
-      ]
+        "Front twins | Convert to a 74\"×82\" king",
+        "Dinette slide | 44\"×72\" dinette",
+        "Rear bath | 30\"×36\" shower, pocket door",
+        "Pantry | Beside the bath",
+        "Flip-up counter",
+        "10 cu ft fridge"
+      ],
+      "specs": {
+        "slides": 1,
+        "hitch": 406,
+        "gvwr": 5500
+      }
     },
     {
       "id": "winnebago-micro-minnie-2108fbs",
@@ -4299,13 +6469,18 @@
       "lotArrivalDate": "2025-12-08",
       "brochure": "brochures/minnie-brochure.pdf",
       "keyFeatures": [
-        "Front Bedroom",
-        "7' Wide Body",
-        "Solid Surface Countertops",
-        "Tandem Axle",
-        "13.5K A/C",
-        "Full Bed"
-      ]
+        "54\"×74\" front bed | Nightstands and wardrobes",
+        "Dinette slide | 44\"×72\" dinette",
+        "Rear bath | 30\"×36\" shower, pocket door",
+        "Pantry | Beside the bath",
+        "Flip-up counter",
+        "10 cu ft fridge"
+      ],
+      "specs": {
+        "slides": 1,
+        "hitch": 405,
+        "gvwr": 5500
+      }
     },
     {
       "id": "winnebago-micro-minnie-2108ds",
@@ -4321,13 +6496,18 @@
       "status": "A",
       "brochure": "brochures/minnie-brochure.pdf",
       "keyFeatures": [
-        "Murphy Bed",
-        "7' Wide Body",
-        "Solid Surface Countertops",
-        "Tandem Axle",
-        "13.5K A/C",
-        "Murphy Bed"
-      ]
+        "Murphy bed | 54\"×74\", folds up to a sofa",
+        "Dinette slide | 44\"×72\" dinette",
+        "Rear bath | 30\"×36\" shower, pocket door",
+        "Pantry | Beside the bath",
+        "Flip-up counter",
+        "Nightstands and wardrobes"
+      ],
+      "specs": {
+        "slides": 1,
+        "hitch": 476,
+        "gvwr": 5500
+      }
     },
     {
       "id": "winnebago-micro-minnie-2200tbh",
@@ -4343,13 +6523,18 @@
       "status": "A",
       "brochure": "brochures/minnie-brochure.pdf",
       "keyFeatures": [
-        "Bunkhouse",
-        "7' Wide Body",
-        "Solid Surface Countertops",
-        "Tandem Axle",
-        "13.5K A/C",
-        "Twin Bed"
-      ]
+        "Rear bunks | 28\"×72\", Pack-N-Play door",
+        "Front twins | Two 32\"×74\"",
+        "Dinette slide | 42\"×72\" dinette",
+        "Flip-up sink | In the bath",
+        "Flip-up counter extension",
+        "6,000 lb GVWR"
+      ],
+      "specs": {
+        "slides": 1,
+        "hitch": 415,
+        "gvwr": 6000
+      }
     },
     {
       "id": "winnebago-micro-minnie-2200fbh",
@@ -4371,13 +6556,18 @@
       "lotArrivalDate": "2026-10-21",
       "brochure": "brochures/minnie-brochure.pdf",
       "keyFeatures": [
-        "Bunkhouse",
-        "7' Wide Body",
-        "Solid Surface Countertops",
-        "Tandem Axle",
-        "13.5K A/C",
-        "Full Bed"
-      ]
+        "Rear bunks | 26\"×72\", Pack-N-Play door",
+        "60\"×74\" front bed | Nightstand and wardrobe",
+        "Dinette slide | 42\"×72\" dinette",
+        "Flip-up sink | In the bath",
+        "Flip-up counter extension",
+        "6,000 lb GVWR"
+      ],
+      "specs": {
+        "slides": 1,
+        "hitch": 475,
+        "gvwr": 6000
+      }
     },
     {
       "id": "winnebago-micro-minnie-2200mbh",
@@ -4393,13 +6583,18 @@
       "status": "A",
       "brochure": "brochures/minnie-brochure.pdf",
       "keyFeatures": [
-        "Murphy Bunkhouse",
-        "7' Wide Body",
-        "Solid Surface Countertops",
-        "Tandem Axle",
-        "13.5K A/C",
-        "Murphy Bed"
-      ]
+        "Rear bunks | 28\"×72\", Pack-N-Play door",
+        "Murphy bed | 57\"×74\", folds up to a sofa",
+        "Dinette slide | 42\"×72\" dinette",
+        "Flip-up sink | In the bath",
+        "Flip-up counter extension",
+        "6,000 lb GVWR"
+      ],
+      "specs": {
+        "slides": 1,
+        "hitch": 628,
+        "gvwr": 6000
+      }
     },
     {
       "id": "winnebago-thrive-18fbs",
@@ -4421,13 +6616,18 @@
       "lotArrivalDate": "2026-02-09",
       "brochure": "brochures/thrive-brochure.pdf",
       "keyFeatures": [
-        "Front Bedroom",
-        "4-Point Power Stabilizer Jacks",
-        "Inverter Prepped",
-        "Tandem Axle",
-        "15K A/C",
-        "Olympic Queen Bed"
-      ]
+        "Front Olympic queen | 66\"×80\", big front window",
+        "72\" jack-knife sofa",
+        "Corner shower | 34\"×34\", linen closet",
+        "Pantry | Pull-out, removable shelves",
+        "Pull-out trash and recycling | Utensil drawer",
+        "No slide | 22' 11\", 4,840 lb dry"
+      ],
+      "specs": {
+        "slides": 0,
+        "hitch": 586,
+        "gvwr": 6000
+      }
     },
     {
       "id": "winnebago-thrive-22mbh",
@@ -4443,13 +6643,18 @@
       "status": "A",
       "brochure": "brochures/thrive-brochure.pdf",
       "keyFeatures": [
-        "Murphy Bunkhouse",
-        "4-Point Power Stabilizer Jacks",
-        "Inverter Prepped",
-        "Tandem Axle",
-        "15K A/C",
-        "Olympic Queen Bed"
-      ]
+        "Rear bunks | 48\"×68\"",
+        "Olympic queen Murphy bed | 66\"×80\", drawers under",
+        "U-shaped dinette | 42\"×86\", in the slide",
+        "Outdoor fridge and storage | Opens from outside",
+        "Countertop extension",
+        "Pantry | Pull-out, removable shelves"
+      ],
+      "specs": {
+        "slides": 1,
+        "hitch": 650,
+        "gvwr": 8000
+      }
     },
     {
       "id": "winnebago-thrive-22mls",
@@ -4471,13 +6676,18 @@
       "lotArrivalDate": "2026-09-08",
       "brochure": "brochures/thrive-brochure.pdf",
       "keyFeatures": [
-        "Mid Living",
-        "4-Point Power Stabilizer Jacks",
-        "Inverter Prepped",
-        "Tandem Axle",
-        "15K A/C",
-        "Olympic Queen Bed"
-      ]
+        "Theater seating | In the slide, tri-fold sofa optional",
+        "MegaDinette | 42\"×82\"",
+        "Rear bath | 30\"×36\" shower",
+        "Front Olympic queen | 66\"×80\", big front window",
+        "Pantry | Pull-out, removable shelves",
+        "Pull-out trash and recycling"
+      ],
+      "specs": {
+        "slides": 1,
+        "hitch": 632,
+        "gvwr": 8000
+      }
     },
     {
       "id": "winnebago-thrive-22rbs",
@@ -4499,13 +6709,18 @@
       "lotArrivalDate": "2026-09-08",
       "brochure": "brochures/thrive-brochure.pdf",
       "keyFeatures": [
-        "Rear Bath",
-        "4-Point Power Stabilizer Jacks",
-        "Inverter Prepped",
-        "Tandem Axle",
-        "15K A/C",
-        "Olympic Queen Bed"
-      ]
+        "Full-width rear bath | Linen closet, pocket door",
+        "Theater seating | In the slide, tri-fold sofa optional",
+        "Fireplace | TV above it",
+        "Front Olympic queen | 66\"×80\", nightstand",
+        "Pantry",
+        "Pull-out trash and recycling"
+      ],
+      "specs": {
+        "slides": 1,
+        "hitch": 776,
+        "gvwr": 8000
+      }
     },
     {
       "id": "winnebago-thrive-24rks",
@@ -4527,13 +6742,18 @@
       "lotArrivalDate": "2026-05-18",
       "brochure": "brochures/thrive-brochure.pdf",
       "keyFeatures": [
-        "Rear Kitchen",
-        "4-Point Power Stabilizer Jacks",
-        "Inverter Prepped",
-        "Tandem Axle",
-        "15K A/C",
-        "Olympic Queen Bed"
-      ]
+        "Rear kitchen | Pantry, pull-out trash and recycling",
+        "68\" theater seating | Hide-a-bed optional",
+        "MegaDinette | 42\"×82\"",
+        "Washer/dryer prep | In the wardrobe",
+        "Shoe garage | By the door",
+        "Front Olympic queen | 66\"×80\""
+      ],
+      "specs": {
+        "slides": 1,
+        "hitch": 700,
+        "gvwr": 8800
+      }
     },
     {
       "id": "winnebago-thrive-25rls",
@@ -4544,18 +6764,23 @@
       "year": 2027,
       "price": null,
       "weight": 6582,
-      "length": "30' 2\"",
+      "length": "30' 5\"",
       "imagePath": "winnebago-thrive/winnebago-thrive-25rls.png",
       "status": "A",
       "brochure": "brochures/thrive-brochure.pdf",
       "keyFeatures": [
-        "Rear Living",
-        "4-Point Power Stabilizer Jacks",
-        "Inverter Prepped",
-        "Tandem Axle",
-        "15K A/C",
-        "Olympic Queen Bed"
-      ]
+        "Rear U-shaped dinette | 42\"×86\", hidden storage",
+        "68\" theater seating | Hide-a-bed optional",
+        "Fireplace | TV above it",
+        "Bonus linen closet",
+        "Front Olympic queen | 66\"×80\"",
+        "Pantry | Pull-out, removable shelves"
+      ],
+      "specs": {
+        "slides": 1,
+        "hitch": 750,
+        "gvwr": 8800
+      }
     },
     {
       "id": "winnebago-thrive-26fkd",
@@ -4577,13 +6802,18 @@
       "lotArrivalDate": "2026-11-09",
       "brochure": "brochures/thrive-brochure.pdf",
       "keyFeatures": [
-        "Front Kitchen",
-        "4-Point Power Stabilizer Jacks",
-        "Inverter Prepped",
-        "Tandem Axle",
-        "15K A/C",
-        "Olympic Queen Bed"
-      ]
+        "Front kitchen | Large front viewing window",
+        "Rear Olympic queen | 66\"×80\", big wardrobe",
+        "Theater seating and dinette | In the slide, tri-fold optional",
+        "Fireplace | TV above it",
+        "Pantry | Pull-out, removable shelves",
+        "Corner shower | 34\"×34\""
+      ],
+      "specs": {
+        "slides": 1,
+        "hitch": 978,
+        "gvwr": 8800
+      }
     },
     {
       "id": "winnebago-thrive-28bhs",
@@ -4599,13 +6829,18 @@
       "status": "A",
       "brochure": "brochures/thrive-brochure.pdf",
       "keyFeatures": [
-        "Bunk House",
-        "4-Point Power Stabilizer Jacks",
-        "Inverter Prepped",
-        "Tandem Axle",
-        "15K A/C",
-        "Olympic Queen Bed"
-      ]
+        "Rear bunks | 48\"×74\"",
+        "Multi-use space | Washer/dryer prep",
+        "68\" hide-a-bed | Plus a U-shaped dinette, theater optional",
+        "Outdoor fridge and storage | Opens from outside",
+        "Fireplace",
+        "Flip-up counter extension"
+      ],
+      "specs": {
+        "slides": 1,
+        "hitch": 920,
+        "gvwr": 8800
+      }
     },
     {
       "id": "winnebago-thrive-29rlo",
@@ -4621,13 +6856,18 @@
       "status": "A",
       "brochure": "brochures/thrive-brochure.pdf",
       "keyFeatures": [
-        "Rear Living",
-        "4-Point Power Stabilizer Jacks",
-        "Inverter Prepped",
-        "Tandem Axle",
-        "15K A/C",
-        "Olympic Queen Bed"
-      ]
+        "Rear living | 72\" hide-a-bed",
+        "Kitchen island",
+        "Sliding desk or dinette | Folds away",
+        "68\" theater seating",
+        "Washer/dryer prep | In the wardrobe",
+        "30\"×40\" shower | Hidden pantry in the entertainment center"
+      ],
+      "specs": {
+        "slides": 2,
+        "hitch": 940,
+        "gvwr": 10400
+      }
     }
   ],
   "arrivalTrackingSince": "2026-10-18T01:07:49.068Z",
