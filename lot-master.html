@@ -1268,6 +1268,40 @@ html.gated body{overflow:hidden}
 .auth-code-input::placeholder{color:var(--muted);opacity:.45}
 .auth-code .auth-code-help{font-size:12.5px;margin:12px 0 0}
 .auth-code .auth-code-help a{color:var(--brand-ink);font-weight:600}
+/* Map: per-rep status report (opens over the map like the key) and its dashboard card */
+.lm-report{width:min(380px,calc(100% - 74px))}
+.lm-rep-h{align-items:flex-start;gap:8px;padding-top:6px}
+.lm-rep-h b{font-size:15.5px}
+.lm-rep-rows{font-size:12.5px;margin-top:2px}
+.lm-rep-tabs{display:flex;flex-wrap:wrap;gap:6px;padding:8px 0 10px}
+.lm-rep-tabs .chip{white-space:nowrap;min-height:36px;padding-inline:12px}
+.lm-rep-sum{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.lm-rep-pill{display:inline-flex;gap:5px;align-items:center;font-size:12.5px;padding:5px 10px;border-radius:999px;background:var(--brand-soft);color:var(--text);text-decoration:none;min-height:28px}
+.lm-rep-pill b{color:var(--brand-ink);font-variant-numeric:tabular-nums}
+.lm-rep-cat{margin-top:12px;scroll-margin-top:8px}
+.lm-rep-cat h4{margin:0 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;gap:6px;align-items:center}
+.lm-rep-cat h4 span{font-variant-numeric:tabular-nums;color:var(--brand-ink)}
+.lm-rep-item{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:8px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:6px;min-height:44px;cursor:pointer;color:var(--text);font-family:inherit}
+.lm-rep-item:hover{border-color:var(--brand-ink)}
+.lm-rep-item:focus-visible{outline:3px solid var(--brand-ink);outline-offset:2px}
+.lm-rep-item svg{grid-column:2;grid-row:1/3;align-self:center;width:16px;height:16px;color:var(--muted)}
+.lm-rep-main{font-size:13.5px}
+.lm-rep-main span{color:var(--muted);font-weight:500}
+.lm-rep-sub{font-size:12px;color:var(--muted);grid-column:1}
+.lm-rep-new{font-style:normal;font-size:11px;font-weight:700;color:var(--mint-ink);background:var(--mint-soft,color-mix(in srgb,var(--mint-ink) 14%,transparent));border-radius:999px;padding:1px 7px;margin-left:4px}
+.lm-rep-clear{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;line-height:1.45;color:var(--text)}
+.lm-rep-clear svg{width:18px;height:18px;color:var(--mint-ink);flex:none;margin-top:1px}
+.lm-btn-dot,.nav-dot,.bn-dot{position:absolute;width:9px;height:9px;border-radius:50%;background:#F4B400;box-shadow:0 0 0 2px var(--card)}
+.lm-iconbtn{position:relative}
+.lm-btn-dot{top:7px;right:7px}
+.nav-btn{position:relative}
+.nav-dot{top:10px;left:30px}
+.bn-btn{position:relative}
+.bn-dot{top:6px;left:calc(50% + 8px)}
+.lm-dash .panel-head h3{display:flex;gap:8px;align-items:center}
+.lm-dash .panel-head h3 svg{width:18px;height:18px;color:var(--brand-ink)}
+.lm-dash-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+.lm-dash-foot .btn{min-height:44px}
 html.map-locked .main{overflow:hidden}
 html.map-locked .view{padding-bottom:0!important}
 .lm-bar{display:flex;align-items:center;gap:8px;min-height:44px}
@@ -1312,7 +1346,9 @@ html[data-theme="dark"] .lm-road{fill:color-mix(in srgb,var(--page) 55%,#000)}
 .lm-rowmark circle{fill:var(--brand-fill);stroke:var(--card);stroke-width:1.5;filter:drop-shadow(0 2px 3px rgba(10,47,82,.25))}
 .lm-rowmark text{fill:#fff;font:800 10px var(--display)}
 .lm-rowmark{cursor:pointer}
-.lm-rowcap{fill:var(--muted);font:600 8.5px var(--display)}
+.lm-rowcap{fill:var(--text);font:700 10px var(--display);paint-order:stroke;stroke:color-mix(in srgb,var(--page) 78%,var(--line));stroke-width:3px;stroke-linejoin:round}
+.lm-rowmark.mine circle{fill:#F4B400;stroke:#0A2F52}
+.lm-rowmark.mine text:not(.lm-rowcap){fill:#0A2F52}
 .lm-north circle{fill:var(--card);stroke:var(--line);stroke-width:1.5}
 .lm-north path{fill:var(--brand-ink)}
 .lm-north text{fill:var(--muted);font:800 11px var(--display)}
@@ -2687,6 +2723,103 @@ const LOT_BRANDS=[[/^(TRAN)\b/,'Transcend'],[/^(IMAG|IMG|IMXLS|IMGXL|IMAGINE)\b/
   [/^P-DIGM\b/,'Paradigm'],[/^MOM\b/,'Momentum'],[/^INFL\b/,'Influence'],[/^SOL\b/,'Solitude'],[/^DELTA\b/,'Delta'],[/^WBMM\b/,'Micro Minnie'],
   [/^WB THRIV/,'Thrive'],[/^WB ACCES/,'Access'],[/^LIN\b/,'Lineage'],[/^AURUM\b/,'Aurum'],[/^VALOR\b/,'Valor'],[/^FOUNDATI/,'Foundation']];
 let lotMapCam=null, lotMapSel=null, lotMapQuery='', lotMapFilter='all';
+/* Each numbered row on the Map belongs to a rep (set by Taylor, Dec 2026). The signed-in rep's email picks "my area". */
+const LOT_REPS=[
+  {id:'aaronc', name:'Aaron Card',      short:'Aaron C.', first:'Aaron', email:'aaronc@clearcreekrvs.com',  rows:[1,2]},
+  {id:'taylorb',name:'Taylor Baum',     short:'Taylor',   first:'Taylor',email:'taylorb@clearcreekrvs.com', rows:[3,4]},
+  {id:'aarons', name:'Aaron Shumake',   short:'Aaron S.', first:'Aaron', email:'aarons@clearcreekrvs.com',  rows:[5,6]},
+  {id:'brookew',name:'Brooke Walraven', short:'Brooke',   first:'Brooke',email:'brookew@clearcreekrvs.com', rows:[7,8,9]},
+];
+function lotRowRep(n){ return LOT_REPS.find(r=>r.rows.includes(n))||null; }
+function lotMyRep(){ const e=String((authUser&&authUser.email)||storedAuthEmail()||'').toLowerCase(); return LOT_REPS.find(r=>r.email===e)||null; }
+function lotRowsText(rows){ return rows.length===1?`Row ${rows[0]}`:`Rows ${rows.slice(0,-1).join(', ')} & ${rows[rows.length-1]}`; }
+function lotPossessive(name){ return /s$/i.test(name)?name+'\u2019':name+'\u2019s'; }
+// What needs attention in a rep's rows, grouped the way a rep works through it. Each spot can appear in more than one group.
+const LOT_REPORT_CATS=[
+  {k:'arrived', label:'Arrived, needs its spot', test:(s,st)=>st==='arrived'},
+  {k:'incoming',label:'Incoming',                test:(s,st)=>st==='incoming'||st==='reserved'},
+  {k:'photos',  label:'Needs photos',            test:s=>s.status==='photos'||(s.todo||[]).includes('P')},
+  {k:'repair',  label:'Repair or parts hold',    test:s=>s.status==='repair'||s.status==='parts'||(s.todo||[]).includes('R')},
+  {k:'move',    label:'Needs moving',            test:s=>s.status==='move'},
+  {k:'away',    label:'Off its spot',            test:(s,st)=>st==='away'},
+  {k:'sold',    label:'Sold, still on the lot',  test:s=>s.status==='sold'},
+  {k:'todo',    label:'Other to-dos',            test:s=>(s.todo||[]).some(t=>!['P','R','MAP'].includes(t))},
+  {k:'notes',   label:'Notes',                   test:s=>!!s.note},
+];
+function lotAreaReport(rep){
+  if(!rep||!lotLayout()) return null;
+  const groups=lotGroups().filter(g=>rep.rows.includes(g.n));
+  const cats=LOT_REPORT_CATS.map(c=>({...c,items:[]}));
+  let spots=0;
+  for(const g of groups) g.spots.forEach((s,i)=>{
+    if(s.empty) return; spots++;
+    const st=lotSpotState(s);
+    for(const c of cats) if(c.test(s,st)) c.items.push({cell:s.cell,stock:s.belongs||'',model:lotModelCode(s),row:g.n,spot:i+1,
+      detail:c.k==='todo'?(s.todo||[]).filter(t=>!['P','R','MAP'].includes(t)).map(t=>LOT_TODO[t]||t).join(', '):c.k==='notes'?s.note:c.k==='incoming'&&s.track?'Tracking link':'',
+      key:`${c.k}|${s.cell}|${s.belongs||''}`});
+  });
+  const keys=cats.flatMap(c=>c.items.map(i=>i.key));
+  return {rep,cats:cats.filter(c=>c.items.length),spots,keys,total:new Set(cats.flatMap(c=>c.items.map(i=>i.cell))).size};
+}
+// "New since you last looked": keys the rep hasn't seen in their report yet (none counted until they've opened it once).
+function lotAreaNew(rep){
+  const r=lotAreaReport(rep); if(!r) return {count:0,report:null,first:false};
+  const seen=(state.areaSeen||{})[rep.id];
+  if(!seen) return {count:r.total,report:r,first:true};
+  const old=new Set(seen.keys||[]); const fresh=new Set(r.keys.filter(k=>!old.has(k)).map(k=>k.split('|')[1]));
+  return {count:fresh.size,report:r,first:false,freshCells:fresh};
+}
+let lotReportOpen=false, lotReportRepId=null;
+function lotReportRep(){ return LOT_REPS.find(r=>r.id===lotReportRepId)||lotMyRep()||LOT_REPS[0]; }
+function lotReportHtml(){
+  const rep=lotReportRep(), r=lotAreaReport(rep), mine=lotMyRep()===rep;
+  const nw=mine?lotAreaNew(rep):null, fresh=nw&&!nw.first?nw.freshCells:null;
+  const tabs=LOT_REPS.map(x=>`<button class="chip${x===rep?' on':''}" aria-pressed="${x===rep}" onclick="lotReportSetRep('${x.id}')">${esc(x.short)}</button>`).join('');
+  const body=!r?`<p class="muted">The lot map hasn't loaded yet.</p>`
+    :!r.cats.length?`<div class="lm-rep-clear">${svg(I.check)}<span><b>All clear.</b> Nothing in ${lotRowsText(rep.rows)} needs attention right now.</span></div>`
+    :`<div class="lm-rep-sum">${r.cats.map(c=>`<a class="lm-rep-pill" href="#lmrep-${c.k}" onclick="event.preventDefault();document.getElementById('lmrep-${c.k}').scrollIntoView({block:'start',behavior:'smooth'})"><b>${c.items.length}</b> ${esc(c.label)}</a>`).join('')}</div>
+      ${r.cats.map(c=>`<section class="lm-rep-cat" id="lmrep-${c.k}" aria-labelledby="lmrep-h-${c.k}">
+        <h4 id="lmrep-h-${c.k}">${esc(c.label)} <span>${c.items.length}</span></h4>
+        ${c.items.map(i=>`<button class="lm-rep-item" onclick="lotReportGo('${i.cell}')">
+          <span class="lm-rep-main"><b>${i.stock?'#'+esc(i.stock):esc(i.model||'Spot')}</b>${i.stock&&i.model?` <span>${esc(i.model)}</span>`:''}${fresh&&fresh.has(i.cell)?` <em class="lm-rep-new">New</em>`:''}</span>
+          <span class="lm-rep-sub">Row ${i.row}, spot ${i.spot}${i.detail?' \u00b7 '+esc(i.detail):''}</span>
+          ${svg(I.chevR)}</button>`).join('')}
+      </section>`).join('')}`;
+  return `<div class="lm-key-h lm-rep-h"><div><b id="lmReportTitle">${esc(lotPossessive(rep.first===rep.short?rep.first:rep.short))} status report</b>
+      <div class="muted lm-rep-rows">${lotRowsText(rep.rows)}${r?` \u00b7 ${r.spots} unit${r.spots!==1?'s':''}`:''}</div></div>
+      <button class="lm-iconbtn" onclick="lotMapToggleReport()" aria-label="Close status report">${svg(I.x)}</button></div>
+    <div class="lm-rep-tabs" role="group" aria-label="Whose area">${tabs}</div>
+    <div class="lm-rep-body">${body}</div>`;
+}
+function lotMapToggleReport(force){
+  lotReportOpen=typeof force==='boolean'?force:!lotReportOpen;
+  if(lotReportOpen&&lotMapKeyOpen) lotMapToggleKey();
+  const el=$('#lmReport'), b=$('.lm-bar [aria-controls="lmReport"]');
+  if(el){ el.classList.toggle('show',lotReportOpen); if(lotReportOpen) el.innerHTML=lotReportHtml(); }
+  if(b){ b.classList.toggle('on',lotReportOpen); b.setAttribute('aria-expanded',lotReportOpen); }
+  if(lotReportOpen){ const me=lotMyRep(); if(me&&lotReportRep()===me){ lotAreaMarkSeen(me); renderNav(); } }
+  const f=lotReportOpen?(el&&el.querySelector('.lm-iconbtn')):b; if(f) f.focus({preventScroll:true});
+}
+function lotReportSetRep(id){ lotReportRepId=id; const el=$('#lmReport'); if(el){ el.innerHTML=lotReportHtml(); const t=el.querySelector('.chip.on'); if(t) t.focus({preventScroll:true}); }
+  const me=lotMyRep(); if(me&&me.id===id){ lotAreaMarkSeen(me); renderNav(); } }
+function lotReportGo(cell){ if(window.innerWidth<820) lotMapToggleReport(false); lotMapSelect(cell,{focus:true}); }
+// Dashboard and elsewhere: open the Map with my report showing
+function openMyAreaReport(){ lotReportRepId=(lotMyRep()||{}).id||null; lotReportOpen=true; go('map'); }
+window.lotMapToggleReport=lotMapToggleReport; window.lotReportSetRep=lotReportSetRep; window.lotReportGo=lotReportGo; window.openMyAreaReport=openMyAreaReport;
+function lotAreaDashHtml(){
+  const me=lotMyRep(); if(!me||!lotLayout()) return '';
+  const nw=lotAreaNew(me), r=nw.report; if(!r) return '';
+  const top=r.cats.slice(0,4);
+  return `<div class="panel lm-dash">
+    <div class="panel-head"><h3>${svg(I.map)} Your lot area</h3><span class="sub">${lotRowsText(me.rows)} \u00b7 ${r.spots} units</span></div>
+    <div class="panel-pad">
+      ${r.cats.length?`<div class="lm-rep-sum">${top.map(c=>`<span class="lm-rep-pill"><b>${c.items.length}</b> ${esc(c.label)}</span>`).join('')}${r.cats.length>4?`<span class="lm-rep-pill">+${r.cats.length-4} more</span>`:''}</div>`
+        :`<div class="lm-rep-clear">${svg(I.check)}<span><b>All clear.</b> Nothing in your rows needs attention.</span></div>`}
+      <div class="lm-dash-foot">${!nw.first&&nw.count?`<span class="lm-rep-new">${nw.count} new since you last looked</span>`:'<span></span>'}
+        <button class="btn" onclick="openMyAreaReport()">${svg(I.clipboard)} Open status report</button></div>
+    </div></div>`;
+}
+function lotAreaMarkSeen(rep){ const r=lotAreaReport(rep); if(!r) return; state.areaSeen=state.areaSeen||{}; state.areaSeen[rep.id]={keys:r.keys,at:Date.now()}; saveState(); }
 function lotLayout(){ const l=state.lotLayout&&state.lotLayout.layout; return l&&Array.isArray(l.spots)?l:null; }
 function lotAllSpots(){ const l=lotLayout(); return l?l.spots:[]; }
 function lotSpots(){ return lotAllSpots().filter(s=>!s.empty); }
@@ -2793,8 +2926,8 @@ function lotPlanSvg(){
     const x0=Math.min(...sp.map(s=>s.x)), x1=Math.max(...sp.map(s=>s.x+s.w)), y1=Math.max(...sp.map(s=>s.y+s.h));
     out.push(`<rect class="lm-pad${g.used?' used':''}" x="${LOT_OX+x0-6}" y="${LOT_OY+g.h.y-1}" width="${x1-x0+12}" height="${y1-g.h.y+7}" rx="9"/>`);
     const cy=LOT_OY+g.h.y+g.h.h/2, cx=LOT_OX+g.h.x+12;
-    marks.push(`<g class="lm-rowmark" data-group="${g.n}"><circle cx="${cx}" cy="${cy}" r="9"/><text x="${cx}" y="${cy}" text-anchor="middle" dominant-baseline="central">${g.n}</text></g>
-`);   // lane names (cap) left off for now
+    const owner=lotRowRep(g.n), mine=owner&&lotMyRep()===owner;
+    marks.push(`<g class="lm-rowmark${mine?' mine':''}" data-group="${g.n}"><circle cx="${cx}" cy="${cy}" r="9"/><text x="${cx}" y="${cy}" text-anchor="middle" dominant-baseline="central">${g.n}</text>${owner?`<text class="lm-rowcap" x="${cx+14}" y="${cy}" dominant-baseline="central">${lotEsc(owner.short)}</text>`:''}</g>`);
   }
   for(const b of (l.blocks||[])) out.push(`<g class="lm-bldg"><rect x="${LOT_OX+b.x+3}" y="${LOT_OY+b.y+3}" width="${b.w-6}" height="${b.h-9}" rx="8"/><text x="${LOT_OX+b.x+b.w/2}" y="${LOT_OY+b.y+b.h/2}" text-anchor="middle" dominant-baseline="central">Sales office</text></g>`);
   for(const s of l.spots) out.push(lotStallSvg(s));
@@ -2803,7 +2936,7 @@ function lotPlanSvg(){
   return out.join('');
 }
 function lotSpotWhere(cell){
-  for(const g of lotGroups()){ const i=g.spots.filter(s=>!s.empty||true).findIndex(s=>s.cell===cell); if(i>=0) return `Row ${g.n}, spot ${i+1}`; }
+  for(const g of lotGroups()){ const i=g.spots.findIndex(s=>s.cell===cell); if(i>=0){ const o=lotRowRep(g.n); return `Row ${g.n}, spot ${i+1}${o?' \u00b7 '+lotPossessive(o.short)+' area':''}`; } }
   const l=lotLayout(), s=lotSpotByCell()[cell], b=l&&(l.blocks||[])[0];
   if(s&&s.r<=5) return 'Front, by the road';
   if(s&&b) return 'Beside the sales office';
@@ -2852,6 +2985,7 @@ function viewMap(){
     <div class="lm-bar${open?' searching':''}">
       ${open?`<div class="search lm-search">${svg(I.browse)}<input id="lmq" type="search" placeholder="Stock # or model" value="${esc(lotMapQuery)}" aria-label="Find a unit on the lot" enterkeyhint="search"><button class="lm-iconbtn lm-search-x" onclick="lotMapSearch(false)" aria-label="Close search">${svg(I.x)}</button></div>`
         :`<h1>Lot map</h1><button class="lm-iconbtn" onclick="lotMapSearch(true)" aria-label="Find a unit on the lot">${svg(I.browse)}</button>`}
+      <button class="lm-iconbtn${lotReportOpen?' on':''}" onclick="lotMapToggleReport()" aria-label="Status report for my area" aria-expanded="${lotReportOpen}" aria-controls="lmReport">${svg(I.clipboard)}${(()=>{ const me=lotMyRep(), n=me?lotAreaNew(me):null; return n&&n.count&&!n.first?`<span class="lm-btn-dot" aria-hidden="true"></span>`:''; })()}</button>
       <button class="lm-iconbtn${lotMapKeyOpen?' on':''}" onclick="lotMapToggleKey()" aria-label="Map key" aria-expanded="${lotMapKeyOpen}" aria-controls="lmKey">${svg(I.legend)}</button>
     </div>
     <div class="lm-filters" role="group" aria-label="Show">${filters.map(([k,t])=>`<button class="chip${lotMapFilter===k?' on':''}" aria-pressed="${lotMapFilter===k}" onclick="lotMapSetFilter('${k}')">${t}${k==='all'?'':`<span class="lm-n">${cnt(k)}</span>`}</button>`).join('')}</div>
@@ -2865,6 +2999,7 @@ function viewMap(){
         </div>
         <div class="lm-tip" id="lmTip" role="tooltip"></div>
         ${lotMapSel?lotSpotCardHtml(lotMapSel):''}
+        <div class="lm-key lm-report${lotReportOpen?' show':''}" id="lmReport" role="region" aria-labelledby="lmReportTitle">${lotReportOpen?lotReportHtml():''}</div>
         <div class="lm-key${lotMapKeyOpen?' show':''}" id="lmKey" role="region" aria-label="Map key">
           <div class="lm-key-h"><b>Map key</b><button class="lm-iconbtn" onclick="lotMapToggleKey()" aria-label="Close map key">${svg(I.x)}</button></div>
           <div class="lm-keygrid">
@@ -2921,6 +3056,7 @@ function lotMapSetFilter(k){ lotMapFilter=k; lotRedraw(); }
 function lotRedraw(){
   const cam=$('#lmCam'); if(!cam) return;
   cam.innerHTML=lotPlanSvg();
+  { const rp=$('#lmReport'); if(rp&&lotReportOpen) rp.innerHTML=lotReportHtml(); }
   const sp=lotSpots().filter(s=>!s.empty);
   document.querySelectorAll('.lm-filters .chip').forEach(b=>{ const k=(b.getAttribute('onclick').match(/'(\w+)'/)||[])[1], on=k===lotMapFilter; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on);
     const n=b.querySelector('.lm-n'); if(n) n.textContent=sp.filter(s=>lotInFilter(s,k)).length; });
@@ -2943,6 +3079,7 @@ function lotMapSearch(open){
 }
 function lotMapToggleKey(){
   lotMapKeyOpen=!lotMapKeyOpen;
+  if(lotMapKeyOpen&&lotReportOpen) lotMapToggleReport(false);
   const k=$('#lmKey'), b=$('.lm-bar [aria-controls="lmKey"]');
   if(k) k.classList.toggle('show',lotMapKeyOpen);
   if(b){ b.classList.toggle('on',lotMapKeyOpen); b.setAttribute('aria-expanded',lotMapKeyOpen); }
@@ -2957,12 +3094,13 @@ function wireMap(){
   else lotMapCam=lotCamClamp(lotMapCam);
   lotCamApply();
   if(lotMapPending){ const c=lotMapPending; lotMapPending=null; lotMapSelect(c,{focus:true}); }
+  if(lotReportOpen){ const me=lotMyRep(); if(me&&lotReportRep()===me){ lotAreaMarkSeen(me); renderNav(); } }
   const q=$('#lmq');
   if(q) q.oninput=e=>{ lotMapQuery=e.target.value; lotRedraw(); if(/^\s*#?\d{3,5}\s*$/.test(lotMapQuery)){ const first=lotSpots().find(s=>lotSpotMatches(s)); if(first) lotFocusCell(first.cell); } };
   if(q) q.onkeydown=e=>{ if(e.key==='Enter'){ const first=lotSpots().find(s=>lotSpotMatches(s)); if(first) lotMapSelect(first.cell,{focus:true}); } };
   const pts=new Map(); let start=null, moved=false, pinch=null, lastTap=0;
   vp.onpointerdown=e=>{
-    if(e.target.closest('.lm-card,.lm-zoom,.lm-key')) return;
+    if(e.target.closest('.lm-card,.lm-zoom,.lm-key,.lm-report')) return;
     vp.setPointerCapture&&vp.setPointerCapture(e.pointerId);
     pts.set(e.pointerId,{x:e.clientX,y:e.clientY}); moved=false;
     if(pts.size===1) start={x:e.clientX,y:e.clientY,cam:{...lotMapCam},target:e.target};
@@ -3005,6 +3143,7 @@ function wireMap(){
   vp.onkeydown=e=>{
     const g=e.target.closest&&e.target.closest('.lm-st');
     if(g&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); lotMapSelect(g.dataset.cell); }
+    if(e.key==='Escape'&&lotReportOpen){ e.preventDefault(); lotMapToggleReport(false); return; }
     if(e.key==='Escape'&&lotMapKeyOpen){ e.preventDefault(); lotMapToggleKey(); return; }
     if(e.key==='Escape'&&lotMapSel){ e.preventDefault(); lotMapSelect(null); }
   };
@@ -3395,15 +3534,16 @@ function go(r){
 /* Hero/Learning-path "Continue/Resume training": prefer due work, else the priority-focus line, else the study setup. */
 function renderNav(){
   const dc=dueCounts();
+  const me=lotMyRep(), an=me?lotAreaNew(me):null, mapDot=!!(an&&an.count&&!an.first);
   const side=$('#sideNav'); side.innerHTML=NAV.map(n=>`
     <button class="nav-btn ${route===n.id?'active':''}" ${route===n.id?'aria-current="page"':''} onclick="go('${n.id}')">
       ${svg(n.icon)}<span>${n.label}</span>
-      ${n.id==='study'&&dc.total?`<span class="nav-badge">${dc.total}</span>`:''}
+      ${n.id==='study'&&dc.total?`<span class="nav-badge">${dc.total}</span>`:''}${n.id==='map'&&mapDot?`<span class="nav-dot" aria-label="New in your area"></span>`:''}
     </button>`).join('');
   const bn=$('#bottomNav');
   bn.innerHTML=NAV.map(n=>`
     <button class="bn-btn ${route===n.id?'active':''}" ${route===n.id?'aria-current="page"':''} onclick="go('${n.id}')">
-      ${n.id==='study'&&dc.total?`<span class="bn-badge">${dc.total}</span>`:''}
+      ${n.id==='study'&&dc.total?`<span class="bn-badge">${dc.total}</span>`:''}${n.id==='map'&&mapDot?`<span class="bn-dot" aria-label="New in your area"></span>`:''}
       ${svg(n.icon)}<span>${n.label.split(' ')[0]}</span>
     </button>`).join('');
   $('#tbDue').textContent=dc.total+' due';
@@ -3698,6 +3838,7 @@ function viewDashboard(){
     </div>
   </div>
   ${welcomeQuickStartHtml(neverStudied)}
+  ${lotAreaDashHtml()}
   ${dashboardPulseHtml()}
   <div class="panel">
     <div class="panel-head"><h3>Your training queue</h3><span class="sub">${queue.length} floorplan${queue.length!==1?'s':''} · due first, then weakest</span></div>
