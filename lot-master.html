@@ -6242,10 +6242,29 @@ function authFieldVals(){
    the app (nothing else renders): sign in, create an account (work email + 6-digit code), or reset a password.
    A device that signed in before stays open offline (the saved session is read straight from storage), and if that
    session ends (sign-out, or it can't be renewed) the gate returns. */
-let gateMode='signin';        // signin | create | forgot | forgotSent | newpw
+let gateMode='signin';        // signin | create | forgot | resetCode | newpw
+let gateNotice='';            // one-time message on the sign-in card (e.g. an email link that had already been used)
+let gateResetting=false;      // true while a reset code is being exchanged, so the recovery event doesn't open the link-flow screen
+let gateResetDoneAt=0;        // and for a few seconds after, in case that event arrives late
+/* Email links sent to work inboxes get opened by the mail system's link scanner before the rep taps them, which uses
+   up a one-time link ("Email link is invalid or has expired"). So password resets use a 6-digit code typed here, like
+   sign-up. A link that lands here with an error in the address shows a plain explanation instead of failing silently. */
+(function readAuthLinkError(){
+  try{
+    const h=location.hash||'', q=location.search||'';
+    if(!/error_code=|error_description=/.test(h+q)) return;
+    const pr=new URLSearchParams((h.replace(/^#/,'')+'&'+q.replace(/^\?/,'')));
+    const code=pr.get('error_code')||'';
+    gateNotice=/otp_expired|expired|invalid/i.test(code+' '+(pr.get('error_description')||''))
+      ?'That email link had already been used or has expired. Email links can be used up by your mail system\u2019s link scanner, so Lot Master now sends a 6-digit code instead.'
+      :'That email link didn\u2019t work. Request a new code below.';
+    history.replaceState(null,'',location.pathname);
+  }catch(_){}
+})();
 let gateShownFor=null;        // which mode the gate last drew, to move focus only when the screen changes
 function gateActive(){
   if(gateMode==='newpw') return true;                 // finishing a password reset link
+  if(gateResetting) return true;
   if(authUser) return false;
   if(storedAuthEmail()) return false;                 // signed in on this device before (offline-safe)
   return true;
@@ -6280,12 +6299,28 @@ function gateCardHtml(){
     <div class="gate-links" style="justify-content:center"><span class="muted" style="font-size:13.5px">Already have an account?</span><button class="gate-link" onclick="gateSetMode('signin')">Sign in</button></div>`;
   if(gateMode==='forgot') return `
     <h2 id="gateHead">Reset your password</h2>
-    <p class="gate-lede">Enter your work email and we'll send you a link to choose a new password.</p>
+    <p class="gate-lede">Enter your work email and we'll send you a 6-digit code to choose a new password.</p>
     <form onsubmit="event.preventDefault();gateSendReset(document.getElementById('gateGo'))" novalidate>
       <div class="field"><label for="authEmail">Work email</label><input id="authEmail" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@clearcreekrvs.com"></div>
-      <button id="gateGo" type="submit" class="btn btn-primary gate-primary">${svg(I.mail)} Email me a reset link</button>
+      <button id="gateGo" type="submit" class="btn btn-primary gate-primary">${svg(I.mail)} Email me a code</button>
     </form>
     <div class="gate-links" style="justify-content:center"><button class="gate-link" onclick="gateSetMode('signin')">Back to sign in</button></div>`;
+  if(gateMode==='resetCode'&&state.authReset) return `
+    <div class="auth-code-icon">${svg(I.mail)}</div>
+    <h2 id="gateHead">Check your email</h2>
+    <p class="gate-lede">We sent a 6-digit code to <b style="color:var(--text)">${esc(state.authReset.email)}</b>. Enter it with your new password.</p>
+    <form onsubmit="event.preventDefault();gateConfirmReset(document.getElementById('gateGo'))" novalidate>
+      <div class="field"><label for="resetCode">6-digit code</label>
+        <input id="resetCode" class="auth-code-input" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" placeholder="000000"
+          oninput="this.value=this.value.replace(/\D/g,'').slice(0,6); if(this.value.length===6){ const p=document.getElementById('authPassword'); if(p&&!p.value) p.focus(); }"></div>
+      <div class="field"><label for="authPassword">New password</label><input id="authPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters"></div>
+      <button id="gateGo" type="submit" class="btn btn-primary gate-primary">${svg(I.check)} Save password and open Lot Master</button>
+    </form>
+    <div class="gate-links">
+      <button id="resetResend" class="gate-link" onclick="gateSendReset(this,true)">Resend code</button>
+      <button class="gate-link" onclick="gateCancelReset()">Back to sign in</button>
+    </div>
+    <p class="gate-lede" style="margin:6px 0 0;font-size:12.5px">Not there after a minute? Check your junk folder.</p>`;
   if(gateMode==='forgotSent') return `
     <div class="auth-code-icon">${svg(I.mail)}</div>
     <h2 id="gateHead">Check your email</h2>
@@ -6302,6 +6337,7 @@ function gateCardHtml(){
   return `
     <h2 id="gateHead">Welcome back</h2>
     <p class="gate-lede">Sign in with your Clear Creek RVs work email.</p>
+    ${gateNotice?`<div class="gate-note" role="status">${svg(I.alert)}<span>${esc(gateNotice)}</span></div>`:''}
     ${authLibFailed?`<div class="gate-note" role="status">${svg(I.alert)}<span>Can't reach sign-in right now. Check your connection, then <button class="gate-link" style="min-height:0" onclick="gateRetry(this)">try again</button>.</span></div>`:''}
     <form onsubmit="event.preventDefault();authSignIn(document.getElementById('gateGo'))" novalidate>
       <div class="field"><label for="authEmail">Work email</label><input id="authEmail" type="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="you@clearcreekrvs.com"></div>
@@ -6319,6 +6355,8 @@ function updateGate(){
   document.documentElement.classList.toggle('gated',on);
   document.querySelectorAll('.app, #bottomNav').forEach(el=>{ el.inert=on; if(on) el.setAttribute('aria-hidden','true'); else el.removeAttribute('aria-hidden'); });
   if(!on){ if(!g.hidden){ g.hidden=true; g.innerHTML=''; gateShownFor=null; } return false; }
+  if(gateMode==='resetCode'&&!state.authReset) gateMode='forgot';
+  if(gateMode==='signin'&&state.authReset&&!state.authPending) gateMode='resetCode';   // reopened mid-reset (e.g. after checking mail)
   const key=state.authPending?'code':gateMode;
   const keep={}; g.querySelectorAll('input[id]').forEach(i=>{ if(i.type!=='password') keep[i.id]=i.value; });
   g.innerHTML=`<div class="gate-inner">
@@ -6331,13 +6369,46 @@ function updateGate(){
   Object.entries(keep).forEach(([id,v])=>{ const i=g.querySelector('#'+id); if(i&&!i.value&&v) i.value=v; });
   g.hidden=false;
   if(state.authPending) authResendTick();
+  if(gateMode==='resetCode') gateResetTick();
   if(gateShownFor!==key){ gateShownFor=key; setTimeout(()=>{ const f=g.querySelector('#authCode, #authName, #authEmail, #authPassword'); if(f) f.focus({preventScroll:true}); },60); }
   return true;
 }
-function gateSetMode(m){ gateMode=m; updateGate(); }
+function gateSetMode(m){ if(m!=='signin') gateNotice=''; gateMode=m; updateGate(); }
+let gateResetTimer=0;
+function gateResetTick(){
+  clearInterval(gateResetTimer);
+  const tick=()=>{ const b=$('#resetResend'), r=state.authReset; if(!b||!r){ clearInterval(gateResetTimer); return; }
+    const left=Math.max(0,AUTH_RESEND_WAIT-Math.floor((Date.now()-r.sentAt)/1000)); b.disabled=left>0; b.textContent=left>0?`Resend code in ${left}s`:'Resend code'; };
+  tick(); gateResetTimer=setInterval(tick,1000);
+}
+function gateCancelReset(){ state.authReset=null; saveState(); gateMode='signin'; updateGate(); }
+async function gateConfirmReset(btn){
+  const r=state.authReset; if(!r) return;
+  const token=(($('#resetCode')||{}).value||'').replace(/\D/g,''), pw=(($('#authPassword')||{}).value||'');
+  if(token.length!==6){ toast('Enter the 6-digit code from the email.','warn'); const c=$('#resetCode'); if(c) c.focus(); return; }
+  if(pw.length<8){ toast('Choose a longer password (at least 8 characters).','warn'); const p=$('#authPassword'); if(p) p.focus(); return; }
+  if(!supabaseClient && !(await initSupabase())){ toast('Can\u2019t reach sign-in right now. Check your connection.','warn'); return; }
+  if(btn){ btn.disabled=true; btn.innerHTML=svg(I.refresh)+' Saving\u2026'; }
+  gateResetting=true;
+  try{
+    const v=await supabaseClient.auth.verifyOtp({email:r.email,token,type:'recovery'});
+    if(v.error) throw v.error;
+    const u=await supabaseClient.auth.updateUser({password:pw});
+    if(u.error) throw u.error;
+    state.authReset=null; saveState(); gateMode='signin'; gateNotice='';
+    gateResetting=false; gateResetDoneAt=Date.now(); render();
+    toast('Password saved. Welcome back','ok');
+  }catch(err){
+    gateResetting=false;   // stay on this screen with what the rep typed; just say what went wrong
+    toast(authFriendlyError(err),'warn');
+    if(btn){ btn.disabled=false; btn.innerHTML=svg(I.check)+' Save password and open Lot Master'; }
+    const c=$('#resetCode'); if(c){ c.select(); c.focus(); }
+  }
+}
+window.gateConfirmReset=gateConfirmReset; window.gateCancelReset=gateCancelReset;
 async function gateRetry(btn){ if(btn) btn.disabled=true; authReady=false; await initSupabase(); updateGate(); }
-async function gateSendReset(btn){
-  const email=(($('#authEmail')||{}).value||'').trim();
+async function gateSendReset(btn,again){
+  const email=again&&state.authReset?state.authReset.email:(($('#authEmail')||{}).value||'').trim();
   if(!email){ toast('Enter your work email.','warn'); return; }
   if(!supabaseClient && !(await initSupabase())){ toast('Can\u2019t reach sign-in right now. Check your connection.','warn'); return; }
   if(btn) btn.disabled=true;
@@ -6345,7 +6416,9 @@ async function gateSendReset(btn){
   if(btn) btn.disabled=false;
   if(error&&!/rate|too many|security purposes/i.test(error.message||'')){ toast(authFriendlyError(error),'warn'); return; }
   if(error){ toast(authFriendlyError(error),'warn'); return; }
-  gateSetMode('forgotSent');
+  state.authReset={email,sentAt:Date.now()}; saveState();
+  if(again) toast('New code sent','ok');
+  gateSetMode('resetCode');
 }
 async function gateSaveNewPassword(btn){
   const pw=(($('#authPassword')||{}).value||'');
@@ -6376,6 +6449,7 @@ function authFriendlyError(err){
   if(/not authorized|email address not authorized/.test(m)) return 'Sign-up email can’t be sent to that address yet. Ask Taylor to finish the email setup.';
   return (err&&err.message)||'Something went wrong. Try again.';
 }
+let authPendingPw='';   // the password just chosen at sign-up, in memory only (never saved): see authVerifyCode
 function authSetPending(email){ state.authPending={email,sentAt:Date.now()}; saveState(); }
 function authClearPending(){ if(state.authPending){ state.authPending=null; saveState(); } }
 async function authSignUp(btn){
@@ -6395,7 +6469,7 @@ async function authSignUp(btn){
     if(data.session){ toast('Account created','ok'); }                       // confirmation turned off: already signed in
     else if(data.user&&Array.isArray(data.user.identities)&&!data.user.identities.length){
       toast('That email already has an account. Sign in instead.','warn');      // Supabase's answer for an existing address
-    } else { authSetPending(email); render(); setTimeout(()=>{ const c=$('#authCode'); if(c) c.focus(); },80); }
+    } else { authPendingPw=password; authSetPending(email); render(); setTimeout(()=>{ const c=$('#authCode'); if(c) c.focus(); },80); }
   }catch(err){ toast(authFriendlyError(err),'warn'); }
   if(btn) btn.disabled=false;
 }
@@ -6407,13 +6481,19 @@ async function authVerifyCode(btn){
   if(btn){ btn.disabled=true; btn.innerHTML=svg(I.refresh)+' Checking…'; }
   let res=await supabaseClient.auth.verifyOtp({email:p.email,token,type:'signup'});
   if(res.error&&!/rate|too many/i.test(res.error.message||'')) res=await supabaseClient.auth.verifyOtp({email:p.email,token,type:'email'});
+  if(res.error&&authPendingPw&&!/rate|too many/i.test(res.error.message||'')){
+    // A mail link scanner may already have opened the email's link, which confirms the account and uses up the code.
+    // If so, the password chosen a moment ago signs the rep straight in.
+    const si=await supabaseClient.auth.signInWithPassword({email:p.email,password:authPendingPw});
+    if(!si.error) res=si;
+  }
   if(res.error){
     toast(authFriendlyError(res.error),'warn');
     if(btn){ btn.disabled=false; btn.innerHTML=svg(I.check)+' Verify'; }
     if(el){ el.select(); el.focus(); }
     return;
   }
-  authClearPending();
+  authClearPending(); authPendingPw='';
   const user=res.data&&res.data.user, name=currentRepName()||((user&&user.user_metadata&&user.user_metadata.display_name)||'');
   if(user) try{ await supabaseClient.from('profiles').upsert({id:user.id,display_name:name||p.email.split('@')[0]}); }catch(e){}
   toast(name?`Welcome to Lot Master, ${name.split(' ')[0]}`:'Welcome to Lot Master','ok');
@@ -6766,8 +6846,9 @@ function wireAuthListener(){
     const wasSignedOut=!authUser;
     authUser=session?session.user:null;
     if(authUser) authClearPending();   // signed in (code, browser link or password): the code step is done
-    if(_event==='PASSWORD_RECOVERY') gateMode='newpw';
-    if(!!authUser===wasSignedOut||_event==='PASSWORD_RECOVERY') setTimeout(()=>{ render(); if(authUser) syncLotPresence(); },0);   // door opens or closes
+    const codeReset=gateResetting||Date.now()-gateResetDoneAt<8000;
+    if(_event==='PASSWORD_RECOVERY'&&!codeReset) gateMode='newpw';
+    if(!!authUser===wasSignedOut||(_event==='PASSWORD_RECOVERY'&&!codeReset)) setTimeout(()=>{ render(); if(authUser) syncLotPresence(); },0);   // door opens or closes
     authReady=true;
     updateSyncPill();
     if(authUser && wasSignedOut) pullRemoteToLocal().then(()=>{
