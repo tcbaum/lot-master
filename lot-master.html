@@ -2336,9 +2336,12 @@ window.retryAccountConnection=retryAccountConnection;
 window.addEventListener('online',()=>{ if(!supabaseClient) initSupabase(); });
 
 /* ---------- Live GitHub inventory sync ---------- */
+// Data and images load from the address the app was opened at: lotmaster.pro (the custom domain, where GitHub Pages
+// serves the repo at the site root) or the original tcbaum.github.io/lot-master. Anything else (tests, previews) uses github.io.
+const LM_SITE=(()=>{ try{ const h=location.hostname; if(/(^|\.)lotmaster\.pro$/i.test(h)) return 'https://'+h; }catch(_){} return 'https://tcbaum.github.io/lot-master'; })();
 const GITHUB_CONFIG={
-  baseUrl:'https://tcbaum.github.io/lot-master',
-  inventoryUrl:'https://tcbaum.github.io/lot-master/inventory.json',
+  baseUrl:LM_SITE,
+  inventoryUrl:LM_SITE+'/inventory.json',
 };
 // MFG_LOGOS populated further below, once ghImg() and its dependencies exist
 const SYNC_TIMEOUT_MS=6000;
