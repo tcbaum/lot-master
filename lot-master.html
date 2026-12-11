@@ -283,7 +283,7 @@ html[data-theme="dark"] .glass{--glass-hi:rgba(255,255,255,.07);background:color
    so they're easier to hit on the lot without changing how anything looks. */
 :where(.tb-theme,.dash-pulse-icon-btn,.dash-pulse-view-all,.chip,.stock-toggle,.fpill-solo,.bcrumb-back,.bcrumb-seg){position:relative}
 :where(.tb-theme,.dash-pulse-icon-btn,.dash-pulse-view-all,.chip,.stock-toggle,.fpill-solo,.bcrumb-back,.bcrumb-seg,.modal-x,.modal-nav,.modal-zoom-pill)::before{
-  content:"";position:absolute;pointer-events:auto;
+  content:"";position:absolute;pointer-events:inherit;   /* follow the button: a closed modal's hit areas must not catch taps */
   top:min(0px,calc((100% - 44px) / 2));bottom:min(0px,calc((100% - 44px) / 2));left:min(0px,calc((100% - 44px) / 2));right:min(0px,calc((100% - 44px) / 2))}
 .search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--faint)}
 .search input{width:100%;padding:12px 14px 12px 38px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
@@ -516,11 +516,12 @@ img[data-loading]{background:linear-gradient(90deg,var(--card-2) 25%,color-mix(i
 .dash-mini-body{padding:9px 10px;display:flex;flex-direction:column;gap:3px;min-width:0}
 .dash-mini-title{font-size:13px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dash-mini-sub{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dash-mini-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:4px;font-size:11px}
-.dash-mini-price{font-weight:700;color:var(--mint-ink)}
+.dash-mini-meta{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:7px 8px;margin-top:6px;font-size:11px}
+.dash-mini-meta .lot-pin{grid-column:2;grid-row:2;justify-self:end}
+.dash-mini-price{grid-column:1;grid-row:2;font-weight:700;color:var(--mint-ink);font-size:14px;line-height:22px;min-height:22px;font-variant-numeric:tabular-nums}
 .unit-stock-pill{display:inline-flex;align-items:center;font-size:11px;font-weight:700;color:var(--muted);background:var(--card-2);border:1px solid var(--line);border-radius:4px;padding:1px 6px;letter-spacing:.02em;white-space:nowrap}
 /* Lot-age pills: tier color for the fill, text mixed toward --text so small labels stay legible in both themes */
-.dash-mini-pills{display:inline-flex;gap:4px;align-items:center;min-width:0;flex-wrap:wrap}
+.dash-mini-pills{grid-column:1/-1;display:flex;gap:4px;align-items:center;min-width:0;flex-wrap:nowrap;overflow:hidden}
 .unit-age-pill{display:inline-flex;align-items:center;font-size:11px;font-weight:700;padding:1px 6px;border-radius:4px;border:1px solid var(--line);letter-spacing:.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
 .age-fresh{background:var(--mint-soft);color:color-mix(in srgb,var(--mint) 55%,var(--text));border-color:color-mix(in srgb,var(--mint) 30%,var(--line))}
 .age-standard{background:var(--card-2);color:var(--muted);border-color:var(--line)}
@@ -529,6 +530,7 @@ img[data-loading]{background:linear-gradient(90deg,var(--card-2) 25%,color-mix(i
 .kv dd .age-val{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
 .kv dd .age-val .muted{font-size:12.5px}
 .unit-pricing{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13.5px;margin-top:4px}
+.unit-pricing .lot-pin{margin-left:auto}
 .chip-avail{display:inline-flex;align-items:center;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
 .chip-pending{background:var(--amber-soft);color:var(--amber-ink)}
 .chip-onorder{background:var(--card-2);color:var(--muted);border:1px solid var(--line)}
@@ -809,10 +811,10 @@ img[data-loading]{background:linear-gradient(90deg,var(--card-2) 25%,color-mix(i
 .spec-v small{font-size:.68rem;font-weight:600;color:var(--muted)}
 .spec-l{font-size:.64rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-top:2px;line-height:1.15}
 .key-features-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-.key-feature-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);padding:8px 10px 8px 8px;display:flex;align-items:flex-start;gap:9px;min-width:0}
+.key-feature-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);padding:8px 10px 8px 8px;display:flex;align-items:center;gap:9px;min-width:0}
 .key-feature-icon{flex-shrink:0;width:30px;height:30px;border-radius:8px;background:var(--brand-soft);color:var(--brand-ink);display:inline-flex;align-items:center;justify-content:center}
 .key-feature-icon svg{width:17px;height:17px}
-.key-feature-body{display:flex;flex-direction:column;min-width:0;padding-top:1px}
+.key-feature-body{display:flex;flex-direction:column;justify-content:center;min-width:0}
 .key-feature-text{font-family:var(--display);font-size:.82rem;font-weight:600;color:var(--text);line-height:1.25;word-break:break-word}
 .key-feature-detail{font-size:.74rem;color:var(--muted);line-height:1.3;margin-top:2px}
 .key-feature-card:last-child:nth-child(odd){grid-column:1/-1}
@@ -1152,7 +1154,7 @@ img[data-loading]{background:linear-gradient(90deg,var(--card-2) 25%,color-mix(i
   .dash-split{grid-template-columns:1fr}
   .study-setup{grid-template-columns:1fr}
   .map-grid{grid-template-columns:1fr}
-  .bottom-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:50;background:var(--card);background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);
+  .bottom-nav{display:flex;position:fixed;bottom:calc(-1 * var(--gap-b,0px));left:0;right:0;z-index:50;background:var(--card);background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);
     padding:8px max(6px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));justify-content:space-around;border-top:1px solid var(--line)}
   .bn-btn{flex:1;background:0;border:0;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;
     font-size:10.5px;font-weight:600;padding:5px 2px;border-radius:9px;position:relative;transition:transform .15s cubic-bezier(.4,0,.2,1),color .2s ease}
@@ -1205,15 +1207,26 @@ html.vt-nav #bottomNav{view-transition-name:lm-bnav}
 }
 /* ---------- Lot map ---------- */
 .lotmap{display:flex;flex-direction:column;gap:10px}
-.lm-head{margin-bottom:0}
-.lm-sub{font-size:13px;margin-top:2px}
-.lm-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
-.lm-search{flex:1 1 240px;margin:0}
-.lm-filters{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:2px 1px}
+/* the Map screen doesn't scroll: a slim title bar, one row of filters, and the map box fills the rest */
+html.map-locked .main{overflow:hidden}
+html.map-locked .view{padding-bottom:0!important}
+.lm-bar{display:flex;align-items:center;gap:8px;min-height:44px}
+.lm-bar h1{margin:0;font-size:22px;line-height:1.1;flex:1;min-width:0}
+.lm-iconbtn{width:44px;height:44px;flex-shrink:0;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);display:grid;place-items:center;cursor:pointer;padding:0}
+.lm-iconbtn svg{width:20px;height:20px}
+.lm-iconbtn.on{background:var(--brand-soft);color:var(--brand-ink);border-color:transparent}
+.lm-iconbtn:focus-visible{outline:3px solid var(--brand-ink);outline-offset:2px}
+.lm-search{flex:1;min-width:0;margin:0}
+.lm-search input{height:44px;padding:0 48px 0 38px;-webkit-appearance:none;appearance:none}
+.lm-search input::-webkit-search-cancel-button{display:none}
+.lm-search .lm-search-x{position:absolute;right:0;top:0;border:0;background:0;color:var(--muted)}
+.lm-search .lm-search-x svg{position:static;transform:none;width:18px;height:18px;color:var(--muted)}
+.lm-filters{display:flex;gap:7px;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;overscroll-behavior:contain;scrollbar-width:none;padding:2px 1px;flex-shrink:0}
+.lm-n{margin-left:6px;font-size:11.5px;font-weight:700;opacity:.7;font-variant-numeric:tabular-nums}
 .lm-filters::-webkit-scrollbar{display:none}
 .lm-filters .chip{flex-shrink:0;white-space:nowrap}
 .lm-stage{display:flex;flex-direction:column;gap:10px}
-.lm-viewport{position:relative;height:calc(var(--vh-full,100vh) - 300px);min-height:380px;border-radius:var(--radius-lg);overflow:hidden;
+.lm-viewport{position:relative;height:calc(var(--vh-full,100vh) - 300px);min-height:220px;border-radius:var(--radius-lg);overflow:hidden;
   border:1px solid var(--line);background:color-mix(in srgb,var(--page) 80%,var(--line));touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 .lm-viewport:active{cursor:grabbing}
 .lm-svg{width:100%;height:100%;display:block}
@@ -1301,7 +1314,11 @@ html[data-theme="dark"] .lm-road{fill:color-mix(in srgb,var(--page) 55%,#000)}
 .lm-open{min-height:44px;text-decoration:none}
 .lm-tip-link{display:inline-flex;align-items:center;gap:5px;color:var(--brand-ink);font-weight:600;margin-top:3px}
 .lm-tip-link svg{width:14px;height:14px}
-.lm-key summary{cursor:pointer;font-weight:600;font-size:13.5px;color:var(--brand-ink);padding:6px 2px;min-height:44px;display:flex;align-items:center}
+.lm-key{position:absolute;left:10px;top:10px;width:min(330px,calc(100% - 74px));max-height:calc(100% - 20px);overflow:auto;z-index:4;display:none;
+  background:color-mix(in srgb,var(--card) 96%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-lg);padding:4px 10px 8px 14px;touch-action:pan-y}
+.lm-key.show{display:block}
+.lm-key-h{display:flex;align-items:center;justify-content:space-between;font-size:14px}
+.lm-key-h .lm-iconbtn{border:0;background:0;color:var(--muted)}
 .lm-keygrid{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12.5px;color:var(--text);padding:4px 2px 8px}
 .lm-keygrid span{display:inline-flex;align-items:center;gap:7px}
 .lm-keygrid .k{width:22px;height:13px;border-radius:4px;display:inline-block;border:1.5px solid var(--line);background:var(--card);position:relative}
@@ -1421,6 +1438,7 @@ const I = {
   trend:'<path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>',
   bolt:'<path d="M13 2 3 14h8l-1 8 10-12h-8z"/>',
   x:'<path d="M18 6 6 18M6 6l12 12"/>',
+  legend:'<rect x="3" y="5" width="6" height="4" rx="1"/><rect x="3" y="15" width="6" height="4" rx="1"/><path d="M13 7h8M13 17h8"/>',
   trash:'<path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/>',
   download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/>',
   book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
@@ -2624,12 +2642,16 @@ function lotSpotState(s){
   return 'open';
 }
 const LOT_STATE_LABEL={here:'In its spot',away:'Off its spot',arrived:'Arrived, not in its spot yet',incoming:'Incoming',reserved:'Reserved spot',open:'Open: model not in stock',empty:'Open space'};
-function lotSpotMatches(s){
+function lotInFilter(s,k){
   const st=lotSpotState(s);
-  if(lotMapFilter==='off'&&st!=='away') return false;
-  if(lotMapFilter==='incoming'&&!(st==='incoming'||st==='arrived'||st==='reserved')) return false;
-  if(lotMapFilter==='todo'&&!(s&&(s.note||(s.todo||[]).length||s.status))) return false;
-  if(lotMapFilter==='repair'&&!(s&&(s.status==='repair'||s.status==='parts'||(s.todo||[]).includes('R')))) return false;
+  if(k==='off') return st==='away';
+  if(k==='incoming') return st==='incoming'||st==='arrived'||st==='reserved';
+  if(k==='todo') return !!(s&&(s.note||(s.todo||[]).length||s.status));
+  if(k==='repair') return !!(s&&(s.status==='repair'||s.status==='parts'||(s.todo||[]).includes('R')));
+  return true;
+}
+function lotSpotMatches(s){
+  if(!lotInFilter(s,lotMapFilter)) return false;
   const q=lotMapQuery.trim().toLowerCase(); if(!q) return true;
   if(!s||s.empty) return false;
   const hit=lotUnitFor(s.belongs);
@@ -2751,16 +2773,17 @@ function viewMap(){
   const l=lotLayout(), meta=state.lotLayout||{};
   if(!l) return `<div class="view-head"><div><h1>Lot map</h1></div></div>
     <div class="panel"><div class="empty"><div class="ec">${svg(I.map)}</div><h3>No lot map yet</h3><p>The map appears once the lot map sync has run. Check your connection and try again in a minute.</p><button class="btn" onclick="syncLotPresence()">${svg(I.refresh)} Try again</button></div></div>`;
-  const spots=lotSpots();
-  const n=spots.filter(s=>s.onSpot).length, away=spots.filter(s=>lotSpotState(s)==='away').length, inc=spots.filter(s=>['incoming','arrived'].includes(lotSpotState(s))).length;
+  const spots=lotSpots().filter(s=>!s.empty);
   const filters=[['all','All'],['off','Off spot'],['incoming','Incoming'],['repair','Repair'],['todo','Notes & to-dos']];
-  const when=meta.syncedAt?new Date(meta.syncedAt).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
+  const cnt=k=>spots.filter(s=>lotInFilter(s,k)).length;
+  const open=lotMapSearchOpen||!!lotMapQuery;
   return `<div class="lotmap" id="lotmap">
-    <div class="view-head lm-head"><div><h1>Lot map</h1><div class="muted lm-sub">${n} in their spots · ${away} off spot · ${inc} incoming${when?` · synced ${esc(when)}`:''}</div></div></div>
-    <div class="lm-tools">
-      <div class="search lm-search">${svg(I.browse)}<input id="lmq" type="search" placeholder="Find stock # or model" value="${esc(lotMapQuery)}" aria-label="Find a unit on the lot"></div>
-      <div class="lm-filters" role="group" aria-label="Show">${filters.map(([k,t])=>`<button class="chip${lotMapFilter===k?' on':''}" aria-pressed="${lotMapFilter===k}" onclick="lotMapSetFilter('${k}')">${t}</button>`).join('')}</div>
+    <div class="lm-bar${open?' searching':''}">
+      ${open?`<div class="search lm-search">${svg(I.browse)}<input id="lmq" type="search" placeholder="Stock # or model" value="${esc(lotMapQuery)}" aria-label="Find a unit on the lot" enterkeyhint="search"><button class="lm-iconbtn lm-search-x" onclick="lotMapSearch(false)" aria-label="Close search">${svg(I.x)}</button></div>`
+        :`<h1>Lot map</h1><button class="lm-iconbtn" onclick="lotMapSearch(true)" aria-label="Find a unit on the lot">${svg(I.browse)}</button>`}
+      <button class="lm-iconbtn${lotMapKeyOpen?' on':''}" onclick="lotMapToggleKey()" aria-label="Map key" aria-expanded="${lotMapKeyOpen}" aria-controls="lmKey">${svg(I.legend)}</button>
     </div>
+    <div class="lm-filters" role="group" aria-label="Show">${filters.map(([k,t])=>`<button class="chip${lotMapFilter===k?' on':''}" aria-pressed="${lotMapFilter===k}" onclick="lotMapSetFilter('${k}')">${t}${k==='all'?'':`<span class="lm-n">${cnt(k)}</span>`}</button>`).join('')}</div>
     <div class="lm-stage">
       <div class="lm-viewport" id="lmViewport">
         <svg class="lm-svg" id="lmSvg" viewBox="0 0 ${lotPlanW()} ${lotPlanH()}" aria-label="Sales lot map"><g id="lmCam">${lotPlanSvg()}</g></svg>
@@ -2771,13 +2794,15 @@ function viewMap(){
         </div>
         <div class="lm-tip" id="lmTip" role="tooltip"></div>
         ${lotMapSel?lotSpotCardHtml(lotMapSel):''}
+        <div class="lm-key${lotMapKeyOpen?' show':''}" id="lmKey" role="region" aria-label="Map key">
+          <div class="lm-key-h"><b>Map key</b><button class="lm-iconbtn" onclick="lotMapToggleKey()" aria-label="Close map key">${svg(I.x)}</button></div>
+          <div class="lm-keygrid">
+            <span><i class="k k-here"></i>In its spot</span><span><i class="k k-away"></i>Off its spot</span><span><i class="k k-incoming"></i>Incoming</span><span><i class="k k-arrived"></i>Arrived, not placed</span>
+            <span><i class="k k-open"></i>Reserved / not in stock</span><span><i class="k k-sold"></i>Sold</span><span><i class="k k-repair"></i>Repair</span><span><i class="k k-parts"></i>Parts hold</span><span><i class="k k-move"></i>Needs moving</span><span><i class="k k-photos"></i>Needs photos</span>
+            <span><i class="k k-dot"></i>Notes, to-dos or tracking (tap the spot)</span>
+          </div>
+        </div>
       </div>
-      <details class="lm-key"><summary>Map key</summary>
-        <div class="lm-keygrid">
-          <span><i class="k k-here"></i>In its spot</span><span><i class="k k-away"></i>Off its spot</span><span><i class="k k-incoming"></i>Incoming</span><span><i class="k k-arrived"></i>Arrived, not placed</span>
-          <span><i class="k k-open"></i>Reserved / not in stock</span><span><i class="k k-sold"></i>Sold</span><span><i class="k k-repair"></i>Repair</span><span><i class="k k-parts"></i>Parts hold</span><span><i class="k k-move"></i>Needs moving</span><span><i class="k k-photos"></i>Needs photos</span>
-          <span><i class="k k-dot"></i>Notes, to-dos or tracking (tap the spot)</span>
-        </div></details>
     </div>
   </div>`;
 }
@@ -2825,14 +2850,34 @@ function lotMapSetFilter(k){ lotMapFilter=k; lotRedraw(); }
 function lotRedraw(){
   const cam=$('#lmCam'); if(!cam) return;
   cam.innerHTML=lotPlanSvg();
-  document.querySelectorAll('.lm-filters .chip').forEach(b=>{ const on=b.getAttribute('onclick').includes(`'${lotMapFilter}'`); b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
+  const sp=lotSpots().filter(s=>!s.empty);
+  document.querySelectorAll('.lm-filters .chip').forEach(b=>{ const k=(b.getAttribute('onclick').match(/'(\w+)'/)||[])[1], on=k===lotMapFilter; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on);
+    const n=b.querySelector('.lm-n'); if(n) n.textContent=sp.filter(s=>lotInFilter(s,k)).length; });
 }
+// The map box takes exactly the height left between the filters and the bottom nav, so the screen never scrolls.
 function lotSizeViewport(){
   const vp=$('#lmViewport'); if(!vp) return;
-  const nav=$('#bottomNav'), navH=nav&&getComputedStyle(nav).display!=='none'?nav.getBoundingClientRect().height:0;
-  const top=vp.getBoundingClientRect().top+(appScroller().scrollTop||0);
-  vp.style.height=Math.max(380,window.innerHeight-top-navH-16)+'px';
+  const sc=appScroller(); if(sc&&sc.scrollTop) sc.scrollTop=0;
+  const nav=$('#bottomNav'), shown=nav&&getComputedStyle(nav).display!=='none';
+  const navH=shown?(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bnav-h'))||nav.getBoundingClientRect().height):0;
+  const top=vp.getBoundingClientRect().top;
+  vp.style.height=Math.max(220,Math.floor(window.innerHeight-top-navH-(shown?12:24)))+'px';
 }
+let lotMapSearchOpen=false, lotMapKeyOpen=false;
+function lotMapSearch(open){
+  lotMapSearchOpen=open;
+  if(!open&&lotMapQuery){ lotMapQuery=''; }
+  render();
+  const el=open?$('#lmq'):$('.lm-bar .lm-iconbtn'); if(el) el.focus({preventScroll:true});
+}
+function lotMapToggleKey(){
+  lotMapKeyOpen=!lotMapKeyOpen;
+  const k=$('#lmKey'), b=$('.lm-bar [aria-controls="lmKey"]');
+  if(k) k.classList.toggle('show',lotMapKeyOpen);
+  if(b){ b.classList.toggle('on',lotMapKeyOpen); b.setAttribute('aria-expanded',lotMapKeyOpen); }
+  const f=lotMapKeyOpen?(k&&k.querySelector('.lm-iconbtn')):b; if(f) f.focus({preventScroll:true});
+}
+window.lotMapSearch=lotMapSearch; window.lotMapToggleKey=lotMapToggleKey;
 window.addEventListener('resize',()=>{ if(route==='map'&&lotMapCam){ lotSizeViewport(); lotMapCam=lotCamClamp(lotMapCam); lotCamApply(); } });
 function wireMap(){
   const vp=$('#lmViewport'); if(!vp) return;
@@ -2846,7 +2891,7 @@ function wireMap(){
   if(q) q.onkeydown=e=>{ if(e.key==='Enter'){ const first=lotSpots().find(s=>lotSpotMatches(s)); if(first) lotMapSelect(first.cell,{focus:true}); } };
   const pts=new Map(); let start=null, moved=false, pinch=null, lastTap=0;
   vp.onpointerdown=e=>{
-    if(e.target.closest('.lm-card,.lm-zoom')) return;
+    if(e.target.closest('.lm-card,.lm-zoom,.lm-key')) return;
     vp.setPointerCapture&&vp.setPointerCapture(e.pointerId);
     pts.set(e.pointerId,{x:e.clientX,y:e.clientY}); moved=false;
     if(pts.size===1) start={x:e.clientX,y:e.clientY,cam:{...lotMapCam},target:e.target};
@@ -2883,12 +2928,13 @@ function wireMap(){
     if(pts.size===0){ start=null; lotCamApply(); }
   };
   vp.onpointerup=end; vp.onpointercancel=end;
-  vp.addEventListener('touchmove',e=>{ if(!(e.target.closest&&e.target.closest('.lm-card'))) e.preventDefault(); },{passive:false});   // backs up touch-action:none on Android browsers
+  vp.addEventListener('touchmove',e=>{ if(!(e.target.closest&&e.target.closest('.lm-card,.lm-key'))) e.preventDefault(); },{passive:false});   // backs up touch-action:none on Android browsers
   vp.onpointerleave=()=>{ const t=$('#lmTip'); if(t) t.classList.remove('show'); };
   vp.onwheel=e=>{ e.preventDefault(); const p=lotSvgPoint(e.clientX,e.clientY); lotZoomAt(e.deltaY<0?1.15:1/1.15,p.x,p.y); };
   vp.onkeydown=e=>{
     const g=e.target.closest&&e.target.closest('.lm-st');
     if(g&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); lotMapSelect(g.dataset.cell); }
+    if(e.key==='Escape'&&lotMapKeyOpen){ e.preventDefault(); lotMapToggleKey(); return; }
     if(e.key==='Escape'&&lotMapSel){ e.preventDefault(); lotMapSelect(null); }
   };
 }
@@ -3311,6 +3357,7 @@ function render(){
   v.classList.toggle('stagger', route==='dashboard' && !inVT && !prefersReduced() && lastRendered!=='dashboard');
   if(route==='study'&&session&&(session.mode==='adaptive'||session.mode==='flashcard'||session.mode==='mc')) wireFlashcardGestures();
   if(route==='browse') wireBrowse();
+  document.documentElement.classList.toggle('map-locked',route==='map');
   if(route==='map') wireMap();
   duoSync();
   if(route==='browse') fitBrowseLogoRow();
@@ -3456,7 +3503,7 @@ function dashMiniCardHtml(u){
     <div class="dash-mini-body">
       <div class="dash-mini-title" title="${title}">${title}</div>
       <div class="dash-mini-sub" title="${sub}">${sub}</div>
-      <div class="dash-mini-meta"><span class="dash-mini-pills">${stk?`<span class="unit-stock-pill">Stk #${esc(stk)}</span>`:''}${unitAgeBadgeHtml(u)}</span>${price?`<span class="dash-mini-price">${esc(price)}</span>`:''}</div>
+      <div class="dash-mini-meta"><span class="dash-mini-pills">${stk?`<span class="unit-stock-pill">Stk #${esc(stk)}</span>`:''}${unitAgeOnlyHtml(u)}</span><span class="dash-mini-price">${price?esc(price):''}</span>${lotPinHtml(u)}</div>
     </div></button>`;
 }
 const PULSE_CAP=10, FRESH_DAYS=30;
@@ -5059,10 +5106,26 @@ function duoRevealCard(el){
 }
 /* Publish the live heights of the mobile top bar and bottom nav as --topbar-h / --bnav-h (0 when hidden). Sticky
    Browse breadcrumbs and the split-pane detail use them to sit between the bars rather than underneath them. */
+/* iOS on the unfolded Duo (portrait) can give the page a window shorter than the visible screen: the fixed bottom nav
+   then ends ~85pt above the screen's bottom edge over an empty strip. When the window is measurably shorter than what's
+   on screen (the visual viewport, or the screen itself in a home-screen app), --gap-b drops the nav into that strip.
+   Guarded so it only applies when the screen's width matches the window's (i.e. the numbers describe this display). */
+function bottomGap(){
+  const ih=window.innerHeight, iw=window.innerWidth, vv=window.visualViewport;
+  let g=0;
+  if(vv&&vv.height>ih+4&&vv.height<ih*1.25&&Math.abs(vv.scale-1)<0.01) g=vv.height-ih;
+  else if(navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)){
+    const sw=screen.width, sh=screen.height, H=Math.abs(sw-iw)<=2?sh:(Math.abs(sh-iw)<=2?sw:0);
+    if(H&&H-ih>8&&H-ih<=Math.min(140,H*0.15)) g=H-ih;
+  }
+  return Math.round(g);
+}
 function syncChromeVars(){
   const tb=$('.topbar'), bn=$('#bottomNav'), s=document.documentElement.style;
+  const g=bn&&bn.offsetHeight?bottomGap():0;
+  s.setProperty('--gap-b',g+'px');
   s.setProperty('--topbar-h',(tb?tb.offsetHeight:0)+'px');
-  s.setProperty('--bnav-h',(bn?bn.offsetHeight:0)+'px');
+  s.setProperty('--bnav-h',Math.max(0,(bn?bn.offsetHeight:0)-g)+'px');   // the part of the nav that overlaps the window
 }
 function wireChromeVars(){
   syncChromeVars();
@@ -5280,7 +5343,7 @@ function usedMiniCardHtml(u){
     <div class="dash-mini-body">
       <div class="dash-mini-title" title="${title}">${title}</div>
       <div class="dash-mini-sub">${esc(u.floorplan||usedTypeLabel(u))}</div>
-      <div class="dash-mini-meta"><span class="dash-mini-pills"><span class="unit-stock-pill">Stk #${stk}</span>${unitAgeBadgeHtml(u)}</span>${price?`<span class="dash-mini-price">${esc(formatPrice(price))}</span>`:''}</div>
+      <div class="dash-mini-meta"><span class="dash-mini-pills"><span class="unit-stock-pill">Stk #${stk}</span>${unitAgeOnlyHtml(u)}</span><span class="dash-mini-price">${price?esc(formatPrice(price)):''}</span>${lotPinHtml(u)}</div>
     </div></button>`;
 }
 // Dashboard rail: used units for sale now (active), newest stock # first
@@ -6072,6 +6135,7 @@ function viewSettings(){
     <summary>System Diagnostics &amp; Info</summary>
     <div class="panel-pad muted" style="font-size:12.5px">
       ${state.units.length} units · ${imgCount} with images · Local storage status: ${storageOK?'Persisted':'⚠ Not persisting — export to keep your data'}.
+      <br>Display: screen ${screen.width}×${screen.height} · window ${innerWidth}×${innerHeight}${window.visualViewport?` · visible ${Math.round(visualViewport.width)}×${Math.round(visualViewport.height)}`:''} · ${navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)?'home-screen app':'browser'} · nav gap fix ${getComputedStyle(document.documentElement).getPropertyValue('--gap-b').trim()||'0px'}
     </div>
   </details>`;
 }
