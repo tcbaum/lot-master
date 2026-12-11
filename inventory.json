@@ -5763,7 +5763,7 @@
       "stock": "3359",
       "webPrice": 26545,
       "unlockPrice": 25995,
-      "availability": "active",
+      "availability": "pending",
       "liveYear": "2026",
       "lotArrivalDate": "2026-05-04",
       "specs": {
@@ -6916,7 +6916,7 @@
       "category": "travel-trailer",
       "webPrice": 25995,
       "unlockPrice": 25995,
-      "availability": "on-order",
+      "availability": "active",
       "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2023-k-z-connect-se-3655",
       "firstSeen": "2026-12-07T19:17:50.597Z",
       "lotArrivalDate": "2026-11-16"
