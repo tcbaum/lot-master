@@ -941,7 +941,10 @@ img[data-loading]{background:linear-gradient(90deg,var(--card-2) 25%,color-mix(i
   background:var(--ink);color:#fff;padding:12px 20px;border-radius:11px;font-weight:600;font-size:14px;
   box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:.22s;display:flex;align-items:center;gap:10px}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-#toast.ok{background:var(--brand-deep)} #toast.warn{background:var(--clay)}
+:root{--toast-ok:#0A2F52;--toast-warn:#B4232A}   /* same in both themes: white text stays above 4.5:1 */
+#toast{max-width:calc(100vw - 32px);line-height:1.35;bottom:calc(max(24px, var(--bnav-h,0px) + 12px))}
+#toast svg{width:20px;height:20px;flex:none}
+#toast.ok{background:var(--toast-ok)} #toast.warn{background:var(--toast-warn)}
 
 .banner{display:flex;align-items:center;gap:11px;background:var(--amber-soft);border:1px solid var(--line);border-left:4px solid var(--accent);color:var(--text);
   padding:12px 15px;border-radius:var(--radius);font-size:13.5px;margin-bottom:18px}
@@ -1208,6 +1211,18 @@ html.vt-nav #bottomNav{view-transition-name:lm-bnav}
 /* ---------- Lot map ---------- */
 .lotmap{display:flex;flex-direction:column;gap:10px}
 /* the Map screen doesn't scroll: a slim title bar, one row of filters, and the map box fills the rest */
+/* account: the email-code step after Create account */
+.auth-code{text-align:left}
+.auth-code-icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand-ink);margin-bottom:10px}
+.auth-code-icon svg{width:22px;height:22px}
+.auth-code h4{margin:0 0 4px;font-size:17px;color:var(--text)}
+.auth-code p{font-size:13.5px;margin:0 0 12px;line-height:1.45}
+.auth-code-input{width:100%;max-width:280px;height:56px;font-size:28px;font-weight:700;letter-spacing:.45em;text-align:center;font-variant-numeric:tabular-nums;
+  font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);padding:0 0 0 .45em}
+.auth-code-input:focus-visible{outline:3px solid var(--brand-ink);outline-offset:2px;border-color:transparent}
+.auth-code-input::placeholder{color:var(--muted);opacity:.45}
+.auth-code .auth-code-help{font-size:12.5px;margin:12px 0 0}
+.auth-code .auth-code-help a{color:var(--brand-ink);font-weight:600}
 html.map-locked .main{overflow:hidden}
 html.map-locked .view{padding-bottom:0!important}
 .lm-bar{display:flex;align-items:center;gap:8px;min-height:44px}
@@ -1434,6 +1449,7 @@ const I = {
   img:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>',
   alert:'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4m0 4h.01"/>',
   check:'<path d="M20 6 9 17l-5-5"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
   flame:'<path d="M12 2s4 4 4 8a4 4 0 0 1-8 0c0-1 .5-2 .5-2S6 11 6 14a6 6 0 0 0 12 0c0-5-6-12-6-12z"/>',
   trend:'<path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>',
   bolt:'<path d="M13 2 3 14h8l-1 8 10-12h-8z"/>',
@@ -3358,6 +3374,7 @@ function render(){
   if(route==='study'&&session&&(session.mode==='adaptive'||session.mode==='flashcard'||session.mode==='mc')) wireFlashcardGestures();
   if(route==='browse') wireBrowse();
   document.documentElement.classList.toggle('map-locked',route==='map');
+  if(route==='settings'&&state.authPending) authResendTick();
   if(route==='map') wireMap();
   duoSync();
   if(route==='browse') fitBrowseLogoRow();
@@ -6113,12 +6130,27 @@ function viewSettings(){
         ${syncStatusLines()}
         ` : `
         ${authLibFailed?`<p class="muted" style="font-size:12.5px;margin:0 0 10px">Can't reach the account service right now — check your connection. <a href="#" onclick="retryAccountConnection();return false">Try again</a></p>`:''}
+        ${state.authPending?`
+        <div class="auth-code" role="group" aria-labelledby="authCodeHead">
+          <div class="auth-code-icon">${svg(I.mail)}</div>
+          <h4 id="authCodeHead">Check your email</h4>
+          <p class="muted">We sent a 6-digit code to <b style="color:var(--text)">${esc(state.authPending.email)}</b>. Enter it here to finish setting up your account.</p>
+          <label for="authCode" class="sr-only">6-digit code</label>
+          <input id="authCode" class="auth-code-input" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" placeholder="000000"
+            oninput="this.value=this.value.replace(/\D/g,'').slice(0,6); if(this.value.length===6) authVerifyCode(document.getElementById('authVerifyBtn'))"
+            onkeydown="if(event.key==='Enter'){event.preventDefault();authVerifyCode(document.getElementById('authVerifyBtn'))}">
+          <div class="flex wrap" style="gap:9px;margin-top:12px">
+            <button id="authVerifyBtn" class="btn btn-primary" onclick="authVerifyCode(this)">${svg(I.check)} Verify</button>
+            <button id="authResend" class="btn" onclick="authResendCode(this)">Resend code</button>
+          </div>
+          <p class="muted auth-code-help">Not there after a minute? Check your junk folder. <a href="#" onclick="authUseDifferentEmail();return false">Use a different email</a></p>
+        </div>`:`
         <div class="field"><label>Email</label><input type="email" id="authEmail" placeholder="you@dealership.com"></div>
         <div class="field"><label>Password</label><input type="password" id="authPassword" placeholder="••••••••"></div>
         <div class="flex wrap" style="gap:9px;margin-top:10px">
           <button class="btn btn-primary" onclick="authSignIn(this)">${svg(I.play)} Sign in</button>
           <button class="btn" onclick="authSignUp(this)">${svg(I.bolt)} Create account</button>
-        </div>
+        </div>`}
         `}
     </div>
   </div>
@@ -6149,24 +6181,84 @@ function authFieldVals(){
     name:($('#authName')?.value||'').trim(),
   };
 }
+/* Sign-up with email confirmation: Supabase emails a 6-digit code (and a browser link as a fallback). The code is typed
+   in here, so the rep stays inside the home-screen app; on iPhone a tapped link opens Safari, which has its own sign-in.
+   state.authPending = {email, sentAt} survives the app being closed while the rep checks their mail. */
+const AUTH_RESEND_WAIT=60;   // seconds between "Resend code" taps (Supabase allows one email per address per minute)
+function authRedirectUrl(){ return location.origin+location.pathname; }
+function authFriendlyError(err){
+  const m=String((err&&err.message)||err||'').toLowerCase(), code=String((err&&err.code)||'');
+  if(code==='otp_expired'||/expired|invalid.*(otp|token|code)|token.*(invalid|expired)/.test(m)) return "That code didn't work. Check the 6 digits, or send a new code.";
+  if(code==='over_email_send_rate_limit'||/rate limit|too many|security purposes/.test(m)) return 'Too many tries. Wait a minute, then try again.';
+  if(code==='user_already_exists'||/already registered|already exists/.test(m)) return 'That email already has an account. Sign in instead.';
+  if(code==='email_not_confirmed'||/email not confirmed/.test(m)) return 'This account still needs its email code.';
+  if(code==='invalid_credentials'||/invalid login credentials/.test(m)) return 'That email and password don’t match.';
+  if(code==='weak_password'||/password should be|password is too/.test(m)) return 'Choose a longer password (at least 8 characters).';
+  if(code==='email_address_invalid'||/invalid.*email|email.*invalid/.test(m)) return 'Check the email address.';
+  if(/not authorized|email address not authorized/.test(m)) return 'Sign-up email can’t be sent to that address yet. Ask Taylor to finish the email setup.';
+  return (err&&err.message)||'Something went wrong. Try again.';
+}
+function authSetPending(email){ state.authPending={email,sentAt:Date.now()}; saveState(); }
+function authClearPending(){ if(state.authPending){ state.authPending=null; saveState(); } }
 async function authSignUp(btn){
-  if(!supabaseClient && !(await initSupabase())){ toast('Account sign-in is unavailable right now — check your connection.','warn'); return; }
-  const {email,password,name}=authFieldVals();
-  if(!email||!password){ toast('Enter an email and password.','warn'); return; }
+  if(!supabaseClient && !(await initSupabase())){ toast('Account sign-in is unavailable right now. Check your connection.','warn'); return; }
+  const {email,password}=authFieldVals();
+  if(!email||!password){ toast('Enter your work email and a password.','warn'); return; }
+  if(password.length<8){ toast('Choose a longer password (at least 8 characters).','warn'); return; }
   if(btn) btn.disabled=true;
   try{
-    const {data,error}=await supabaseClient.auth.signUp({email,password});
+    const name=currentRepName();
+    const {data,error}=await supabaseClient.auth.signUp({email,password,options:{emailRedirectTo:authRedirectUrl(),data:name?{display_name:name}:{}}});
     if(error) throw error;
-    // profile row is created/kept in sync by upsert here rather than a DB trigger,
-    // so the display name typed at signup is captured immediately
-    if(data.user){
-      const {error:pErr}=await supabaseClient.from('profiles').upsert({id:data.user.id,display_name:currentRepName()||email.split('@')[0]});
-      if(pErr) toast('Account created, but the profile could not be saved: '+pErr.message,'warn');
-    }
-    toast('Account created','ok');
-  }catch(err){ toast('Sign-up failed: '+(err.message||'unknown error'),'warn'); }
+    if(data.session){ toast('Account created','ok'); }                       // confirmation turned off: already signed in
+    else if(data.user&&Array.isArray(data.user.identities)&&!data.user.identities.length){
+      toast('That email already has an account. Sign in instead.','warn');      // Supabase's answer for an existing address
+    } else { authSetPending(email); render(); setTimeout(()=>{ const c=$('#authCode'); if(c) c.focus(); },80); }
+  }catch(err){ toast(authFriendlyError(err),'warn'); }
   if(btn) btn.disabled=false;
 }
+async function authVerifyCode(btn){
+  const p=state.authPending; if(!p) return;
+  if(!supabaseClient && !(await initSupabase())){ toast('Can’t reach the account service right now. Check your connection.','warn'); return; }
+  const el=$('#authCode'), token=((el&&el.value)||'').replace(/\D/g,'');
+  if(token.length!==6){ toast('Enter the 6-digit code from the email.','warn'); if(el) el.focus(); return; }
+  if(btn){ btn.disabled=true; btn.innerHTML=svg(I.refresh)+' Checking…'; }
+  let res=await supabaseClient.auth.verifyOtp({email:p.email,token,type:'signup'});
+  if(res.error&&!/rate|too many/i.test(res.error.message||'')) res=await supabaseClient.auth.verifyOtp({email:p.email,token,type:'email'});
+  if(res.error){
+    toast(authFriendlyError(res.error),'warn');
+    if(btn){ btn.disabled=false; btn.innerHTML=svg(I.check)+' Verify'; }
+    if(el){ el.select(); el.focus(); }
+    return;
+  }
+  authClearPending();
+  const user=res.data&&res.data.user, name=currentRepName()||((user&&user.user_metadata&&user.user_metadata.display_name)||'');
+  if(user) try{ await supabaseClient.from('profiles').upsert({id:user.id,display_name:name||p.email.split('@')[0]}); }catch(e){}
+  toast(name?`Welcome to Lot Master, ${name.split(' ')[0]}`:'Welcome to Lot Master','ok');
+  render();
+}
+async function authResendCode(btn){
+  const p=state.authPending; if(!p) return;
+  if(!supabaseClient && !(await initSupabase())){ toast('Can’t reach the account service right now. Check your connection.','warn'); return; }
+  if(btn) btn.disabled=true;
+  const {error}=await supabaseClient.auth.resend({type:'signup',email:p.email,options:{emailRedirectTo:authRedirectUrl()}});
+  if(error){ toast(authFriendlyError(error),'warn'); if(btn) btn.disabled=false; return; }
+  authSetPending(p.email); toast('New code sent','ok'); render();
+}
+function authUseDifferentEmail(){ authClearPending(); render(); setTimeout(()=>{ const e=$('#authEmail'); if(e) e.focus(); },80); }
+// Live countdown on the Resend button; stops itself when the button leaves the page.
+let authResendTimer=0;
+function authResendTick(){
+  clearInterval(authResendTimer);
+  const tick=()=>{
+    const b=$('#authResend'), p=state.authPending;
+    if(!b||!p){ clearInterval(authResendTimer); return; }
+    const left=Math.max(0,AUTH_RESEND_WAIT-Math.floor((Date.now()-p.sentAt)/1000));
+    b.disabled=left>0; b.textContent=left>0?`Resend code in ${left}s`:'Resend code';
+  };
+  tick(); authResendTimer=setInterval(tick,1000);
+}
+window.authVerifyCode=authVerifyCode; window.authResendCode=authResendCode; window.authUseDifferentEmail=authUseDifferentEmail;
 async function authSignIn(btn){
   if(!supabaseClient && !(await initSupabase())){ toast('Account sign-in is unavailable right now — check your connection.','warn'); return; }
   const {email,password}=authFieldVals();
@@ -6175,8 +6267,16 @@ async function authSignIn(btn){
   try{
     const {error}=await supabaseClient.auth.signInWithPassword({email,password});
     if(error) throw error;
+    authClearPending();
     toast('Signed in','ok');
-  }catch(err){ toast('Sign-in failed: '+(err.message||'unknown error'),'warn'); }
+  }catch(err){
+    if(err&&(err.code==='email_not_confirmed'||/email not confirmed/i.test(err.message||''))){
+      // finish the sign-up here: send a fresh code and show the code step
+      const r=await supabaseClient.auth.resend({type:'signup',email,options:{emailRedirectTo:authRedirectUrl()}});
+      authSetPending(email); render();
+      toast(r.error?authFriendlyError(r.error):'This account needs its email code. We sent a new one.','warn');
+    } else toast(authFriendlyError(err),'warn');
+  }
   if(btn) btn.disabled=false;
 }
 // Settings "Sync now": download first (so newer cloud progress wins where it should), then upload everything reviewed here.
@@ -6483,6 +6583,7 @@ function wireAuthListener(){
   supabaseClient.auth.onAuthStateChange((_event,session)=>{
     const wasSignedOut=!authUser;
     authUser=session?session.user:null;
+    if(authUser) authClearPending();   // signed in (code, browser link or password): the code step is done
     authReady=true;
     updateSyncPill();
     if(authUser && wasSignedOut) pullRemoteToLocal().then(()=>{
