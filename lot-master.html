@@ -1211,6 +1211,51 @@ html.vt-nav #bottomNav{view-transition-name:lm-bnav}
 /* ---------- Lot map ---------- */
 .lotmap{display:flex;flex-direction:column;gap:10px}
 /* the Map screen doesn't scroll: a slim title bar, one row of filters, and the map box fills the rest */
+/* front door (sign-in gate): navy stage like the splash, a theme-aware card in front */
+.gate{position:fixed;inset:0;z-index:80;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  background:radial-gradient(120% 80% at 50% 0%,#123E68 0%,#0A2F52 45%,#0a111a 100%);color:#fff;
+  padding:calc(env(safe-area-inset-top) + 28px) 18px calc(env(safe-area-inset-bottom) + 28px)}
+.gate[hidden]{display:none}
+.gate-inner{max-width:420px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:22px}
+.gate-brand{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.gate-brand .gate-mark{color:#fff}
+.gate-brand .gate-mark svg{height:52px;width:auto;display:block}
+.gate-brand h1{margin:0;font-size:30px;letter-spacing:-.02em;font-weight:800;color:#fff}
+.gate-brand p{margin:0;font-size:14.5px;line-height:1.45;color:#C9D8E8;max-width:300px}
+.gate-card{background:var(--card);color:var(--text);border-radius:20px;padding:22px 20px 20px;box-shadow:0 24px 60px rgba(0,0,0,.35);border:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.gate-card h2{margin:0 0 4px;font-size:20px;color:var(--text)}
+.gate-card .gate-lede{margin:0 0 16px;font-size:13.5px;line-height:1.45;color:var(--muted)}
+.gate-card .field{margin-bottom:12px}
+.gate-card .field input{min-height:46px;font-size:16px}
+.gate-card .field .hint{font-size:12px;color:var(--muted);margin-top:5px}
+.gate-card .btn{min-height:48px;justify-content:center}
+.gate-card .gate-primary{width:100%;font-size:15.5px;margin-top:4px}
+.gate-links{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.gate-link{background:none;border:0;padding:0 2px;min-height:44px;color:var(--brand-ink);font-weight:600;font-size:13.5px;cursor:pointer;font-family:inherit}
+.gate-link:focus-visible{outline:3px solid var(--brand-ink);outline-offset:2px;border-radius:6px}
+.gate-or{display:flex;align-items:center;gap:10px;margin:14px 0 12px;color:var(--muted);font-size:12.5px}
+.gate-or::before,.gate-or::after{content:"";flex:1;height:1px;background:var(--line)}
+.gate-secondary{width:100%}
+.gate-note{display:flex;gap:9px;align-items:flex-start;background:var(--brand-soft);color:var(--text);border-radius:12px;padding:11px 12px;font-size:13px;line-height:1.45;margin-bottom:14px}
+.gate-note svg{width:18px;height:18px;flex:none;color:var(--brand-ink);margin-top:1px}
+.gate-foot{text-align:center;font-size:12.5px;line-height:1.5;color:#B8CCE0;margin:0}
+.gate .auth-code-input{max-width:none}
+html.gated body{overflow:hidden}
+.gate-link:disabled{color:var(--muted);cursor:default}
+@media (max-height:760px){
+  .gate{padding-top:calc(env(safe-area-inset-top) + 14px);padding-bottom:calc(env(safe-area-inset-bottom) + 14px)}
+  .gate-inner{gap:12px}
+  .gate-brand{flex-direction:row;justify-content:center;gap:12px}
+  .gate-brand .gate-mark svg{height:34px}
+  .gate-brand h1{font-size:24px}
+  .gate-brand p{display:none}
+  .gate-card{padding:16px 18px 14px}
+  .gate-card .gate-lede{margin-bottom:10px}
+  .gate-card .field{margin-bottom:9px}
+  .gate-or{margin:8px 0}
+  .gate-links .gate-link{min-height:40px}
+}
+@media (prefers-reduced-motion:no-preference){ .gate-inner{animation:gateIn .45s cubic-bezier(.2,.8,.2,1) both} @keyframes gateIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}} }
 /* account: the email-code step after Create account */
 .auth-code{text-align:left}
 .auth-code-icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand-ink);margin-bottom:10px}
@@ -1412,6 +1457,9 @@ html[data-theme="dark"] .lm-road{fill:color-mix(in srgb,var(--page) 55%,#000)}
 
 <!-- Bottom nav (mobile) -->
 <nav class="bottom-nav" id="bottomNav"></nav>
+
+<!-- Front door: shown until this device has a signed-in Lot Master account -->
+<div id="gate" class="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" hidden></div>
 
 <!-- Detail modal -->
 <div class="modal-back" id="modalBack"><div class="modal" id="modalBox" role="dialog" aria-modal="true" aria-label="Details"></div></div>
@@ -2586,7 +2634,11 @@ let lotPresenceTimer=null, lotPresenceBusy=false;
 async function syncLotPresence(){
   if(lotPresenceBusy) return; lotPresenceBusy=true;
   try{
-    const get=async path=>{ const r=await fetchWithTimeoutRaw(`${SUPABASE_URL}/rest/v1/${path}`,{headers:{apikey:SUPABASE_ANON_KEY}}); if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); };
+    // Lot data is for signed-in reps only: send the rep's session; without one, keep the last copy on this device.
+    if(!supabaseClient||!authUser) return;
+    const ses=await supabaseClient.auth.getSession(), tok=ses&&ses.data&&ses.data.session&&ses.data.session.access_token;
+    if(!tok) return;
+    const get=async path=>{ const r=await fetchWithTimeoutRaw(`${SUPABASE_URL}/rest/v1/${path}`,{headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+tok}}); if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); };
     const [rows,meta]=await Promise.all([get('lot_presence?select=stock,on_lot'),get('lot_map_sync?select=synced_at,file_modified')]);
     if(!Array.isArray(rows)) return;
     const map={}; for(const r of rows) if(r&&r.stock) map[String(r.stock)]=!!r.on_lot;
@@ -3361,6 +3413,7 @@ function renderNav(){
    VIEWS
    ============================================================ */
 function render(){
+  if(updateGate()){ const gv=$('#view'); if(gv) gv.innerHTML=''; lastRendered=null; return; }
   renderNav();
   const v=$('#view');
   if(!storageOK){
@@ -6148,7 +6201,7 @@ function viewSettings(){
           </div>
           <p class="muted auth-code-help">Not there after a minute? Check your junk folder. <a href="#" onclick="authUseDifferentEmail();return false">Use a different email</a></p>
         </div>`:`
-        <div class="field"><label>Email</label><input type="email" id="authEmail" placeholder="you@dealership.com"></div>
+        <div class="field"><label>Email</label><input type="email" id="authEmail" placeholder="you@clearcreekrvs.com" autocomplete="email"></div>
         <div class="field"><label>Password</label><input type="password" id="authPassword" placeholder="••••••••"></div>
         <div class="flex wrap" style="gap:9px;margin-top:10px">
           <button class="btn btn-primary" onclick="authSignIn(this)">${svg(I.play)} Sign in</button>
@@ -6184,6 +6237,128 @@ function authFieldVals(){
     name:($('#authName')?.value||'').trim(),
   };
 }
+/* ---------- Front door ----------
+   Lot Master opens only for a signed-in Clear Creek RVs account. Until this device has one, a full-screen gate replaces
+   the app (nothing else renders): sign in, create an account (work email + 6-digit code), or reset a password.
+   A device that signed in before stays open offline (the saved session is read straight from storage), and if that
+   session ends (sign-out, or it can't be renewed) the gate returns. */
+let gateMode='signin';        // signin | create | forgot | forgotSent | newpw
+let gateShownFor=null;        // which mode the gate last drew, to move focus only when the screen changes
+function gateActive(){
+  if(gateMode==='newpw') return true;                 // finishing a password reset link
+  if(authUser) return false;
+  if(storedAuthEmail()) return false;                 // signed in on this device before (offline-safe)
+  return true;
+}
+function gateMarkSvg(){ const m=$('.topbar .brand-mark'); return m?m.innerHTML:''; }
+function gateCardHtml(){
+  if(state.authPending) return `
+    <div class="auth-code" role="group" aria-labelledby="authCodeHead">
+      <div class="auth-code-icon">${svg(I.mail)}</div>
+      <h2 id="authCodeHead">Check your email</h2>
+      <p class="gate-lede">We sent a 6-digit code to <b style="color:var(--text)">${esc(state.authPending.email)}</b>. Enter it here to finish setting up your account.</p>
+      <label for="authCode" class="sr-only">6-digit code</label>
+      <input id="authCode" class="auth-code-input" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" placeholder="000000"
+        oninput="this.value=this.value.replace(/\D/g,'').slice(0,6); if(this.value.length===6) authVerifyCode(document.getElementById('authVerifyBtn'))"
+        onkeydown="if(event.key==='Enter'){event.preventDefault();authVerifyCode(document.getElementById('authVerifyBtn'))}">
+      <button id="authVerifyBtn" class="btn btn-primary gate-primary" style="margin-top:12px" onclick="authVerifyCode(this)">${svg(I.check)} Verify and open Lot Master</button>
+      <div class="gate-links">
+        <button id="authResend" class="gate-link" onclick="authResendCode(this)">Resend code</button>
+        <button class="gate-link" onclick="authUseDifferentEmail()">Use a different email</button>
+      </div>
+      <p class="gate-lede" style="margin:6px 0 0;font-size:12.5px">Not there after a minute? Check your junk folder.</p>
+    </div>`;
+  if(gateMode==='create') return `
+    <h2 id="gateHead">Create your account</h2>
+    <p class="gate-lede">Use your Clear Creek RVs work email. We'll send a code to confirm it's you.</p>
+    <form onsubmit="event.preventDefault();authSignUp(document.getElementById('gateGo'))" novalidate>
+      <div class="field"><label for="authName">Your name</label><input id="authName" type="text" autocomplete="name" autocapitalize="words" placeholder="First and last name" value="${esc(currentRepName())}"></div>
+      <div class="field"><label for="authEmail">Work email</label><input id="authEmail" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@clearcreekrvs.com"></div>
+      <div class="field"><label for="authPassword">Create a password</label><input id="authPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters"><div class="hint">At least 8 characters.</div></div>
+      <button id="gateGo" type="submit" class="btn btn-primary gate-primary">${svg(I.bolt)} Create account</button>
+    </form>
+    <div class="gate-links" style="justify-content:center"><span class="muted" style="font-size:13.5px">Already have an account?</span><button class="gate-link" onclick="gateSetMode('signin')">Sign in</button></div>`;
+  if(gateMode==='forgot') return `
+    <h2 id="gateHead">Reset your password</h2>
+    <p class="gate-lede">Enter your work email and we'll send you a link to choose a new password.</p>
+    <form onsubmit="event.preventDefault();gateSendReset(document.getElementById('gateGo'))" novalidate>
+      <div class="field"><label for="authEmail">Work email</label><input id="authEmail" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@clearcreekrvs.com"></div>
+      <button id="gateGo" type="submit" class="btn btn-primary gate-primary">${svg(I.mail)} Email me a reset link</button>
+    </form>
+    <div class="gate-links" style="justify-content:center"><button class="gate-link" onclick="gateSetMode('signin')">Back to sign in</button></div>`;
+  if(gateMode==='forgotSent') return `
+    <div class="auth-code-icon">${svg(I.mail)}</div>
+    <h2 id="gateHead">Check your email</h2>
+    <p class="gate-lede">If there's a Lot Master account for that address, a reset link is on its way. Open it, choose a new password, then sign in here.</p>
+    <button class="btn btn-primary gate-primary" onclick="gateSetMode('signin')">Back to sign in</button>`;
+  if(gateMode==='newpw') return `
+    <h2 id="gateHead">Choose a new password</h2>
+    <p class="gate-lede">${authUser&&authUser.email?`For <b style="color:var(--text)">${esc(authUser.email)}</b>. `:''}You'll use it to sign in from now on.</p>
+    <form onsubmit="event.preventDefault();gateSaveNewPassword(document.getElementById('gateGo'))" novalidate>
+      <div class="field"><label for="authPassword">New password</label><input id="authPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters"></div>
+      <button id="gateGo" type="submit" class="btn btn-primary gate-primary">${svg(I.check)} Save and open Lot Master</button>
+    </form>`;
+  // sign in (default)
+  return `
+    <h2 id="gateHead">Welcome back</h2>
+    <p class="gate-lede">Sign in with your Clear Creek RVs work email.</p>
+    ${authLibFailed?`<div class="gate-note" role="status">${svg(I.alert)}<span>Can't reach sign-in right now. Check your connection, then <button class="gate-link" style="min-height:0" onclick="gateRetry(this)">try again</button>.</span></div>`:''}
+    <form onsubmit="event.preventDefault();authSignIn(document.getElementById('gateGo'))" novalidate>
+      <div class="field"><label for="authEmail">Work email</label><input id="authEmail" type="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="you@clearcreekrvs.com"></div>
+      <div class="field"><label for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="Password"></div>
+      <button id="gateGo" type="submit" class="btn btn-primary gate-primary">${svg(I.play)} Sign in</button>
+    </form>
+    <div class="gate-links"><button class="gate-link" onclick="gateSetMode('forgot')">Forgot password?</button></div>
+    <div class="gate-or">New to Lot Master?</div>
+    <button class="btn gate-secondary" onclick="gateSetMode('create')">${svg(I.bolt)} Create your account</button>`;
+}
+// Shows or hides the gate; returns true while it's up (render() then draws nothing behind it).
+function updateGate(){
+  const g=$('#gate'); if(!g) return false;
+  const on=gateActive();
+  document.documentElement.classList.toggle('gated',on);
+  document.querySelectorAll('.app, #bottomNav').forEach(el=>{ el.inert=on; if(on) el.setAttribute('aria-hidden','true'); else el.removeAttribute('aria-hidden'); });
+  if(!on){ if(!g.hidden){ g.hidden=true; g.innerHTML=''; gateShownFor=null; } return false; }
+  const key=state.authPending?'code':gateMode;
+  const keep={}; g.querySelectorAll('input[id]').forEach(i=>{ if(i.type!=='password') keep[i.id]=i.value; });
+  g.innerHTML=`<div class="gate-inner">
+      <div class="gate-brand"><div class="gate-mark" aria-hidden="true">${gateMarkSvg()}</div>
+        <h1 id="gateTitle">Lot Master</h1>
+        <p>Floorplan training and lot lookup for the Clear Creek RVs sales team</p></div>
+      <div class="gate-card">${gateCardHtml()}</div>
+      <p class="gate-foot">Accounts are for Clear Creek RVs team members with a work email.</p>
+    </div>`;
+  Object.entries(keep).forEach(([id,v])=>{ const i=g.querySelector('#'+id); if(i&&!i.value&&v) i.value=v; });
+  g.hidden=false;
+  if(state.authPending) authResendTick();
+  if(gateShownFor!==key){ gateShownFor=key; setTimeout(()=>{ const f=g.querySelector('#authCode, #authName, #authEmail, #authPassword'); if(f) f.focus({preventScroll:true}); },60); }
+  return true;
+}
+function gateSetMode(m){ gateMode=m; updateGate(); }
+async function gateRetry(btn){ if(btn) btn.disabled=true; authReady=false; await initSupabase(); updateGate(); }
+async function gateSendReset(btn){
+  const email=(($('#authEmail')||{}).value||'').trim();
+  if(!email){ toast('Enter your work email.','warn'); return; }
+  if(!supabaseClient && !(await initSupabase())){ toast('Can\u2019t reach sign-in right now. Check your connection.','warn'); return; }
+  if(btn) btn.disabled=true;
+  const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:authRedirectUrl()});
+  if(btn) btn.disabled=false;
+  if(error&&!/rate|too many|security purposes/i.test(error.message||'')){ toast(authFriendlyError(error),'warn'); return; }
+  if(error){ toast(authFriendlyError(error),'warn'); return; }
+  gateSetMode('forgotSent');
+}
+async function gateSaveNewPassword(btn){
+  const pw=(($('#authPassword')||{}).value||'');
+  if(pw.length<8){ toast('Choose a longer password (at least 8 characters).','warn'); return; }
+  if(!supabaseClient){ toast('Can\u2019t reach sign-in right now. Check your connection.','warn'); return; }
+  if(btn) btn.disabled=true;
+  const {error}=await supabaseClient.auth.updateUser({password:pw});
+  if(btn) btn.disabled=false;
+  if(error){ toast(authFriendlyError(error),'warn'); return; }
+  gateMode='signin'; toast('Password saved','ok'); render();
+}
+window.gateSetMode=gateSetMode; window.gateRetry=gateRetry; window.gateSendReset=gateSendReset; window.gateSaveNewPassword=gateSaveNewPassword;
+
 /* Sign-up with email confirmation: Supabase emails a 6-digit code (and a browser link as a fallback). The code is typed
    in here, so the rep stays inside the home-screen app; on iPhone a tapped link opens Safari, which has its own sign-in.
    state.authPending = {email, sentAt} survives the app being closed while the rep checks their mail. */
@@ -6207,6 +6382,10 @@ async function authSignUp(btn){
   if(!supabaseClient && !(await initSupabase())){ toast('Account sign-in is unavailable right now. Check your connection.','warn'); return; }
   const {email,password}=authFieldVals();
   if(!email||!password){ toast('Enter your work email and a password.','warn'); return; }
+  const typedName=(($('#authName')||{}).value||'').trim();
+  if($('#authName')&&!typedName){ toast('Enter your name.','warn'); $('#authName').focus(); return; }
+  if(typedName){ state.settings=state.settings||{}; state.settings.userName=typedName; saveState(); }
+  if(!/@clearcreekrvs\.com$/i.test(email)){ toast('Use your @clearcreekrvs.com work email to create an account.','warn'); const e=$('#authEmail'); if(e) e.focus(); return; }
   if(password.length<8){ toast('Choose a longer password (at least 8 characters).','warn'); return; }
   if(btn) btn.disabled=true;
   try{
@@ -6265,7 +6444,7 @@ window.authVerifyCode=authVerifyCode; window.authResendCode=authResendCode; wind
 async function authSignIn(btn){
   if(!supabaseClient && !(await initSupabase())){ toast('Account sign-in is unavailable right now — check your connection.','warn'); return; }
   const {email,password}=authFieldVals();
-  if(!email||!password){ toast('Enter your email and password.','warn'); return; }
+  if(!email||!password){ toast('Enter your work email and password.','warn'); return; }
   if(btn) btn.disabled=true;
   try{
     const {error}=await supabaseClient.auth.signInWithPassword({email,password});
@@ -6308,7 +6487,7 @@ function syncStatusLines(){
 }
 async function authSignOut(){
   if(!supabaseClient) return;
-  try{ await supabaseClient.auth.signOut(); toast('Signed out'); }
+  try{ await supabaseClient.auth.signOut(); authUser=null; gateMode='signin'; render(); toast('Signed out'); }
   catch(err){ toast('Sign-out failed: '+(err.message||'unknown error'),'warn'); }
 }
 // One name for the rep: state.settings.userName is the source of truth on the device (dashboard greeting);
@@ -6587,6 +6766,8 @@ function wireAuthListener(){
     const wasSignedOut=!authUser;
     authUser=session?session.user:null;
     if(authUser) authClearPending();   // signed in (code, browser link or password): the code step is done
+    if(_event==='PASSWORD_RECOVERY') gateMode='newpw';
+    if(!!authUser===wasSignedOut||_event==='PASSWORD_RECOVERY') setTimeout(()=>{ render(); if(authUser) syncLotPresence(); },0);   // door opens or closes
     authReady=true;
     updateSyncPill();
     if(authUser && wasSignedOut) pullRemoteToLocal().then(()=>{
