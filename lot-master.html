@@ -1290,6 +1290,59 @@ html.gated body{overflow:hidden}
 @keyframes lmRepIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.lm-rep-list{animation:none}.lm-rep-f{transition:none}}
 .lm-rep-hint{font-size:12.5px;margin:2px 0 0}
+/* empty-state icons in centered muted blocks (e.g. the empty training queue) were rendering at full width */
+.center.muted > svg{width:30px;height:30px;display:block;margin:0 auto 8px;color:var(--muted)}
+/* Guides */
+.gd-list{display:flex;flex-direction:column}
+.gd-row{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 18px;border:0;border-top:1px solid var(--line-2);background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.gd-row:first-child{border-top:0}
+.gd-row:hover{background:var(--card-2)}
+.gd-row:focus-visible{outline:3px solid var(--brand-ink);outline-offset:-3px}
+.gd-row>svg:last-child{width:18px;height:18px;color:var(--muted);flex:none}
+.gd-row-ic{width:36px;height:36px;border-radius:10px;background:var(--brand-soft);color:var(--brand-ink);display:grid;place-items:center;flex:none}
+.gd-row-ic svg{width:19px;height:19px}
+.gd-row-t{display:flex;flex-direction:column;gap:1px;flex:1;min-width:0}
+.gd-row-t b{font-size:14.5px}
+.gd-row-t span{font-size:12.5px;color:var(--muted)}
+.gd-row-seen{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--mint-ink);flex:none}
+.gd-row-seen svg{width:14px;height:14px}
+.modal-body.gd{padding:16px 18px 18px}
+.gd-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.gd-head .eyebrow{margin:0}
+.gd-grid{display:flex;flex-direction:column;gap:14px}
+.gd-fig{margin:0;display:flex;justify-content:center;background:var(--card-2);border-radius:16px;padding:12px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.gd-img{display:block;height:min(46vh,430px);width:auto;max-width:100%;object-fit:contain;border-radius:14px;box-shadow:0 6px 20px rgba(10,47,82,.18);pointer-events:none}
+.gd-count{font-size:12px;font-weight:600;color:var(--muted);margin:0 0 4px;font-variant-numeric:tabular-nums}
+.gd-text h2{font-size:19px;margin:0 0 6px;letter-spacing:-.01em}
+.gd-text p:last-child{font-size:14.5px;line-height:1.5;margin:0;color:var(--text)}
+.gd-dots{display:flex;gap:2px;flex-wrap:wrap;margin:12px 0 2px}
+.gd-dot{width:28px;height:28px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer}
+.gd-dot::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--line);transition:width .2s,background .2s}
+.gd-dot.on::after{width:20px;border-radius:4px;background:var(--brand-ink)}
+.gd-dot:focus-visible{outline:3px solid var(--brand-ink);outline-offset:-2px;border-radius:8px}
+.gd-nav{display:flex;justify-content:space-between;gap:10px;margin-top:10px}
+.gd-nav .btn{min-height:44px}
+@media (min-width:820px){
+  .modal:has(.gd){max-width:860px;width:min(860px,calc(100vw - 40px))}
+  .gd-grid{flex-direction:row;align-items:stretch}
+  .gd-fig{flex:0 0 auto}
+  .gd-img{height:min(62vh,520px)}
+  .gd-side{display:flex;flex-direction:column;justify-content:center;flex:1;min-width:0}
+}
+@media (prefers-reduced-motion:reduce){.gd-dot::after{transition:none}}
+body:has(#modalBack.show) .gd-nudge,body:has(#pdfBack.show) .gd-nudge,body:has(#zoomBack.show) .gd-nudge{display:none}
+.gd-nudge{position:fixed;z-index:80;left:12px;right:12px;bottom:calc(max(16px, var(--bnav-h,0px) + 10px));display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:16px;
+  background:var(--card);border:1px solid var(--line);box-shadow:0 10px 30px rgba(10,47,82,.22);animation:gdIn .25s cubic-bezier(.2,.9,.3,1)}
+.gd-nudge-ic{width:36px;height:36px;border-radius:10px;background:var(--brand-soft);color:var(--brand-ink);display:grid;place-items:center;flex:none}
+.gd-nudge-ic svg{width:19px;height:19px}
+.gd-nudge-t{display:flex;flex-direction:column;flex:1;min-width:160px;font-size:13px;color:var(--muted)}
+.gd-nudge-t b{font-size:14.5px;color:var(--text)}
+.gd-nudge-a{display:flex;gap:8px;margin-left:auto}
+.gd-nudge-a .btn{min-height:44px}
+@media (min-width:820px){.gd-nudge{left:auto;max-width:460px}}
+@media (min-width:901px){.gd-nudge{left:auto;right:24px;bottom:24px;max-width:460px}}
+@keyframes gdIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.gd-nudge{animation:none}}
 /* Send feedback form */
 .fb-kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:16px 0 14px}
 .fb-kind{min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:13.5px;font-weight:600;text-align:left;cursor:pointer}
@@ -2160,6 +2213,7 @@ function renderQuestionCard(item){
 const FEATURE_LINE_LABELS={ transcend:'Transcend', imagine:'Imagine', reflection:'Reflection',
   delta:'Delta', deltaultralite:'Delta Ultra Lite', avenuefifthwheel:'Avenue Fifth Wheel', avenueallaccessseries:'Avenue All-Access',
   avenue:'Avenue', paradigm:'Paradigm', valor:'Valor', aurum:'Aurum', influence:'Influence',
+  solitude:'Solitude', momentumgclass:'Momentum Fifth Wheel', momentumgclasstraveltrailer:'Momentum Travel Trailer',
   access:'Access', thrive:'Thrive', microminnie:'Micro Minnie',
   core:'Alliance Brand Core', deltasolo:'Delta Solo' };
 // "deltasolo" isn't a real line key in either content registry — the 2 Solo-specific
@@ -3625,7 +3679,7 @@ function renderNav(){
    VIEWS
    ============================================================ */
 function render(){
-  if(updateGate()){ const gv=$('#view'); if(gv) gv.innerHTML=''; lastRendered=null; return; }
+  if(updateGate()){ const gv=$('#view'); if(gv) gv.innerHTML=''; lastRendered=null; gdNudgeHide(); return; }
   renderNav();
   const v=$('#view');
   if(!storageOK){
@@ -3649,6 +3703,7 @@ function render(){
   wireCenterLift();
   hydrateImages(v);
   lastRendered=route;
+  clearTimeout(render._gd); render._gd=setTimeout(gdNudge,500);
 }
 function storageBanner(){
   return `<div class="banner">${svg(I.alert)}<span>This preview can't save to your device's storage. Everything works for now, but to keep your progress, <b>download this file</b> and open it in your browser — or use Settings → Export after each session.</span></div>`;
@@ -3762,7 +3817,7 @@ function welcomeQuickStartHtml(neverStudied){
     <div class="welcome-steps">
       ${step(1,'startFirstTraining()','Drill floorplans (Study)','A 10-card adaptive quiz to learn layouts and specs')}
       ${step(2,"go('browse')",'Walk the lot (Browse)','Look up stock #s, prices, specs and brochures')}
-      ${step(3,"go('settings')",'Save your progress (Settings)','Sign in to sync across devices, or switch to dark mode')}
+      ${step(3,"go('settings')",'Learn each tab (Settings)','Short guides for every tab, plus dark mode and feedback')}
     </div>
     <div class="welcome-foot"><button class="welcome-opt-out" onclick="dismissWelcomeCard()">Got it, don't show again</button></div>
   </div>`;
@@ -4599,8 +4654,10 @@ function adaptiveMatchNext(){ session.done=(session.done||0)+1; session.pos++; p
    Answers record through recordFeatureAnswer(), i.e. the same progress the Pitches tab shows. Only items not yet
    mastered are asked; capped per session and spaced out so it stays a bonus, not a second quiz. */
 const PITCH_CHECK={max:3, minGap:2, chance:0.5};
+// Lines that share a sheet (Reflection 100 Series, Momentum MAV, Transcend One...) live under the sheet's first key.
+function canonicalLineKey(k){ const d=DEFAULT_LINE_FEATURES[k]; if(!d) return k; for(const kk in DEFAULT_LINE_FEATURES) if(DEFAULT_LINE_FEATURES[kk]===d) return kk; return k; }
 function pitchItemsForUnit(u){
-  const k=nrm(u&&u.productLine); if(!k) return [];
+  const k=canonicalLineKey(nrm(u&&u.productLine)); if(!k) return [];
   return allFeatureItems().filter(i=>i.lineKey===k&&i.type!=='question'&&i.t);
 }
 function maybeQueuePitchCheck(u){
@@ -6348,7 +6405,7 @@ function viewSettings(){
     <div class="panel-head"><h3>Personal Preferences</h3><span class="sub">Configure your daily goals and display choices.</span></div>
     <div class="panel-pad">
       <div class="field"><label>Your name</label><input type="text" maxlength="40" placeholder="e.g. Alex" value="${esc(s.userName||'')}" onchange="setRepName(this.value)">
-        <p class="muted" style="font-size:12px;margin:6px 0 0">${authUser?'Saved to your account — it follows you to any device you sign in on.':'Shown on your dashboard. Sign in below to keep it with your account.'}</p></div>
+        <p class="muted" style="font-size:12px;margin:6px 0 0">${authUser?'Saved to your account — it follows you to any device you sign in on.':'Shown on your dashboard.'}</p></div>
       <div class="field"><label>New cards per day (limit)</label><input type="number" min="0" aria-label="New cards per day (limit)" value="${s.newLimit}" onchange="state.settings.newLimit=Math.max(0,+this.value||0);saveState();toast('Saved')"></div>
       <div class="field"><label>Reviews per day (target)</label><input type="number" min="0" aria-label="Reviews per day (target)" value="${s.reviewLimit}" onchange="state.settings.reviewLimit=Math.max(0,+this.value||0);saveState();toast('Saved')"></div>
       <div class="field"><label>Flashcard front</label>
@@ -6364,6 +6421,8 @@ function viewSettings(){
         </select></div>
     </div>
   </div>
+
+  ${guidesPanelHtml()}
 
   <div class="panel" style="margin-top:18px">
     <div class="panel-head"><h3>Feedback</h3><span class="sub">Lot Master gets better with your feedback.</span></div>
@@ -6387,7 +6446,7 @@ function viewSettings(){
   </div>
 
   <div class="panel" style="margin-top:18px">
-    <div class="panel-head"><h3>Account</h3><span class="sub">${authUser?'Your progress is syncing across devices.':'Sign in to sync your progress across devices.'}</span></div>
+    <div class="panel-head"><h3>Account</h3><span class="sub">${authUser?'Your progress is syncing across devices.':storedAuthEmail()?'Offline: progress is saved on this device.':'Signed out.'}</span></div>
     <div class="panel-pad">
       ${!authReady ? `<p class="muted" style="font-size:13px">Checking session…</p>` :
         (!supabaseClient && storedAuthEmail()) ? `
@@ -6418,6 +6477,149 @@ function viewSettings(){
   </details>`;
 }
 function resetProgress(){ if(!confirm('Are you sure? This will wipe all your flashcard mastery scores and streaks. This cannot be undone.')) return; for(const u of state.units){ u.srs=newSRS(); u.mastery={score:0,level:'Learning',everMastered:false}; } state.xp=0; state.progress={streak:{current:0,longest:0,lastDay:null},stats:{correct:0,answered:0},badges:{}}; saveState(); toast('Progress reset','ok'); render(); }
+
+/* ---------- Guides ----------
+   A short guide per tab (Settings → Guides). Each step is a phone screenshot with the part being explained ringed in
+   gold (guides/<id>-<n>.webp, captured automatically), a title and two or three lines. Each tab nudges once, the first
+   time a rep opens it; bump a guide's v (and set whatsNew) after a major change to that tab and its nudge returns once
+   as "What's new". Seen/nudged state lives in state.guides on this device. */
+const GUIDES=[
+  {id:'dashboard', tab:'dashboard', title:'Dashboard', blurb:'Your day at a glance', icon:'dash', v:1, whatsNew:'', steps:[
+    {t:'Start here every day', b:'The Dashboard is home base. The top card tells you what to work on next. Tap Start Training and Lot Master builds a short session for you.', alt:'The Dashboard with its top card ringed'},
+    {t:'How ready you are', b:'Once you’ve studied, the top card shows your readiness: lines that are pitch-ready, in progress or need work. The count in the top bar is how many floorplans are due today.', alt:'The readiness ring and line counts ringed'},
+    {t:'Your Lanes', b:'The rows you look after on the lot, with a count for each thing that needs attention. Tap a chip to open that group on the Map.', alt:'The Your Lanes card ringed'},
+    {t:'Inventory rails', b:'Swipe sideways through Fresh on the Lot, Inbound Pipeline, Priority (300 days or more), Under Contract and Used on the Lot. View all opens the full list.', alt:'The Fresh on the Lot rail ringed'},
+    {t:'Unit cards', b:'Each card shows the stock #, days on the lot and the price. Tap a card for full details. The green pin opens its spot on the Map; “Off lot” means it isn’t on its spot.', alt:'A unit card ringed'},
+    {t:'Your queue and badges', b:'At the bottom: your training queue, due floorplans first and then your weakest, and the badges you’ve earned.', alt:'The training queue and badges ringed'},
+  ]},
+  {id:'study', tab:'study', title:'Study', blurb:'Modes, progress and pitch drills', icon:'study', v:1, whatsNew:'', steps:[
+    {t:'Two ways to study', b:'Floorplans teaches you to recognize every floorplan on the lot. Pitches & Features drills the top features and Say it lines for each line.', alt:'The Floorplans and Pitches & Features tabs ringed'},
+    {t:'Set up a session', b:'Pick a scope (the whole lot, a manufacturer, a line or a layout), a length (5, 10 or 20 cards) and a focus. Mixed is recommended. Then tap Start Adaptive Session.', alt:'The session setup ringed'},
+    {t:'Flashcards', b:'See the floorplan and name it to yourself, then tap Show answer. Swipe to rate: right for Got it, up for Needs work, left for Wrong. On a computer, use the buttons.', alt:'A flashcard ringed'},
+    {t:'Multiple choice', b:'Pick the model that matches the floorplan from four options, then swipe to move on. Mixed uses these for floorplans you’re still shaky on.', alt:'A multiple choice card ringed'},
+    {t:'Speed rounds', b:'Match four floorplans to their models as fast as you can. Mixed adds these for floorplans you already know well.', alt:'A speed round ringed'},
+    {t:'How you progress', b:'Every floorplan climbs five levels: Learning, Familiar, Strong, Expert and Mastered. Miss one and it comes back sooner; know it and it waits longer. A line is pitch-ready at 80%.', alt:'The readiness ring ringed'},
+    {t:'Pitches & Features', b:'Run a quick drill across every line, or pick one line. Questions come from each line’s top features and the exact Say it lines.', alt:'The pitch drill setup ringed'},
+    {t:'Badges', b:'Earn badges as you go. Three perfect full-line drills earn that line’s badge, and every line in a brand earns the brand.', alt:'The Achievements panel ringed'},
+  ]},
+  {id:'browse', tab:'browse', title:'Browse', blurb:'Find any unit and its details', icon:'browse', v:1, whatsNew:'', steps:[
+    {t:'New and used', b:'Switch between new and used inventory at the top. The used count shows how many are on the lot.', alt:'The New and Used tabs ringed'},
+    {t:'Search anything', b:'Search by brand, model, feature or stock #. Results update as you type.', alt:'The search box ringed'},
+    {t:'Filter the lot', b:'Hide inactive units, set a length or weight range, or tap a layout like Bunkhouse or Rear Living.', alt:'The filters ringed'},
+    {t:'Drill down', b:'Tap a manufacturer, then a line, to see every floorplan in it.', alt:'The Grand Design tile ringed'},
+    {t:'Unit details', b:'Open any unit for its floorplan, price, stock # and days on the lot, with specs and Key Highlights below. Swipe sideways to move to the next unit.', alt:'A unit’s details ringed'},
+    {t:'Where it’s parked', b:'The Lot Map line says whether the unit is on its spot. Tap Show its spot to see it on the Map.', alt:'The Lot Map line ringed'},
+    {t:'Pitch scripts and brochure', b:'Open the line’s top features and Say it lines from the pitch tab, or the manufacturer’s brochure to show a customer.', alt:'The detail tabs ringed'},
+  ]},
+  {id:'map', tab:'map', title:'Map', blurb:'Find units and work your lanes', icon:'map', v:1, whatsNew:'', steps:[
+    {t:'The whole lot', b:'The sales lot, drawn from the lot sheet. Each row shows who looks after it, and your rows are gold.', alt:'A row label ringed on the lot map'},
+    {t:'Zoom and move', b:'Pinch or double-tap to zoom, and drag to move around. On a computer, scroll to zoom.', alt:'The lot map ringed'},
+    {t:'Filter the map', b:'Tap a filter to show only units that are off lot, inbound, in for repair, or that have notes and to-dos. Search finds a stock # or model.', alt:'The map filters ringed'},
+    {t:'Tap a spot', b:'Tap any spot for its unit, status, to-dos and notes, with buttons to open the unit or track an inbound shipment.', alt:'A spot’s details ringed'},
+    {t:'Your status report', b:'Tap the clipboard for your status report: a chip for each group, with counts. Tap a chip to see its units, then a unit to jump to its spot.', alt:'The status report ringed'},
+    {t:'The key', b:'Tap the key button to see what each color and mark on the map means.', alt:'The map key ringed'},
+  ]},
+  {id:'settings', tab:'settings', title:'Settings', blurb:'Preferences, feedback and sync', icon:'settings', v:1, whatsNew:'', steps:[
+    {t:'Your preferences', b:'Set your name, how many new floorplans and reviews you take on each day, what a flashcard shows first, and light or dark mode.', alt:'Personal preferences ringed'},
+    {t:'Guides', b:'Every tab has a short guide like this one. Open them here anytime.', alt:'The Guides list ringed'},
+    {t:'Send feedback', b:'Something wrong, missing or slow, or an idea? Send it here, with a screenshot if it helps. It goes straight to the team.', alt:'The Feedback panel ringed'},
+    {t:'Force Sync', b:'Pulls the latest inventory, prices and stock. Use it if something looks out of date. Your study progress is untouched.', alt:'The Force Sync button ringed'},
+    {t:'Your account', b:'See who you’re signed in as, and sign out. System Diagnostics helps if something isn’t working.', alt:'The Account panel ringed'},
+  ]},
+];
+let gdOpenId=null, gdStep=0;
+function gdState(){ if(!state.guides||typeof state.guides!=='object') state.guides={nudged:{},viewed:{}}; state.guides.nudged=state.guides.nudged||{}; state.guides.viewed=state.guides.viewed||{}; return state.guides; }
+function gdGuide(id){ return GUIDES.find(g=>g.id===id); }
+function gdImg(g,i){ return `${GITHUB_CONFIG.baseUrl}/guides/${g.id}-${i+1}.webp`; }
+function gdIsOpen(){ const b=$('#modalBack'); return !!(b&&b.classList.contains('show')&&$('#modalBox .gd')); }
+function openGuide(id,step){
+  const g=gdGuide(id); if(!g) return;
+  gdNudgeHide(); const st=gdState(); st.nudged[id]=g.v; saveState();
+  gdOpenId=id; gdStep=Math.max(0,Math.min(step||0,g.steps.length-1));
+  $('#modalBox').setAttribute('aria-label',`${g.title} guide`);
+  $('#modalBox').innerHTML=gdHtml(); $('#modalBack').classList.add('show');
+  hydrateImages($('#modalBox')); gdWireSwipe(); gdPrefetch();
+}
+function gdHtml(){
+  const g=gdGuide(gdOpenId), s=g.steps[gdStep], last=gdStep===g.steps.length-1;
+  return `<div class="modal-body gd">
+    <div class="gd-head"><span class="eyebrow">Guide · ${esc(g.title)}</span>
+      <button class="lm-iconbtn" onclick="gdClose()" aria-label="Close guide">${svg(I.x)}</button></div>
+    <div class="gd-grid">
+      <figure class="gd-fig" id="gdFig">${ghImg(gdImg(g,gdStep),`class="gd-img" alt="${esc(s.alt||s.t)}" width="390" height="844"`)}</figure>
+      <div class="gd-side">
+        <div class="gd-text" aria-live="polite">
+          <p class="gd-count">Step ${gdStep+1} of ${g.steps.length}</p>
+          <h2 id="gdTitle">${esc(s.t)}</h2>
+          <p>${esc(s.b)}</p>
+        </div>
+        <div class="gd-dots" role="group" aria-label="Steps">${g.steps.map((x,i)=>`<button class="gd-dot${i===gdStep?' on':''}" onclick="gdGo(${i})" aria-label="Step ${i+1}: ${esc(x.t)}"${i===gdStep?' aria-current="step"':''}></button>`).join('')}</div>
+        <div class="gd-nav">
+          <button class="btn" onclick="gdGo(${gdStep-1})" ${gdStep?'':'disabled'}>${svg(I.chevL)} Back</button>
+          ${last?`<button class="btn btn-primary" onclick="gdTry()">Try it ${svg(I.chevR)}</button>`
+                :`<button class="btn btn-primary" onclick="gdGo(${gdStep+1})">Next ${svg(I.chevR)}</button>`}
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+function gdGo(n){
+  const g=gdGuide(gdOpenId); if(!g||n<0||n>=g.steps.length) return;
+  const fwd=n>gdStep; gdStep=n;
+  if(n===g.steps.length-1){ gdState().viewed[g.id]=g.v; saveState(); }
+  const box=$('#modalBox'); box.innerHTML=gdHtml(); hydrateImages(box); gdWireSwipe(); gdPrefetch();
+  const f=box.querySelector(fwd&&n===g.steps.length-1?'.gd-nav .btn-primary':'.gd-dot.on')||box.querySelector('.gd-nav .btn-primary');
+  if(f) f.focus({preventScroll:true});
+}
+function gdPrefetch(){ const g=gdGuide(gdOpenId); if(!g) return; [gdStep+1,gdStep-1].forEach(i=>{ if(i>=0&&i<g.steps.length){ const im=new Image(); im.src=gdImg(g,i); } }); }
+function gdWireSwipe(){
+  const f=$('#gdFig'); if(!f) return; let x0=null,y0=null;
+  f.addEventListener('pointerdown',e=>{ x0=e.clientX; y0=e.clientY; });
+  f.addEventListener('pointerup',e=>{ if(x0==null) return; const dx=e.clientX-x0, dy=e.clientY-y0; x0=null;
+    if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3) gdGo(gdStep+(dx<0?1:-1)); });
+  f.addEventListener('pointercancel',()=>{ x0=null; });
+}
+function gdClose(){ $('#modalBack').classList.remove('show'); $('#modalBox').setAttribute('aria-label','Details'); gdOpenId=null; }
+function gdTry(){ const g=gdGuide(gdOpenId); gdClose(); if(g&&route!==g.tab) go(g.tab); }
+// Settings list
+function guidesPanelHtml(){
+  const st=gdState();
+  return `<div class="panel" style="margin-top:18px">
+    <div class="panel-head"><h3>Guides</h3><span class="sub">A short walkthrough for every tab.</span></div>
+    <div class="gd-list">${GUIDES.map(g=>{ const seen=st.viewed[g.id]>=g.v;
+      return `<button class="gd-row" onclick="openGuide('${g.id}')">
+        <span class="gd-row-ic">${svg(I[g.icon])}</span>
+        <span class="gd-row-t"><b>${esc(g.title)}</b><span>${esc(g.blurb)} · ${g.steps.length} steps</span></span>
+        ${seen?`<span class="gd-row-seen">${svg(I.check)} Viewed</span>`:''}${svg(I.chevR)}</button>`;}).join('')}</div>
+  </div>`;
+}
+// One-time nudge per tab (and once more after a guide's version goes up)
+function gdNudgeFor(r){
+  if(!r||(r==='study'&&session)||!state.units.length) return null;
+  if(['#modalBack','#pdfBack','#zoomBack'].some(q=>{ const l=$(q); return l&&l.classList.contains('show'); })) return null;   // never over a sheet
+  const g=GUIDES.find(x=>x.tab===r); if(!g) return null;
+  const n=gdState().nudged[g.id]||0; if(n>=g.v) return null;
+  return {g, update:n>0&&!!g.whatsNew};
+}
+function gdNudgeHide(){ const el=$('#gdNudge'); if(el) el.remove(); }
+function gdNudge(){
+  const it=gdNudgeFor(route); const cur=$('#gdNudge');
+  if(!it){ if(cur) cur.remove(); return; }
+  const key=`${it.g.id}:${it.g.v}:${it.update?1:0}`;
+  if(cur&&cur.dataset.k===key) return;
+  if(cur) cur.remove();
+  const el=document.createElement('div'); el.id='gdNudge'; el.className='gd-nudge'; el.dataset.id=it.g.id; el.dataset.k=key;
+  el.setAttribute('role','region'); el.setAttribute('aria-label',`${it.g.title} guide`);
+  el.innerHTML=`<span class="gd-nudge-ic">${svg(I.book)}</span>
+    <span class="gd-nudge-t">${it.update?`<b>What’s new in ${esc(it.g.title)}</b><span>${esc(it.g.whatsNew)}</span>`
+      :`<b>New to ${esc(it.g.title)}?</b><span>This short guide shows how it works.</span>`}</span>
+    <span class="gd-nudge-a"><button class="btn btn-primary" onclick="openGuide('${it.g.id}')">Show me</button>
+      <button class="btn" onclick="gdNudgeDismiss('${it.g.id}')">Not now</button></span>`;
+  document.body.appendChild(el);
+}
+function gdNudgeDismiss(id){ const g=gdGuide(id); if(g){ gdState().nudged[id]=g.v; saveState(); } gdNudgeHide();
+  toast('Find guides anytime in Settings','ok'); }
+window.openGuide=openGuide; window.gdGo=gdGo; window.gdClose=gdClose; window.gdTry=gdTry; window.gdNudgeDismiss=gdNudgeDismiss;
 
 /* ---------- Send feedback ----------
    A short form (type, message, optional screenshot) posted to the send-feedback Edge Function, which saves it and
@@ -7205,8 +7407,8 @@ function wireGlobal(){
   setTimeout(()=>{ loadBrochureManifest(); },2500);   // brochure page list, so the first brochure tap opens instantly
   appScroller().addEventListener('scroll',()=>{ if(centerCands.size) scheduleCenterPick(); },{passive:true});
   window.addEventListener('resize',()=>{ if(centerCands.size) scheduleCenterPick(); if(route==='browse'){ cancelAnimationFrame(duoSync._r); duoSync._r=requestAnimationFrame(()=>{ duoSync(); fitBrowseLogoRow(); }); } if(route==='study'&&studySplitShown!==null&&studySplit()!==studySplitShown){ cancelAnimationFrame(duoSync._s); duoSync._s=requestAnimationFrame(()=>render()); } },{passive:true});
-  $('#modalBack').addEventListener('click',e=>{ if(e.target.id==='modalBack'){ if(fbIsOpen()) fbClose(); else closeDetail(); } });
-  document.addEventListener('keydown',e=>{ if(zoomOpen){ zoomKey(e); return; } if(e.key==='Escape'){ if(fbIsOpen()){ fbClose(); return; } closeBrochure(); closeDetail(); } if(detailId&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||'')){ if(e.key==='ArrowLeft'){navigateToSibling(-1);} else if(e.key==='ArrowRight'){navigateToSibling(1);} }
+  $('#modalBack').addEventListener('click',e=>{ if(e.target.id==='modalBack'){ if(fbIsOpen()) fbClose(); else if(gdIsOpen()) gdClose(); else closeDetail(); } });
+  document.addEventListener('keydown',e=>{ if(zoomOpen){ zoomKey(e); return; } if(gdIsOpen()){ if(e.key==='Escape'){ gdClose(); return; } if(e.key==='ArrowRight'){ gdGo(gdStep+1); return; } if(e.key==='ArrowLeft'){ gdGo(gdStep-1); return; } } if(e.key==='Escape'){ if(fbIsOpen()){ fbClose(); return; } closeBrochure(); closeDetail(); } if(detailId&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||'')){ if(e.key==='ArrowLeft'){navigateToSibling(-1);} else if(e.key==='ArrowRight'){navigateToSibling(1);} }
     if(session&&route==='study'){
       const step=session.mode==='adaptive'?curStep():null;
       const isFlashcard = session.mode==='flashcard' || (session.mode==='adaptive' && step && step.kind==='card' && step.presentation==='flashcard');
