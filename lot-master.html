@@ -1676,104 +1676,97 @@ const REFLECTION_TOP10={
     {ic:'paw',    t:'Pet friendly',                         s:'Built with pets in mind: dog dishes, a welded leash latch, a pet screen defender, and no in-floor heat ducts or carpet, so pet hair and dander don\u2019t recirculate and clean-up is easy.', say:'Two out of three RV buyers travel with a pet. Look at the floor \u2014 no carpet, no floor ducts, plus a leash latch and food dishes.'},
   ],
 };
+// Alliance Delta: written by Claude from Alliance's 2027 Delta brochure (facts only from it; "say" lines in the
+// Grand Design voice), reviewed by Clear Creek on 2026-12-11. Source doc: "Alliance: Pitch Scripts" (Delta tab).
 const DELTA_FEATURES={
+  my:2027,
+  intro:"Start underneath: the drop-frame storage and the tires with balancing beads. Then go inside for the new Furrion kitchen and the two-A/C cooling, both standard.",
   items:[
-    {ic:'shield',    t:'PVC seamless roof', cat:'Construction'},
-    {ic:'shield',    t:'Constructed with composite panels', cat:'Construction'},
-    {ic:'truck',     t:'Spring hangers with V-Bracket reinforcement', cat:'Construction'},
-    {ic:'droplet',   t:'Dual All-In-One utility centers', cat:'Construction'},
-    {ic:'sun',       t:'400 watt Solar panels', cat:'Construction'},
-    {ic:'droplet',   t:'Hot and cold spray ports', cat:'Construction'},
-    {ic:'table',     t:"6' Folding table with storage", cat:'Construction'},
-    {ic:'bulb',      t:'Oversized awnings with fusion lighting', cat:'Construction'},
-    {ic:'snow',      t:'Double insulated roof with fiberglass batten and reflective barrier', cat:'Construction'},
-    {ic:'award',     t:'Every Alliance RV is backed by a 3-year limited structural and 1-year limited base warranty', cat:'Construction'},
-    {ic:'droplet',   t:'Blu Tech Water Filter', cat:'Construction'},
-    {ic:'flame',     t:'30,000 BTU furnace', cat:'Interior'},
-    {ic:'snow',      t:'18K Furrion\u00AE Chill Cube AC unit with an additional 8K AC unit in the bedroom', cat:'Interior'},
-    {ic:'table',     t:'Taller ceilings and slide-outs', cat:'Interior'},
-    {ic:'table',     t:'Flush floor slide-outs', cat:'Interior'},
-    {ic:'star',      t:'Black Out roller shades', cat:'Interior'},
-    {ic:'star',      t:'Hidden storage night stands', cat:'Interior'},
-    {ic:'star',      t:'Pull-out trash can cabinet door (274RKW & 321BH)', cat:'Interior'},
-    {ic:'table',     t:'Reinforced drawers', cat:'Interior'},
-    {ic:'plug',      t:'Starlink Prep', cat:'Interior'},
-    {ic:'star',      t:'JBL Speakers', cat:'Interior'},
-  ],
+    {ic:'truck', t:"Tires that last longer", s:"Goodyear Endurance tires with Counteract balancing beads, on aluminum rims with a spare and carrier, galvanized wheel wells and MORryde CRE 3000 suspension. The beads rebalance the tire every trip. Alliance says they cut rolling resistance by up to 18% and are known to add at least 30% to tire life.", say:"Look at the tires. Goodyear Endurance, and inside each one are Counteract balancing beads. They rebalance the tire every trip instead of once when it’s mounted, and that’s good for at least 30% more tire life. It rides on MORryde CRE 3000 suspension too."},
+    {ic:'table', t:"Drop-frame storage", s:"62 cu ft of drop-frame pass-through storage with slam-latch baggage doors, USB charging inside, and a full-size 6' camping table that rides in it. Dual convenience centers.", say:"Open the front bay. The frame drops down here, so you get 62 cubic feet you can walk a chair straight through. The 6-foot camp table lives in here, and there’s USB charging so you can top off a phone while you unload."},
+    {ic:'shield', t:"How it’s built", s:"Aluminum-framed walls with composite inside and out and block foam insulation. An aluminum-framed floor with a double composite layer. A walk-on roof with seamless PVC, a molded fiberglass front cap, a double-insulated front wall and Mylar-reinforced exterior seals.", say:"Knock on the wall. Aluminum frame, composite inside and out, foam in between. The roof is seamless PVC, and you can walk on it."},
+    {ic:'sun', t:"Solar that grows with them", s:"A 200 watt solar panel on every Delta, with a 30 amp MPPT controller sized so owners can add panels later. Inverter prep covers all outlets (3,000 watts).", say:"There’s already a 200-watt panel on the roof, and the controller is 30 amp, so you can add panels later without replacing it. It’s prepped for a 3,000-watt inverter that runs every outlet. Boondock off the lot, then grow the system when you’re ready."},
+    {ic:'snow', t:"Cooling, two A/Cs standard", s:"Delta is all Furrion for cooling in 2027: an 18K Furrion Chill Cube plus an 8K bedroom A/C, with 50 amp service and a detachable power cord, all standard. A third A/C is optional on the 321BH.", say:"Two air conditioners come standard: an 18K Chill Cube in the living area and a separate 8K just for the bedroom. You can sleep cold while everyone else stays comfortable up front."},
+    {ic:'flame', t:"Built for cold weather", s:"A heated and enclosed underbelly with 12 volt holding tank heaters, a 60K on-demand tankless water heater, above-floor heat vents, black tank flush, shutoff valves at major plumbing locations, and an easy-access water pump for winterizing.", say:"The underbelly is closed in and heated, and the holding tanks have their own 12-volt heaters. The water heater is tankless, so the hot water doesn’t run out. When it’s time to winterize, the pump is right where you can reach it."},
+    {ic:'bulb', t:"Set up and camp outside", s:"Exterior switches for the slide-out and awning. An oversized awning with fusion lighting. Three temperature-controlled spray ports. A patio-side LP quick connect for a grill or patio heater. A power tongue jack with a built-in light and soft cover, and an oversized aluminum ladder.", say:"You run the slide and the awning from out here. Three hot and cold spray ports for the dog, the kids, the muddy boots. And the quick connect on the patio side runs a grill or heater off the trailer’s propane."},
+    {ic:'fridge', t:"A Furrion kitchen", s:"New for 2027, a full Furrion appliance package: one brand, matched finishes and one place to go for service or a part. A 10 cu ft 12 volt fridge, a flush-floor kitchen slide on rack and pinion, a pantry with pull-out shelves and a flip-up countertop extension (most models), and a pull-out trash can (not on the 274RKW or 321BH).", say:"Every appliance in this kitchen is Furrion, new this year. They match, and if you ever need a part, it’s one company to call. The fridge is 12-volt, so it runs off the battery, and there’s no step into the kitchen slide."},
+    {ic:'star', t:"The new Kirkwood interior", s:"New for 2027: the Kirkwood decor, with new valances, sofa, dinette, headboard and bedding, a new cabinet color and hardware, residential solid-surface countertops, commercial-grade flooring, hardwood dinette table and nightstand toppers, and richer slide fascia. Carpet-free, with a residential queen mattress and a 5-year furniture fabric warranty.", say:"All of this is new for 2027. Solid-surface countertops, real hardwood on the table, and not a piece of carpet anywhere. And the furniture fabric has a five-year warranty."},
+    {ic:'plug', t:"Details owners notice later", s:"A JBL Bluetooth speaker, Starlink prep, USB charge ports throughout, oversized Atrium windows, a 40\" or 50\" smart TV on a swing arm, tire monitor prep, pre-wiring for a backup camera, and color-coded, numbered wiring.", say:"It’s ready for Starlink, the tire monitor and a backup camera. And when your tech opens a panel, every wire is color-coded and numbered, so the repair goes faster."},
+  ]
 };
+// Alliance Delta Ultra Lite: written by Claude from Alliance's 2027 Delta brochure (Ultra Lite pages and columns),
+// plus two labelled lines from the Alliance training questions; reviewed by Clear Creek on 2026-12-11.
+// Source doc: "Alliance: Pitch Scripts" (Delta Ultra Lite tab).
 const DELTA_ULTRA_LITE_FEATURES={
+  my:2027,
+  intro:"Lead with the weight: shorter and lighter than Delta, for more tow vehicles. Then show what it didn’t give up: the same tires, walls, roof and rack-and-pinion slide.",
   items:[
-    {ic:'shield',    t:'PVC seamless roof', cat:'Construction'},
-    {ic:'shield',    t:'Constructed with composite panels', cat:'Construction'},
-    {ic:'droplet',   t:'All-In-One utility center', cat:'Construction'},
-    {ic:'plug',      t:'Color coded and numbered wiring for quicker repairs', cat:'Construction'},
-    {ic:'droplet',   t:'PEX plumbing', cat:'Construction'},
-    {ic:'droplet',   t:'(3) Temperature controlled spray ports', cat:'Construction'},
-    {ic:'table',     t:'42 cu. ft. of pass through storage', cat:'Construction'},
-    {ic:'truck',     t:'Exterior ladder with built in towel rack', cat:'Construction'},
-    {ic:'bulb',      t:'Oversized awnings with LED lighting', cat:'Construction'},
-    {ic:'snow',      t:'Double insulated roof with fiberglass batten and reflective barrier', cat:'Construction'},
-    {ic:'award',     t:'Every Alliance RV is backed by a 3-year limited structural and 1-year limited base warranty', cat:'Construction'},
-    {ic:'sun',       t:'200 Watt Solar Panel', cat:'Construction'},
-    {ic:'flame',     t:'30,000 BTU furnace', cat:'Interior'},
-    {ic:'snow',      t:'15,000 BTU air conditioning unit', cat:'Interior'},
-    {ic:'table',     t:'Flush floor slide-outs', cat:'Interior'},
-    {ic:'table',     t:'Pantry with pull-out shelving', cat:'Interior'},
-    {ic:'star',      t:'Hidden storage night stands', cat:'Interior'},
-    {ic:'table',     t:'Under bed storage', cat:'Interior'},
-    {ic:'table',     t:'Reinforced drawers', cat:'Interior'},
-    {ic:'table',     t:'Built-in silverware drawer', cat:'Interior'},
-  ],
+    {ic:'hitch', t:"Shorter and lighter by design", s:"The six floorplans weigh 5,372 to 6,190 lbs dry, with hitch weights of 589 to 696 lbs and GVWRs of 7,450 to 8,450 lbs. Per Alliance training, Ultra Lite is built around shorter, lighter floorplans, and removing the drop frame saves a significant amount of dry and hitch weight.", say:"This is the Delta for people who don’t want to buy a bigger truck. The ML216 is about 5,400 pounds dry with under 600 pounds on the hitch. Check your tow rating against that sticker."},
+    {ic:'truck', t:"The same tires as Delta", s:"Goodyear Endurance tires with Counteract balancing beads, aluminum rims with a spare and carrier, and galvanized wheel wells, the same as full-size Delta. The beads rebalance the tire every trip, and Alliance says they add at least 30% to tire life.", say:"Lighter doesn’t mean cheaper tires. Same Goodyear Endurance as the big Delta, with balancing beads inside that rebalance every trip. That’s good for at least 30% more tire life."},
+    {ic:'shield', t:"Built like a Delta", s:"Aluminum-framed walls with composite inside and out and block foam insulation, a walk-on roof with seamless PVC, a double-insulated front wall, Mylar-reinforced exterior seals, and a heated, enclosed underbelly.", say:"Knock on the wall. Same build as the full-size Delta: aluminum frame, composite inside and out, and a seamless PVC roof you can walk on. The underbelly is closed in and heated too."},
+    {ic:'table', t:"Storage without the drop frame", s:"42 cu ft of pass-through storage with USB charging inside. Per Alliance training, without the drop frame the front storage is still a large 42 cu ft.", say:"Alliance took the drop frame out to save weight, and you still get 42 cubic feet you can load from either side. There’s even a USB port in there."},
+    {ic:'table', t:"Rack-and-pinion slide", s:"A rack-and-pinion, flush-floor slide room, the same mechanism as full-size Delta. Exterior switches run the slide-out and awning.", say:"The slide is rack and pinion, same as the bigger Delta, and the floor is flush, so there’s no step when it’s out. You can run it, and the awning, from outside."},
+    {ic:'sun', t:"Solar and power", s:"A 200 watt solar panel with a 15 amp MPPT controller, 3,000 watt inverter prep on all outlets, and 30 amp service.", say:"There’s a 200-watt panel on the roof already, and it’s prepped for a 3,000-watt inverter that runs every outlet. Add batteries and an inverter, and you can camp without a hookup."},
+    {ic:'snow', t:"Heating and cooling", s:"A 15,000 BTU A/C and a 30,000 BTU furnace with above-floor heat vents. New for 2027, Ultra Lite can step up to an optional 18K Furrion Chill Cube in place of the 15K; its low-profile design trims the shroud off the roofline. A 60K on-demand tankless water heater.", say:"Want more cooling? There’s an 18K Chill Cube option this year, and it sits lower on the roof than a regular A/C. And the water heater is tankless, so the hot water doesn’t run out."},
+    {ic:'fridge', t:"A kitchen that holds up", s:"A 10 cu ft 12 volt fridge, a pantry with pull-out shelving, a built-in silverware drawer, reinforced drawers, and residential cabinet doors with magnetic catches and soft-close hidden hinges.", say:"Open the pantry: the shelves pull out to you. The drawers are reinforced, the hinges are soft-close, and the fridge is 12-volt, so it runs off the battery."},
+    {ic:'bed', t:"The bedroom and living area", s:"A queen bed with under-bed storage and hidden-storage nightstands, oversized Atrium windows, roller shades throughout, LED can lights, a 40\" or 50\" smart TV on a swing arm, carpet-free floors and a 5-year furniture fabric warranty.", say:"Look at the windows. Oversized Atrium windows make a short trailer feel bigger. The nightstands hide storage, there’s more under the bed, and there’s no carpet anywhere."},
+    {ic:'droplet', t:"Camp outside", s:"Three temperature-controlled spray ports, an oversized awning with LED lighting, an exterior ladder with a built-in towel rack, an LP quick connect, a 2\" accessory hitch and a composite entry step.", say:"Three hot and cold spray ports outside, and the ladder doubles as a towel rack. The quick connect runs a grill off the trailer’s propane, and there’s a 2-inch hitch on the back for a bike rack."},
+  ]
 };
-// Avenue family — one sheet shared across Avenue, Avenue Travel-Trailer, and Avenue
-// All-Access Series (the "75\" on All-Access" note is baked into the content itself)
-const AVENUE_FEATURES={
+// Alliance Avenue Fifth Wheel: written by Claude from Alliance's 2027 Avenue brochure (fifth wheel column), reviewed by
+// Clear Creek on 2026-12-11. Source doc: "Alliance: Pitch Scripts" (Avenue Fifth Wheel tab). The Avenue Travel Trailer
+// keeps floorplan training only (rarely stocked); All-Access has its own sheet below.
+const AVENUE_FW_FEATURES={
+  my:2027,
+  intro:"Full luxury without the height and weight of a high-profile coach. Start with the running gear and the Benchmark chassis, then show the all-new 2027 interior.",
   items:[
-    {ic:'shield',    t:'101" Wide body', cat:'Construction'},
-    {ic:'shield',    t:'PVC seamless roof', cat:'Construction'},
-    {ic:'shield',    t:'Constructed with composite panels', cat:'Construction'},
-    {ic:'truck',     t:'Spring hangers with V-Bracket reinforcement', cat:'Construction'},
-    {ic:'truck',     t:'MORryde\u00AE CRE3000 suspension system', cat:'Construction'},
-    {ic:'truck',     t:'Goodyear Endurance tires', cat:'Construction'},
-    {ic:'droplet',   t:'Hot & Cold spray port with coil hose', cat:'Construction'},
-    {ic:'droplet',   t:'PEX plumbing', cat:'Construction'},
-    {ic:'bulb',      t:'Awning patio LED lighting', cat:'Construction'},
-    {ic:'snow',      t:'Double insulated roof with fiberglass batten and reflective barrier', cat:'Construction'},
-    {ic:'award',     t:'Every Alliance RV is backed by a 3-year limited structural and 1-year limited base warranty', cat:'Construction'},
-    {ic:'droplet',   t:'Blu Tech Water Filter', cat:'Construction'},
-    {ic:'flame',     t:'35,000 BTU furnace and 5,000 BTU fireplace', cat:'Interior'},
-    {ic:'snow',      t:'(2) Furrion\u00AE Chill Cube AC units', cat:'Interior'},
-    {ic:'table',     t:'80" Tall slide room (75" on All-Access)', cat:'Interior'},
-    {ic:'table',     t:'Flush floor kitchen slide-outs', cat:'Interior'},
-    {ic:'star',      t:'Black out roller shades', cat:'Interior'},
-    {ic:'star',      t:'Hidden storage compartments', cat:'Interior'},
-    {ic:'table',     t:'Built-in silverware drawer (most models)', cat:'Interior'},
-    {ic:'table',     t:'Solid Surface Countertops', cat:'Interior'},
-    {ic:'plug',      t:'Starlink Prep', cat:'Interior'},
-  ],
+    {ic:'truck', t:"Performance running gear", s:"A 2\" torsion tube welded to the I-beam for extra strength, 16\" Goodyear tires with balancing beads, spring hangers with V-bracket reinforcement, Dexter heavy-duty 3.5K springs, MORryde CRE3000 suspension, and MORryde heavy-duty 1/2\" shackles with a wet bolt kit.", say:"Get down and look at the running gear. MORryde CRE3000 suspension with heavy-duty half-inch shackles, V-bracket reinforced hangers, and a 2-inch torsion tube welded to the frame. It’s all standard."},
+    {ic:'hitch', t:"Benchmark chassis and wide body", s:"101\" wide-body construction on the Benchmark chassis with a Space Saver upper deck, an upgraded CURT Rota-Flex pin box, and a basement storage compartment.", say:"This is a 101-inch wide body, so you feel the extra room the second you step in. Underneath is Alliance’s Benchmark chassis, and it hitches up with a CURT Rota-Flex pin box."},
+    {ic:'award', t:"Mid-profile, easier to tow", s:"Full luxury living without the height and weight of a traditional high-profile coach: easier to tow, easier to store. 10,960 to 13,400 lbs dry, with hitch weights of 2,000 to 2,486 lbs.", say:"If a full-height fifth wheel is more than you want to tow or store, this is the answer. Same luxury, lower and lighter. The 32RLS is under 11,000 pounds dry."},
+    {ic:'shield', t:"Built to last", s:"Aluminum-framed walls with composite inside and out and block foam insulation, an aluminum-framed floor with a double composite layer, a high-gloss fiberglass exterior, and a fully walkable PVC roof with a lifetime warranty. New for 2027: beltless skirt metal with no visible screws, and a redesigned cap with new light lenses and a raised Alliance logo.", say:"The roof is PVC, you can walk on it, and it has a lifetime warranty. The walls are composite inside and out on an aluminum frame. And look at the front cap: new this year, with new lights and a raised logo."},
+    {ic:'droplet', t:"Four-season utilities", s:"Industry-leading tank sizes: 98 gal fresh and 106 gal gray (106 black on the 38DBL). A heated, enclosed underbelly with 12 volt tank heaters, a 60,000 BTU on-demand water heater, water shutoff valves at all major plumbing locations, a BLU Technology water filter and washer/dryer prep.", say:"Look at the tanks: 98 gallons fresh, 106 gray. The underbelly is closed in and heated, the water heater is on-demand, and there’s a BLU Technology filter on the fresh water."},
+    {ic:'snow', t:"Furrion Chill Cube with heat pump", s:"An 18K BTU Furrion Chill Cube with a heat pump, standard. Its low-profile design cuts wind resistance and ceiling clutter and cools more efficiently. A third 18K A/C and dual-pane windows are optional.", say:"Look up. That’s a Chill Cube, and it’s low-profile, so there’s less sticking up into the wind and less hanging from the ceiling. It has a heat pump too, for cool mornings."},
+    {ic:'sun', t:"Off-grid ready", s:"The OTG Solar Package: a 400 watt panel with a 30 amp MPPT controller, inverter prep up to 3,000 watts on all outlets, and Starlink prep.", say:"Solar’s already on the roof: 400 watts, with a 30-amp controller. It’s prepped for an inverter that runs every outlet, and it’s prepped for Starlink."},
+    {ic:'bed', t:"Floors and slides done right", s:"Flush slide-out floors throughout, including the kitchen slide. No carpet and no in-floor heat ducts on the main level. New for 2027: a low-profile bed slide with no cables that sits lower and opens up floor space around the foot of the bed. A king bed is optional.", say:"Walk from the living room into the slide. No step, no carpet, and no floor vents to catch a heel. In the bedroom, the new bed slide sits lower, so there’s more room to walk around the bed."},
+    {ic:'star', t:"The all-new 2027 interior", s:"A full interior refresh: new hardwood cabinet color, flooring, solid-surface countertops, updated valances and a tri-fold sofa in Draco Mushroom fabric. Real hardwood fascia, LED crown molding, smart LED dimmers with flush can lighting, a JBL Bluetooth audio system, blackout roller shades, and hidden storage behind the TV and inside the end tables, ottoman and dinette chairs. A 16 cu ft 12 volt fridge, a pantry with adjustable shelving, and soft-close hinges with magnetic latches.", say:"Everything you see is new for 2027: cabinets, floor, counters, fabric. Now lift the ottoman lid. Alliance hides storage in the ottoman, the end tables, behind the TV, even in the dinette chairs."},
+    {ic:'bulb', t:"Setup and outdoor living", s:"New composite entry steps with a Safe-T-Rail handle: lighter than aluminum, scratch-resistant and non-slip when wet. 4-point electric auto leveling (6-point on the 39MBR and 38DBL). Outside switches for the awnings and slide-outs, an oversized awning with fusion light, LED underbody lights, a hot and cold spray port with coil hose, and a heavy-duty rear ladder. An outdoor grill/griddle on the 38DBL.", say:"Step on these. New composite steps, lighter than aluminum and they don’t get slick in the rain. Leveling is automatic, and you run the awning and slides from out here."},
+  ]
 };
+// Alliance Avenue All-Access: written by Claude from Alliance's 2027 Avenue brochure (All-Access column), reviewed by
+// Clear Creek on 2026-12-11. Source doc: "Alliance: Pitch Scripts" (Avenue All-Access tab).
+const AVENUE_AA_FEATURES={
+  my:2027,
+  intro:"The Avenue experience in a shorter, lighter fifth wheel that more trucks can tow. Lead with the weights, then show it kept the Benchmark chassis, the wide body and an Olympic queen.",
+  items:[
+    {ic:'hitch', t:"Built for more tow vehicles", s:"Shorter lengths and lighter weights than the Avenue Fifth Wheel: 8,270 to 10,150 lbs dry, hitch weights of 1,200 to 1,600 lbs, and GVWRs of 10,995 to 11,995 lbs.", say:"This is the Avenue for people who don’t want to buy a bigger truck. The 23ML is about 8,300 pounds dry with 1,200 on the pin. Let’s check that against your truck’s ratings."},
+    {ic:'shield', t:"Same chassis, same wide body", s:"The Benchmark chassis with a Space Saver upper deck and 101\" wide-body construction, the same as the Avenue Fifth Wheel.", say:"Lighter doesn’t mean narrower. It’s the same 101-inch wide body on the same Benchmark chassis as the bigger Avenue."},
+    {ic:'truck', t:"Performance running gear", s:"A 2\" torsion tube welded to the I-beam, 16\" Goodyear tires with balancing beads, spring hangers with V-bracket reinforcement, Dexter heavy-duty 3K springs, MORryde CRE3000 suspension, and MORryde heavy-duty 1/2\" shackles with a wet bolt kit.", say:"Get down and look underneath. MORryde CRE3000 suspension with heavy-duty shackles and V-bracket reinforced hangers, standard. The running gear is the same package as the bigger Avenue."},
+    {ic:'shield', t:"Built to last", s:"Aluminum-framed walls with composite inside and out and block foam insulation, an aluminum-framed floor with a double composite layer, a high-gloss fiberglass exterior, and a fully walkable PVC roof with a lifetime warranty. New for 2027: beltless skirt metal with no visible screws.", say:"The roof is PVC, you can walk on it, and it has a lifetime warranty. Composite walls inside and out on an aluminum frame. And look along the bottom: new this year, no screws showing."},
+    {ic:'bed', t:"An Olympic queen", s:"A 66\"×80\" Olympic queen bed, standard on All-Access, with washer/dryer prep.", say:"Lie down on the bed. It’s an Olympic queen, 66 by 80, six inches wider than a regular queen. And there’s washer/dryer prep, so you’re not hunting for a laundromat."},
+    {ic:'table', t:"Taller slides, flush floors", s:"Taller slide-outs with composite slide floors. Flush slide-out floors throughout, including the kitchen slide. No carpet and no in-floor heat ducts on the main level.", say:"Look at the slide height: All-Access gets taller slide-outs. Walk into them: no step, no carpet, and no floor vents to catch a heel."},
+    {ic:'snow', t:"Furrion Chill Cube with heat pump", s:"An 18K BTU Furrion Chill Cube with a heat pump, standard. Its low-profile design cuts wind resistance and ceiling clutter. An 8K second A/C is optional, and the 30BH can add a third 18K.", say:"That’s a Chill Cube up there, low-profile, with a heat pump for cool mornings. If you like the bedroom cold, there’s an 8K second A/C available."},
+    {ic:'sun', t:"Off-grid ready", s:"The OTG Solar Package: a 200 watt panel with a 15 amp MPPT controller, inverter prep up to 3,000 watts on all outlets, and Starlink prep.", say:"There’s 200 watts of solar on the roof, and it’s prepped for a 3,000-watt inverter that runs every outlet. It’s ready for Starlink too."},
+    {ic:'star', t:"The all-new 2027 interior", s:"New for 2027: hardwood cabinet color, flooring, updated valances and a tri-fold sofa in Draco Mushroom fabric. Solid-surface kitchen countertops, real hardwood fascia, LED crown molding, smart LED dimmers with flush can lighting, a JBL Bluetooth audio system, blackout roller shades, and hidden storage behind the TV and inside the end tables, ottoman and dinette chairs. A 10 cu ft 12 volt fridge and a pantry with adjustable shelving.", say:"Everything you see is new for 2027. Now lift the ottoman lid. Alliance hides storage in the ottoman, the end tables, behind the TV, even in the dinette chairs."},
+    {ic:'droplet', t:"Utilities and outdoor living", s:"106 gal gray and 53 gal black tanks, a heated, enclosed underbelly with 12 volt tank heaters, a 60,000 BTU on-demand water heater, and water shutoff valves at all major plumbing locations. New composite entry steps: lighter than aluminum, scratch-resistant and non-slip when wet. Outside switches for the awnings and slide-outs, and an outdoor grill/griddle on the 23ML, 29BH and 30BH.", say:"106 gallons of gray, same as the big Avenue, and the underbelly is heated. On this one there’s a grill/griddle built into the side. And step on these: composite, so they don’t get slick in the rain."},
+  ]
+};
+// Alliance Paradigm: written by Claude from Alliance's 2027 Paradigm brochure, plus inverter prep from the Alliance
+// training questions (confirmed by Clear Creek); reviewed on 2026-12-11. Source doc: "Alliance: Pitch Scripts" (Paradigm tab).
 const PARADIGM_FEATURES={
+  my:2027,
+  intro:"Start at the hitch and the axles: the Helux pin box and Touring Coil Suspension are the ride story. Then go inside, where the kitchen and the heat pumps close it.",
   items:[
-    {ic:'shield',    t:'101" Wide body', cat:'Construction'},
-    {ic:'shield',    t:'PVC seamless roof (limited lifetime warranty)', cat:'Construction'},
-    {ic:'shield',    t:'Constructed with composite panels', cat:'Construction'},
-    {ic:'truck',     t:'Curt\u00AE 8,000 lb. Touring Coil Suspension', cat:'Construction'},
-    {ic:'truck',     t:'Curt\u00AE Helux\u2122 Series coil spring pinbox', cat:'Construction'},
-    {ic:'droplet',   t:'Electronic gate valves', cat:'Construction'},
-    {ic:'star',      t:'MORryde\u00AE Step Above entry with Safe-T-Rail handle', cat:'Construction'},
-    {ic:'droplet',   t:'Water manifold system with Blu Technology water filter', cat:'Construction'},
-    {ic:'table',     t:'Aluminum Framed and insulated floor with seamless 5/8" Truboard decking', cat:'Construction'},
-    {ic:'award',     t:'Every Alliance RV is backed by a 3-year limited structural and 1-year limited base warranty', cat:'Construction'},
-    {ic:'flame',     t:'40,500 BTU furnace and 5,100 BTU fireplace', cat:'Interior'},
-    {ic:'snow',      t:"High efficiency (3) 13,500 BTU A/C's with RV airflow in ducted system", cat:'Interior'},
-    {ic:'table',     t:'Individually switched slide-outs', cat:'Interior'},
-    {ic:'table',     t:'Reinforced drawers with soft close hinges', cat:'Interior'},
-    {ic:'table',     t:'Flush floor kitchen slide-outs', cat:'Interior'},
-    {ic:'table',     t:'Dinette or desk swivel table', cat:'Interior'},
-    {ic:'star',      t:'MCD\u00AE day/night RV roller shades', cat:'Interior'},
-    {ic:'star',      t:'Hidden storage compartments', cat:'Interior'},
-    {ic:'star',      t:'Cross ventilation with Atrium windows', cat:'Interior'},
-  ],
+    {ic:'hitch', t:"CURT Helux coil spring pin box", s:"A CURT Helux Series coil spring pin box. It gives a smoother, gentler mount and dismount when hitching, and its proprietary coil and shock technology reduces the chucking and jarring between the truck and trailer.", say:"Start at the hitch. That’s a CURT Helux pin box, with coil springs and a shock built in. You feel less of that jerk between the truck and trailer every time you start and stop."},
+    {ic:'truck', t:"Touring Coil Suspension", s:"CURT Touring Coil Suspension (TCS): CURT 8,000 lb axles, an anti-lock braking system, H-rated tires with Counteract balancing beads, and a GVWR boost. MORryde 8K independent suspension with disc brakes is an option.", say:"Underneath is CURT’s Touring Coil Suspension: coil springs on 8,000-pound axles, anti-lock brakes, and H-rated tires with balancing beads. It’s built for a heavy coach on long trips."},
+    {ic:'table', t:"Benchmark drop-frame chassis", s:"The Benchmark 101\" wide-body drop-frame chassis, with a Space Saver upper deck flush-floor system. Basement storage compartments give easy drop-frame access to the mechanicals.", say:"This sits on Alliance’s own Benchmark chassis: 101 inches wide, with a drop frame. That’s why the basement is this big, and why your tech can reach the mechanicals from in here."},
+    {ic:'shield', t:"Built and finished to last", s:"Aluminum-framed walls with composite inside and out and block foam insulation; an aluminum floor frame with seamless 5/8\" TrueBoard decking; composite-backed high-gloss fiberglass sidewalls; a walkable PVC roof with a limited lifetime warranty; a painted fiberglass front cap with LED lighting. New for 2027: raised Alliance side logos and beltless skirt metal with no belt-line trim or row of screws. Full-body paint is optional.", say:"Run your hand down the side. New this year, the logos are raised, and there’s no trim strip or row of screws along the bottom. The roof is walkable PVC with a limited lifetime warranty."},
+    {ic:'award', t:"Hydraulics do the work", s:"6-point hydraulic auto leveling and hydraulic slide-outs. Slide-out awning toppers are optional.", say:"Setup is one button. Six-point hydraulic leveling finds level for you, and the slides are hydraulic too."},
+    {ic:'snow', t:"Heat pumps on every A/C", s:"Three 18K Chill Cubes, and new for 2027, heat pumps are standard on every A/C: efficient heat on cool mornings without firing up the furnace. A 40K BTU furnace, a fireplace with a 5,100 BTU space heater, no in-floor heat vents on the main floor, and a heated, enclosed underbelly with 12 volt tank heat pads.", say:"Three air conditioners, and new this year, every one is a heat pump. On a cool fall morning you take the chill off without lighting the furnace, so cooler days are no reason to head home."},
+    {ic:'sun', t:"Power for anywhere", s:"A 400 watt solar panel with a 30 amp charge controller, a Starlink connection in the utility center, 50 amp service with a detachable cord, and 60 lbs of LP capacity. Inverter prep (Alliance training). New for 2027: upgraded 4K interior lighting and a power outlet at the dinette. Optional: generator prep or an NPS 6 KW LP generator, and the SolarMax+ package with three more 400W panels, 1,200Ah of lithium batteries, dual Victron 150/60 charge controllers, dual 5,000W Victron Quattro inverters and a 7\" monitor panel.", say:"There’s 400 watts of solar standard. If they want to live off-grid, SolarMax+ adds 1,200 more watts, 1,200 amp-hours of lithium and two 5,000-watt Victron inverters. It’s already prepped for an inverter, and the Starlink hookup is in the utility center."},
+    {ic:'droplet', t:"Utilities in one place", s:"A water manifold system, a BLU Technology water filter, PEX plumbing, electric gate valves with manual override, an all-in-one enclosed and heated utility center, a 12 gal gas/electric water heater, enclosed low-point drains, color-coded and numbered wiring, and a patio-side LP quick connect for a grill or heater.", say:"Open the utility center. The water manifold and the dump valves are all in one place, and it’s enclosed and heated. The tank valves are electric, with a manual override if you ever need it."},
+    {ic:'fridge', t:"A residential kitchen", s:"A residential range with a 12,000 BTU burner and a 3.73 cu ft oven, a residential microwave, a 19 cu ft 12 volt residential fridge, solid-surface countertops and backsplash, and a large undermount sink with a knurled gold faucet. New for 2027: solid dovetail drawers and a waterfall-edge countertop (not on the 382RK, 312RK, 388SP or 395DS). Dishwasher prep, a rolling drying rack and an LED motion strip in the pantry.", say:"Pull out a drawer. Solid dovetail joints, furniture-grade, new this year. The range has a full oven, the fridge is 19 cubic feet and runs on 12 volt, and the counter wraps over the island edge in one piece."},
+    {ic:'bed', t:"Living and bedroom", s:"The new Kirkwood decor for 2027: new flooring, cabinet color, countertops, hardware, pantry and closet doors, slide fascia and valances. Reclining theater seats, a tri-fold hide-a-bed sofa, and a swivel hardwood dinette table with an ottoman and two chairs. A king bed on a low-profile bed slide, under-bed storage with gas struts, stackable washer/dryer prep and CPAP prep. A one-piece fiberglass residential shower, LED backlit crown molding, day/night roller shades, and HD smart TVs in the living room and bedroom.", say:"The whole interior is new for 2027 and chosen to work together. In the bedroom: a king bed, washer/dryer prep, and CPAP prep with an outlet right where you need it. The shower is one piece of fiberglass, so there are no seams to leak."},
+  ]
 };
 const INFLUENCE_FEATURES={
   items:[
@@ -1891,6 +1884,41 @@ const MICRO_MINNIE_FEATURES={
     {ic:'award',   t:'Thrive-level features in a 7-foot body', s:'Micro Minnie lists most of what Thrive carries as standard: the Norco NXG frame, Azdel and NTXT composite walls, 200W solar, inverter prep, 4 power jacks, 3-way switches, a 60,000 BTU tankless water heater, and seamless fiberglass counters with every door and drawer soft-close. It adds Torflex axles, all-terrain tires, JBL speakers and 12V tank heaters. Thrive keeps its bigger 15,000 BTU A/C, a 66"×80" Olympic queen, its exclusive laminated front window and a molded fiberglass cap.', say:'If the Thrive is more than you want to tow, stepping down to the Micro Minnie doesn’t mean giving it all up. You keep the composite walls, solar, power jacks and fiberglass counters in a 7-foot body, and you get torsion axles and all-terrain tires underneath.'},
   ]
 };
+// Alliance Valor (fifth wheel toy hauler): written by Claude from Alliance's 2027 Valor brochure (Valor FW column),
+// reviewed by Clear Creek on 2026-12-11. Source doc: "Alliance: Pitch Scripts" (Valor tab).
+const VALOR_FEATURES={
+  my:2027,
+  intro:"Valor is the toy hauler built to camp off the grid. Show the garage, then the solar, lithium and Switch Flow fuel, then the electric tilt king bed.",
+  items:[
+    {ic:'table', t:"The garage and patio", s:"3-Seasons glass patio doors in place of the pull-down screen (an option; our 44V14 has them), with a rear patio with lights. The Garage Management System: a weather-resistant ramp door, a multipoint tie-down system, 12 volt HappiJac rollover sofas, a fully insulated garage floor and washer/dryer prep. A ramp door patio package is also optional.", say:"Open the glass doors. With the 3-Seasons patio doors, the back of the garage becomes a glassed-in porch instead of a screen. Drop the ramp: tie-downs are built into the floor, and the floor is insulated, so this is a room, not just a garage. When the toys are out, those HappiJac sofas roll over on 12-volt power and it’s a second living room."},
+    {ic:'plug', t:"Master of 12-Volt", s:"The Masters of 12 package: an 18 cu ft 12 volt fridge, a 12 volt JBL sound system, USB charging stations throughout, 12 volt heat pads for the tanks, and 12 volt holding tank heaters.", say:"Alliance calls Valor the Master of 12-Volt. The 18-cubic-foot fridge, the JBL stereo and the tank heaters all run off the batteries, so you don’t need a hookup or the generator to keep them going."},
+    {ic:'sun', t:"Off-grid power", s:"The Off the Grid package: two 400 watt solar panels, a 60 amp Victron charge controller, a 100 amp-hour lithium iron phosphate battery, and generator prep. Valor’s key benefits list an NPS 6,000 watt inverter generator, and our 44V14 has it. Optional SolarMax+ adds two more 400W panels, 1,200Ah of lithium, dual Victron 150/60 charge controllers, dual 5,000W Victron Quattro inverters and a 7\" monitor panel.", say:"Eight hundred watts of solar on the roof, a Victron controller and a lithium battery, all standard. When the sun’s not enough, there’s a 6,000-watt NPS inverter generator running off its own fuel tank. If you want to go big, SolarMax+ doubles the solar and adds 1,200 amp-hours of lithium and two Victron inverters."},
+    {ic:'droplet', t:"Switch Flow fuel system", s:"Dual 30-gallon fuel tanks: one for the onboard generator, one for the toys. If the auxiliary tank runs dry, Switch Flow pulls reserve fuel from the generator tank.", say:"Two 30-gallon fuel tanks, one for the generator and one to fill the toys. And if the toy tank runs dry out in the dunes, flip the Switch Flow and borrow from the generator’s tank."},
+    {ic:'truck', t:"Performance running gear", s:"A 2\" torsion tube welded to the I-beam, 17.5\" H-rated tires with Counteract balancing beads, spring hangers with V-bracket reinforcement, Dexter heavy-duty 4K springs, and MORryde CRE3000 suspension with heavy-duty 1/2\" shackles and a wet bolt kit. MORryde independent suspension with disc brakes is optional.", say:"Look at the tires: 17.5-inch, H-rated, with balancing beads inside. It’s sitting on MORryde CRE3000 suspension with heavy-duty shackles. A loaded toy hauler needs that."},
+    {ic:'hitch', t:"Chassis, hitch and leveling", s:"The 101\" wide-body Benchmark chassis with a flush-floor upper deck, a CURT Helux Series coil spring pin box, and 6-point hydraulic auto leveling.", say:"It hitches with a CURT Helux pin box, with coil springs and a shock, so it’s smoother when you start and stop. Leveling is six-point hydraulic, one button."},
+    {ic:'shield', t:"Built for the long haul", s:"Aluminum-framed walls with composite inside and out and block foam insulation, an aluminum-framed floor with 5/8\" \"Big Board\" seamless decking, composite-backed fiberglass sidewalls, and a walk-on roof with seamless PVC. New for 2027: a newly designed painted front cap and refreshed graphics, with beltless skirt metal. Full-body paint is optional in blue, silver, smoke or red.", say:"New this year: the painted front cap and the graphics. Underneath the look, it’s an aluminum frame with composite walls, seamless decking and a PVC roof you can walk on."},
+    {ic:'snow', t:"Climate control", s:"Three 18K BTU Furrion Chill Cubes with heat pumps, a 40,000 BTU furnace, a fireplace with a 5,100 BTU space heater, and no in-floor heat vents on the main floor.", say:"Three 18K air conditioners, and every one has a heat pump, so a cool morning doesn’t mean firing up the furnace. There’s a fireplace too."},
+    {ic:'droplet', t:"One water manifold", s:"A water manifold puts every water line’s shutoff in one easy-access panel, so winterizing, troubleshooting or shutting off one line takes seconds. A BLU Technology water filter and hot and cold spray ports.", say:"Every water line in the coach shuts off from this one panel. Winterizing, or a leak at the sink: you’re done in seconds, not crawling around looking for valves."},
+    {ic:'bed', t:"Living space", s:"An electric tilt king bed that props up for a movie or reading. A reclining sofa, a 4-burner gas stove with an oversized oven, solid-surface countertops, a flush-floor kitchen slide, a large residential shower, and commercial-grade vinyl floors with no carpet. Hardwood cabinet doors, LED backlit crown molding, roller shades and Starlink prep.", say:"Hit the button on the bed. It tilts up, so you can watch a movie or read in bed. Then look at the stove: four burners and an oversized oven, in a toy hauler."},
+  ]
+};
+// Alliance Aurum (ultra-luxury fifth wheel): written by Claude from Alliance's one-page 2027 Aurum brochure, reviewed
+// by Clear Creek on 2026-12-11. Nine features until a spec sheet arrives. Source doc: "Alliance: Pitch Scripts" (Aurum tab).
+const AURUM_FEATURES={
+  my:2027,
+  intro:"Aurum is Alliance’s gold standard: built for four seasons and towed on dual rear wheels. Start underneath with the chassis and suspension, then the storage, then the residential interior.",
+  items:[
+    {ic:'truck', t:"Tandem dual rear wheels", s:"Tandem dual rear wheel independent suspension, for superior towing, stability and handling.", say:"Look at the axles: dual rear wheels on both, and independent suspension. Alliance built it that way for towing, stability and handling."},
+    {ic:'table', t:"The Fortis chassis", s:"The Fortis chassis, engineered to work as one integrated structural system.", say:"The chassis is Alliance’s Fortis, engineered as one integrated structure, so the frame and the box are built to work together."},
+    {ic:'shield', t:"Walls, windows and roof for four seasons", s:"Industry-leading 3½\" sidewalls for maximum insulation and long-term durability. True residential windows with an insulating R-value for year-round comfort. A seamless spray-on roof system.", say:"Feel how thick the wall is at the door: three and a half inches, which Alliance calls industry-leading. The windows are residential, insulated like your house, and the roof is sprayed on in one seamless layer."},
+    {ic:'flame', t:"Climate for every season", s:"Dual furnaces and triple A/C. Four 20-lb LP tanks, 80 lbs total, for extended off-grid confidence.", say:"Two furnaces and three air conditioners, so every room stays comfortable in any season. And four 20-pound propane tanks: 80 pounds total before you need to fill up."},
+    {ic:'table', t:"Storage, all of it usable", s:"Integrated chassis-side storage, completely unobstructed pass-through storage, a pull-out exterior storage tray for easy loading, and an integrated pull-out tool box.", say:"Open the pass-through. Nothing in the way, end to end. The tray pulls out so you’re not crawling in after things, and there’s a built-in pull-out tool box."},
+    {ic:'plug', t:"Hookups in seconds", s:"An electric power cord reel, a pull-out fresh water hose, and a residential water manifold system for whole-coach water control.", say:"Push a button and the power cord reels itself in. The fresh water hose pulls out and goes back, and every water line is controlled from one manifold."},
+    {ic:'droplet', t:"A residential bath and kitchen", s:"A residential-size, tile-style shower with premium finishes, and solid-surface countertops throughout.", say:"Step into the shower. It’s residential-size, with a tile look, the kind you’d have at home."},
+    {ic:'star', t:"Real wood and leather", s:"All-hardwood cabinetry with dovetailed white birch drawers, premium leather furniture, and flush-mount slide fascia inside and out.", say:"Pull out a drawer: dovetailed white birch. Every cabinet is real hardwood, and the furniture is premium leather."},
+    {ic:'trophy', t:"Outside, the finishing touches", s:"A rear fiberglass cap with automotive styling, flush-mount exterior slide fascia, and an exterior entertainment TV built for the outdoors.", say:"Walk around back: a fiberglass cap with automotive lines. And there’s a TV outside, built for the weather, for game day at the campsite."},
+  ]
+};
 const DEFAULT_LINE_FEATURES={
   transcend:    TRANSCEND_TT,
   transcendone: TRANSCEND_TT,
@@ -1910,23 +1938,26 @@ const DEFAULT_LINE_FEATURES={
   momentummavtraveltrailer:    MOMENTUM_TT_TOP10,
   momentumgclass: MOMENTUM_FW_TOP10,
   momentumluxury: MOMENTUM_FW_TOP10,
-  // Alliance-supplied plain feature lists (categorized, no sales scripts) — distinct
-  // content style from the Grand Design sheets above; featuresPanel() renders and
-  // labels each line based on what its own content actually contains.
+  // Alliance (scripted from the 2027 brochures, see DELTA_FEATURES). avenuefifthwheel comes before its "avenue"
+  // alias so the line key matches the inventory's "Avenue Fifth Wheel" (pitch checks look items up by that key).
+  // The Avenue Travel Trailer keeps floorplan training only (rarely stocked): no sheet, see LF_RETIRED_KEYS.
   delta: DELTA_FEATURES,
   deltaultralite: DELTA_ULTRA_LITE_FEATURES,
-  avenue: AVENUE_FEATURES,
-  avenuefifthwheel: AVENUE_FEATURES,
-  avenuetraveltrailer: AVENUE_FEATURES,
-  avenueallaccessseries: AVENUE_FEATURES,
+  avenuefifthwheel: AVENUE_FW_FEATURES,
+  avenue: AVENUE_FW_FEATURES,
+  avenueallaccessseries: AVENUE_AA_FEATURES,
   paradigm: PARADIGM_FEATURES,
+  valor: VALOR_FEATURES,
+  aurum: AURUM_FEATURES,
   influence: INFLUENCE_FEATURES,
   // Winnebago (scripted from brochures, see ACCESS_FEATURES)
   access: ACCESS_FEATURES,
   thrive: THRIVE_FEATURES,
   microminnie: MICRO_MINNIE_FEATURES,
 };
-const LF_SEED_VERSION='gd-2026.12-13';
+const LF_SEED_VERSION='gd-2026.12-14';
+// Line keys that used to have a baked sheet and no longer do: cleared from state on the next seed bump.
+const LF_RETIRED_KEYS=['avenuetraveltrailer'];
 
 /* ---------- Pitch & Feature drill: item indexer ----------
    DEFAULT_LINE_FEATURES has several alias keys pointing at the SAME shared sheet
@@ -2097,7 +2128,8 @@ function renderQuestionCard(item){
   </div>`;
 }
 const FEATURE_LINE_LABELS={ transcend:'Transcend', imagine:'Imagine', reflection:'Reflection',
-  delta:'Delta', deltaultralite:'Delta Ultra Lite', avenue:'Avenue', paradigm:'Paradigm', influence:'Influence',
+  delta:'Delta', deltaultralite:'Delta Ultra Lite', avenuefifthwheel:'Avenue Fifth Wheel', avenueallaccessseries:'Avenue All-Access',
+  avenue:'Avenue', paradigm:'Paradigm', valor:'Valor', aurum:'Aurum', influence:'Influence',
   access:'Access', thrive:'Thrive', microminnie:'Micro Minnie',
   core:'Alliance Brand Core', deltasolo:'Delta Solo' };
 // "deltasolo" isn't a real line key in either content registry — the 2 Solo-specific
@@ -2281,6 +2313,7 @@ function ensureProgress(){
       state.lineFeatures[k]=(def.items||[]).map(x=>({...x}));
       if(def.intro) state.lineIntros[k]=def.intro; else delete state.lineIntros[k];
     }
+    for(const k of LF_RETIRED_KEYS){ delete state.lineFeatures[k]; delete state.lineIntros[k]; }
     state.lfSeedVersion=LF_SEED_VERSION;
   }
   for(const u of state.units) unitMastery(u);
