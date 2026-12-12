@@ -1344,6 +1344,142 @@ body:has(#modalBack.show) .gd-nudge,body:has(#pdfBack.show) .gd-nudge,body:has(#
 @keyframes gdIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.gd-nudge{animation:none}}
 /* Send feedback form */
+/* ---------- Deal Tracker ---------- */
+.dl-headact{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.dl-role{font-size:13px;color:var(--muted);display:inline-flex;align-items:center;gap:4px}
+.dl-role b{color:var(--text)}
+.dl-role .linkbtn{min-height:44px;padding:0 4px}
+.dl-headact .btn{min-height:44px}
+.dl-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin:0 0 18px}
+.dl-tab{min-height:40px;padding:0 16px;border-radius:9px;border:0;background:none;color:var(--muted);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.dl-tab b{font-variant-numeric:tabular-nums;margin-left:4px}
+.dl-tab.on{background:var(--brand-fill);color:#fff}
+.dl-tab:focus-visible{outline:3px solid var(--brand-ink);outline-offset:2px}
+.dl-sec{margin:0 0 22px}
+.dl-sec-h{font-size:15px;font-weight:700;margin:0 0 4px;display:flex;align-items:center;gap:8px;letter-spacing:.01em}
+.dl-count{font-size:12px;font-weight:700;min-width:22px;height:22px;padding:0 7px;border-radius:11px;background:var(--brand-soft);color:var(--brand-ink);display:inline-grid;place-items:center;font-variant-numeric:tabular-nums}
+.dl-sec-sub{font-size:13px;margin:0 0 10px}
+.dl-empty{font-size:13.5px;margin:6px 0 0;padding:14px 16px;border:1px dashed var(--line);border-radius:12px}
+.dl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px;margin-top:10px}
+.dl-card{display:flex;gap:12px;align-items:flex-start;width:100%;padding:12px;border-radius:16px;border:1px solid var(--line);background:var(--card);background:color-mix(in srgb,var(--card) 88%,transparent);color:var(--text);font:inherit;text-align:left;cursor:pointer;box-shadow:var(--shadow);transition:border-color .15s,transform .15s}
+.dl-card:hover{border-color:var(--brand-ink);transform:translateY(-1px)}
+.dl-card:focus-visible{outline:3px solid var(--brand-ink);outline-offset:2px}
+.dl-card.new{border-color:color-mix(in srgb,var(--brand-ink) 55%,var(--line))}
+.dl-fig{flex:none;width:76px;height:56px;border-radius:10px;background:var(--card-2);border:1px solid var(--line-2);display:grid;place-items:center;overflow:hidden;color:var(--muted)}
+.dl-fig img{width:100%;height:100%;object-fit:contain;background:#fff}
+.dl-fig svg{width:24px;height:24px}
+.dl-main{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.dl-top{display:flex;align-items:center;gap:8px;font-size:14px}
+.dl-top b{font-variant-numeric:tabular-nums}
+.dl-newdot{width:9px;height:9px;border-radius:50%;background:var(--brand-fill);margin-left:auto;flex:none}
+.dl-title{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dl-who{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dl-who i{font-style:normal}
+.dl-unclaimed{color:var(--amber-ink)}
+.dl-stage{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--brand-soft);color:var(--brand-ink);white-space:nowrap}
+.dl-stage.s-wash,.dl-stage.s-bay{background:var(--amber-soft);color:var(--amber-ink)}
+.dl-stage.s-delivered{background:var(--mint-soft);color:var(--mint-ink)}
+.dl-stage.s-cancelled{background:var(--clay-soft);color:var(--clay-ink)}
+.dl-dots{display:flex;gap:4px;margin:4px 0 2px}
+.dl-dot{flex:1;max-width:42px;height:5px;border-radius:3px;background:var(--line)}
+.dl-dot.done{background:var(--mint-ink)}
+.dl-dot.cur{background:var(--brand-fill)}
+.dl-pu{font-size:12.5px;color:var(--text);display:flex;align-items:center;gap:5px}
+.dl-pu svg{width:15px;height:15px;color:var(--muted)}
+.dl-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:3px}
+.dl-chip{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.dl-chip.amber{background:var(--amber-soft);color:var(--amber-ink)}
+.dl-chip.clay{background:var(--clay-soft);color:var(--clay-ink)}
+.dl-chip.mint{background:var(--mint-soft);color:var(--mint-ink)}
+.dl-chip.sky{background:var(--sky-soft);color:var(--brand-ink)}
+.dl-chip.muted{background:var(--card-2);color:var(--muted)}
+.dl-feed{margin-top:8px}
+.dl-feed summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:0 18px;cursor:pointer;font-weight:700;font-size:14px}
+.dl-feed summary span:first-child{display:inline-flex;align-items:center;gap:8px}
+.dl-feed summary svg{width:17px;height:17px;color:var(--brand-ink)}
+.dl-feed ul{list-style:none;margin:0;padding:0 18px 12px;display:grid;gap:2px}
+.dl-feed li{font-size:13.5px;padding:6px 0;border-top:1px solid var(--line-2)}
+.dl-feed li.new{font-weight:600}
+.dl-feed li .linkbtn{padding:0;min-height:0;margin-right:4px;font-size:13.5px}
+/* the deal sheet */
+.modal:has(.deal){max-width:640px}
+.deal .btn{min-height:44px}
+.dl-sheet-h{display:flex;gap:12px;align-items:center;min-width:0}
+.dl-sheet-fig{flex:none;width:88px;height:64px;border-radius:10px;overflow:hidden;border:1px solid var(--line-2);background:#fff}
+.dl-sheet-fig img{width:100%;height:100%;object-fit:contain}
+.dl-flag{display:flex;gap:10px;margin:14px 0 0;padding:12px 14px;border-radius:12px;background:var(--clay-soft);color:var(--text)}
+.dl-flag>svg{width:20px;height:20px;flex:none;color:var(--clay-ink);margin-top:2px}
+.dl-flag b{color:var(--clay-ink)}
+.dl-flag p{margin:2px 0 10px;font-size:13.5px}
+.dl-fell{display:flex;align-items:center;gap:8px;margin:14px 0 0;padding:12px 14px;border-radius:12px;background:var(--clay-soft);color:var(--clay-ink);font-weight:600;font-size:14px}
+.dl-fell svg{width:18px;height:18px}
+.dl-steps{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:0}
+.dl-step{display:flex;gap:12px;align-items:flex-start;position:relative;padding:0 0 14px}
+.dl-step:not(:last-child)::before{content:"";position:absolute;left:12px;top:26px;bottom:2px;width:2px;background:var(--line)}
+.dl-step.done:not(:last-child)::before{background:var(--mint-ink)}
+.dl-step-dot{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;position:relative;z-index:1}
+.dl-step-dot svg{width:15px;height:15px;color:#fff;stroke-width:3}
+.dl-step.done .dl-step-dot{background:var(--mint-ink);border-color:var(--mint-ink)}
+.dl-step.cur .dl-step-dot{border-color:var(--brand-fill);box-shadow:inset 0 0 0 5px var(--brand-fill)}
+.dl-step>span:last-child{display:flex;flex-direction:column;gap:1px;padding-top:3px;font-size:14px}
+.dl-step.todo b{color:var(--muted);font-weight:600}
+.dl-step .muted{font-size:12.5px}
+.dl-acts{display:flex;flex-wrap:wrap;gap:9px;margin:4px 0 6px}
+.dl-block{margin-top:18px;padding-top:16px;border-top:1px solid var(--line-2)}
+.dl-block h3{font-size:15px;margin:0 0 8px}
+.dl-block-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.dl-block-h h3{margin:0}
+.dl-block-h .muted{font-size:13px}
+.dl-kv{margin:8px 0 0;grid-template-columns:120px 1fr}
+.dl-kv dd{font-weight:500;overflow-wrap:anywhere}
+.dl-kv dd .dl-chip{margin-left:4px}
+.dl-kv dd.dl-warn{color:var(--clay-ink);font-weight:700}
+.dl-items{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:2px}
+.dl-item{display:flex;align-items:center;gap:12px;min-height:44px;padding:4px 2px;font-size:14px;cursor:pointer}
+.dl-item.ro{cursor:default}
+.dl-item input{width:22px;height:22px;accent-color:var(--brand-fill);flex:none}
+.dl-item.done>span{text-decoration:line-through;text-decoration-color:var(--muted)}
+.dl-item.done>span .muted{text-decoration:none;display:inline-block}
+.dl-hint{font-size:12.5px;margin:6px 0 0}
+.dl-changes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.dl-change{padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.dl-change.open{border-color:color-mix(in srgb,var(--amber-ink) 45%,var(--line))}
+.dl-change-t{font-size:14px;font-weight:600;line-height:1.45}
+.dl-change-m{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px;font-size:12.5px}
+.dl-note{display:flex;gap:8px;align-items:flex-end}
+.dl-note .fb-msg{min-height:48px;flex:1}
+.dl-tl summary{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;list-style:none}
+.dl-tl summary::-webkit-details-marker{display:none}
+.dl-tl summary h3{margin:0}
+.dl-tl summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin-left:auto;transition:transform .2s}
+.dl-tl[open] summary::after{transform:rotate(-135deg)}
+.dl-tl ul{list-style:none;margin:6px 0 0;padding:0;display:grid}
+.dl-tl li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line-2);font-size:13.5px}
+.dl-tl li .muted{flex:none;font-size:12.5px}
+.dl-foot{margin-top:18px;padding-top:12px;border-top:1px solid var(--line-2);display:grid;gap:10px}
+.dl-fix summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:13.5px;font-weight:600;color:var(--brand-ink)}
+.dl-fix p{font-size:12.5px;margin:0 0 8px}
+.deal .dl-cancel{color:var(--clay-ink);min-height:44px;padding:0}
+.dl-cancel-q{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:var(--clay-soft);font-size:14px;font-weight:600}
+/* the details form */
+.dl-form{margin-top:14px}
+.dl-note-change{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:var(--amber-soft);color:var(--text)}
+.dl-note-change svg{width:17px;height:17px;flex:none;color:var(--amber-ink);margin-top:1px}
+.dl-paste{margin:0 0 14px;padding:4px 14px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.dl-paste summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;font-size:14px}
+.dl-paste summary svg{width:18px;height:18px;color:var(--brand-ink)}
+.dl-2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.dl-lab{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:5px}
+.dl-seg{display:inline-flex;gap:4px;padding:4px;border-radius:12px;border:1px solid var(--line);background:var(--card);flex-wrap:wrap}
+.dl-seg-b{min-height:40px;padding:0 14px;border-radius:9px;border:0;background:none;color:var(--text);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.dl-seg-b.on{background:var(--brand-fill);color:#fff}
+.dl-seg-b:focus-visible{outline:3px solid var(--brand-ink);outline-offset:2px}
+.dl-check{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;font-weight:600;margin:-4px 0 8px;cursor:pointer}
+.dl-check input{width:22px;height:22px;accent-color:var(--brand-fill)}
+.deal .field textarea{width:100%;box-sizing:border-box}
+.deal .fb-msg:focus-visible,.deal .field input:focus-visible{outline:3px solid var(--brand-ink);outline-offset:2px}
+@media (max-width:520px){ .dl-2{grid-template-columns:1fr} .dl-kv{grid-template-columns:100px 1fr} .dl-sheet-fig{width:64px;height:48px} .dl-headact{width:100%;justify-content:space-between} }
+@media (prefers-reduced-motion:reduce){ .dl-card{transition:none} .dl-card:hover{transform:none} }
 .fb-kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:16px 0 14px}
 .fb-kind{min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:13.5px;font-weight:600;text-align:left;cursor:pointer}
 .fb-kind:hover{border-color:var(--brand-ink)}
@@ -1678,6 +1814,7 @@ const I = {
   box:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
   spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17v4M17 19h4"/>',
   map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+  deal:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 14.5l2 2 4-4"/>',
   speech:'<path d="M21 11.5a8 8 0 0 1-8.5 8 9 9 0 0 1-3.8-.8L3 21l1.9-5.7A8 8 0 0 1 4 11.5 8 8 0 0 1 12.5 4 8 8 0 0 1 21 11.5z"/>',
 };
 const svg = (p,sw=2) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
@@ -3611,6 +3748,7 @@ const NAV=[
   {id:'study',label:'Study',icon:I.study},
   {id:'browse',label:'Browse',icon:I.browse},
   {id:'map',label:'Map',icon:I.map},
+  {id:'deals',label:'Deals',icon:I.deal},
   {id:'settings',label:'Settings',icon:I.settings},
 ];
 let route='dashboard';
@@ -3661,15 +3799,16 @@ function go(r){
 function renderNav(){
   const dc=dueCounts();
   const me=lotMyRep(), an=me?lotAreaNew(me):null, mapDot=!!(an&&an.count&&!an.first);
+  const dl=dealsBadgeCount();
   const side=$('#sideNav'); side.innerHTML=NAV.map(n=>`
     <button class="nav-btn ${route===n.id?'active':''}" ${route===n.id?'aria-current="page"':''} onclick="go('${n.id}')">
       ${svg(n.icon)}<span>${n.label}</span>
-      ${n.id==='study'&&dc.total?`<span class="nav-badge">${dc.total}</span>`:''}${n.id==='map'&&mapDot?`<span class="nav-dot" aria-label="New in your lanes"></span>`:''}
+      ${n.id==='study'&&dc.total?`<span class="nav-badge">${dc.total}</span>`:''}${n.id==='deals'&&dl?`<span class="nav-badge" aria-label="${dl} deal${dl!==1?'s':''} with updates">${dl}</span>`:''}${n.id==='map'&&mapDot?`<span class="nav-dot" aria-label="New in your lanes"></span>`:''}
     </button>`).join('');
   const bn=$('#bottomNav');
   bn.innerHTML=NAV.map(n=>`
     <button class="bn-btn ${route===n.id?'active':''}" ${route===n.id?'aria-current="page"':''} onclick="go('${n.id}')">
-      ${n.id==='study'&&dc.total?`<span class="bn-badge">${dc.total}</span>`:''}${n.id==='map'&&mapDot?`<span class="bn-dot" aria-label="New in your lanes"></span>`:''}
+      ${n.id==='study'&&dc.total?`<span class="bn-badge">${dc.total}</span>`:''}${n.id==='deals'&&dl?`<span class="bn-badge" aria-label="${dl} deal${dl!==1?'s':''} with updates">${dl}</span>`:''}${n.id==='map'&&mapDot?`<span class="bn-dot" aria-label="New in your lanes"></span>`:''}
       ${svg(n.icon)}<span>${n.label.split(' ')[0]}</span>
     </button>`).join('');
   $('#tbDue').textContent=dc.total+' due';
@@ -3689,6 +3828,7 @@ function render(){
   else if(route==='study') v.innerHTML+=session?viewStudyStage():viewStudySetup();
   else if(route==='browse') v.innerHTML+=viewBrowse();
   else if(route==='map') v.innerHTML+=viewMap();
+  else if(route==='deals') v.innerHTML+=viewDeals();
   else if(route==='settings') v.innerHTML+=viewSettings();
   // staggered card reveal when first arriving at the dashboard (skipped during a
   // cross-fade so the transition snapshot shows fully-rendered cards)
@@ -3698,6 +3838,7 @@ function render(){
   document.documentElement.classList.toggle('map-locked',route==='map');
   if(route==='settings'&&state.authPending) authResendTick();
   if(route==='map') wireMap();
+  if(route==='deals') dealsMarkSeen();
   duoSync();
   if(route==='browse') fitBrowseLogoRow();
   wireCenterLift();
@@ -5748,6 +5889,7 @@ function openUsedDetail(stock){
         ${u.unlockPrice&&u.unlockPrice!==u.webPrice?`<dt>Unlock Price</dt><dd class="used-price">${esc(formatPrice(u.unlockPrice))}</dd>`:''}
         <dt>Stock #</dt><dd>${esc(u.stock)}</dd>
         ${lotPresenceRowHtml(u)}
+        ${dealRowHtml(u)}
         <dt>Status</dt><dd>${esc(status)}</dd>
         ${d!=null?(()=>{ const tr=unitAgeTier(d); return `<dt>Lot Age</dt><dd><span class="age-val"><span class="unit-age-pill ${tr.cls}">${d} day${d!==1?'s':''}</span><span class="muted">since ${esc(fmtArrival(u))}</span></span></dd>`; })():''}
       </dl>
@@ -5882,6 +6024,7 @@ function openDetail(id){ detailId=id; fbLastUnitId=id; activeBrowseTab='specs'; 
           ${u.unlockPrice?`<dt>Unlock Price</dt><dd style="color:var(--mint-ink);font-weight:700">${esc(formatPrice(u.unlockPrice))}</dd>`:''}
           ${u.stock?`<dt>Stock #</dt><dd>${esc(u.stock)}</dd>`:''}
           ${lotPresenceRowHtml(u)}
+          ${dealRowHtml(u)}
           ${unitDaysOnLot(u)!=null?(()=>{ const d=unitDaysOnLot(u), t=unitAgeTier(d); return `<dt>Lot Age</dt><dd><span class="age-val"><span class="unit-age-pill ${t.cls}">${d} day${d!==1?'s':''}</span><span class="muted">${t.label} · since ${esc(fmtArrival(u))}</span></span></dd>`; })():''}
           ${u.vin?`<dt>VIN</dt><dd style="font-family:var(--display);font-size:13px">${esc(u.vin)}</dd>`:''}
         </dl>
@@ -6422,6 +6565,8 @@ function viewSettings(){
     </div>
   </div>
 
+  ${dealsSettingsHtml()}
+
   ${guidesPanelHtml()}
 
   <div class="panel" style="margin-top:18px">
@@ -6620,6 +6765,681 @@ function gdNudge(){
 function gdNudgeDismiss(id){ const g=gdGuide(id); if(g){ gdState().nudged[id]=g.v; saveState(); } gdNudgeHide();
   toast('Find guides anytime in Settings','ok'); }
 window.openGuide=openGuide; window.gdGo=gdGo; window.gdClose=gdClose; window.gdTry=gdTry; window.gdNudgeDismiss=gdNudgeDismiss;
+
+/* ---------- Deal Tracker ----------
+   Sold units from Sold to Delivered, shared by sales and service. Deals live in Supabase (deals, deal_events,
+   deal_changes; signed-in work accounts only) and never in inventory.json. The sync-lot-map Edge Function opens and
+   moves deals from the 2026 Lot Map's call-outs: a red spot = Sold, the "Sold Units Moved Off Retail Lot" list =
+   Pulled, the Wash Pad and Service Bays boxes = Wash Pad and Delivery Bay. People add the details (paste the service
+   email or fill the form), mark Delivered (or Delivered, holding for pick-up) and handle changes: once details are in,
+   every edit becomes a change request that service marks Got it, then Done. Updates arrive live (Supabase Realtime)
+   and show as a badge on the Deals tab plus a toast. A copy is kept on the device for offline viewing; it's cleared
+   on sign-out. Completed deals stay listed for 30 days. "View as" in Settings picks the sales or service view. */
+const DEAL_STAGES=[['sold','Sold'],['pulled','Pulled'],['wash','Wash Pad'],['bay','Delivery Bay'],['delivered','Delivered']];
+const DEAL_STAGE_LABEL=Object.fromEntries(DEAL_STAGES);
+const DEAL_ORDER={sold:1,pulled:2,wash:3,bay:4,delivered:5};
+const DEAL_ARCHIVE_DAYS=30;
+const DEAL_FIELDS=[   // what a change request compares, in the order the summary reads
+  ['customer','Customer'],['pickup_at','Pick-up'],['pickup_note','Pick-up note'],['signed','Signed'],['signed_date','Signed on'],
+  ['need_keys','Keys'],['down_payment','Down payment'],['down_status','Down payment status'],['owed','Owed'],
+  ['trade','Trade'],['trade_stock','Trade stock #'],['tow_vehicle','Tow vehicle'],['notes','Notes']];
+let dealOpenId=null, dealMode='view', dealDraft=null, dealBusy=false, dealsTimer=null, dealsChannel=null, dealsFetching=false, dealsRefetch=false;
+let dealsListTab='active', dealConfirmCancel=false;
+function dealsState(){ if(!state.deals||typeof state.deals!=='object') state.deals={list:[],events:[],changes:[],fetchedAt:0,seenAt:null}; return state.deals; }
+function dealRole(){ return (state.settings&&state.settings.dealRole)==='service'?'service':'sales'; }
+function dealMe(){ return authUser&&authUser.id||null; }
+function dealMyName(){ const r=lotMyRep(); return currentRepName()||(r&&r.name)||String((authUser&&authUser.email)||'').split('@')[0]||'Someone'; }
+function dealUnit(d){ const s=String(d&&d.stock||''); return s?state.units.find(u=>String(u.stock||'').replace(/\D/g,'')===s)||null:null; }
+function dealTitle(d){ const u=dealUnit(d); if(u){ const y=unitYear(u); return (y?y+' ':'')+(u.model||unitTitle(u)); } return d.model||'Unit'; }
+function dealSub(d){ const u=dealUnit(d); return u?[u.manufacturer,u.productLine].filter(Boolean).join(' · '):''; }
+function dealActive(d){ return d.stage!=='cancelled'&&!d.completed_at; }
+function dealById(id){ return dealsState().list.find(d=>d.id===id)||null; }
+function dealForStock(stock){ const s=String(stock||'').replace(/\D/g,''); return s?dealsState().list.find(d=>dealActive(d)&&String(d.stock)===s)||null:null; }
+function dealOpenChanges(d){ return dealsState().changes.filter(c=>c.deal_id===d.id&&c.status!=='done'); }
+function dealEvents(d){ return dealsState().events.filter(e=>e.deal_id===d.id); }
+function dealHasDetails(d){ return !!d.details_at; }
+function dealFmtWhen(iso,withDay){
+  const t=iso?new Date(iso):null; if(!t||isNaN(t)) return '';
+  return t.toLocaleString([], withDay?{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}:{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+}
+function dealFmtPickup(d){
+  if(!d.pickup_at) return d.pickup_note||'';
+  const t=new Date(d.pickup_at); if(isNaN(t)) return d.pickup_note||'';
+  const s=t.toLocaleString([], {weekday:'short',month:'short',day:'numeric'})+((t.getHours()||t.getMinutes())?', '+t.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'');
+  return s+(d.pickup_note?' · '+d.pickup_note:'');
+}
+function dealMoney(n){ return n==null||n===''?'':'$'+Number(n).toLocaleString(undefined,{minimumFractionDigits:Number(n)%1?2:0,maximumFractionDigits:2}); }
+function dealPickupSoon(d){ if(!d.pickup_at||!dealActive(d)) return false; const h=(new Date(d.pickup_at)-Date.now())/3600000; return h<=48&&h>-24&&DEAL_ORDER[d.stage]<DEAL_ORDER.bay; }
+
+/* ---- loading and live updates ---- */
+function dealsStart(){
+  if(!supabaseClient||!authUser) return;
+  dealsFetch();
+  clearInterval(dealsTimer);
+  dealsTimer=setInterval(()=>{ if(document.visibilityState==='visible') dealsFetch(); },120000);   // backup for a dropped live connection
+  if(!dealsStart._vis){ dealsStart._vis=true; document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&authUser&&Date.now()-(dealsState().fetchedAt||0)>30000) dealsFetch(); }); }
+  if(!dealsChannel&&supabaseClient.channel){
+    try{
+      const kick=()=>{ clearTimeout(dealsStart._t); dealsStart._t=setTimeout(()=>dealsFetch(true),400); };
+      dealsChannel=supabaseClient.channel('lm-deals')
+        .on('postgres_changes',{event:'*',schema:'public',table:'deals'},kick)
+        .on('postgres_changes',{event:'*',schema:'public',table:'deal_events'},kick)
+        .on('postgres_changes',{event:'*',schema:'public',table:'deal_changes'},kick)
+        .subscribe();
+    }catch(_){ dealsChannel=null; }
+  }
+}
+function dealsStop(){
+  clearInterval(dealsTimer); dealsTimer=null;
+  if(dealsChannel&&supabaseClient){ try{ supabaseClient.removeChannel(dealsChannel); }catch(_){ } }
+  dealsChannel=null;
+  state.deals={list:[],events:[],changes:[],fetchedAt:0,seenAt:null};   // customer details stay with the account, not the device
+  saveState();
+}
+async function dealsFetch(live){
+  if(!supabaseClient||!authUser) return;
+  if(dealsFetching){ dealsRefetch=true; return; }
+  dealsFetching=true;
+  try{
+    const cut=new Date(Date.now()-DEAL_ARCHIVE_DAYS*86400000).toISOString();
+    const {data:list,error}=await supabaseClient.from('deals').select('*').or(`completed_at.is.null,completed_at.gte.${cut}`).order('created_at',{ascending:false}).limit(500);
+    if(error) throw error;
+    const keep=(list||[]).filter(d=>d.stage!=='cancelled'||d.updated_at>=cut);
+    const ids=keep.map(d=>d.id);
+    let events=[], changes=[];
+    if(ids.length){
+      const [ev,ch]=await Promise.all([
+        supabaseClient.from('deal_events').select('*').in('deal_id',ids).order('at',{ascending:true}).limit(3000),
+        supabaseClient.from('deal_changes').select('*').in('deal_id',ids).order('at',{ascending:true}).limit(1000)]);
+      if(ev.error) throw ev.error; if(ch.error) throw ch.error;
+      events=ev.data||[]; changes=ch.data||[];
+    }
+    const ds=dealsState(), before=new Set(ds.events.map(e=>e.id)), hadAny=ds.fetchedAt>0;
+    ds.list=keep; ds.events=events; ds.changes=changes; ds.fetchedAt=Date.now();
+    if(ds.seenAt==null) ds.seenAt=new Date().toISOString();   // first load on this device: nothing counts as new
+    saveState();
+    if(hadAny&&live){ const fresh=events.filter(e=>!before.has(e.id)&&dealEventRelevant(e)); if(fresh.length) dealToast(fresh); }
+    dealsRefresh();
+  }catch(_){ /* offline or not set up: keep the copy on this device */ }
+  finally{ dealsFetching=false; if(dealsRefetch){ dealsRefetch=false; setTimeout(()=>dealsFetch(live),50); } }
+}
+// Re-draw whatever shows deals right now, without disturbing a form that's being filled in.
+function dealsRefresh(){
+  renderNav();
+  if(dealIsOpen()&&dealMode==='view') dealRefreshSheet();
+  if(route==='deals'&&!dealIsOpen()){ const v=$('#view'); if(v){ const sc=appScroller(), top=sc.scrollTop; render(); sc.scrollTop=top; } }
+}
+
+/* ---- what counts as news for this person ---- */
+function dealEventRelevant(e){
+  if(!e||e.actor_id&&e.actor_id===dealMe()) return false;
+  const d=dealById(e.deal_id); if(!d) return false;
+  if(dealRole()==='service') return e.kind!=='seen'&&e.kind!=='done'&&e.kind!=='item';
+  if(d.rep_id&&d.rep_id===dealMe()) return true;
+  return e.kind==='created'&&!d.rep_id;
+}
+function dealUnseen(d){
+  const seen=dealsState().seenAt||''; return dealEvents(d).some(e=>e.at>seen&&dealEventRelevant(e));
+}
+function dealsBadgeCount(){
+  const ds=dealsState(); if(!authUser||!ds.fetchedAt) return 0;
+  const seen=ds.seenAt||''; let n=0;
+  for(const d of ds.list){
+    if(!dealActive(d)) continue;
+    const isNew=dealEvents(d).some(e=>e.at>seen&&dealEventRelevant(e));
+    const svcNeeds=dealRole()==='service'&&dealOpenChanges(d).some(c=>c.status==='open');
+    if(isNew||svcNeeds) n++;
+  }
+  return n;
+}
+function dealEventText(e,d){
+  const who=e.source==='sheet'?'Lot Map':(e.actor_name||'Someone');
+  switch(e.kind){
+    case 'created': return e.source==='sheet'?`Opened from the Lot Map at ${DEAL_STAGE_LABEL[e.stage]||e.stage}`:`${who} started the deal`;
+    case 'stage': return e.source==='sheet'?`Lot Map: ${DEAL_STAGE_LABEL[e.stage]||e.stage}`:`${who} set the stage to ${DEAL_STAGE_LABEL[e.stage]||e.stage}`;
+    case 'delivered': return `${who} marked it delivered${e.text==='hold'?', holding for pick-up':''}`;
+    case 'pickup': return `${who} marked it picked up`;
+    case 'claim': return `${who} claimed the deal`;
+    case 'details': return `${who} added the deal details`;
+    case 'change': return `${who} requested a change: ${e.text||''}`;
+    case 'seen': return `${who} saw the change`;
+    case 'done': return `${who} finished the change`;
+    case 'item': return `${who} ${e.data&&e.data.done?'checked off':'unchecked'} ${e.text||'an item'}`;
+    case 'note': return `${who}: ${e.text||''}`;
+    case 'flag': return e.text==='unsold'?'Lot Map: the red came off this unit':'Lot Map: the unit is no longer on the map';
+    case 'cancel': return `${who} marked the deal as fallen through`;
+    case 'reopen': return `${who} reopened the deal`;
+    default: return e.text||e.kind;
+  }
+}
+function dealToast(fresh){
+  const e=fresh[fresh.length-1], d=dealById(e.deal_id); if(!d) return;
+  const more=fresh.length>1?` (+${fresh.length-1} more)`:'';
+  toast(`#${d.stock}: ${dealEventText(e,d)}${more}`);
+}
+
+/* ---- the Deals tab ---- */
+function dealCardHtml(d){
+  const u=dealUnit(d), im=u&&unitImg(u), oc=dealOpenChanges(d), mine=d.rep_id&&d.rep_id===dealMe();
+  const chips=[];
+  if(d.flag==='unsold') chips.push(['clay','Red came off: check']);
+  if(d.flag==='gone') chips.push(['clay','Off the map: delivered?']);
+  if(!dealHasDetails(d)&&dealActive(d)) chips.push(['amber','Details needed']);
+  if(oc.some(c=>c.status==='open')) chips.push(['amber',oc.length>1?`${oc.length} changes waiting`:'Change waiting']);
+  else if(oc.length) chips.push(['sky','Change in progress']);
+  if(d.down_status==='needed'&&dealActive(d)) chips.push(['clay','Down payment needed']);
+  if(dealPickupSoon(d)) chips.push(['clay','Pick-up soon, not in bay']);
+  if(d.hold&&!d.completed_at) chips.push(['sky','Holding for pick-up']);
+  if(d.stage==='cancelled') chips.push(['muted','Fell through']);
+  const cur=DEAL_ORDER[d.stage]||0, done=!!d.completed_at;
+  const dots=DEAL_STAGES.map(([k,l],i)=>`<span class="dl-dot${i+1<cur||done?' done':i+1===cur?' cur':''}" title="${esc(l)}"></span>`).join('');
+  const pu=dealFmtPickup(d), unseen=dealUnseen(d);
+  return `<button class="dl-card${unseen?' new':''}" onclick="openDeal('${d.id}')" aria-label="Deal for stock ${esc(d.stock)}, ${esc(dealTitle(d))}, ${esc(d.stage==='cancelled'?'fell through':DEAL_STAGE_LABEL[d.stage]||d.stage)}${unseen?', new updates':''}">
+    <span class="dl-fig">${im?ghImg(im,'loading="lazy"'):svg(I.deal)}</span>
+    <span class="dl-main">
+      <span class="dl-top"><b>#${esc(d.stock)}</b><span class="dl-stage s-${esc(d.stage)}">${esc(d.stage==='cancelled'?'Fell through':d.hold&&!d.completed_at?'Delivered · holding':done&&d.stage==='delivered'?'Complete':DEAL_STAGE_LABEL[d.stage]||d.stage)}</span>${unseen?'<span class="dl-newdot" aria-hidden="true"></span>':''}</span>
+      <span class="dl-title">${esc(dealTitle(d))}</span>
+      <span class="dl-who">${d.customer?esc(d.customer):'<i>No customer yet</i>'} · ${d.rep_name?esc(mine?'You':d.rep_name):'<b class="dl-unclaimed">Unclaimed</b>'}</span>
+      <span class="dl-dots" aria-hidden="true">${dots}</span>
+      ${pu?`<span class="dl-pu">${svg(I.truck)} Pick-up ${esc(pu)}</span>`:''}
+      ${chips.length?`<span class="dl-chips">${chips.map(([k,t])=>`<span class="dl-chip ${k}">${esc(t)}</span>`).join('')}</span>`:''}
+    </span>
+  </button>`;
+}
+function dealSection(title,list,empty,sub){
+  if(!list.length&&!empty) return '';
+  return `<section class="dl-sec"><h2 class="dl-sec-h">${esc(title)} <span class="dl-count">${list.length}</span></h2>${sub?`<p class="dl-sec-sub muted">${esc(sub)}</p>`:''}
+    ${list.length?`<div class="dl-grid">${list.map(dealCardHtml).join('')}</div>`:`<p class="dl-empty muted">${esc(empty)}</p>`}</section>`;
+}
+const dealByPickup=(a,b)=>(a.pickup_at?Date.parse(a.pickup_at):9e15)-(b.pickup_at?Date.parse(b.pickup_at):9e15)||String(a.stock).localeCompare(String(b.stock));
+function viewDeals(){
+  const ds=dealsState(), role=dealRole(), me=dealMe();
+  const head=`<div class="view-head"><div><div class="eyebrow">Sales to service</div><h1>Deals</h1>
+    <p>Every sold unit from Sold to Delivered. Stages follow the 2026 Lot Map.</p></div>
+    <div class="dl-headact"><span class="dl-role">Viewing as <b>${role==='service'?'Service':'Sales'}</b> · <button class="linkbtn" onclick="go('settings')">Change</button></span>
+      <button class="btn" onclick="openDealStart()">${svg(I.plus)} Start a deal</button></div></div>`;
+  if(!authUser&&!ds.fetchedAt) return head+`<div class="panel panel-pad"><p style="margin:0">Sign in to see deals.</p></div>`;
+  if(!ds.fetchedAt) return head+`<div class="panel panel-pad center muted">${svg(I.refresh)}<p style="margin:0">Loading deals…</p></div>`;
+  const active=ds.list.filter(dealActive), past=ds.list.filter(d=>!dealActive(d));
+  const tabs=`<div class="dl-tabs" role="tablist" aria-label="Which deals">
+    <button role="tab" class="dl-tab${dealsListTab==='active'?' on':''}" aria-selected="${dealsListTab==='active'}" onclick="setDealsTab('active')">Active <b>${active.length}</b></button>
+    <button role="tab" class="dl-tab${dealsListTab==='past'?' on':''}" aria-selected="${dealsListTab==='past'}" onclick="setDealsTab('past')">Completed <b>${past.length}</b></button></div>`;
+  let body='';
+  if(dealsListTab==='past'){
+    body=dealSection('Completed and fallen through',past.slice().sort((a,b)=>String(b.completed_at||b.updated_at).localeCompare(String(a.completed_at||a.updated_at))),`Nothing completed in the last ${DEAL_ARCHIVE_DAYS} days.`,`Kept here for ${DEAL_ARCHIVE_DAYS} days after completion.`);
+  } else if(role==='service'){
+    const needs=active.filter(d=>dealOpenChanges(d).some(c=>c.status==='open')||d.flag);
+    body=(needs.length?dealSection('Needs you',needs.sort(dealByPickup),'',"Change requests to check off, and units the Lot Map can't place."):'')+
+      DEAL_STAGES.map(([k,l])=>{
+        const list=active.filter(d=>d.stage===k).sort(dealByPickup);
+        return dealSection(k==='delivered'?'Delivered, holding for pick-up':l,list,k==='delivered'?'':`No units at ${l}.`);
+      }).join('');
+  } else {
+    const un=active.filter(d=>!d.rep_id).sort(dealByPickup), mine=active.filter(d=>d.rep_id&&d.rep_id===me).sort(dealByPickup), team=active.filter(d=>d.rep_id&&d.rep_id!==me).sort(dealByPickup);
+    body=dealSection('Unclaimed',un,'','Sold units nobody has claimed yet. Open yours and tap Claim.')+
+      dealSection('My deals',mine,un.length?'Claim a sold unit above to start tracking it.':'No active deals. Sold units show up here from the Lot Map.')+
+      dealSection('Team deals',team,'');
+  }
+  const feed=dealFeedHtml();
+  return head+tabs+body+feed;
+}
+function dealFeedHtml(){
+  const ds=dealsState(), seen=ds.seenAt||'';
+  const evs=ds.events.filter(e=>dealEventRelevant(e)||(e.actor_id&&e.actor_id===dealMe())).slice(-15).reverse();
+  if(!evs.length) return '';
+  return `<details class="panel dl-feed"><summary><span>${svg(I.bolt)} Recent updates</span><span class="muted">${evs.length}</span></summary>
+    <ul>${evs.map(e=>{ const d=dealById(e.deal_id); return d?`<li class="${e.at>seen&&dealEventRelevant(e)?'new':''}"><button class="linkbtn" onclick="openDeal('${d.id}')">#${esc(d.stock)}</button> ${esc(dealEventText(e,d))}<span class="muted"> · ${esc(dealFmtWhen(e.at))}</span></li>`:''; }).join('')}</ul></details>`;
+}
+function setDealsTab(t){ dealsListTab=t==='past'?'past':'active'; render(); }
+// Visiting the tab marks what's on it as seen (the badge clears); the cards keep their "new" dot until the next visit.
+function dealsMarkSeen(){ const ds=dealsState(); if(!ds.fetchedAt) return; clearTimeout(dealsMarkSeen._t); dealsMarkSeen._t=setTimeout(()=>{ if(route!=='deals') return; ds.seenAt=new Date().toISOString(); saveState(); renderNav(); },1500); }
+
+/* ---- the deal sheet ---- */
+function dealIsOpen(){ const b=$('#modalBack'); return !!(b&&b.classList.contains('show')&&$('#modalBox .deal')); }
+function openDeal(id,mode){
+  const d=dealById(id); if(!d){ toast('That deal isn’t loaded yet','warn'); return; }
+  const mb=$('#modalBack'); if(mb&&mb.classList.contains('show')&&!dealIsOpen()){ closeZoom&&closeZoom(); detailId=null; }
+  dealOpenId=id; dealMode=mode||'view'; dealConfirmCancel=false;
+  if(dealMode==='edit') dealDraft=dealDraftFrom(d);
+  $('#modalBox').setAttribute('aria-label','Deal for stock '+d.stock);
+  $('#modalBox').innerHTML=dealSheetHtml(d);
+  $('#modalBack').classList.add('show');
+  hydrateImages($('#modalBox'));
+  const f=$('#modalBox .deal [data-autofocus]')||$('#modalBox .deal .lm-iconbtn'); if(f) setTimeout(()=>f.focus({preventScroll:true}),30);
+}
+function dealClose(){ $('#modalBack').classList.remove('show'); $('#modalBox').setAttribute('aria-label','Details'); dealOpenId=null; dealDraft=null; dealMode='view'; }
+function dealRefreshSheet(focusSel){
+  const d=dealById(dealOpenId), box=$('#modalBox'); if(!d||!box){ return; }
+  const body=box.querySelector('.modal-body'), top=body?body.scrollTop:0;
+  const activeSel=focusSel||(document.activeElement&&document.activeElement.id?'#'+document.activeElement.id:null);
+  box.innerHTML=dealSheetHtml(d); hydrateImages(box);
+  const nb=box.querySelector('.modal-body'); if(nb) nb.scrollTop=top;
+  const f=activeSel&&box.querySelector(activeSel); if(f) f.focus({preventScroll:true});
+}
+function dealSheetHtml(d){
+  const role=dealRole(), me=dealMe(), mine=!!(d.rep_id&&d.rep_id===me), u=dealUnit(d), im=u&&unitImg(u);
+  const head=`<div class="flex" style="justify-content:space-between;align-items:flex-start;gap:10px">
+      <div class="dl-sheet-h">${im?`<span class="dl-sheet-fig">${ghImg(im,'')}</span>`:''}<div>
+        <div class="eyebrow">Deal · #${esc(d.stock)}</div>
+        <h2 style="font-size:20px;margin:0">${esc(dealTitle(d))}</h2>
+        <p class="muted" style="margin:2px 0 0;font-size:13px">${esc([dealSub(d), d.rep_name?(mine?'Your deal':d.rep_name+'’s deal'):'Unclaimed'].filter(Boolean).join(' · '))}</p></div></div>
+      <button class="lm-iconbtn" onclick="dealClose()" aria-label="Close deal">${svg(I.x)}</button></div>`;
+  if(dealMode==='edit') return `<div class="modal-body deal">${head}${dealFormHtml(d)}</div>`;
+  if(dealMode==='start') return `<div class="modal-body deal">${head}</div>`;
+  return `<div class="modal-body deal">${head}${dealFlagHtml(d)}${dealStagesHtml(d)}${dealActionsHtml(d,mine,role)}${dealDetailsHtml(d,mine)}${dealItemsHtml(d,role)}${dealChangesHtml(d,role,mine)}${dealNoteHtml(d)}${dealTimelineHtml(d)}${dealFooterHtml(d,mine,role)}</div>`;
+}
+function dealFlagHtml(d){
+  if(!dealActive(d)||!d.flag||d.flag==='dismissed') return '';
+  if(d.flag==='unsold') return `<div class="dl-flag" role="status">${svg(I.alert)}<div><b>The red came off this unit on the Lot Map</b><p>It’s still on its spot. Did the deal fall through?</p>
+    <div class="flex wrap" style="gap:8px"><button class="btn" onclick="dealCancel(true)">Deal fell through</button><button class="btn" onclick="dealDismissFlag()">Keep the deal</button></div></div></div>`;
+  return `<div class="dl-flag" role="status">${svg(I.alert)}<div><b>This unit is no longer on the Lot Map</b><p>Was it delivered or picked up?</p>
+    <div class="flex wrap" style="gap:8px"><button class="btn" onclick="dealDeliver(false)">Mark delivered</button><button class="btn" onclick="dealDismissFlag()">Dismiss</button></div></div></div>`;
+}
+function dealStageMeta(d,k){
+  const at=(d.stage_at||{})[k]; if(!at) return '';
+  const ev=dealEvents(d).filter(e=>(e.kind==='stage'||e.kind==='created'||e.kind==='delivered')&&(e.stage===k||(k==='delivered'&&e.kind==='delivered'))).pop();
+  const who=ev?(ev.source==='sheet'?'Lot Map':ev.actor_name||''):'';
+  return [who,dealFmtWhen(at)].filter(Boolean).join(' · ');
+}
+function dealStagesHtml(d){
+  if(d.stage==='cancelled') return `<div class="dl-fell">${svg(I.x)} This deal fell through${(d.stage_at||{}).cancelled?' on '+esc(dealFmtWhen(d.stage_at.cancelled)):''}.</div>`;
+  const cur=DEAL_ORDER[d.stage]||0, complete=!!d.completed_at;
+  return `<ol class="dl-steps" aria-label="Deal stages">${DEAL_STAGES.map(([k,l],i)=>{
+    const n=i+1, st=n<cur||complete||(n===cur&&k==='delivered')?'done':n===cur?'cur':'todo';
+    const label=k==='delivered'&&d.hold&&!complete?'Delivered, holding for pick-up':k==='delivered'&&d.picked_up_at?'Delivered and picked up':l;
+    const meta=dealStageMeta(d,k)||(st==='todo'?(k==='wash'?'When it’s called out in the Wash Pad box':k==='bay'?'When it’s called out in the Service Bays box':k==='delivered'?'Marked by sales or service':k==='pulled'?'When it’s on the sold list':''):'');
+    return `<li class="dl-step ${st}"${st==='cur'?' aria-current="step"':''}><span class="dl-step-dot">${st==='done'?svg(I.check):''}</span><span><b>${esc(label)}</b>${meta?`<span class="muted">${esc(meta)}</span>`:''}</span></li>`;
+  }).join('')}</ol>`;
+}
+// One gold action at most: whatever moves this deal along next for this person.
+function dealActionsHtml(d,mine,role){
+  if(!dealActive(d)){
+    if(d.stage==='cancelled') return `<div class="dl-acts"><button class="btn" onclick="dealReopen()">${svg(I.refresh)} Reopen the deal</button></div>`;
+    return '';
+  }
+  const acts=[];
+  if(!d.rep_id&&role==='sales') acts.push(`<button class="btn btn-primary" data-autofocus onclick="dealClaim()">${svg(I.check)} Claim this deal</button>`);
+  else if(mine&&!dealHasDetails(d)) acts.push(`<button class="btn btn-primary" data-autofocus onclick="dealEdit()">${svg(I.clipboard)} Add deal details</button>`);
+  if(d.stage==='delivered'&&d.hold) acts.push(`<button class="btn ${acts.length?'':'btn-primary'}" onclick="dealPickedUp()">${svg(I.truck)} Picked up</button>`);
+  else if(DEAL_ORDER[d.stage]>=DEAL_ORDER.bay||d.flag==='gone'){
+    acts.push(`<button class="btn ${acts.length?'':'btn-primary'}" onclick="dealDeliver(false)">${svg(I.check)} Mark delivered</button>`);
+    acts.push(`<button class="btn" onclick="dealDeliver(true)">Delivered, holding for pick-up</button>`);
+  }
+  if(!acts.length) return '';
+  return `<div class="dl-acts">${acts.join('')}</div>`;
+}
+function dealDetailsHtml(d,mine){
+  const rows=[];
+  const add=(k,v,cls)=>{ if(v!==''&&v!=null) rows.push(`<dt>${esc(k)}</dt><dd${cls?` class="${cls}"`:''}>${v}</dd>`); };
+  add('Customer',esc(d.customer||''));
+  add('Pick-up',esc(dealFmtPickup(d)),dealPickupSoon(d)?'dl-warn':'');
+  add('Salesperson',esc(d.rep_name||''));
+  add('Trade',esc([d.trade,d.trade_stock?'#'+String(d.trade_stock).replace(/^#/,''):''].filter(Boolean).join(' · ')));
+  add('Tow vehicle',esc(d.tow_vehicle||''));
+  if(d.down_payment!=null||d.down_status) add('Down payment',`${esc(dealMoney(d.down_payment))}${d.down_status?` <span class="dl-chip ${d.down_status==='needed'?'clay':'mint'}">${d.down_status==='needed'?'Still needed':'Collected'}</span>`:''}`);
+  add('Owed',esc(dealMoney(d.owed)));
+  if(d.signed!=null) add('Paperwork',d.signed?`Signed${d.signed_date?' '+esc(new Date(d.signed_date+'T12:00').toLocaleDateString([], {month:'short',day:'numeric'})):''}`:'<span class="dl-chip clay">Needs to sign</span>');
+  if(d.need_keys) add('Keys','Need keys');
+  add('Notes',d.notes?esc(d.notes).replace(/\n/g,'<br>'):'');
+  const can=mine&&dealActive(d);
+  if(!rows.length) return `<section class="dl-block"><h3>Deal details</h3><p class="muted" style="margin:0">${can?'No details yet. Paste the service email or fill in the form.':d.rep_id?`${esc(d.rep_name||'The salesperson')} hasn’t added details yet.`:'Claim the deal to add details.'}</p></section>`;
+  return `<section class="dl-block"><div class="dl-block-h"><h3>Deal details</h3>${can?`<button class="btn btn-sm" onclick="dealEdit()">${svg(I.clipboard)} ${dealHasDetails(d)?'Request a change':'Edit'}</button>`:''}</div>
+    <dl class="kv dl-kv">${rows.join('')}</dl></section>`;
+}
+function dealItemsHtml(d,role){
+  const items=Array.isArray(d.service_items)?d.service_items:[]; if(!items.length) return '';
+  const can=role==='service'&&dealActive(d), n=items.filter(i=>i.done).length;
+  return `<section class="dl-block"><div class="dl-block-h"><h3>Service checklist</h3><span class="muted">${n} of ${items.length} done</span></div>
+    <ul class="dl-items">${items.map((it,i)=>`<li><label class="dl-item${it.done?' done':''}${can?'':' ro'}"><input type="checkbox" id="dlItem${i}" ${it.done?'checked':''} ${can?`onchange="dealToggleItem(${i},this.checked)"`:'disabled'}><span>${esc(it.t)}${it.done&&it.by?`<span class="muted"> · ${esc(it.by)}${it.at?', '+esc(dealFmtWhen(it.at)):''}</span>`:''}</span></label></li>`).join('')}</ul>
+    ${role!=='service'?'<p class="muted dl-hint">Service checks these off. Switch to the service view in Settings to test it.</p>':''}</section>`;
+}
+function dealChangesHtml(d,role,mine){
+  const cs=dealsState().changes.filter(c=>c.deal_id===d.id).slice().reverse(); if(!cs.length) return '';
+  return `<section class="dl-block"><h3>Change requests</h3><ul class="dl-changes">${cs.map(c=>{
+    const st=c.status==='open'?`<span class="dl-chip amber">Waiting for service</span>`:c.status==='seen'?`<span class="dl-chip sky">Seen by ${esc(c.seen_by_name||'service')}</span>`:`<span class="dl-chip mint">Done by ${esc(c.done_by_name||'service')}</span>`;
+    const btns=role==='service'&&c.status!=='done'?`<div class="flex wrap" style="gap:8px;margin-top:8px">${c.status==='open'?`<button class="btn btn-sm" onclick="dealChangeStatus('${c.id}','seen')">Got it</button>`:''}<button class="btn btn-sm" onclick="dealChangeStatus('${c.id}','done')">${svg(I.check)} Done</button></div>`:'';
+    return `<li class="dl-change ${c.status}"><div class="dl-change-t">${esc(c.summary).replace(/\n/g,'<br>')}</div><div class="dl-change-m">${st}<span class="muted">${esc(c.by_name||'')} · ${esc(dealFmtWhen(c.at))}</span></div>${btns}</li>`;
+  }).join('')}</ul></section>`;
+}
+function dealNoteHtml(d){
+  if(!dealActive(d)) return '';
+  return `<section class="dl-block"><label class="fb-label" for="dlNote">Message about this deal</label>
+    <div class="dl-note"><textarea id="dlNote" class="fb-msg" rows="2" maxlength="1000" placeholder="e.g. Customer’s hitch is 2 in., not 2-5/16 in."></textarea>
+    <button class="btn" onclick="dealSendNote(this)">${svg(I.speech)} Send</button></div></section>`;
+}
+function dealTimelineHtml(d){
+  const ev=dealEvents(d).slice().reverse(); if(!ev.length) return '';
+  return `<details class="dl-block dl-tl"><summary><h3>Timeline</h3><span class="muted">${ev.length}</span></summary><ul>${ev.map(e=>`<li><span>${esc(dealEventText(e,d))}</span><span class="muted">${esc(dealFmtWhen(e.at))}</span></li>`).join('')}</ul></details>`;
+}
+function dealFooterHtml(d,mine,role){
+  if(!dealActive(d)) return '';
+  const fix=role==='service'?`<details class="dl-fix"><summary>Lot Map behind? Set the stage</summary>
+    <p class="muted">Stages normally follow the Lot Map’s call-outs. Use this only when the sheet hasn’t caught up.</p>
+    <div class="flex wrap" style="gap:8px">${DEAL_STAGES.filter(([k])=>k!=='delivered'&&k!==d.stage).map(([k,l])=>`<button class="btn btn-sm" onclick="dealSetStage('${k}')">${esc(l)}</button>`).join('')}</div></details>`:'';
+  const cancel=mine||role==='service'?(dealConfirmCancel
+    ?`<div class="dl-cancel-q" role="alert"><span>Mark this deal as fallen through?</span><button class="btn btn-sm" onclick="dealCancel(true)">Yes, it fell through</button><button class="btn btn-sm" onclick="dealConfirmCancel=false;dealRefreshSheet()">Keep it</button></div>`
+    :`<button class="linkbtn dl-cancel" onclick="dealConfirmCancel=true;dealRefreshSheet('.dl-cancel-q .btn')">Deal fell through?</button>`):'';
+  return `<div class="dl-foot">${fix}${cancel}</div>`;
+}
+
+/* ---- the details form, and paste-to-fill from the service email template ---- */
+function dealDraftFrom(d){
+  const t=d.pickup_at?new Date(d.pickup_at):null, pad=n=>String(n).padStart(2,'0');
+  return { customer:d.customer||'', pdate:t&&!isNaN(t)?`${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`:'', ptime:t&&!isNaN(t)&&(t.getHours()||t.getMinutes())?`${pad(t.getHours())}:${pad(t.getMinutes())}`:'',
+    pickup_note:d.pickup_note||'', signed:d.signed==null?'':d.signed?'yes':'no', signed_date:d.signed_date||'', need_keys:!!d.need_keys,
+    down_payment:d.down_payment==null?'':String(d.down_payment), down_status:d.down_status||'', owed:d.owed==null?'':String(d.owed),
+    trade:d.trade||'', trade_stock:d.trade_stock||'', tow_vehicle:d.tow_vehicle||'', items:(Array.isArray(d.service_items)?d.service_items:[]).map(i=>i.t).join('\n'), notes:d.notes||'', paste:'' };
+}
+function dealFormHtml(d){
+  const f=dealDraft||dealDraftFrom(d), first=!dealHasDetails(d);
+  const seg=(name,val,opts)=>`<div class="dl-seg" role="radiogroup" aria-label="${esc(name)}">${opts.map(([v,l])=>`<button type="button" role="radio" aria-checked="${f[val]===v}" class="dl-seg-b${f[val]===v?' on':''}" onclick="dealDraftSet('${val}','${v}')">${esc(l)}</button>`).join('')}</div>`;
+  const inp=(id,label,val,type='text',extra='')=>`<div class="field"><label for="${id}">${esc(label)}</label><input id="${id}" type="${type}" value="${esc(f[val])}" oninput="dealDraft.${val}=this.value" ${extra}></div>`;
+  return `<div class="dl-form">
+    ${first?'':`<p class="dl-note-change">${svg(I.alert)} Details are already with service, so saving sends them a change request to check off.</p>`}
+    <details class="dl-paste" ${first&&!f.customer?'open':''}><summary>${svg(I.clipboard)} Paste the service email</summary>
+      <p class="muted" style="font-size:12.5px;margin:6px 0">Copy the whole email (subject line too) and paste it here. Check each field after it fills in.</p>
+      <textarea id="dlPaste" class="fb-msg" rows="6" placeholder="Jane Doe PU 12/19 10am, Trade #3511, Signed 12/10&#10;&#10;Service:&#10;PDI&#10;…" oninput="dealDraft.paste=this.value">${esc(f.paste)}</textarea>
+      <button class="btn" style="margin-top:8px" onclick="dealFillFromPaste()">${svg(I.bolt)} Fill the form</button></details>
+    ${inp('dlCustomer','Customer name','customer','text','autocomplete="off" maxlength="80" data-autofocus')}
+    <div class="dl-2">${inp('dlPDate','Pick-up date','pdate','date')}${inp('dlPTime','Pick-up time','ptime','time')}</div>
+    ${inp('dlPNote','Pick-up note (optional)','pickup_note','text','maxlength="80" placeholder="e.g. after 3 PM"')}
+    <div class="field"><span class="dl-lab">Paperwork</span>${seg('Paperwork','signed',[['yes','Signed'],['no','Needs to sign']])}</div>
+    ${f.signed==='yes'?inp('dlSDate','Signed on','signed_date','date'):''}
+    <label class="dl-check"><input type="checkbox" ${f.need_keys?'checked':''} onchange="dealDraft.need_keys=this.checked"> Need keys</label>
+    <div class="dl-2">${inp('dlDown','Down payment ($)','down_payment','number','min="0" step="0.01" inputmode="decimal"')}${inp('dlOwed','Owed ($)','owed','number','min="0" step="0.01" inputmode="decimal"')}</div>
+    <div class="field"><span class="dl-lab">Down payment</span>${seg('Down payment status','down_status',[['collected','Collected'],['needed','Still needed']])}</div>
+    <div class="dl-2">${inp('dlTrade','Trade (year, make, model)','trade','text','maxlength="100" placeholder="e.g. 2015 Jayco Jay Flight, or No trade"')}${inp('dlTradeStk','Trade stock #','trade_stock','text','maxlength="12"')}</div>
+    ${inp('dlTow','Tow vehicle (year, make, model)','tow_vehicle','text','maxlength="100" placeholder="e.g. 2020 Ford F-150"')}
+    <div class="field"><label for="dlItems">Service items (one per line)</label><textarea id="dlItems" class="fb-msg" rows="4" placeholder="State inspection, temp tags&#10;PDI&#10;Walkthrough&#10;Do not winterize" oninput="dealDraft.items=this.value">${esc(f.items)}</textarea></div>
+    <div class="field"><label for="dlNotes">Notes for service</label><textarea id="dlNotes" class="fb-msg" rows="3" maxlength="2000" oninput="dealDraft.notes=this.value">${esc(f.notes)}</textarea></div>
+    <div class="flex wrap" style="gap:9px;margin-top:6px">
+      <button class="btn btn-primary" id="dlSave" onclick="dealSaveDetails(this)">${svg(I.check)} ${first?'Save and send to service':'Send change request'}</button>
+      <button class="btn" onclick="dealMode='view';dealDraft=null;dealRefreshSheet()">Cancel</button></div>
+  </div>`;
+}
+function dealDraftSet(k,v){ if(!dealDraft) return; dealDraft[k]=dealDraft[k]===v?'':v; dealRefreshSheet(`.dl-seg-b[onclick*="'${k}','${v}'"]`); }
+// The service email template: "(Name) PU, Trade stock #/ no trade, Signed with signed date or needs to sign", then
+// Service: (one item per line), Finance: (Down payment- $, Owed: $, CUSTOMER HAS SIGNED, NEED KEYS), TRADE-,
+// TOW VEHICLE-, Sales Person-. Anything it can't place goes into Notes.
+function dealParseEmail(text){
+  const out={}, notes=[];
+  const lines=String(text||'').replace(/\r/g,'').split('\n').map(l=>l.replace(/ /g,' ').trim());
+  const money=s=>{ const m=String(s).match(/\$?\s*([\d,]+(?:\.\d{1,2})?)/); return m&&m[1].replace(/,/g,'')!==''?m[1].replace(/,/g,''):''; };
+  const dateIn=s=>{ const m=String(s).match(/\b(\d{1,2})[\/\-.](\d{1,2})(?:[\/\-.](\d{2,4}))?\b/); if(!m) return null;
+    const now=new Date(); let y=m[3]?+m[3]:now.getFullYear(); if(y<100) y+=2000;
+    const d=new Date(y,+m[1]-1,+m[2]); if(isNaN(d)||d.getMonth()!==+m[1]-1) return null;
+    if(!m[3]&&now-d>60*86400000) d.setFullYear(y+1);
+    const pad=n=>String(n).padStart(2,'0'); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; };
+  const timeIn=s=>{ const m=String(s).match(/\b(\d{1,2})(?::(\d{2}))?\s*(a\.?m\.?|p\.?m\.?|a|p)\b/i)||String(s).match(/\b(\d{1,2}):(\d{2})\b/); if(!m) return '';
+    let h=+m[1]; const mi=+(m[2]||0), ap=(m[3]||'').toLowerCase(); if(ap.startsWith('p')&&h<12) h+=12; if(ap.startsWith('a')&&h===12) h=0; if(h>23||mi>59) return '';
+    return `${String(h).padStart(2,'0')}:${String(mi).padStart(2,'0')}`; };
+  let i=0; while(i<lines.length&&!lines[i]) i++;
+  // subject line (with or without "Subject:")
+  let subj=lines[i]||''; if(/^subject:?\s*$/i.test(subj)){ i++; while(i<lines.length&&!lines[i]) i++; subj=lines[i]||''; }
+  subj=subj.replace(/^subject:\s*/i,'');
+  if(subj&&!/^(service|finance)\s*:/i.test(subj)){
+    i++;
+    const parts=subj.split(/\s*,\s*/);
+    const p0=parts.shift()||'', m=p0.match(/^(.*?)\s*\bP\/?U\b\s*(.*)$/i);
+    if(m){ out.customer=m[1].replace(/[()]/g,'').trim(); const when=m[2]; const dt=dateIn(when), tm=timeIn(when); if(dt) out.pdate=dt; if(tm) out.ptime=tm; if(!dt&&when.trim()) out.pickup_note=when.trim(); }
+    else out.customer=p0.replace(/[()]/g,'').trim();
+    for(const p of parts.flatMap(x=>x.split(/\s+\/\s*(?=[a-z])/i))){   // "Trade #3511 / Signed 12/10" = two parts
+      let hit=false;
+      if(/no\s*trade/i.test(p)){ out.trade='No trade'; hit=true; }
+      const tr=p.match(/trade\b[^0-9#]*#?\s*(\d{3,6})/i); if(tr){ out.trade_stock=tr[1]; hit=true; }
+      if(/needs?\s*to\s*sign|not\s*signed/i.test(p)){ out.signed='no'; hit=true; }
+      else if(/\bsigned\b/i.test(p)){ out.signed='yes'; const dt=dateIn(p.replace(/^.*?\bsigned\b/i,'')); if(dt) out.signed_date=dt; hit=true; }
+      if(hit) continue;
+      const dt=dateIn(p), tm=timeIn(p); if((dt||tm)&&!out.pdate){ if(dt) out.pdate=dt; if(tm) out.ptime=tm; continue; }
+      if(p.trim()) notes.push(p.trim());
+    }
+  }
+  let sec=null; const items=[];
+  for(;i<lines.length;i++){
+    const l=lines[i]; if(!l) continue;
+    if(/^(thank you|thanks)\b/i.test(l)) break;
+    if(/^service\s*:?\s*$/i.test(l)){ sec='service'; continue; }
+    if(/^finance\s*:?\s*$/i.test(l)){ sec='finance'; continue; }
+    let m;
+    if((m=l.match(/^trade\s*[-:–]\s*(.*)$/i))){ sec=null; const v=m[1].trim(); if(v) out.trade=/^(none|no trade|n\/?a)$/i.test(v)?'No trade':v; continue; }
+    if((m=l.match(/^tow\s*ve\w*\s*[-:–]\s*(.*)$/i))){ sec=null; if(m[1].trim()) out.tow_vehicle=m[1].trim(); continue; }
+    if((m=l.match(/^sales\s*person\s*[-:–]\s*(.*)$/i))){ sec=null; if(m[1].trim()) out.salesperson=m[1].trim(); continue; }
+    if((m=l.match(/^down\s*payment\s*[-:–]?\s*(.*)$/i))){ const v=money(m[1]); if(v) out.down_payment=v;
+      if(/collect|paid|rec(eive)?d|in hand/i.test(m[1])) out.down_status='collected'; else if(/need|due|owe|pending/i.test(m[1])) out.down_status='needed'; continue; }
+    if((m=l.match(/^owed\s*[-:–]?\s*(.*)$/i))){ const v=money(m[1]); if(v) out.owed=v; continue; }
+    if(/customer\s+has\s+signed/i.test(l)){ out.signed='yes'; const dt=dateIn(l); if(dt) out.signed_date=dt; continue; }
+    if(/needs?\s+to\s+sign/i.test(l)){ out.signed='no'; continue; }
+    if(/^need(s)?\s+keys?\b/i.test(l)){ out.need_keys=true; continue; }
+    if(sec==='service'){ const t=l.replace(/\s*[-–:]\s*$/,'').trim(); if(t) items.push(t); continue; }
+    notes.push(l);
+  }
+  if(items.length) out.items=items.join('\n');
+  if(notes.length) out.notes=notes.join('\n');
+  return out;
+}
+function dealFillFromPaste(){
+  if(!dealDraft) return;
+  const p=dealParseEmail(dealDraft.paste||''), keys=Object.keys(p).filter(k=>k!=='salesperson');
+  if(!keys.length){ toast('Nothing in that text matched the service email. Fill in the form instead.','warn'); return; }
+  for(const k of keys){ if(k==='notes'&&dealDraft.notes&&!dealDraft.notes.includes(p.notes)) dealDraft.notes=dealDraft.notes+'\n'+p.notes; else dealDraft[k]=p[k]; }
+  dealRefreshSheet('#dlCustomer');
+  const d=dealById(dealOpenId), sp=p.salesperson, mine=dealMyName();
+  const warn=sp&&mine&&!mine.toLowerCase().includes(sp.toLowerCase().split(' ')[0])?` The email names ${sp} as the salesperson.`:'';
+  toast(`Filled ${keys.length} field${keys.length!==1?'s':''}. Check them before you save.${warn}`,warn?'warn':'ok');
+  const det=$('#modalBox .dl-paste'); if(det) det.open=false;
+}
+function dealDraftToRow(f,d){
+  const num=v=>{ const s=String(v||'').replace(/[^0-9.]/g,''); return s===''?null:Math.round(parseFloat(s)*100)/100; };
+  let pickup_at=null;
+  if(f.pdate){ const t=new Date(`${f.pdate}T${f.ptime||'00:00'}`); if(!isNaN(t)) pickup_at=t.toISOString(); }
+  const old=Array.isArray(d.service_items)?d.service_items:[];
+  const items=String(f.items||'').split('\n').map(s=>s.trim()).filter(Boolean).map(t=>old.find(o=>o.t.toLowerCase()===t.toLowerCase())||{t,done:false,by:null,at:null});
+  return { customer:f.customer.trim()||null, pickup_at, pickup_note:f.pickup_note.trim()||null, signed:f.signed===''?null:f.signed==='yes',
+    signed_date:f.signed==='yes'&&f.signed_date?f.signed_date:null, need_keys:!!f.need_keys, down_payment:num(f.down_payment), down_status:f.down_status||null,
+    owed:num(f.owed), trade:f.trade.trim()||null, trade_stock:String(f.trade_stock||'').replace(/^#/,'').trim()||null, tow_vehicle:f.tow_vehicle.trim()||null,
+    service_items:items, notes:f.notes.trim()||null };
+}
+function dealFieldText(k,v){
+  if(v==null||v==='') return 'blank';
+  if(k==='pickup_at') return dealFmtPickup({pickup_at:v});
+  if(k==='signed') return v?'Signed':'Needs to sign';
+  if(k==='need_keys') return v?'Need keys':'No keys needed';
+  if(k==='down_payment'||k==='owed') return dealMoney(v);
+  if(k==='down_status') return v==='needed'?'Still needed':'Collected';
+  if(k==='signed_date') return new Date(v+'T12:00').toLocaleDateString([], {month:'short',day:'numeric'});
+  return String(v);
+}
+function dealDiff(d,row){
+  const lines=[], diff={};
+  for(const [k,label] of DEAL_FIELDS){
+    let a=d[k], b=row[k];
+    if(k==='down_payment'||k==='owed'){ a=a==null?null:Number(a); b=b==null?null:Number(b); }
+    if(k==='pickup_at'){ a=a?new Date(a).getTime():null; b=b?new Date(b).getTime():null; }
+    if((a??null)===(b??null)||(k==='need_keys'&&!!a===!!b)) continue;
+    diff[k]={from:d[k]??null,to:row[k]??null};
+    lines.push(`${label}: ${dealFieldText(k,d[k])} → ${dealFieldText(k,row[k])}`);
+  }
+  const oldT=(d.service_items||[]).map(i=>i.t), newT=row.service_items.map(i=>i.t);
+  const added=newT.filter(t=>!oldT.some(o=>o.toLowerCase()===t.toLowerCase())), removed=oldT.filter(t=>!newT.some(o=>o.toLowerCase()===t.toLowerCase()));
+  if(added.length){ lines.push(`Service item${added.length>1?'s':''} added: ${added.join(', ')}`); diff.items_added=added; }
+  if(removed.length){ lines.push(`Service item${removed.length>1?'s':''} removed: ${removed.join(', ')}`); diff.items_removed=removed; }
+  return {lines,diff};
+}
+
+/* ---- writes ---- */
+async function dealWrite(fn,okMsg){
+  if(dealBusy) return false;
+  if(!supabaseClient||!authUser||!navigator.onLine){ toast('You’re offline. Try again when you’re connected.','warn'); return false; }
+  dealBusy=true;
+  try{ await fn(); if(okMsg) toast(okMsg,'ok'); await dealsFetch(); return true; }
+  catch(e){ toast('Couldn’t save: '+String(e&&e.message||e),'warn'); return false; }
+  finally{ dealBusy=false; }
+}
+async function dealLog(dealId,kind,extra){
+  const {error}=await supabaseClient.from('deal_events').insert({deal_id:dealId,kind,actor_id:dealMe(),actor_name:dealMyName(),source:'app',...(extra||{})});
+  if(error) throw error;
+}
+async function dealPatch(id,patch){ const {data,error}=await supabaseClient.from('deals').update(patch).eq('id',id).select(); if(error) throw error; return data; }
+async function dealClaim(){
+  const d=dealById(dealOpenId); if(!d) return;
+  await dealWrite(async()=>{
+    const {data,error}=await supabaseClient.from('deals').update({rep_id:dealMe(),rep_name:dealMyName()}).eq('id',d.id).is('rep_id',null).select();
+    if(error) throw error; if(!data||!data.length) throw new Error('someone else claimed it first');
+    await dealLog(d.id,'claim');
+  },'Claimed. Add the deal details next.');
+}
+function dealEdit(){ const d=dealById(dealOpenId); if(!d) return; dealMode='edit'; dealDraft=dealDraftFrom(d); dealRefreshSheet(dealHasDetails(d)?'#dlCustomer':'#dlPaste'); }
+async function dealSaveDetails(btn){
+  const d=dealById(dealOpenId); if(!d||!dealDraft) return;
+  const row=dealDraftToRow(dealDraft,d), first=!dealHasDetails(d);
+  if(!row.customer){ toast('Add the customer’s name first','warn'); const c=$('#dlCustomer'); if(c) c.focus(); return; }
+  const {lines,diff}=dealDiff(d,row);
+  if(!first&&!lines.length){ dealMode='view'; dealDraft=null; dealRefreshSheet(); toast('No changes to send'); return; }
+  if(btn){ btn.disabled=true; }
+  const ok=await dealWrite(async()=>{
+    await dealPatch(d.id,{...row,...(first?{details_at:new Date().toISOString()}:{}),...(d.rep_id?{}:{rep_id:dealMe(),rep_name:dealMyName()})});
+    if(first) await dealLog(d.id,'details');
+    else{
+      const summary=lines.join('\n');
+      const {error}=await supabaseClient.from('deal_changes').insert({deal_id:d.id,by_id:dealMe(),by_name:dealMyName(),summary,diff});
+      if(error) throw error;
+      await dealLog(d.id,'change',{text:lines.length>1?`${lines[0]} (+${lines.length-1} more)`:lines[0]});
+    }
+  },first?'Sent to service':'Change request sent to service');
+  if(btn) btn.disabled=false;
+  if(ok){ dealMode='view'; dealDraft=null; dealRefreshSheet(); }
+}
+async function dealToggleItem(i,done){
+  const d=dealById(dealOpenId); if(!d) return;
+  await dealWrite(async()=>{
+    const {data,error}=await supabaseClient.from('deals').select('service_items').eq('id',d.id).single(); if(error) throw error;   // latest copy: two people may tick at once
+    const items=Array.isArray(data.service_items)?data.service_items:[]; const it=items[i]; if(!it) return;
+    items[i]={...it,done,by:done?dealMyName():null,at:done?new Date().toISOString():null};
+    await dealPatch(d.id,{service_items:items});
+    await dealLog(d.id,'item',{text:it.t,data:{done}});
+  });
+}
+async function dealChangeStatus(id,status){
+  const d=dealById(dealOpenId); if(!d) return;
+  const now=new Date().toISOString(), me=dealMyName();
+  await dealWrite(async()=>{
+    const patch=status==='seen'?{status,seen_by_name:me,seen_at:now}:{status,done_by_name:me,done_at:now};
+    const c=dealsState().changes.find(x=>x.id===id); if(status==='done'&&c&&!c.seen_at){ patch.seen_by_name=me; patch.seen_at=now; }
+    const {error}=await supabaseClient.from('deal_changes').update(patch).eq('id',id); if(error) throw error;
+    await dealLog(d.id,status);
+  },status==='seen'?'Marked as seen':'Marked as done');
+}
+async function dealSendNote(btn){
+  const d=dealById(dealOpenId), t=($('#dlNote')||{}).value; if(!d) return;
+  if(!t||!t.trim()){ toast('Write a message first','warn'); return; }
+  if(btn) btn.disabled=true;
+  const ok=await dealWrite(()=>dealLog(d.id,'note',{text:t.trim().slice(0,1000)}),'Message sent');
+  if(btn) btn.disabled=false;
+  if(ok){ const n=$('#dlNote'); if(n) n.value=''; }
+}
+async function dealSetStage(k){
+  const d=dealById(dealOpenId); if(!d||!DEAL_ORDER[k]) return;
+  await dealWrite(async()=>{ await dealPatch(d.id,{stage:k,hold:false,flag:null,stage_at:{...(d.stage_at||{}),[k]:new Date().toISOString()}}); await dealLog(d.id,'stage',{stage:k}); },`Stage set to ${DEAL_STAGE_LABEL[k]}`);
+}
+async function dealDeliver(hold){
+  const d=dealById(dealOpenId); if(!d) return;
+  const now=new Date().toISOString();
+  await dealWrite(async()=>{ await dealPatch(d.id,{stage:'delivered',hold:!!hold,flag:null,stage_at:{...(d.stage_at||{}),delivered:now},completed_at:hold?null:now}); await dealLog(d.id,'delivered',{stage:'delivered',text:hold?'hold':null}); },
+    hold?'Delivered, holding for pick-up':'Delivered. The deal is complete.');
+}
+async function dealPickedUp(){
+  const d=dealById(dealOpenId); if(!d) return;
+  const now=new Date().toISOString();
+  await dealWrite(async()=>{ await dealPatch(d.id,{hold:false,picked_up_at:now,completed_at:now}); await dealLog(d.id,'pickup'); },'Picked up. The deal is complete.');
+}
+async function dealCancel(sure){
+  const d=dealById(dealOpenId); if(!d||!sure) return;
+  dealConfirmCancel=false;
+  await dealWrite(async()=>{ await dealPatch(d.id,{stage:'cancelled',flag:null,hold:false,stage_at:{...(d.stage_at||{}),cancelled:new Date().toISOString()}}); await dealLog(d.id,'cancel'); },'Marked as fallen through');
+}
+async function dealReopen(){
+  const d=dealById(dealOpenId); if(!d) return;
+  if(dealForStock(d.stock)){ toast(`Stock #${d.stock} already has an active deal`,'warn'); return; }
+  const back=['bay','wash','pulled','sold'].find(k=>(d.stage_at||{})[k])||'sold';
+  await dealWrite(async()=>{ await dealPatch(d.id,{stage:back,completed_at:null,picked_up_at:null,hold:false}); await dealLog(d.id,'reopen',{stage:back}); },'Deal reopened');
+}
+async function dealDismissFlag(){
+  const d=dealById(dealOpenId); if(!d) return;
+  await dealWrite(async()=>{ await dealPatch(d.id,{flag:'dismissed'}); },'Got it');
+}
+
+/* ---- starting a deal by hand (sold before it's on the lot, or the sheet hasn't caught up) ---- */
+let dealStartStock='';
+function openDealStart(stock){
+  dealStartStock=stock?String(stock).replace(/\D/g,''):'';
+  dealOpenId=null; dealMode='start';
+  $('#modalBox').setAttribute('aria-label','Start a deal');
+  $('#modalBox').innerHTML=dealStartHtml();
+  $('#modalBack').classList.add('show');
+  setTimeout(()=>{ const i=$('#dlStartStock'); if(i) i.focus({preventScroll:true}); },30);
+}
+function dealStartHtml(){
+  const s=dealStartStock, u=s?state.units.find(x=>String(x.stock||'').replace(/\D/g,'')===s):null, ex=s?dealForStock(s):null;
+  return `<div class="modal-body deal">
+    <div class="flex" style="justify-content:space-between;align-items:flex-start;gap:10px">
+      <div><div class="eyebrow">Deals</div><h2 style="font-size:20px;margin:0">Start a deal</h2>
+      <p class="muted" style="margin:2px 0 0;font-size:13px">For a unit sold before it’s on the lot, or one the Lot Map hasn’t caught up on.</p></div>
+      <button class="lm-iconbtn" onclick="dealClose()" aria-label="Close">${svg(I.x)}</button></div>
+    <div class="field" style="margin-top:14px"><label for="dlStartStock">Stock #</label>
+      <input id="dlStartStock" type="text" inputmode="numeric" maxlength="6" value="${esc(s)}" oninput="dealStartStock=this.value.replace(/\\D/g,'');dealStartPeek()" onkeydown="if(event.key==='Enter')dealStart(this)"></div>
+    <p id="dlStartPeek" class="muted" style="font-size:13px;min-height:20px;margin:-4px 0 12px" aria-live="polite">${dealStartPeekText(u,ex,s)}</p>
+    <div class="flex wrap" style="gap:9px"><button class="btn btn-primary" onclick="dealStart(this)">${svg(I.plus)} Start the deal</button><button class="btn" onclick="dealClose()">Cancel</button></div>
+  </div>`;
+}
+function dealStartPeekText(u,ex,s){
+  if(!s) return '';
+  if(ex) return `Stock #${esc(s)} already has a deal at ${esc(DEAL_STAGE_LABEL[ex.stage]||ex.stage)}.`;
+  return u?esc(`${unitYear(u)} ${u.model||unitTitle(u)}${u.manufacturer?' · '+u.manufacturer:''}`):'Not in Lot Master’s inventory. You can still start the deal.';
+}
+function dealStartPeek(){ const p=$('#dlStartPeek'); if(!p) return; const s=dealStartStock, u=s?state.units.find(x=>String(x.stock||'').replace(/\D/g,'')===s):null; p.innerHTML=dealStartPeekText(u,s?dealForStock(s):null,s); }
+async function dealStart(btn){
+  const s=dealStartStock; if(!/^\d{3,6}$/.test(s)){ toast('Enter the stock #','warn'); return; }
+  const ex=dealForStock(s); if(ex){ openDeal(ex.id); return; }
+  const u=state.units.find(x=>String(x.stock||'').replace(/\D/g,'')===s);
+  let newId=null;
+  if(btn) btn.disabled=true;
+  const ok=await dealWrite(async()=>{
+    const {data,error}=await supabaseClient.from('deals').insert({stock:s,model:u?(u.model||unitTitle(u)):null,stage:'sold',stage_at:{sold:new Date().toISOString()},rep_id:dealMe(),rep_name:dealMyName(),source:'app'}).select();
+    if(error) throw /duplicate|unique/i.test(error.message||'')?new Error(`stock #${s} already has an active deal`):error;
+    newId=data&&data[0]&&data[0].id; if(newId) await dealLog(newId,'created',{stage:'sold'});
+  },'Deal started');
+  if(btn) btn.disabled=false;
+  if(ok&&newId) openDeal(newId,'edit');
+}
+
+/* ---- hooks: unit detail row, Settings ---- */
+function dealRowHtml(u){
+  if(!authUser||!u||!u.stock) return '';
+  const d=dealForStock(u.stock);
+  if(d) return `<dt>Deal</dt><dd><span class="dl-stage s-${esc(d.stage)}">${esc(d.hold?'Delivered · holding':DEAL_STAGE_LABEL[d.stage]||d.stage)}</span><span class="muted"> · ${esc(d.rep_name||'Unclaimed')}</span> <button class="btn lot-maplink" onclick="openDeal('${d.id}')">${svg(I.deal)} Open deal</button></dd>`;
+  if(u.availability==='pending') return `<dt>Deal</dt><dd><span class="muted">Sold? No deal yet.</span> <button class="btn lot-maplink" onclick="openDealStart('${esc(String(u.stock).replace(/\D/g,''))}')">${svg(I.plus)} Start a deal</button></dd>`;
+  return '';
+}
+function dealsSettingsHtml(){
+  const r=dealRole();
+  return `<div class="panel" style="margin-top:18px">
+    <div class="panel-head"><h3>Deals</h3><span class="sub">Choose which view of the Deals tab you see.</span></div>
+    <div class="panel-pad">
+      <span class="dl-lab" id="dlRoleLab">View as</span>
+      <div class="dl-seg" role="radiogroup" aria-labelledby="dlRoleLab">
+        <button type="button" role="radio" aria-checked="${r==='sales'}" class="dl-seg-b${r==='sales'?' on':''}" onclick="setDealRole('sales')">Sales</button>
+        <button type="button" role="radio" aria-checked="${r==='service'}" class="dl-seg-b${r==='service'?' on':''}" onclick="setDealRole('service')">Service</button></div>
+      <p class="muted" style="font-size:12.5px;margin:8px 0 0">${r==='service'?'Service sees every active deal by stage, checks off service items and handles change requests.':'Sales sees unclaimed sold units, your deals and the team’s. You add details and request changes.'}</p>
+    </div></div>`;
+}
+function setDealRole(r){ state.settings.dealRole=r==='service'?'service':'sales'; saveState(); render(); const b=$(`.dl-seg-b[onclick*="'${state.settings.dealRole}'"]`); if(b) b.focus({preventScroll:true}); }
+
+window.openDeal=openDeal; window.dealClose=dealClose; window.setDealsTab=setDealsTab; window.dealClaim=dealClaim; window.dealEdit=dealEdit;
+window.dealSaveDetails=dealSaveDetails; window.dealFillFromPaste=dealFillFromPaste; window.dealDraftSet=dealDraftSet; window.dealToggleItem=dealToggleItem;
+window.dealChangeStatus=dealChangeStatus; window.dealSendNote=dealSendNote; window.dealSetStage=dealSetStage; window.dealDeliver=dealDeliver;
+window.dealPickedUp=dealPickedUp; window.dealCancel=dealCancel; window.dealReopen=dealReopen; window.dealDismissFlag=dealDismissFlag;
+window.openDealStart=openDealStart; window.dealStart=dealStart; window.dealStartPeek=dealStartPeek; window.setDealRole=setDealRole;
+window.dealRefreshSheet=dealRefreshSheet;
 
 /* ---------- Send feedback ----------
    A short form (type, message, optional screenshot) posted to the send-feedback Edge Function, which saves it and
@@ -7336,6 +8156,7 @@ function wireAuthListener(){
     if(!!authUser===wasSignedOut||(_event==='PASSWORD_RECOVERY'&&!codeReset)) setTimeout(()=>{ render(); if(authUser) syncLotPresence(); },0);   // door opens or closes
     authReady=true;
     updateSyncPill();
+    if(authUser&&wasSignedOut) dealsStart(); else if(!authUser&&!wasSignedOut) dealsStop();
     if(authUser && wasSignedOut) pullRemoteToLocal().then(()=>{
       if(_event==='SIGNED_IN'){
         const st=remoteSyncStatus;
@@ -7407,8 +8228,8 @@ function wireGlobal(){
   setTimeout(()=>{ loadBrochureManifest(); },2500);   // brochure page list, so the first brochure tap opens instantly
   appScroller().addEventListener('scroll',()=>{ if(centerCands.size) scheduleCenterPick(); },{passive:true});
   window.addEventListener('resize',()=>{ if(centerCands.size) scheduleCenterPick(); if(route==='browse'){ cancelAnimationFrame(duoSync._r); duoSync._r=requestAnimationFrame(()=>{ duoSync(); fitBrowseLogoRow(); }); } if(route==='study'&&studySplitShown!==null&&studySplit()!==studySplitShown){ cancelAnimationFrame(duoSync._s); duoSync._s=requestAnimationFrame(()=>render()); } },{passive:true});
-  $('#modalBack').addEventListener('click',e=>{ if(e.target.id==='modalBack'){ if(fbIsOpen()) fbClose(); else if(gdIsOpen()) gdClose(); else closeDetail(); } });
-  document.addEventListener('keydown',e=>{ if(zoomOpen){ zoomKey(e); return; } if(gdIsOpen()){ if(e.key==='Escape'){ gdClose(); return; } if(e.key==='ArrowRight'){ gdGo(gdStep+1); return; } if(e.key==='ArrowLeft'){ gdGo(gdStep-1); return; } } if(e.key==='Escape'){ if(fbIsOpen()){ fbClose(); return; } closeBrochure(); closeDetail(); } if(detailId&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||'')){ if(e.key==='ArrowLeft'){navigateToSibling(-1);} else if(e.key==='ArrowRight'){navigateToSibling(1);} }
+  $('#modalBack').addEventListener('click',e=>{ if(e.target.id==='modalBack'){ if(fbIsOpen()) fbClose(); else if(gdIsOpen()) gdClose(); else if(dealIsOpen()) dealClose(); else closeDetail(); } });
+  document.addEventListener('keydown',e=>{ if(zoomOpen){ zoomKey(e); return; } if(gdIsOpen()){ if(e.key==='Escape'){ gdClose(); return; } if(e.key==='ArrowRight'){ gdGo(gdStep+1); return; } if(e.key==='ArrowLeft'){ gdGo(gdStep-1); return; } } if(e.key==='Escape'){ if(fbIsOpen()){ fbClose(); return; } if(dealIsOpen()){ dealClose(); return; } closeBrochure(); closeDetail(); } if(detailId&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||'')){ if(e.key==='ArrowLeft'){navigateToSibling(-1);} else if(e.key==='ArrowRight'){navigateToSibling(1);} }
     if(session&&route==='study'){
       const step=session.mode==='adaptive'?curStep():null;
       const isFlashcard = session.mode==='flashcard' || (session.mode==='adaptive' && step && step.kind==='card' && step.presentation==='flashcard');
