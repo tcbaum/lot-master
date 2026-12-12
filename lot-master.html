@@ -1275,12 +1275,42 @@ html.gated body{overflow:hidden}
 .lm-rep-rows{font-size:12.5px;margin-top:2px}
 .lm-rep-tabs{display:flex;flex-wrap:wrap;gap:6px;padding:8px 0 10px}
 .lm-rep-tabs .chip{white-space:nowrap;min-height:36px;padding-inline:12px}
-.lm-rep-sum{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.lm-rep-pill{display:inline-flex;gap:5px;align-items:center;font-size:12.5px;padding:5px 10px;border-radius:999px;background:var(--brand-soft);color:var(--text);text-decoration:none;min-height:28px}
-.lm-rep-pill b{color:var(--brand-ink);font-variant-numeric:tabular-nums}
-.lm-rep-cat{margin-top:12px;scroll-margin-top:8px}
-.lm-rep-cat h4{margin:0 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;gap:6px;align-items:center}
-.lm-rep-cat h4 span{font-variant-numeric:tabular-nums;color:var(--brand-ink)}
+.lm-rep-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.lm-rep-f{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:6px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:13px;font-weight:600;text-align:left;cursor:pointer;transition:background .15s,border-color .15s}
+.lm-rep-f b{font-variant-numeric:tabular-nums;font-size:15px;color:var(--brand-ink)}
+.lm-rep-f:hover:not(:disabled){border-color:var(--brand-ink)}
+.lm-rep-f:focus-visible{outline:3px solid var(--brand-ink);outline-offset:2px}
+.lm-rep-f.on{background:var(--brand-fill);border-color:var(--brand-fill);color:#fff}
+.lm-rep-f.on b{color:#fff}
+.lm-rep-f.zero{cursor:default;background:transparent;border-style:dashed;color:var(--muted);font-weight:500}
+.lm-rep-f.zero b{color:var(--muted);font-weight:500}
+.lm-rep-f-l{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.lm-rep-dot{width:8px;height:8px;border-radius:50%;background:#F4B400;box-shadow:0 0 0 2px var(--card);flex:none}
+.lm-rep-list{animation:lmRepIn .18s ease-out}
+@keyframes lmRepIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.lm-rep-list{animation:none}.lm-rep-f{transition:none}}
+.lm-rep-hint{font-size:12.5px;margin:2px 0 0}
+/* Send feedback form */
+.fb-kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:16px 0 14px}
+.fb-kind{min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:13.5px;font-weight:600;text-align:left;cursor:pointer}
+.fb-kind:hover{border-color:var(--brand-ink)}
+.fb-kind.on{background:var(--brand-fill);border-color:var(--brand-fill);color:#fff}
+.fb-kind:focus-visible,.fb-msg:focus-visible{outline:3px solid var(--brand-ink);outline-offset:2px}
+.fb-label{display:block;font-size:13px;font-weight:600;margin:0 0 6px}
+.fb-msg{width:100%;box-sizing:border-box;padding:10px 12px;line-height:1.45;resize:vertical;min-height:110px}
+.fb-count{font-size:12px;min-height:16px;text-align:right;margin-top:2px}
+.fb-shot{margin-top:6px}
+.fb-shot img{width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.fb-shot:has(img){display:flex;gap:12px;align-items:center}
+.fb-shot div{display:flex;flex-direction:column;gap:4px;font-size:13.5px}
+.fb-add{cursor:pointer;min-height:44px}
+.fb-add:focus-within{outline:3px solid var(--brand-ink);outline-offset:2px}
+.linkbtn{background:none;border:0;padding:6px 0;min-height:32px;color:var(--brand-ink);font:inherit;font-size:13px;font-weight:600;text-align:left;cursor:pointer;text-decoration:underline}
+.fb-ctx{margin-top:12px;font-size:12.5px;color:var(--muted)}
+.fb-ctx summary{cursor:pointer;min-height:32px;display:flex;align-items:center}
+.fb-ctx ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}
+.fb-ctx li{display:grid;grid-template-columns:64px 1fr;gap:8px;color:var(--text)}
+.fb-ctx li span{color:var(--muted)}
 .lm-rep-item{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:8px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:6px;min-height:44px;cursor:pointer;color:var(--text);font-family:inherit}
 .lm-rep-item:hover{border-color:var(--brand-ink)}
 .lm-rep-item:focus-visible{outline:3px solid var(--brand-ink);outline-offset:2px}
@@ -2768,16 +2798,17 @@ function lotMyRep(){ const e=String((authUser&&authUser.email)||storedAuthEmail(
 function lotRowsText(rows){ return rows.length===1?`Row ${rows[0]}`:`Rows ${rows.slice(0,-1).join(', ')} & ${rows[rows.length-1]}`; }
 function lotPossessive(name){ return /s$/i.test(name)?name+'\u2019':name+'\u2019s'; }
 // What needs attention in a rep's rows, grouped the way a rep works through it. Each spot can appear in more than one group.
+// The six "pri" groups always show (with a 0 when empty), in Taylor's order; the rest show only when they have something.
 const LOT_REPORT_CATS=[
-  {k:'arrived', label:'Arrived, needs its spot', test:(s,st)=>st==='arrived'},
-  {k:'incoming',label:'Incoming',                test:(s,st)=>st==='incoming'||st==='reserved'},
-  {k:'photos',  label:'Needs photos',            test:s=>s.status==='photos'||(s.todo||[]).includes('P')},
-  {k:'repair',  label:'Repair or parts hold',    test:s=>s.status==='repair'||s.status==='parts'||(s.todo||[]).includes('R')},
-  {k:'move',    label:'Needs moving',            test:s=>s.status==='move'},
-  {k:'away',    label:'Off its spot',            test:(s,st)=>st==='away'},
-  {k:'sold',    label:'Sold, still on the lot',  test:s=>s.status==='sold'},
-  {k:'todo',    label:'Other to-dos',            test:s=>(s.todo||[]).some(t=>!['P','R','MAP'].includes(t))},
-  {k:'notes',   label:'Notes',                   test:s=>!!s.note},
+  {k:'arrived', label:'Arrived',              pri:true, test:(s,st)=>st==='arrived'},
+  {k:'incoming',label:'Inbound',              pri:true, test:(s,st)=>st==='incoming'||st==='reserved'},
+  {k:'photos',  label:'Needs photos',         pri:true, test:s=>s.status==='photos'||(s.todo||[]).includes('P')},
+  {k:'repair',  label:'Repair or parts hold', pri:true, test:s=>s.status==='repair'||s.status==='parts'||(s.todo||[]).includes('R')},
+  {k:'away',    label:'Off lot',              pri:true, test:(s,st)=>st==='away'},
+  {k:'notes',   label:'Notes',                pri:true, test:s=>!!s.note},
+  {k:'move',    label:'Needs moving',         test:s=>s.status==='move'},
+  {k:'sold',    label:'Sold, still on lot',   test:s=>s.status==='sold'},
+  {k:'todo',    label:'Other to-dos',         test:s=>(s.todo||[]).some(t=>!['P','R','MAP'].includes(t))},
 ];
 function lotAreaReport(rep){
   if(!rep||!lotLayout()) return null;
@@ -2792,7 +2823,7 @@ function lotAreaReport(rep){
       key:`${c.k}|${s.cell}|${s.belongs||''}`});
   });
   const keys=cats.flatMap(c=>c.items.map(i=>i.key));
-  return {rep,cats:cats.filter(c=>c.items.length),spots,keys,total:new Set(cats.flatMap(c=>c.items.map(i=>i.cell))).size};
+  return {rep,cats:cats.filter(c=>c.items.length),shown:cats.filter(c=>c.pri||c.items.length),spots,keys,total:new Set(cats.flatMap(c=>c.items.map(i=>i.cell))).size};
 }
 // "New since you last looked": keys the rep hasn't seen in their report yet (none counted until they've opened it once).
 function lotAreaNew(rep){
@@ -2802,28 +2833,35 @@ function lotAreaNew(rep){
   const old=new Set(seen.keys||[]); const fresh=new Set(r.keys.filter(k=>!old.has(k)).map(k=>k.split('|')[1]));
   return {count:fresh.size,report:r,first:false,freshCells:fresh};
 }
-let lotReportOpen=false, lotReportRepId=null;
+let lotReportOpen=false, lotReportRepId=null, lotReportCat=null;
 function lotReportRep(){ return LOT_REPS.find(r=>r.id===lotReportRepId)||lotMyRep()||LOT_REPS[0]; }
+// The report shows one chip per group with its count; tapping a chip opens that group's units below (one open at a time).
 function lotReportHtml(){
   const rep=lotReportRep(), r=lotAreaReport(rep), mine=lotMyRep()===rep;
   const nw=mine?lotAreaNew(rep):null, fresh=nw&&!nw.first?nw.freshCells:null;
   const tabs=LOT_REPS.map(x=>`<button class="chip${x===rep?' on':''}" aria-pressed="${x===rep}" onclick="lotReportSetRep('${x.id}')">${esc(x.short)}</button>`).join('');
+  const open=r&&r.shown.find(c=>c.k===lotReportCat&&c.items.length);
+  const filters=r?`<div class="lm-rep-filters" role="group" aria-label="What needs attention">${r.shown.map(c=>{
+      const n=c.items.length, isNew=fresh&&c.items.some(i=>fresh.has(i.cell)), on=open===c;
+      return `<button class="lm-rep-f${on?' on':''}${n?'':' zero'}" data-cat="${c.k}" ${n?`aria-expanded="${on}" aria-controls="lmRepList" onclick="lotReportToggleCat('${c.k}')"`:'disabled'}>
+        <span class="lm-rep-f-l">${esc(c.label)}${isNew?'<i class="lm-rep-dot" role="img" aria-label="new"></i>':''}</span><b>${n}</b></button>`;}).join('')}</div>`:'';
+  const list=open?`<section class="lm-rep-list" id="lmRepList" aria-label="${esc(open.label)}">
+      ${open.items.map(i=>`<button class="lm-rep-item" onclick="lotReportGo('${i.cell}')">
+        <span class="lm-rep-main"><b>${i.stock?'#'+esc(i.stock):esc(i.model||'Spot')}</b>${i.stock&&i.model?` <span>${esc(i.model)}</span>`:''}${fresh&&fresh.has(i.cell)?` <em class="lm-rep-new">New</em>`:''}</span>
+        <span class="lm-rep-sub">Row ${i.row}, spot ${i.spot}${i.detail?' · '+esc(i.detail):''}</span>
+        ${svg(I.chevR)}</button>`).join('')}</section>`:'';
   const body=!r?`<p class="muted">The lot map hasn't loaded yet.</p>`
-    :!r.cats.length?`<div class="lm-rep-clear">${svg(I.check)}<span><b>All clear.</b> Nothing in ${lotRowsText(rep.rows)} needs attention right now.</span></div>`
-    :`<div class="lm-rep-sum">${r.cats.map(c=>`<a class="lm-rep-pill" href="#lmrep-${c.k}" onclick="event.preventDefault();document.getElementById('lmrep-${c.k}').scrollIntoView({block:'start',behavior:'smooth'})"><b>${c.items.length}</b> ${esc(c.label)}</a>`).join('')}</div>
-      ${r.cats.map(c=>`<section class="lm-rep-cat" id="lmrep-${c.k}" aria-labelledby="lmrep-h-${c.k}">
-        <h4 id="lmrep-h-${c.k}">${esc(c.label)} <span>${c.items.length}</span></h4>
-        ${c.items.map(i=>`<button class="lm-rep-item" onclick="lotReportGo('${i.cell}')">
-          <span class="lm-rep-main"><b>${i.stock?'#'+esc(i.stock):esc(i.model||'Spot')}</b>${i.stock&&i.model?` <span>${esc(i.model)}</span>`:''}${fresh&&fresh.has(i.cell)?` <em class="lm-rep-new">New</em>`:''}</span>
-          <span class="lm-rep-sub">Row ${i.row}, spot ${i.spot}${i.detail?' \u00b7 '+esc(i.detail):''}</span>
-          ${svg(I.chevR)}</button>`).join('')}
-      </section>`).join('')}`;
+    :`${filters}${!r.cats.length?`<div class="lm-rep-clear">${svg(I.check)}<span><b>All clear.</b> Nothing in ${lotRowsText(rep.rows)} needs attention right now.</span></div>`
+      :open?list:`<p class="muted lm-rep-hint">Tap a group to see its units.</p>`}`;
   return `<div class="lm-key-h lm-rep-h"><div><b id="lmReportTitle">${esc(lotPossessive(rep.first===rep.short?rep.first:rep.short))} status report</b>
-      <div class="muted lm-rep-rows">${lotRowsText(rep.rows)}${r?` \u00b7 ${r.spots} unit${r.spots!==1?'s':''}`:''}</div></div>
+      <div class="muted lm-rep-rows">${lotRowsText(rep.rows)}${r?` · ${r.spots} unit${r.spots!==1?'s':''}`:''}</div></div>
       <button class="lm-iconbtn" onclick="lotMapToggleReport()" aria-label="Close status report">${svg(I.x)}</button></div>
-    <div class="lm-rep-tabs" role="group" aria-label="Whose area">${tabs}</div>
+    <div class="lm-rep-tabs" role="group" aria-label="Whose lanes">${tabs}</div>
     <div class="lm-rep-body">${body}</div>`;
 }
+function lotReportRender(focusSel){ const el=$('#lmReport'); if(!el) return; el.innerHTML=lotReportHtml(); const t=focusSel&&el.querySelector(focusSel); if(t) t.focus({preventScroll:true}); }
+function lotReportToggleCat(k){ lotReportCat=lotReportCat===k?null:k; lotReportRender(`.lm-rep-f[data-cat="${k}"]`); }
+window.lotReportToggleCat=lotReportToggleCat;
 function lotMapToggleReport(force){
   lotReportOpen=typeof force==='boolean'?force:!lotReportOpen;
   if(lotReportOpen&&lotMapKeyOpen) lotMapToggleKey();
@@ -2833,21 +2871,22 @@ function lotMapToggleReport(force){
   if(lotReportOpen){ const me=lotMyRep(); if(me&&lotReportRep()===me){ lotAreaMarkSeen(me); renderNav(); } }
   const f=lotReportOpen?(el&&el.querySelector('.lm-iconbtn')):b; if(f) f.focus({preventScroll:true});
 }
-function lotReportSetRep(id){ lotReportRepId=id; const el=$('#lmReport'); if(el){ el.innerHTML=lotReportHtml(); const t=el.querySelector('.chip.on'); if(t) t.focus({preventScroll:true}); }
+function lotReportSetRep(id){ lotReportRepId=id; lotReportCat=null; lotReportRender('.lm-rep-tabs .chip.on');
   const me=lotMyRep(); if(me&&me.id===id){ lotAreaMarkSeen(me); renderNav(); } }
 function lotReportGo(cell){ if(window.innerWidth<820) lotMapToggleReport(false); lotMapSelect(cell,{focus:true}); }
 // Dashboard and elsewhere: open the Map with my report showing
-function openMyAreaReport(){ lotReportRepId=(lotMyRep()||{}).id||null; lotReportOpen=true; go('map'); }
+function openMyAreaReport(cat){ lotReportRepId=(lotMyRep()||{}).id||null; lotReportCat=typeof cat==='string'?cat:null; lotReportOpen=true; go('map'); }
 window.lotMapToggleReport=lotMapToggleReport; window.lotReportSetRep=lotReportSetRep; window.lotReportGo=lotReportGo; window.openMyAreaReport=openMyAreaReport;
 function lotAreaDashHtml(){
   const me=lotMyRep(); if(!me||!lotLayout()) return '';
   const nw=lotAreaNew(me), r=nw.report; if(!r) return '';
-  const top=r.cats.slice(0,4);
+  const fresh=!nw.first?nw.freshCells:null;
   return `<div class="panel lm-dash">
-    <div class="panel-head"><h3>${svg(I.map)} Your lot area</h3><span class="sub">${lotRowsText(me.rows)} \u00b7 ${r.spots} units</span></div>
+    <div class="panel-head"><h3>${svg(I.map)} Your Lanes</h3><span class="sub">${lotRowsText(me.rows)} · ${r.spots} units</span></div>
     <div class="panel-pad">
-      ${r.cats.length?`<div class="lm-rep-sum">${top.map(c=>`<span class="lm-rep-pill"><b>${c.items.length}</b> ${esc(c.label)}</span>`).join('')}${r.cats.length>4?`<span class="lm-rep-pill">+${r.cats.length-4} more</span>`:''}</div>`
-        :`<div class="lm-rep-clear">${svg(I.check)}<span><b>All clear.</b> Nothing in your rows needs attention.</span></div>`}
+      <div class="lm-rep-filters">${r.shown.map(c=>{const n=c.items.length, isNew=fresh&&c.items.some(i=>fresh.has(i.cell));
+        return `<button class="lm-rep-f${n?'':' zero'}" ${n?`onclick="openMyAreaReport('${c.k}')"`:'disabled'}><span class="lm-rep-f-l">${esc(c.label)}${isNew?'<i class="lm-rep-dot" role="img" aria-label="new"></i>':''}</span><b>${n}</b></button>`;}).join('')}</div>
+      ${!r.cats.length?`<div class="lm-rep-clear">${svg(I.check)}<span><b>All clear.</b> Nothing in your rows needs attention.</span></div>`:''}
       <div class="lm-dash-foot">${!nw.first&&nw.count?`<span class="lm-rep-new">${nw.count} new since you last looked</span>`:'<span></span>'}
         <button class="btn" onclick="openMyAreaReport()">${svg(I.clipboard)} Open status report</button></div>
     </div></div>`;
@@ -2878,7 +2917,7 @@ function lotSpotState(s){
   if(s.belongs) return 'away';
   return 'open';
 }
-const LOT_STATE_LABEL={here:'In its spot',away:'Off its spot',arrived:'Arrived, not in its spot yet',incoming:'Incoming',reserved:'Reserved spot',open:'Open: model not in stock',empty:'Open space'};
+const LOT_STATE_LABEL={here:'In its spot',away:'Off lot',arrived:'Arrived',incoming:'Inbound',reserved:'Reserved spot',open:'Open: model not in stock',empty:'Open space'};
 function lotInFilter(s,k){
   const st=lotSpotState(s);
   if(k==='off') return st==='away';
@@ -2924,7 +2963,7 @@ function lotStallSvg(s){
   const dim=lotFiltering()&&!lotSpotMatches(s);
   const cls=`lm-st st-${st}${status?' ss-'+status:''}${dim?' dim':''}${lotMapSel===s.cell?' sel':''}${lotFiltering()&&!dim&&!s.empty?' hit':''}`;
   const top=s.belongs||'';
-  const right={here:lotModelCode(s),away:'Off spot',arrived:'Arrived',incoming:'Incoming',reserved:'Reserved',open:status==='out'?'Not in stock':'Open',empty:''}[st];
+  const right={here:lotModelCode(s),away:'Off lot',arrived:'Arrived',incoming:'Inbound',reserved:'Reserved',open:status==='out'?'Not in stock':'Open',empty:''}[st];
   const left=top||(s.empty?'':lotModelCode(s));
   const name=s.empty?'Open space':`${top?'Stock '+top+', ':''}${lotModelCode(s)}, ${LOT_STATE_LABEL[st]}${status?', '+LOT_STATUS[status].short:''}${flag?', has notes':''}`;
   const stripe=status&&status!=='out'?status:st;
@@ -2969,7 +3008,7 @@ function lotPlanSvg(){
   return out.join('');
 }
 function lotSpotWhere(cell){
-  for(const g of lotGroups()){ const i=g.spots.findIndex(s=>s.cell===cell); if(i>=0){ const o=lotRowRep(g.n); return `Row ${g.n}, spot ${i+1}${o?' \u00b7 '+lotPossessive(o.short)+' area':''}`; } }
+  for(const g of lotGroups()){ const i=g.spots.findIndex(s=>s.cell===cell); if(i>=0){ const o=lotRowRep(g.n); return `Row ${g.n}, spot ${i+1}${o?' \u00b7 '+lotPossessive(o.short)+' lanes':''}`; } }
   const l=lotLayout(), s=lotSpotByCell()[cell], b=l&&(l.blocks||[])[0];
   if(s&&s.r<=5) return 'Front, by the road';
   if(s&&b) return 'Beside the sales office';
@@ -3011,7 +3050,7 @@ function viewMap(){
   if(!l) return `<div class="view-head"><div><h1>Lot map</h1></div></div>
     <div class="panel"><div class="empty"><div class="ec">${svg(I.map)}</div><h3>No lot map yet</h3><p>The map appears once the lot map sync has run. Check your connection and try again in a minute.</p><button class="btn" onclick="syncLotPresence()">${svg(I.refresh)} Try again</button></div></div>`;
   const spots=lotSpots().filter(s=>!s.empty);
-  const filters=[['all','All'],['off','Off spot'],['incoming','Incoming'],['repair','Repair'],['todo','Notes & to-dos']];
+  const filters=[['all','All'],['off','Off lot'],['incoming','Inbound'],['repair','Repair'],['todo','Notes & to-dos']];
   const cnt=k=>spots.filter(s=>lotInFilter(s,k)).length;
   const open=lotMapSearchOpen||!!lotMapQuery;
   return `<div class="lotmap" id="lotmap">
@@ -3036,7 +3075,7 @@ function viewMap(){
         <div class="lm-key${lotMapKeyOpen?' show':''}" id="lmKey" role="region" aria-label="Map key">
           <div class="lm-key-h"><b>Map key</b><button class="lm-iconbtn" onclick="lotMapToggleKey()" aria-label="Close map key">${svg(I.x)}</button></div>
           <div class="lm-keygrid">
-            <span><i class="k k-here"></i>In its spot</span><span><i class="k k-away"></i>Off its spot</span><span><i class="k k-incoming"></i>Incoming</span><span><i class="k k-arrived"></i>Arrived, not placed</span>
+            <span><i class="k k-here"></i>In its spot</span><span><i class="k k-away"></i>Off lot</span><span><i class="k k-incoming"></i>Inbound</span><span><i class="k k-arrived"></i>Arrived</span>
             <span><i class="k k-open"></i>Reserved / not in stock</span><span><i class="k k-sold"></i>Sold</span><span><i class="k k-repair"></i>Repair</span><span><i class="k k-parts"></i>Parts hold</span><span><i class="k k-move"></i>Needs moving</span><span><i class="k k-photos"></i>Needs photos</span>
             <span><i class="k k-dot"></i>Notes, to-dos or tracking (tap the spot)</span>
           </div>
@@ -3562,7 +3601,7 @@ function go(r){
   // Re-tapping the tab you're already on (or a programmatic refresh like "load sample lot") still re-renders and
   // returns to the top, but without a cross-fade between two copies of the same page.
   if(r===route&&r!=='study'){ render(); toTop(); return; }
-  viewSwap(()=>{ route=r; if(r!=='study') session=null; render(); toTop(); });
+  viewSwap(()=>{ if(route!==r) fbPrevRoute=route; route=r; if(r!=='study') session=null; render(); toTop(); });
 }
 /* Hero/Learning-path "Continue/Resume training": prefer due work, else the priority-focus line, else the study setup. */
 function renderNav(){
@@ -3571,12 +3610,12 @@ function renderNav(){
   const side=$('#sideNav'); side.innerHTML=NAV.map(n=>`
     <button class="nav-btn ${route===n.id?'active':''}" ${route===n.id?'aria-current="page"':''} onclick="go('${n.id}')">
       ${svg(n.icon)}<span>${n.label}</span>
-      ${n.id==='study'&&dc.total?`<span class="nav-badge">${dc.total}</span>`:''}${n.id==='map'&&mapDot?`<span class="nav-dot" aria-label="New in your area"></span>`:''}
+      ${n.id==='study'&&dc.total?`<span class="nav-badge">${dc.total}</span>`:''}${n.id==='map'&&mapDot?`<span class="nav-dot" aria-label="New in your lanes"></span>`:''}
     </button>`).join('');
   const bn=$('#bottomNav');
   bn.innerHTML=NAV.map(n=>`
     <button class="bn-btn ${route===n.id?'active':''}" ${route===n.id?'aria-current="page"':''} onclick="go('${n.id}')">
-      ${n.id==='study'&&dc.total?`<span class="bn-badge">${dc.total}</span>`:''}${n.id==='map'&&mapDot?`<span class="bn-dot" aria-label="New in your area"></span>`:''}
+      ${n.id==='study'&&dc.total?`<span class="bn-badge">${dc.total}</span>`:''}${n.id==='map'&&mapDot?`<span class="bn-dot" aria-label="New in your lanes"></span>`:''}
       ${svg(n.icon)}<span>${n.label.split(' ')[0]}</span>
     </button>`).join('');
   $('#tbDue').textContent=dc.total+' due';
@@ -5738,7 +5777,7 @@ function setCat(c){ bf().layouts=c?[c]:[]; saveState(); render(); }   // legacy 
 
 /* ---------- Detail modal ---------- */
 let detailId=null;
-function openDetail(id){ detailId=id; activeBrowseTab='specs'; const u=state.units.find(x=>x.id===id); if(!u) return;
+function openDetail(id){ detailId=id; fbLastUnitId=id; activeBrowseTab='specs'; const u=state.units.find(x=>x.id===id); if(!u) return;
   prefetchUnitBrochure(u);
   const im=unitImg(u), c=u.srs, st=unitStatus(c);
   const sibs=detailSiblings(u), idx=sibs.findIndex(x=>x.id===u.id), multi=sibs.length>1;
@@ -5974,7 +6013,7 @@ function navigateToSibling(dir){
   void viewport.offsetWidth;   // force layout so the incoming slide's starting position is registered before animating
   finishSlide(viewport,true,dir,u,sibs);
 }
-function closeDetail(){ if(duoPaneActive()) return;   // the side pane is persistent; there's nothing to dismiss
+function closeDetail(){ $('#modalBox').setAttribute('aria-label','Details'); if(duoPaneActive()) return;   // the side pane is persistent; there's nothing to dismiss
   closeZoom(); $('#modalBack').classList.remove('show'); detailId=null; }
 
 /* ---------- Fullscreen floorplan zoom viewer ----------
@@ -6303,7 +6342,7 @@ function viewSettings(){
   const imgCount=state.units.filter(u=>unitImg(u)).length;
   return `
   <div class="view-head"><div><div class="eyebrow">Setup</div><h1>Settings</h1>
-  <p>Personal preferences, local device data, and account-level actions.</p></div></div>
+  <p>Personal preferences, your account, and local device data.</p></div></div>
 
   <div class="panel">
     <div class="panel-head"><h3>Personal Preferences</h3><span class="sub">Configure your daily goals and display choices.</span></div>
@@ -6323,6 +6362,14 @@ function viewSettings(){
           <option value="dark" ${s.theme==='dark'?'selected':''}>Dark</option>
           <option value="system" ${s.theme==='system'?'selected':''}>System Default</option>
         </select></div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:18px">
+    <div class="panel-head"><h3>Feedback</h3><span class="sub">Lot Master gets better with your feedback.</span></div>
+    <div class="panel-pad fb-panel">
+      <p style="font-size:13.5px;margin:0 0 12px">Something wrong, missing or slow, or an idea that would help you sell? Tell us here. A screenshot helps.</p>
+      <button class="btn" onclick="openFeedback()">${svg(I.speech)} Send feedback</button>
     </div>
   </div>
 
@@ -6358,38 +6405,7 @@ function viewSettings(){
           <button class="btn" onclick="authSignOut()">${svg(I.x)} Sign out</button>
         </div>
         ${syncStatusLines()}
-        ` : `
-        ${authLibFailed?`<p class="muted" style="font-size:12.5px;margin:0 0 10px">Can't reach the account service right now — check your connection. <a href="#" onclick="retryAccountConnection();return false">Try again</a></p>`:''}
-        ${state.authPending?`
-        <div class="auth-code" role="group" aria-labelledby="authCodeHead">
-          <div class="auth-code-icon">${svg(I.mail)}</div>
-          <h4 id="authCodeHead">Check your email</h4>
-          <p class="muted">Enter the ${AUTH_CODE_LEN}-digit code we sent to <b style="color:var(--text)">${esc(state.authPending.email)}</b>, to finish setting up your account.</p>
-          <label for="authCode" class="sr-only">${AUTH_CODE_LEN}-digit code</label>
-          <input id="authCode" class="auth-code-input" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="10" placeholder="${'0'.repeat(AUTH_CODE_LEN)}"
-            oninput="this.value=this.value.replace(/\D/g,'').slice(0,10); if(this.value.length===${AUTH_CODE_LEN}) authVerifyCode(document.getElementById('authVerifyBtn'))"
-            onkeydown="if(event.key==='Enter'){event.preventDefault();authVerifyCode(document.getElementById('authVerifyBtn'))}">
-          <div class="flex wrap" style="gap:9px;margin-top:12px">
-            <button id="authVerifyBtn" class="btn btn-primary" onclick="authVerifyCode(this)">${svg(I.check)} Verify</button>
-            <button id="authResend" class="btn" onclick="authResendCode(this)">Resend code</button>
-          </div>
-          <p class="muted auth-code-help">Not there after a minute? Check your junk folder. <a href="#" onclick="authUseDifferentEmail();return false">Use a different email</a></p>
-        </div>`:`
-        <div class="field"><label>Email</label><input type="email" id="authEmail" placeholder="you@clearcreekrvs.com" autocomplete="email"></div>
-        <div class="field"><label>Password</label><input type="password" id="authPassword" placeholder="••••••••"></div>
-        <div class="flex wrap" style="gap:9px;margin-top:10px">
-          <button class="btn btn-primary" onclick="authSignIn(this)">${svg(I.play)} Sign in</button>
-          <button class="btn" onclick="authSignUp(this)">${svg(I.bolt)} Create account</button>
-        </div>`}
-        `}
-    </div>
-  </div>
-
-  <div class="panel" style="margin-top:18px">
-    <div class="panel-head"><h3>Account &amp; Danger Zone</h3></div>
-    <div class="panel-pad">
-      <button class="btn btn-danger" onclick="resetProgress()">${svg(I.trash)} Reset my personal learning progress</button>
-      <p class="muted" style="font-size:12px;margin:8px 0 0">Wipes your card schedules, mastery scores and badges. Inventory stays.</p>
+        ` : `<p class="muted" style="font-size:13px;margin:0">Not signed in.</p>`}
     </div>
   </div>
 
@@ -6402,6 +6418,98 @@ function viewSettings(){
   </details>`;
 }
 function resetProgress(){ if(!confirm('Are you sure? This will wipe all your flashcard mastery scores and streaks. This cannot be undone.')) return; for(const u of state.units){ u.srs=newSRS(); u.mastery={score:0,level:'Learning',everMastered:false}; } state.xp=0; state.progress={streak:{current:0,longest:0,lastDay:null},stats:{correct:0,answered:0},badges:{}}; saveState(); toast('Progress reset','ok'); render(); }
+
+/* ---------- Send feedback ----------
+   A short form (type, message, optional screenshot) posted to the send-feedback Edge Function, which saves it and
+   emails feedback@lotmaster.pro. Lot Master adds the screen, the unit last opened, the device and the app version. */
+let fbPrevRoute='dashboard', fbLastUnitId=null;
+let fb={kind:null, msg:'', img:null, busy:false};
+const FB_KINDS=[['wrong','Something’s wrong'],['missing','Something’s missing'],['slow','Slow or confusing'],['idea','An idea']];
+const FB_SCREENS={dashboard:'Dashboard',study:'Study',browse:'Browse',map:'Map',settings:'Settings'};
+function fbContext(){
+  const u=fbLastUnitId&&state.units.find(x=>x.id===fbLastUnitId);
+  const standalone=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+  const ua=navigator.userAgent||'', dev=/iPhone/.test(ua)?'iPhone':/iPad/.test(ua)?'iPad':/Android/.test(ua)?'Android':/Mac/.test(ua)?'Mac':/Windows/.test(ua)?'Windows':/Linux/.test(ua)?'Linux':'Other';
+  return {
+    screen:FB_SCREENS[fbPrevRoute]||fbPrevRoute||'',
+    unit:u?`${unitYear(u)||''} ${u.manufacturer||''} ${u.productLine||''} ${u.model||''}${u.stock?' · Stk #'+u.stock:''}`.replace(/\s+/g,' ').trim():'',
+    device:`${dev} · ${innerWidth}×${innerHeight} · ${standalone?'home-screen app':'browser'} · ${document.documentElement.dataset.theme==='dark'?'dark':'light'}`,
+    app:`Lot Master · ${LF_SEED_VERSION} · ${state.units.length} units`,
+    repName:currentRepName?currentRepName():'',
+  };
+}
+function openFeedback(){
+  if(!fb.busy) fb={kind:fb.kind, msg:fb.msg, img:fb.img, busy:false};
+  $('#modalBox').setAttribute('aria-label','Send feedback');
+  $('#modalBox').innerHTML=fbHtml();
+  $('#modalBack').classList.add('show');
+}
+function fbHtml(){
+  const c=fbContext();
+  return `<div class="modal-body fb">
+    <div class="flex" style="justify-content:space-between;align-items:flex-start;gap:10px">
+      <div><h2 style="font-size:19px;margin:0 0 2px">Send feedback</h2>
+      <p class="muted" style="font-size:13px;margin:0">It goes to feedback@lotmaster.pro.</p></div>
+      <button class="lm-iconbtn" onclick="fbClose()" aria-label="Close feedback">${svg(I.x)}</button>
+    </div>
+    <div class="fb-kinds" role="radiogroup" aria-label="Type of feedback">${FB_KINDS.map(([k,l])=>`<button type="button" role="radio" class="fb-kind${fb.kind===k?' on':''}" aria-checked="${fb.kind===k}" onclick="fbSetKind('${k}')">${esc(l)}</button>`).join('')}</div>
+    <label for="fbMsg" class="fb-label">What happened, or what's your idea?</label>
+    <textarea id="fbMsg" class="fb-msg" rows="5" maxlength="4000" placeholder="e.g. The price on #3492 doesn't match the lot sheet." oninput="fb.msg=this.value;fbCount()">${esc(fb.msg)}</textarea>
+    <div class="fb-count muted" id="fbCount" aria-live="polite">${fb.msg.length?`${fb.msg.length} / 4,000`:''}</div>
+    <div class="fb-shot">${fb.img?`<img src="${fb.img.url}" alt="Your screenshot"><div><b>Screenshot added</b><button type="button" class="linkbtn" onclick="fbClearImg()">Remove</button></div>`
+      :`<label class="btn fb-add">${svg(I.img)} Add a screenshot or photo<input type="file" accept="image/*" class="sr-only" onchange="fbPickImg(this)"></label>`}</div>
+    <details class="fb-ctx"><summary>Sent with your feedback</summary>
+      <ul>${[['From',authUser&&authUser.email||storedAuthEmail()||''],['Screen',c.screen],['Unit',c.unit||'None open'],['Device',c.device],['App',c.app]].map(([k,v])=>`<li><span>${k}</span>${esc(v)}</li>`).join('')}</ul></details>
+    <div class="flex wrap" style="gap:9px;margin-top:14px">
+      <button class="btn btn-primary" id="fbSend" onclick="fbSend(this)">${svg(I.mail)} Send</button>
+      <button class="btn" onclick="fbClose()">Cancel</button>
+    </div>
+  </div>`;
+}
+// Its own close: closeDetail() deliberately does nothing while the Duo side pane is up.
+function fbIsOpen(){ const b=$('#modalBack'); return !!(b&&b.classList.contains('show')&&$('#modalBox .fb')); }
+function fbClose(){ $('#modalBack').classList.remove('show'); $('#modalBox').setAttribute('aria-label','Details'); }
+function fbRefresh(focusSel){ const box=$('#modalBox'); if(!box) return; box.innerHTML=fbHtml(); const f=focusSel&&box.querySelector(focusSel); if(f) f.focus({preventScroll:true}); }
+function fbSetKind(k){ fb.kind=k; fbRefresh(`.fb-kind[onclick*="'${k}'"]`); }
+function fbCount(){ const el=$('#fbCount'); if(el) el.textContent=fb.msg.length?`${fb.msg.length.toLocaleString()} / 4,000`:''; }
+function fbClearImg(){ fb.img=null; fbRefresh('.fb-add'); }
+// Shrink a picked image to at most 1600px on its long side, as JPEG, before it's sent.
+async function fbPickImg(input){
+  const f=input.files&&input.files[0]; if(!f) return;
+  if(!/^image\//.test(f.type||'image/')){ toast('Pick an image file','warn'); return; }
+  try{
+    const url=URL.createObjectURL(f);
+    const im=await new Promise((res,rej)=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=rej; i.src=url; });
+    const k=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight));
+    const c=document.createElement('canvas'); c.width=Math.round(im.naturalWidth*k); c.height=Math.round(im.naturalHeight*k);
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(url);
+    const dataUrl=c.toDataURL('image/jpeg',0.82);
+    fb.img={url:dataUrl, data:dataUrl.split(',')[1], type:'image/jpeg'};
+    fbRefresh('.fb-shot .linkbtn');
+  }catch(e){ toast('That image couldn’t be added. Try a screenshot or a JPEG.','warn'); }
+}
+async function fbSend(btn){
+  if(fb.busy) return;
+  if(!fb.kind){ toast('Pick a type of feedback first','warn'); const k=$('.fb-kind'); if(k) k.focus(); return; }
+  if(!fb.msg.trim()){ toast('Write a short message first','warn'); const m=$('#fbMsg'); if(m) m.focus(); return; }
+  if(!supabaseClient||!navigator.onLine){ toast('You’re offline. Try again when you’re connected, or email feedback@lotmaster.pro.','warn'); return; }
+  fb.busy=true; if(btn){ btn.disabled=true; btn.innerHTML=`${svg(I.refresh)} Sending…`; }
+  try{
+    const {data}=await supabaseClient.auth.getSession(); const tok=data&&data.session&&data.session.access_token;
+    if(!tok) throw new Error('Please sign in again.');
+    const r=await fetch(`${SUPABASE_URL}/functions/v1/send-feedback`,{method:'POST',
+      headers:{'Content-Type':'application/json',apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+tok},
+      body:JSON.stringify({kind:fb.kind,message:fb.msg.trim(),context:fbContext(),image:fb.img?{data:fb.img.data,type:fb.img.type}:null})});
+    const out=await r.json().catch(()=>({}));
+    if(!r.ok||!out.ok) throw new Error(out.error||`Couldn’t send (error ${r.status}).`);
+    fb={kind:null,msg:'',img:null,busy:false};
+    fbClose(); toast('Thanks! Your feedback was sent.','ok');
+  }catch(e){
+    fb.busy=false; if(btn){ btn.disabled=false; btn.innerHTML=`${svg(I.mail)} Send`; }
+    toast(String(e&&e.message||e),'warn');
+  }
+}
+window.openFeedback=openFeedback; window.fbClose=fbClose; window.fbSetKind=fbSetKind; window.fbCount=fbCount; window.fbClearImg=fbClearImg; window.fbPickImg=fbPickImg; window.fbSend=fbSend;
 
 /* ---------- Account (Supabase auth) ---------- */
 function authFieldVals(){
@@ -7097,8 +7205,8 @@ function wireGlobal(){
   setTimeout(()=>{ loadBrochureManifest(); },2500);   // brochure page list, so the first brochure tap opens instantly
   appScroller().addEventListener('scroll',()=>{ if(centerCands.size) scheduleCenterPick(); },{passive:true});
   window.addEventListener('resize',()=>{ if(centerCands.size) scheduleCenterPick(); if(route==='browse'){ cancelAnimationFrame(duoSync._r); duoSync._r=requestAnimationFrame(()=>{ duoSync(); fitBrowseLogoRow(); }); } if(route==='study'&&studySplitShown!==null&&studySplit()!==studySplitShown){ cancelAnimationFrame(duoSync._s); duoSync._s=requestAnimationFrame(()=>render()); } },{passive:true});
-  $('#modalBack').addEventListener('click',e=>{ if(e.target.id==='modalBack') closeDetail(); });
-  document.addEventListener('keydown',e=>{ if(zoomOpen){ zoomKey(e); return; } if(e.key==='Escape'){ closeBrochure(); closeDetail(); } if(detailId&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||'')){ if(e.key==='ArrowLeft'){navigateToSibling(-1);} else if(e.key==='ArrowRight'){navigateToSibling(1);} }
+  $('#modalBack').addEventListener('click',e=>{ if(e.target.id==='modalBack'){ if(fbIsOpen()) fbClose(); else closeDetail(); } });
+  document.addEventListener('keydown',e=>{ if(zoomOpen){ zoomKey(e); return; } if(e.key==='Escape'){ if(fbIsOpen()){ fbClose(); return; } closeBrochure(); closeDetail(); } if(detailId&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||'')){ if(e.key==='ArrowLeft'){navigateToSibling(-1);} else if(e.key==='ArrowRight'){navigateToSibling(1);} }
     if(session&&route==='study'){
       const step=session.mode==='adaptive'?curStep():null;
       const isFlashcard = session.mode==='flashcard' || (session.mode==='adaptive' && step && step.kind==='card' && step.presentation==='flashcard');
@@ -7161,11 +7269,12 @@ LINE_LOGOS['reflection|reflection100series'] = ghImg(GITHUB_CONFIG.baseUrl+'/log
 LINE_LOGOS['reflection|reflection150series'] = ghImg(GITHUB_CONFIG.baseUrl+'/logos/grand-design-reflection-150-series-logo.png','class="mfg-logo-img"');
 LINE_LOGOS['reflection|reflection5thwheel'] = ghImg(GITHUB_CONFIG.baseUrl+'/logos/grand-design-reflection-logo.png','class="mfg-logo-img"');
 LINE_LOGOS['reflection|reflectiontraveltrailer'] = ghImg(GITHUB_CONFIG.baseUrl+'/logos/grand-design-reflection-logo.png','class="mfg-logo-img"');
-// Momentum Luxury reuses the brand-level file per instruction; G-Class, G-Class
-// Travel Trailer, and MAV Travel Trailer have no logo provided.
+// Momentum Luxury reuses the brand-level file per instruction; G-Class, G-Class Travel Trailer
+// and MAV Travel Trailer each have their own logo.
 LINE_LOGOS['momentum|momentumluxury'] = ghImg(GITHUB_CONFIG.baseUrl+'/logos/grand-design-momentum-logo.png','class="mfg-logo-img"');
 LINE_LOGOS['momentum|momentumgclass'] = ghImg(GITHUB_CONFIG.baseUrl+'/logos/grand-design-momentum-g-class-logo.png','class="mfg-logo-img"');
 LINE_LOGOS['momentum|momentummavtraveltrailer'] = ghImg(GITHUB_CONFIG.baseUrl+'/logos/grand-design-momentum-mav-logo.png','class="mfg-logo-img"');
+LINE_LOGOS['momentum|momentumgclasstraveltrailer'] = ghImg(GITHUB_CONFIG.baseUrl+'/logos/momentum-g-class-tt-logo.png','class="mfg-logo-img"');
 // Single-line brand (per LINE_MAP: foundation:['Foundation','Foundation']) — brand-level only, matching the Paradigm/Valor/Influence/Solitude pattern.
 BRAND_LOGOS.foundation = ghImg(GITHUB_CONFIG.baseUrl+'/logos/grand-design-foundation-logo.png','class="mfg-logo-img"');
 BRAND_LOGOS.access = ghImg(GITHUB_CONFIG.baseUrl+'/logos/winnebago-access-logo.png','class="mfg-logo-img"');

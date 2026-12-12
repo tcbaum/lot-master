@@ -256,8 +256,25 @@ def main(xlsx, inv_path):
                 u.pop("fpFeatures", None)
             spec_changed.append(k)
 
+    # Floorplan image repaths: when the file a unit points to is gone but the same floorplan sits in that folder
+    # under another case or extension (e.g. foundation-42GD.jpeg re-uploaded as foundation-42gd.png), follow it.
+    img_fixed = []
+    for u in units:
+        p = u.get("imagePath")
+        if not p or os.path.exists(p) or "/" not in p:
+            continue
+        folder, file = p.rsplit("/", 1)
+        stem = os.path.splitext(file)[0].lower()
+        if not os.path.isdir(folder):
+            continue
+        hit = sorted(f for f in os.listdir(folder)
+                     if os.path.splitext(f)[0].lower() == stem and os.path.splitext(f)[1].lower() in (".png", ".jpg", ".jpeg", ".webp"))
+        if hit:
+            u["imagePath"] = f"{folder}/{hit[0]}"
+            img_fixed.append((u, p))
+
     missing = [k for k in by_key if k not in seen]
-    if added or updated or kf_changed or spec_changed:
+    if added or updated or kf_changed or spec_changed or img_fixed:
         inv["unitCount"] = len(units)
         inv["version"] = f"inv-{datetime.now(timezone.utc):%Y.%m}-{len(units)}-brochures"
         with open(inv_path, "w", encoding="utf-8") as fh:
@@ -273,6 +290,8 @@ def main(xlsx, inv_path):
         no_img = [k for k in added if by_key[k].get("imagePath") and not os.path.exists(by_key[k]["imagePath"])]
         if no_img:
             lines += ["", "**Floorplan image still to upload**"] + [f"- `{by_key[k]['imagePath']}`" for k in no_img]
+    if img_fixed:
+        lines += ["", "**Floorplan image paths updated**"] + [f"- {u['manufacturer']} {u['brand']} {u['model']}: `{old}` -> `{u['imagePath']}`" for u, old in img_fixed]
     if missing:
         lines += ["", "**In the app but not in the sheet (kept, not deleted)**"] + [f"- {name(k)}" for k in missing]
     if mismatches:
