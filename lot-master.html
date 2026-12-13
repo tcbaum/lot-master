@@ -1447,6 +1447,14 @@ body:has(#modalBack.show) .gd-nudge,body:has(#pdfBack.show) .gd-nudge,body:has(#
 .dl-change-t{font-size:14px;font-weight:600;line-height:1.45}
 .dl-change-m{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px;font-size:12.5px}
 .dl-note{display:flex;gap:8px;align-items:flex-end}
+.dl-rep{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 2px;font-size:14px}
+.deal .dl-rep-btn{min-height:44px;padding:0 6px}
+.dl-picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.dl-pick{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:52px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:14px;text-align:left;cursor:pointer}
+.dl-pick span{font-size:12px;color:var(--muted)}
+.dl-pick.on{background:var(--brand-fill);border-color:var(--brand-fill);color:#fff}
+.dl-pick.on span{color:#fff}
+.dl-pick:focus-visible{outline:3px solid var(--brand-ink);outline-offset:2px}
 .dl-note .fb-msg{min-height:48px;flex:1}
 .dl-tl summary{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;list-style:none}
 .dl-tl summary::-webkit-details-marker{display:none}
@@ -6793,6 +6801,10 @@ function dealUnit(d){ const s=String(d&&d.stock||''); return s?state.units.find(
 function dealTitle(d){ const u=dealUnit(d); if(u){ const y=unitYear(u); return (y?y+' ':'')+(u.model||unitTitle(u)); } return d.model||'Unit'; }
 function dealSub(d){ const u=dealUnit(d); return u?[u.manufacturer,u.productLine].filter(Boolean).join(' · '):''; }
 function dealActive(d){ return d.stage!=='cancelled'&&!d.completed_at; }
+function dealMyEmail(){ return String((authUser&&authUser.email)||storedAuthEmail()||'').toLowerCase(); }
+// A deal is yours by account, or by work email when it was assigned to you before you signed up.
+function dealMine(d){ return !!(d&&((d.rep_id&&d.rep_id===dealMe())||(d.rep_email&&dealMyEmail()&&String(d.rep_email).toLowerCase()===dealMyEmail()))); }
+function dealHasRep(d){ return !!(d&&(d.rep_id||d.rep_email||d.rep_name)); }
 function dealById(id){ return dealsState().list.find(d=>d.id===id)||null; }
 function dealForStock(stock){ const s=String(stock||'').replace(/\D/g,''); return s?dealsState().list.find(d=>dealActive(d)&&String(d.stock)===s)||null:null; }
 function dealOpenChanges(d){ return dealsState().changes.filter(c=>c.deal_id===d.id&&c.status!=='done'); }
@@ -6875,8 +6887,8 @@ function dealEventRelevant(e){
   if(!e||e.actor_id&&e.actor_id===dealMe()) return false;
   const d=dealById(e.deal_id); if(!d) return false;
   if(dealRole()==='service') return e.kind!=='seen'&&e.kind!=='done'&&e.kind!=='item';
-  if(d.rep_id&&d.rep_id===dealMe()) return true;
-  return e.kind==='created'&&!d.rep_id;
+  if(dealMine(d)) return true;
+  return e.kind==='created'&&!dealHasRep(d);
 }
 function dealUnseen(d){
   const seen=dealsState().seenAt||''; return dealEvents(d).some(e=>e.at>seen&&dealEventRelevant(e));
@@ -6900,6 +6912,8 @@ function dealEventText(e,d){
     case 'delivered': return `${who} marked it delivered${e.text==='hold'?', holding for pick-up':''}`;
     case 'pickup': return `${who} marked it picked up`;
     case 'claim': return `${who} claimed the deal`;
+    case 'assign': return `${who} assigned the deal to ${e.text||'a salesperson'}`;
+    case 'edit': return `${who} updated the details: ${e.text||''}`;
     case 'details': return `${who} added the deal details`;
     case 'change': return `${who} requested a change: ${e.text||''}`;
     case 'seen': return `${who} saw the change`;
@@ -6920,7 +6934,7 @@ function dealToast(fresh){
 
 /* ---- the Deals tab ---- */
 function dealCardHtml(d){
-  const u=dealUnit(d), im=u&&unitImg(u), oc=dealOpenChanges(d), mine=d.rep_id&&d.rep_id===dealMe();
+  const u=dealUnit(d), im=u&&unitImg(u), oc=dealOpenChanges(d), mine=dealMine(d);
   const chips=[];
   if(d.flag==='unsold') chips.push(['clay','Red came off: check']);
   if(d.flag==='gone') chips.push(['clay','Off the map: delivered?']);
@@ -6975,7 +6989,7 @@ function viewDeals(){
         return dealSection(k==='delivered'?'Delivered, holding for pick-up':l,list,k==='delivered'?'':`No units at ${l}.`);
       }).join('');
   } else {
-    const un=active.filter(d=>!d.rep_id).sort(dealByPickup), mine=active.filter(d=>d.rep_id&&d.rep_id===me).sort(dealByPickup), team=active.filter(d=>d.rep_id&&d.rep_id!==me).sort(dealByPickup);
+    const un=active.filter(d=>!dealHasRep(d)).sort(dealByPickup), mine=active.filter(d=>dealMine(d)).sort(dealByPickup), team=active.filter(d=>dealHasRep(d)&&!dealMine(d)).sort(dealByPickup);
     body=dealSection('Unclaimed',un,'','Sold units nobody has claimed yet. Open yours and tap Claim.')+
       dealSection('My deals',mine,un.length?'Claim a sold unit above to start tracking it.':'No active deals. Sold units show up here from the Lot Map.')+
       dealSection('Team deals',team,'');
@@ -7017,7 +7031,7 @@ function dealRefreshSheet(focusSel){
   const f=activeSel&&box.querySelector(activeSel); if(f) f.focus({preventScroll:true});
 }
 function dealSheetHtml(d){
-  const role=dealRole(), me=dealMe(), mine=!!(d.rep_id&&d.rep_id===me), u=dealUnit(d), im=u&&unitImg(u);
+  const role=dealRole(), me=dealMe(), mine=dealMine(d), u=dealUnit(d), im=u&&unitImg(u);
   const head=`<div class="flex" style="justify-content:space-between;align-items:flex-start;gap:10px">
       <div class="dl-sheet-h">${im?`<span class="dl-sheet-fig">${ghImg(im,'')}</span>`:''}<div>
         <div class="eyebrow">Deal · #${esc(d.stock)}</div>
@@ -7025,6 +7039,7 @@ function dealSheetHtml(d){
         <p class="muted" style="margin:2px 0 0;font-size:13px">${esc([dealSub(d), d.rep_name?(mine?'Your deal':d.rep_name+'’s deal'):'Unclaimed'].filter(Boolean).join(' · '))}</p></div></div>
       <button class="lm-iconbtn" onclick="dealClose()" aria-label="Close deal">${svg(I.x)}</button></div>`;
   if(dealMode==='edit') return `<div class="modal-body deal">${head}${dealFormHtml(d)}</div>`;
+  if(dealMode==='assign') return `<div class="modal-body deal">${head}${dealAssignHtml(d)}</div>`;
   if(dealMode==='start') return `<div class="modal-body deal">${head}</div>`;
   return `<div class="modal-body deal">${head}${dealFlagHtml(d)}${dealStagesHtml(d)}${dealActionsHtml(d,mine,role)}${dealDetailsHtml(d,mine)}${dealItemsHtml(d,role)}${dealChangesHtml(d,role,mine)}${dealNoteHtml(d)}${dealTimelineHtml(d)}${dealFooterHtml(d,mine,role)}</div>`;
 }
@@ -7058,8 +7073,9 @@ function dealActionsHtml(d,mine,role){
     return '';
   }
   const acts=[];
-  if(!d.rep_id&&role==='sales') acts.push(`<button class="btn btn-primary" data-autofocus onclick="dealClaim()">${svg(I.check)} Claim this deal</button>`);
-  else if(mine&&!dealHasDetails(d)) acts.push(`<button class="btn btn-primary" data-autofocus onclick="dealEdit()">${svg(I.clipboard)} Add deal details</button>`);
+  if(!dealHasRep(d)&&role==='sales') acts.push(`<button class="btn btn-primary" data-autofocus onclick="dealClaim()">${svg(I.check)} Claim this deal</button>`);
+  else if(!dealHasRep(d)) acts.push(`<button class="btn btn-primary" data-autofocus onclick="dealAssignOpen()">${svg(I.user||I.check)} Assign the salesperson</button>`);
+  else if((mine||role==='service')&&!dealHasDetails(d)) acts.push(`<button class="btn btn-primary" data-autofocus onclick="dealEdit()">${svg(I.clipboard)} Add deal details</button>`);
   if(d.stage==='delivered'&&d.hold) acts.push(`<button class="btn ${acts.length?'':'btn-primary'}" onclick="dealPickedUp()">${svg(I.truck)} Picked up</button>`);
   else if(DEAL_ORDER[d.stage]>=DEAL_ORDER.bay||d.flag==='gone'){
     acts.push(`<button class="btn ${acts.length?'':'btn-primary'}" onclick="dealDeliver(false)">${svg(I.check)} Mark delivered</button>`);
@@ -7073,7 +7089,6 @@ function dealDetailsHtml(d,mine){
   const add=(k,v,cls)=>{ if(v!==''&&v!=null) rows.push(`<dt>${esc(k)}</dt><dd${cls?` class="${cls}"`:''}>${v}</dd>`); };
   add('Customer',esc(d.customer||''));
   add('Pick-up',esc(dealFmtPickup(d)),dealPickupSoon(d)?'dl-warn':'');
-  add('Salesperson',esc(d.rep_name||''));
   add('Trade',esc([d.trade,d.trade_stock?'#'+String(d.trade_stock).replace(/^#/,''):''].filter(Boolean).join(' · ')));
   add('Tow vehicle',esc(d.tow_vehicle||''));
   if(d.down_payment!=null||d.down_status) add('Down payment',`${esc(dealMoney(d.down_payment))}${d.down_status?` <span class="dl-chip ${d.down_status==='needed'?'clay':'mint'}">${d.down_status==='needed'?'Still needed':'Collected'}</span>`:''}`);
@@ -7081,9 +7096,10 @@ function dealDetailsHtml(d,mine){
   if(d.signed!=null) add('Paperwork',d.signed?`Signed${d.signed_date?' '+esc(new Date(d.signed_date+'T12:00').toLocaleDateString([], {month:'short',day:'numeric'})):''}`:'<span class="dl-chip clay">Needs to sign</span>');
   if(d.need_keys) add('Keys','Need keys');
   add('Notes',d.notes?esc(d.notes).replace(/\n/g,'<br>'):'');
-  const can=mine&&dealActive(d);
-  if(!rows.length) return `<section class="dl-block"><h3>Deal details</h3><p class="muted" style="margin:0">${can?'No details yet. Paste the service email or fill in the form.':d.rep_id?`${esc(d.rep_name||'The salesperson')} hasn’t added details yet.`:'Claim the deal to add details.'}</p></section>`;
-  return `<section class="dl-block"><div class="dl-block-h"><h3>Deal details</h3>${can?`<button class="btn btn-sm" onclick="dealEdit()">${svg(I.clipboard)} ${dealHasDetails(d)?'Request a change':'Edit'}</button>`:''}</div>
+  const can=(mine||dealRole()==='service')&&dealActive(d), svc=dealRole()==='service'&&!mine;
+  const sp=`<div class="dl-rep"><span class="dl-lab" style="margin:0">Salesperson</span><b>${d.rep_name?esc(d.rep_name)+(mine?' (you)':''):'<span class="dl-unclaimed">Not assigned</span>'}</b>${dealActive(d)?`<button class="linkbtn dl-rep-btn" onclick="dealAssignOpen()">${dealHasRep(d)?'Change':'Assign'}</button>`:''}</div>`;
+  if(!rows.length) return `<section class="dl-block"><h3>Deal details</h3>${sp}<p class="muted" style="margin:8px 0 0">${can?'No details yet. Paste the service email or fill in the form.':dealHasRep(d)?`${esc(d.rep_name||'The salesperson')} hasn’t added details yet.`:'Claim the deal to add details.'}</p>${can?`<button class="btn" style="margin-top:10px" onclick="dealEdit()">${svg(I.clipboard)} Add details</button>`:''}</section>`;
+  return `<section class="dl-block"><div class="dl-block-h"><h3>Deal details</h3>${can?`<button class="btn btn-sm" onclick="dealEdit()">${svg(I.clipboard)} ${dealHasDetails(d)&&!svc?'Request a change':'Edit'}</button>`:''}</div>${sp}
     <dl class="kv dl-kv">${rows.join('')}</dl></section>`;
 }
 function dealItemsHtml(d,role){
@@ -7135,7 +7151,7 @@ function dealFormHtml(d){
   const seg=(name,val,opts)=>`<div class="dl-seg" role="radiogroup" aria-label="${esc(name)}">${opts.map(([v,l])=>`<button type="button" role="radio" aria-checked="${f[val]===v}" class="dl-seg-b${f[val]===v?' on':''}" onclick="dealDraftSet('${val}','${v}')">${esc(l)}</button>`).join('')}</div>`;
   const inp=(id,label,val,type='text',extra='')=>`<div class="field"><label for="${id}">${esc(label)}</label><input id="${id}" type="${type}" value="${esc(f[val])}" oninput="dealDraft.${val}=this.value" ${extra}></div>`;
   return `<div class="dl-form">
-    ${first?'':`<p class="dl-note-change">${svg(I.alert)} Details are already with service, so saving sends them a change request to check off.</p>`}
+    ${first||(dealRole()==='service'&&!dealMine(d))?'':`<p class="dl-note-change">${svg(I.alert)} Details are already with service, so saving sends them a change request to check off.</p>`}
     <details class="dl-paste" ${first&&!f.customer?'open':''}><summary>${svg(I.clipboard)} Paste the service email</summary>
       <p class="muted" style="font-size:12.5px;margin:6px 0">Copy the whole email (subject line too) and paste it here. Check each field after it fills in.</p>
       <textarea id="dlPaste" class="fb-msg" rows="6" placeholder="Jane Doe PU 12/19 10am, Trade #3511, Signed 12/10&#10;&#10;Service:&#10;PDI&#10;…" oninput="dealDraft.paste=this.value">${esc(f.paste)}</textarea>
@@ -7153,7 +7169,7 @@ function dealFormHtml(d){
     <div class="field"><label for="dlItems">Service items (one per line)</label><textarea id="dlItems" class="fb-msg" rows="4" placeholder="State inspection, temp tags&#10;PDI&#10;Walkthrough&#10;Do not winterize" oninput="dealDraft.items=this.value">${esc(f.items)}</textarea></div>
     <div class="field"><label for="dlNotes">Notes for service</label><textarea id="dlNotes" class="fb-msg" rows="3" maxlength="2000" oninput="dealDraft.notes=this.value">${esc(f.notes)}</textarea></div>
     <div class="flex wrap" style="gap:9px;margin-top:6px">
-      <button class="btn btn-primary" id="dlSave" onclick="dealSaveDetails(this)">${svg(I.check)} ${first?'Save and send to service':'Send change request'}</button>
+      <button class="btn btn-primary" id="dlSave" onclick="dealSaveDetails(this)">${svg(I.check)} ${dealRole()==='service'&&!dealMine(d)?'Save details':first?'Save and send to service':'Send change request'}</button>
       <button class="btn" onclick="dealMode='view';dealDraft=null;dealRefreshSheet()">Cancel</button></div>
   </div>`;
 }
@@ -7266,6 +7282,29 @@ function dealDiff(d,row){
   return {lines,diff};
 }
 
+/* ---- assigning the salesperson (deals from before tracking, or a wrong claim) ---- */
+let dealAssignPick=null, dealAssignOther='';
+function dealAssignOpen(){ const d=dealById(dealOpenId); if(!d) return; dealMode='assign'; const r=LOT_REPS.find(x=>x.email===String(d.rep_email||'').toLowerCase()); dealAssignPick=r?r.id:(d.rep_name?'other':null); dealAssignOther=r?'':(d.rep_name||''); dealRefreshSheet('.dl-assign [aria-checked="true"], .dl-assign button'); }
+function dealAssignHtml(d){
+  const opt=(id,label,sub)=>`<button type="button" role="radio" aria-checked="${dealAssignPick===id}" class="dl-pick${dealAssignPick===id?' on':''}" onclick="dealAssignPick='${id}';dealRefreshSheet('.dl-pick[onclick*=&quot;${id}&quot;]')"><b>${esc(label)}</b>${sub?`<span>${esc(sub)}</span>`:''}</button>`;
+  return `<div class="dl-assign"><h3 style="margin:16px 0 4px;font-size:16px">Who sold this unit?</h3>
+    <p class="muted" style="font-size:13px;margin:0 0 12px">The deal moves to their list. It works before they’ve signed up, too.</p>
+    <div class="dl-picks" role="radiogroup" aria-label="Salesperson">${LOT_REPS.map(r=>opt(r.id,r.name,r.email===dealMyEmail()?'You':'')).join('')}${opt('other','Someone else','')}</div>
+    ${dealAssignPick==='other'?`<div class="field" style="margin-top:12px"><label for="dlAssignOther">Their name</label><input id="dlAssignOther" type="text" maxlength="60" value="${esc(dealAssignOther)}" oninput="dealAssignOther=this.value"></div>`:''}
+    <div class="flex wrap" style="gap:9px;margin-top:14px"><button class="btn btn-primary" onclick="dealAssignSave(this)">${svg(I.check)} Assign</button><button class="btn" onclick="dealMode='view';dealRefreshSheet()">Cancel</button></div></div>`;
+}
+async function dealAssignSave(btn){
+  const d=dealById(dealOpenId); if(!d) return;
+  let name, email=null, id=null;
+  if(dealAssignPick==='other'){ name=String(dealAssignOther||'').trim(); if(!name){ toast('Type their name, or pick a rep','warn'); const i=$('#dlAssignOther'); if(i) i.focus(); return; } }
+  else{ const r=LOT_REPS.find(x=>x.id===dealAssignPick); if(!r){ toast('Pick who sold it','warn'); return; } name=r.name; email=r.email; if(email===dealMyEmail()) id=dealMe(); }
+  if(btn) btn.disabled=true;
+  const ok=await dealWrite(async()=>{ await dealPatch(d.id,{rep_id:id,rep_name:name,rep_email:email}); await dealLog(d.id,'assign',{text:name}); },`Assigned to ${name}`);
+  if(btn) btn.disabled=false;
+  if(ok){ dealMode='view'; dealRefreshSheet(); }
+}
+window.dealAssignOpen=dealAssignOpen; window.dealAssignSave=dealAssignSave;
+
 /* ---- writes ---- */
 async function dealWrite(fn,okMsg){
   if(dealBusy) return false;
@@ -7283,7 +7322,7 @@ async function dealPatch(id,patch){ const {data,error}=await supabaseClient.from
 async function dealClaim(){
   const d=dealById(dealOpenId); if(!d) return;
   await dealWrite(async()=>{
-    const {data,error}=await supabaseClient.from('deals').update({rep_id:dealMe(),rep_name:dealMyName()}).eq('id',d.id).is('rep_id',null).select();
+    const {data,error}=await supabaseClient.from('deals').update({rep_id:dealMe(),rep_name:dealMyName(),rep_email:dealMyEmail()||null}).eq('id',d.id).is('rep_id',null).is('rep_email',null).select();
     if(error) throw error; if(!data||!data.length) throw new Error('someone else claimed it first');
     await dealLog(d.id,'claim');
   },'Claimed. Add the deal details next.');
@@ -7297,15 +7336,17 @@ async function dealSaveDetails(btn){
   if(!first&&!lines.length){ dealMode='view'; dealDraft=null; dealRefreshSheet(); toast('No changes to send'); return; }
   if(btn){ btn.disabled=true; }
   const ok=await dealWrite(async()=>{
-    await dealPatch(d.id,{...row,...(first?{details_at:new Date().toISOString()}:{}),...(d.rep_id?{}:{rep_id:dealMe(),rep_name:dealMyName()})});
+    const svc=dealRole()==='service'&&!dealMine(d);
+    await dealPatch(d.id,{...row,...(first?{details_at:new Date().toISOString()}:{}),...(dealHasRep(d)||svc?{}:{rep_id:dealMe(),rep_name:dealMyName(),rep_email:dealMyEmail()||null})});
     if(first) await dealLog(d.id,'details');
+    else if(svc) await dealLog(d.id,'edit',{text:lines.length>1?`${lines[0]} (+${lines.length-1} more)`:lines[0]});
     else{
       const summary=lines.join('\n');
       const {error}=await supabaseClient.from('deal_changes').insert({deal_id:d.id,by_id:dealMe(),by_name:dealMyName(),summary,diff});
       if(error) throw error;
       await dealLog(d.id,'change',{text:lines.length>1?`${lines[0]} (+${lines.length-1} more)`:lines[0]});
     }
-  },first?'Sent to service':'Change request sent to service');
+  },first?(dealRole()==='service'&&!dealMine(d)?'Details saved':'Sent to service'):(dealRole()==='service'&&!dealMine(d)?'Details updated':'Change request sent to service'));
   if(btn) btn.disabled=false;
   if(ok){ dealMode='view'; dealDraft=null; dealRefreshSheet(); }
 }
@@ -7404,7 +7445,7 @@ async function dealStart(btn){
   let newId=null;
   if(btn) btn.disabled=true;
   const ok=await dealWrite(async()=>{
-    const {data,error}=await supabaseClient.from('deals').insert({stock:s,model:u?(u.model||unitTitle(u)):null,stage:'sold',stage_at:{sold:new Date().toISOString()},rep_id:dealMe(),rep_name:dealMyName(),source:'app'}).select();
+    const {data,error}=await supabaseClient.from('deals').insert({stock:s,model:u?(u.model||unitTitle(u)):null,stage:'sold',stage_at:{sold:new Date().toISOString()},rep_id:dealMe(),rep_name:dealMyName(),rep_email:dealMyEmail()||null,source:'app'}).select();
     if(error) throw /duplicate|unique/i.test(error.message||'')?new Error(`stock #${s} already has an active deal`):error;
     newId=data&&data[0]&&data[0].id; if(newId) await dealLog(newId,'created',{stage:'sold'});
   },'Deal started');
