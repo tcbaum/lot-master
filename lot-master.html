@@ -281,8 +281,8 @@ html[data-theme="dark"] .glass{--glass-hi:rgba(255,255,255,.07);background:color
 @media (prefers-reduced-motion: reduce){ .stock-toggle .trk,.stock-toggle .trk::after{transition:none} }
 /* Tap targets: controls drawn smaller than 44x44 get an invisible hit area grown to 44px around them (WCAG 2.5.5),
    so they're easier to hit on the lot without changing how anything looks. */
-:where(.tb-theme,.dash-pulse-icon-btn,.dash-pulse-view-all,.chip,.stock-toggle,.fpill-solo,.bcrumb-back,.bcrumb-seg){position:relative}
-:where(.tb-theme,.dash-pulse-icon-btn,.dash-pulse-view-all,.chip,.stock-toggle,.fpill-solo,.bcrumb-back,.bcrumb-seg,.modal-x,.modal-nav,.modal-zoom-pill)::before{
+:where(.tb-theme,.mode-chip,.dash-pulse-icon-btn,.dash-pulse-view-all,.chip,.stock-toggle,.fpill-solo,.bcrumb-back,.bcrumb-seg){position:relative}
+:where(.tb-theme,.mode-chip,.dash-pulse-icon-btn,.dash-pulse-view-all,.chip,.stock-toggle,.fpill-solo,.bcrumb-back,.bcrumb-seg,.modal-x,.modal-nav,.modal-zoom-pill)::before{
   content:"";position:absolute;pointer-events:inherit;   /* follow the button: a closed modal's hit areas must not catch taps */
   top:min(0px,calc((100% - 44px) / 2));bottom:min(0px,calc((100% - 44px) / 2));left:min(0px,calc((100% - 44px) / 2));right:min(0px,calc((100% - 44px) / 2))}
 .search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--faint)}
@@ -1377,7 +1377,7 @@ body:has(#modalBack.show) .gd-nudge,body:has(#pdfBack.show) .gd-nudge,body:has(#
 .dl-who i{font-style:normal}
 .dl-unclaimed{color:var(--amber-ink)}
 .dl-stage{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--brand-soft);color:var(--brand-ink);white-space:nowrap}
-.dl-stage.s-wash,.dl-stage.s-bay{background:var(--amber-soft);color:var(--amber-ink)}
+.dl-stage.s-service,.dl-stage.s-wash,.dl-stage.s-bay{background:var(--amber-soft);color:var(--amber-ink)}
 .dl-stage.s-delivered{background:var(--mint-soft);color:var(--mint-ink)}
 .dl-stage.s-cancelled{background:var(--clay-soft);color:var(--clay-ink)}
 .dl-dots{display:flex;gap:4px;margin:4px 0 2px}
@@ -1488,6 +1488,100 @@ body:has(#modalBack.show) .gd-nudge,body:has(#pdfBack.show) .gd-nudge,body:has(#
 .deal .fb-msg:focus-visible,.deal .field input:focus-visible{outline:3px solid var(--brand-ink);outline-offset:2px}
 @media (max-width:520px){ .dl-2{grid-template-columns:1fr} .dl-kv{grid-template-columns:100px 1fr} .dl-sheet-fig{width:64px;height:48px} .dl-headact{width:100%;justify-content:space-between} }
 @media (prefers-reduced-motion:reduce){ .dl-card{transition:none} .dl-card:hover{transform:none} }
+/* ---------- Roles, sandbox, Service dashboard, Move tab ---------- */
+.mode-chip{display:inline-flex;align-items:center;min-height:32px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--brand-ink);font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.mode-chip.sbx{background:var(--amber-soft);border-color:color-mix(in srgb,var(--amber-ink) 40%,var(--line));color:var(--amber-ink)}
+.mode-chip:focus-visible{outline:3px solid var(--brand-ink);outline-offset:2px}
+.topbar .mode-chip{min-height:34px}
+.side-mode{padding:0 10px 10px}
+.side-mode .mode-chip{background:transparent;border-color:#29394f;color:#c9d6e3;min-height:36px}
+.side-mode .mode-chip.sbx{background:#3a2e0c;border-color:#7a5a12;color:#ffd166}
+html.sbx .main{box-shadow:inset 0 3px 0 var(--amber,#f4b400)}
+.sbx-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding-top:14px;border-top:1px solid var(--line-2)}
+.sw{flex:none;position:relative;width:52px;height:32px;margin-top:2px;border-radius:999px;border:1px solid var(--line);background:var(--line-2);cursor:pointer;padding:0}
+.sw span{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+.sw.on{background:var(--brand-fill);border-color:var(--brand-fill)}
+.sw.on span{transform:translateX(20px)}
+.sw:focus-visible{outline:3px solid var(--brand-ink);outline-offset:2px}
+.sv-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.sv-tile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:84px;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;text-align:left;cursor:pointer;box-shadow:var(--shadow)}
+.sv-tile b{font-size:28px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--brand-ink)}
+.sv-tile b.clay{color:var(--clay-ink)} .sv-tile b.amber{color:var(--amber-ink)}
+.sv-tile span{font-size:12.5px;font-weight:600;line-height:1.3}
+.sv-tile:focus-visible,.sv-row:focus-visible,.mv-card:focus-visible,.mv-pick:focus-visible,.yd-spot:focus-visible{outline:3px solid var(--brand-ink);outline-offset:2px}
+.sv-cols{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+.sv-col{flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:18px}
+.sv-panel{padding:16px 18px;margin:0}
+.sv-panel h2{font-size:16px;margin:0}
+.sv-sub{font-size:12.5px;margin:2px 0 8px}
+.sv-pri{display:flex;align-items:flex-start;gap:10px;border-top:1px solid var(--line-2)}
+.sv-pri .sv-row{border-top:0;flex:1;width:auto;min-width:0}
+.sv-rank{flex:none;width:26px;height:26px;margin-top:12px;border-radius:50%;background:var(--amber-soft);color:var(--amber-ink);display:grid;place-items:center;font-size:13px;font-weight:700}
+.sv-rank.first{background:var(--clay-soft);color:var(--clay-ink)}
+.sv-row{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:10px 0;border:0;border-top:1px solid var(--line-2);background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.sv-panel>.sv-row:first-of-type,.sv-list>.sv-row:first-child{border-top:0}
+.sv-row>svg{width:16px;height:16px;color:var(--muted);flex:none}
+.sv-tag{flex:none;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;padding:3px 7px;border-radius:7px;background:var(--card-2);color:var(--text)}
+.sv-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.sv-main b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sv-main .muted{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sv-why{font-size:13px;font-weight:600;color:var(--amber-ink)}
+.sv-chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
+.sv-chips .chip{min-height:44px}
+.sv-ch{padding:12px 0;border-top:1px solid var(--line-2)}
+.sv-ch:first-of-type{border-top:0}
+.sv-ch-t{display:flex;gap:8px;align-items:flex-start;font-size:14px;font-weight:600}
+.sv-ch-m{font-size:12.5px;margin:4px 0 8px}
+.sv-ch-b{display:flex;flex-wrap:wrap;gap:8px}
+.sv-ch-b .btn{min-height:44px}
+.sv-ch.open .sv-ch-t>span:last-child{color:var(--amber-ink)}
+.mv-search{margin:0 0 14px}
+.mv-search input{min-height:48px;font-size:16px}
+.mv-note{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:var(--amber-soft);color:var(--text)}
+.mv-note svg{width:18px;height:18px;flex:none;color:var(--amber-ink);margin-top:1px}
+.mv-results{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px;margin-bottom:18px}
+.mv-card{display:flex;gap:12px;align-items:flex-start;width:100%;padding:12px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;text-align:left;cursor:pointer;box-shadow:var(--shadow)}
+.mv-go{flex:none;font-size:13px;font-weight:700;color:var(--brand-ink)}
+.mv-move{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 0;border-top:1px solid var(--line-2)}
+.mv-move:first-of-type{border-top:0}
+.mv-move-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:13.5px}
+.mv-move-t .muted{font-size:12.5px}
+.modal:has(.mv){max-width:560px}
+.mv .btn{min-height:44px}
+.mv-q{font-size:17px;margin:16px 0 10px}
+.mv-picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mv-pick{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:92px;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.mv-pick b{font-size:15px;line-height:1.25}
+.mv-pick span{font-size:12.5px;color:var(--muted)}
+.mv-pick.on{background:var(--brand-fill);border-color:var(--brand-fill);color:#fff}
+.mv-pick.on span{color:#fff}
+.mv-pick[disabled]{background:var(--card-2);border-style:dashed;cursor:default}
+.mv-cta{margin-top:14px;width:100%;justify-content:center;min-height:52px!important}
+.mv-bubble{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:16px 16px 16px 4px;background:var(--card);border:1px solid var(--line);font-size:15px;font-weight:500;line-height:1.45}
+.mv-from{font-size:12px;font-weight:700;color:var(--muted)}
+.mv-updates{margin:12px 0 0;padding-left:18px;font-size:13.5px;line-height:1.5;display:grid;gap:4px}
+.mv-sent{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;margin:16px 0 6px}
+.mv-sent>svg{width:44px;height:44px;padding:10px;border-radius:50%;background:var(--mint-soft);color:var(--mint-ink);box-sizing:border-box}
+.mv-sent h3{margin:4px 0 0;font-size:19px}
+.mv-sent p{margin:0;font-size:13px}
+.mv-steps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
+.mv-step{display:flex;gap:12px;align-items:flex-start}
+.mv-step>span:last-child{display:flex;flex-direction:column;gap:1px;font-size:14px}
+.mv-step .muted{font-size:12.5px}
+.mv-dot{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;box-sizing:border-box}
+.mv-dot svg{width:14px;height:14px;color:#fff;stroke-width:3}
+.mv-step.done .mv-dot{background:var(--mint-ink);border-color:var(--mint-ink)}
+.mv-step.cur .mv-dot{border-color:var(--amber-ink);box-shadow:inset 0 0 0 5px var(--amber-soft)}
+.yd-area{margin-top:12px}
+.yd-h{display:flex;justify-content:space-between;align-items:baseline;font-size:13.5px;margin-bottom:6px}
+.yd-h .muted{font-size:12px}
+.yd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.yd-spot{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;min-height:44px;padding:4px 10px;border-radius:10px;border:1px dashed var(--line);background:transparent;color:var(--muted);font:inherit;font-size:12px;text-align:left;box-sizing:border-box}
+.yd-spot.on{border-style:solid;background:var(--card);color:var(--text);cursor:pointer}
+.yd-spot b{font-size:12.5px;font-variant-numeric:tabular-nums}
+.yd-spot span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+@media (max-width:520px){ .sv-tiles{gap:8px} .sv-tile{padding:10px 12px;min-height:78px} .sv-tile b{font-size:24px} }
+@media (prefers-reduced-motion:reduce){ .sw span{transition:none} }
 .fb-kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:16px 0 14px}
 .fb-kind{min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:13.5px;font-weight:600;text-align:left;cursor:pointer}
 .fb-kind:hover{border-color:var(--brand-ink)}
@@ -1690,6 +1784,7 @@ html[data-theme="dark"] .lm-road{fill:color-mix(in srgb,var(--page) 55%,#000)}
         <div class="brand-sub">Floorplan Trainer</div>
       </div>
     </div>
+    <div id="sideMode" class="side-mode"></div>
     <nav id="sideNav"></nav>
     <div class="nav-spacer"></div>
     <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle light or dark theme">
@@ -1710,6 +1805,7 @@ html[data-theme="dark"] .lm-road{fill:color-mix(in srgb,var(--page) 55%,#000)}
         <button class="tb-theme" onclick="toggleTheme()" aria-label="Toggle light or dark theme">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg>
         </button>
+        <span id="tbMode"></span>
         <span class="tb-due" id="tbDue">0 due</span>
         <span class="sync-pill is-hidden" id="syncPill" role="status" aria-live="polite"></span>
       </div>
@@ -1822,6 +1918,7 @@ const I = {
   box:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
   spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17v4M17 19h4"/>',
   map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+  move:'<path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/>',
   deal:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 14.5l2 2 4-4"/>',
   speech:'<path d="M21 11.5a8 8 0 0 1-8.5 8 9 9 0 0 1-3.8-.8L3 21l1.9-5.7A8 8 0 0 1 4 11.5 8 8 0 0 1 12.5 4 8 8 0 0 1 21 11.5z"/>',
 };
@@ -2937,21 +3034,32 @@ async function syncLotPresence(){
     const ses=await supabaseClient.auth.getSession(), tok=ses&&ses.data&&ses.data.session&&ses.data.session.access_token;
     if(!tok) return;
     const get=async path=>{ const r=await fetchWithTimeoutRaw(`${SUPABASE_URL}/rest/v1/${path}`,{headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+tok}}); if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); };
-    const [rows,meta]=await Promise.all([get('lot_presence?select=stock,on_lot'),get('lot_map_sync?select=synced_at,file_modified')]);
+    // Sandbox: the Sandbox 2026 Lot Map is row 2, and its on/off-spot list comes from its own layout.
+    const sb=lmSandbox(), row=sb?2:1;
+    const [rows,meta]=await Promise.all([sb?Promise.resolve([]):get('lot_presence?select=stock,on_lot'),get(`lot_map_sync?select=synced_at,file_modified&id=eq.${row}`)]);
     if(!Array.isArray(rows)) return;
-    const map={}; for(const r of rows) if(r&&r.stock) map[String(r.stock)]=!!r.on_lot;
-    const changed=JSON.stringify((state.lotPresence||{}).map||{})!==JSON.stringify(map);
-    state.lotPresence={map, mapModified:(meta&&meta[0]&&meta[0].file_modified)||null, checkedAt:Date.now()};
-    saveState();
-    if(changed&&(route==='dashboard'||route==='browse')&&!$('#modalBack.show')) render();
+    if(sb!==lmSandbox()) return;   // switched while loading
+    if(!sb){
+      const map={}; for(const r of rows) if(r&&r.stock) map[String(r.stock)]=!!r.on_lot;
+      const changed=JSON.stringify((state.lotPresence||{}).map||{})!==JSON.stringify(map);
+      state.lotPresence={map, mapModified:(meta&&meta[0]&&meta[0].file_modified)||null, checkedAt:Date.now()};
+      saveState();
+      if(changed&&(route==='dashboard'||route==='browse')&&!$('#modalBack.show')) render();
+    }
     try{   // the Map tab's spot layout (same sync, separate table); missing table or offline = keep the last copy
-      const lay=await get('lot_map_layout?select=layout,synced_at,file_modified&id=eq.1');
-      const row=Array.isArray(lay)&&lay[0];
-      if(row&&row.layout&&Array.isArray(row.layout.spots)){
+      const lay=await get(`lot_map_layout?select=layout,synced_at,file_modified&id=eq.${row}`);
+      const lr=Array.isArray(lay)&&lay[0];
+      if(sb!==lmSandbox()) return;
+      if(lr&&lr.layout&&Array.isArray(lr.layout.spots)){
+        const row=lr;
+        if(sb){ const m={}; for(const s of row.layout.spots) if(s.belongs) m[String(s.belongs)]=!!s.onSpot; for(const a of Object.values(row.layout.areas||{})) for(const u of a.units||[]) m[u.stock]=false;
+          state.lotPresence={map:m, mapModified:row.file_modified||null, checkedAt:Date.now()}; }
         const lchanged=JSON.stringify(((state.lotLayout||{}).layout)||null)!==JSON.stringify(row.layout);
         state.lotLayout={layout:row.layout, syncedAt:row.synced_at||null, fileModified:row.file_modified||null};
         saveState();
-        if(route==='map'){ if(!$('#lotmap')) render(); else if(lchanged) lotRedraw(); }
+        if(route==='map'){ if(!$('#lotmap')) render(); else if(lchanged){ lotRedraw(); const y=$('#lmYard'); if(y&&lotYardOpen) y.innerHTML=lotYardHtml(); } }
+        else if(lchanged&&route==='move'&&!mvIsOpen()&&!(document.activeElement&&document.activeElement.id==='mvq')) render();
+        if(lchanged&&mvIsOpen()&&mvStep==='sent') mvRefresh();
       }
     }catch(_){}
   }catch(_){ /* offline or not set up yet: keep the last known status */ }
@@ -3064,6 +3172,7 @@ window.lotReportToggleCat=lotReportToggleCat;
 function lotMapToggleReport(force){
   lotReportOpen=typeof force==='boolean'?force:!lotReportOpen;
   if(lotReportOpen&&lotMapKeyOpen) lotMapToggleKey();
+  if(lotReportOpen&&lotYardOpen) lotMapToggleYard();
   const el=$('#lmReport'), b=$('.lm-bar [aria-controls="lmReport"]');
   if(el){ el.classList.toggle('show',lotReportOpen); if(lotReportOpen) el.innerHTML=lotReportHtml(); }
   if(b){ b.classList.toggle('on',lotReportOpen); b.setAttribute('aria-expanded',lotReportOpen); }
@@ -3257,6 +3366,7 @@ function viewMap(){
       ${open?`<div class="search lm-search">${svg(I.browse)}<input id="lmq" type="search" placeholder="Stock # or model" value="${esc(lotMapQuery)}" aria-label="Find a unit on the lot" enterkeyhint="search"><button class="lm-iconbtn lm-search-x" onclick="lotMapSearch(false)" aria-label="Close search">${svg(I.x)}</button></div>`
         :`<h1>Lot map</h1><button class="lm-iconbtn" onclick="lotMapSearch(true)" aria-label="Find a unit on the lot">${svg(I.browse)}</button>`}
       <button class="lm-iconbtn${lotReportOpen?' on':''}" onclick="lotMapToggleReport()" aria-label="Status report for my area" aria-expanded="${lotReportOpen}" aria-controls="lmReport">${svg(I.clipboard)}${(()=>{ const me=lotMyRep(), n=me?lotAreaNew(me):null; return n&&n.count&&!n.first?`<span class="lm-btn-dot" aria-hidden="true"></span>`:''; })()}</button>
+      <button class="lm-iconbtn${lotYardOpen?' on':''}" onclick="lotMapToggleYard()" aria-label="Service yard: Wash Pad, Service Bay and Delivery Bay" aria-expanded="${lotYardOpen}" aria-controls="lmYard">${svg(I.move)}</button>
       <button class="lm-iconbtn${lotMapKeyOpen?' on':''}" onclick="lotMapToggleKey()" aria-label="Map key" aria-expanded="${lotMapKeyOpen}" aria-controls="lmKey">${svg(I.legend)}</button>
     </div>
     <div class="lm-filters" role="group" aria-label="Show">${filters.map(([k,t])=>`<button class="chip${lotMapFilter===k?' on':''}" aria-pressed="${lotMapFilter===k}" onclick="lotMapSetFilter('${k}')">${t}${k==='all'?'':`<span class="lm-n">${cnt(k)}</span>`}</button>`).join('')}</div>
@@ -3271,6 +3381,7 @@ function viewMap(){
         <div class="lm-tip" id="lmTip" role="tooltip"></div>
         ${lotMapSel?lotSpotCardHtml(lotMapSel):''}
         <div class="lm-key lm-report${lotReportOpen?' show':''}" id="lmReport" role="region" aria-labelledby="lmReportTitle">${lotReportOpen?lotReportHtml():''}</div>
+        <div class="lm-key lm-yard${lotYardOpen?' show':''}" id="lmYard" role="region" aria-label="Service yard">${lotYardOpen?lotYardHtml():''}</div>
         <div class="lm-key${lotMapKeyOpen?' show':''}" id="lmKey" role="region" aria-label="Map key">
           <div class="lm-key-h"><b>Map key</b><button class="lm-iconbtn" onclick="lotMapToggleKey()" aria-label="Close map key">${svg(I.x)}</button></div>
           <div class="lm-keygrid">
@@ -3351,6 +3462,7 @@ function lotMapSearch(open){
 function lotMapToggleKey(){
   lotMapKeyOpen=!lotMapKeyOpen;
   if(lotMapKeyOpen&&lotReportOpen) lotMapToggleReport(false);
+  if(lotMapKeyOpen&&lotYardOpen) lotMapToggleYard();
   const k=$('#lmKey'), b=$('.lm-bar [aria-controls="lmKey"]');
   if(k) k.classList.toggle('show',lotMapKeyOpen);
   if(b){ b.classList.toggle('on',lotMapKeyOpen); b.setAttribute('aria-expanded',lotMapKeyOpen); }
@@ -3757,6 +3869,7 @@ const NAV=[
   {id:'browse',label:'Browse',icon:I.browse},
   {id:'map',label:'Map',icon:I.map},
   {id:'deals',label:'Deals',icon:I.deal},
+  {id:'move',label:'Move',icon:I.move},
   {id:'settings',label:'Settings',icon:I.settings},
 ];
 let route='dashboard';
@@ -3808,18 +3921,21 @@ function renderNav(){
   const dc=dueCounts();
   const me=lotMyRep(), an=me?lotAreaNew(me):null, mapDot=!!(an&&an.count&&!an.first);
   const dl=dealsBadgeCount();
-  const side=$('#sideNav'); side.innerHTML=NAV.map(n=>`
+  const side=$('#sideNav'); side.innerHTML=navItems().map(n=>`
     <button class="nav-btn ${route===n.id?'active':''}" ${route===n.id?'aria-current="page"':''} onclick="go('${n.id}')">
       ${svg(n.icon)}<span>${n.label}</span>
       ${n.id==='study'&&dc.total?`<span class="nav-badge">${dc.total}</span>`:''}${n.id==='deals'&&dl?`<span class="nav-badge" aria-label="${dl} deal${dl!==1?'s':''} with updates">${dl}</span>`:''}${n.id==='map'&&mapDot?`<span class="nav-dot" aria-label="New in your lanes"></span>`:''}
     </button>`).join('');
   const bn=$('#bottomNav');
-  bn.innerHTML=NAV.map(n=>`
+  bn.innerHTML=navItems().map(n=>`
     <button class="bn-btn ${route===n.id?'active':''}" ${route===n.id?'aria-current="page"':''} onclick="go('${n.id}')">
       ${n.id==='study'&&dc.total?`<span class="bn-badge">${dc.total}</span>`:''}${n.id==='deals'&&dl?`<span class="bn-badge" aria-label="${dl} deal${dl!==1?'s':''} with updates">${dl}</span>`:''}${n.id==='map'&&mapDot?`<span class="bn-dot" aria-label="New in your lanes"></span>`:''}
       ${svg(n.icon)}<span>${n.label.split(' ')[0]}</span>
     </button>`).join('');
   $('#tbDue').textContent=dc.total+' due';
+  $('#tbDue').hidden=lmRole()!=='sales';
+  const tm=$('#tbMode'), sm=$('#sideMode'); if(tm) tm.innerHTML=modeChipHtml(); if(sm) sm.innerHTML=modeChipHtml();
+  document.documentElement.classList.toggle('sbx',lmSandbox());
 }
 
 /* ============================================================
@@ -3827,20 +3943,22 @@ function renderNav(){
    ============================================================ */
 function render(){
   if(updateGate()){ const gv=$('#view'); if(gv) gv.innerHTML=''; lastRendered=null; gdNudgeHide(); return; }
+  roleRouteOk();
   renderNav();
   const v=$('#view');
   if(!storageOK){
     v.innerHTML=storageBanner();
   } else v.innerHTML='';
-  if(route==='dashboard') v.innerHTML+=viewDashboard();
+  if(route==='dashboard') v.innerHTML+=lmRole()==='service'?viewServiceDash():viewDashboard();
   else if(route==='study') v.innerHTML+=session?viewStudyStage():viewStudySetup();
   else if(route==='browse') v.innerHTML+=viewBrowse();
   else if(route==='map') v.innerHTML+=viewMap();
   else if(route==='deals') v.innerHTML+=viewDeals();
+  else if(route==='move') v.innerHTML+=viewMove();
   else if(route==='settings') v.innerHTML+=viewSettings();
   // staggered card reveal when first arriving at the dashboard (skipped during a
   // cross-fade so the transition snapshot shows fully-rendered cards)
-  v.classList.toggle('stagger', route==='dashboard' && !inVT && !prefersReduced() && lastRendered!=='dashboard');
+  v.classList.toggle('stagger', route==='dashboard' && lmRole()==='sales' && !inVT && !prefersReduced() && lastRendered!=='dashboard');
   if(route==='study'&&session&&(session.mode==='adaptive'||session.mode==='flashcard'||session.mode==='mc')) wireFlashcardGestures();
   if(route==='browse') wireBrowse();
   document.documentElement.classList.toggle('map-locked',route==='map');
@@ -6749,6 +6867,7 @@ function guidesPanelHtml(){
 // One-time nudge per tab (and once more after a guide's version goes up)
 function gdNudgeFor(r){
   if(!r||(r==='study'&&session)||!state.units.length) return null;
+  if(r==='dashboard'&&lmRole()!=='sales') return null;   // the Dashboard guide covers the sales dashboard only
   if(['#modalBack','#pdfBack','#zoomBack'].some(q=>{ const l=$(q); return l&&l.classList.contains('show'); })) return null;   // never over a sheet
   const g=GUIDES.find(x=>x.tab===r); if(!g) return null;
   const n=gdState().nudged[g.id]||0; if(n>=g.v) return null;
@@ -6783,9 +6902,9 @@ window.openGuide=openGuide; window.gdGo=gdGo; window.gdClose=gdClose; window.gdT
    every edit becomes a change request that service marks Got it, then Done. Updates arrive live (Supabase Realtime)
    and show as a badge on the Deals tab plus a toast. A copy is kept on the device for offline viewing; it's cleared
    on sign-out. Completed deals stay listed for 30 days. "View as" in Settings picks the sales or service view. */
-const DEAL_STAGES=[['sold','Sold'],['pulled','Pulled'],['wash','Wash Pad'],['bay','Delivery Bay'],['delivered','Delivered']];
+const DEAL_STAGES=[['sold','Sold'],['pulled','Pulled'],['service','Service Bay'],['wash','Wash Pad'],['bay','Delivery Bay'],['delivered','Delivered']];
 const DEAL_STAGE_LABEL=Object.fromEntries(DEAL_STAGES);
-const DEAL_ORDER={sold:1,pulled:2,wash:3,bay:4,delivered:5};
+const DEAL_ORDER={sold:1,pulled:2,service:3,wash:4,bay:5,delivered:6};
 const DEAL_ARCHIVE_DAYS=30;
 const DEAL_FIELDS=[   // what a change request compares, in the order the summary reads
   ['customer','Customer'],['pickup_at','Pick-up'],['pickup_note','Pick-up note'],['signed','Signed'],['signed_date','Signed on'],
@@ -6826,7 +6945,7 @@ function dealPickupSoon(d){ if(!d.pickup_at||!dealActive(d)) return false; const
 /* ---- loading and live updates ---- */
 function dealsStart(){
   if(!supabaseClient||!authUser) return;
-  dealsFetch();
+  dealsFetch(); movesFetch();
   clearInterval(dealsTimer);
   dealsTimer=setInterval(()=>{ if(document.visibilityState==='visible') dealsFetch(); },120000);   // backup for a dropped live connection
   if(!dealsStart._vis){ dealsStart._vis=true; document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&authUser&&Date.now()-(dealsState().fetchedAt||0)>30000) dealsFetch(); }); }
@@ -6837,6 +6956,8 @@ function dealsStart(){
         .on('postgres_changes',{event:'*',schema:'public',table:'deals'},kick)
         .on('postgres_changes',{event:'*',schema:'public',table:'deal_events'},kick)
         .on('postgres_changes',{event:'*',schema:'public',table:'deal_changes'},kick)
+        .on('postgres_changes',{event:'*',schema:'public',table:'lot_map_layout'},()=>{ clearTimeout(dealsStart._l); dealsStart._l=setTimeout(syncLotPresence,300); })
+        .on('postgres_changes',{event:'*',schema:'public',table:'lot_moves'},()=>{ clearTimeout(dealsStart._m); dealsStart._m=setTimeout(movesFetch,300); })
         .subscribe();
     }catch(_){ dealsChannel=null; }
   }
@@ -6854,7 +6975,7 @@ async function dealsFetch(live){
   dealsFetching=true;
   try{
     const cut=new Date(Date.now()-DEAL_ARCHIVE_DAYS*86400000).toISOString();
-    const {data:list,error}=await supabaseClient.from('deals').select('*').or(`completed_at.is.null,completed_at.gte.${cut}`).order('created_at',{ascending:false}).limit(500);
+    const {data:list,error}=await sbx(supabaseClient.from('deals').select('*')).or(`completed_at.is.null,completed_at.gte.${cut}`).order('created_at',{ascending:false}).limit(500);
     if(error) throw error;
     const keep=(list||[]).filter(d=>d.stage!=='cancelled'||d.updated_at>=cut);
     const ids=keep.map(d=>d.id);
@@ -6879,7 +7000,7 @@ async function dealsFetch(live){
 function dealsRefresh(){
   renderNav();
   if(dealIsOpen()&&dealMode==='view') dealRefreshSheet();
-  if(route==='deals'&&!dealIsOpen()){ const v=$('#view'); if(v){ const sc=appScroller(), top=sc.scrollTop; render(); sc.scrollTop=top; } }
+  if((route==='deals'||route==='move'||(route==='dashboard'&&lmRole()==='service'))&&!dealIsOpen()&&!mvIsOpen()&&!(route==='move'&&document.activeElement&&document.activeElement.id==='mvq')){ const v=$('#view'); if(v){ const sc=appScroller(), top=sc.scrollTop; render(); sc.scrollTop=top; } }
 }
 
 /* ---- what counts as news for this person ---- */
@@ -7062,7 +7183,7 @@ function dealStagesHtml(d){
   return `<ol class="dl-steps" aria-label="Deal stages">${DEAL_STAGES.map(([k,l],i)=>{
     const n=i+1, st=n<cur||complete||(n===cur&&k==='delivered')?'done':n===cur?'cur':'todo';
     const label=k==='delivered'&&d.hold&&!complete?'Delivered, holding for pick-up':k==='delivered'&&d.picked_up_at?'Delivered and picked up':l;
-    const meta=dealStageMeta(d,k)||(st==='todo'?(k==='wash'?'When it’s called out in the Wash Pad box':k==='bay'?'When it’s called out in the Service Bays box':k==='delivered'?'Marked by sales or service':k==='pulled'?'When it’s on the sold list':''):'');
+    const meta=dealStageMeta(d,k)||(st==='todo'?(k==='service'?'When it’s in a Service Bay spot (inspection)':k==='wash'?'When it’s in a Wash Pad spot (detail cleaning)':k==='bay'?'When it’s in a Delivery Bay spot (walkthrough)':k==='delivered'?'Marked by sales or service':k==='pulled'?'When it’s on the sold list':''):'');
     return `<li class="dl-step ${st}"${st==='cur'?' aria-current="step"':''}><span class="dl-step-dot">${st==='done'?svg(I.check):''}</span><span><b>${esc(label)}</b>${meta?`<span class="muted">${esc(meta)}</span>`:''}</span></li>`;
   }).join('')}</ol>`;
 }
@@ -7318,11 +7439,11 @@ async function dealLog(dealId,kind,extra){
   const {error}=await supabaseClient.from('deal_events').insert({deal_id:dealId,kind,actor_id:dealMe(),actor_name:dealMyName(),source:'app',...(extra||{})});
   if(error) throw error;
 }
-async function dealPatch(id,patch){ const {data,error}=await supabaseClient.from('deals').update(patch).eq('id',id).select(); if(error) throw error; return data; }
+async function dealPatch(id,patch){ const {data,error}=await sbx(supabaseClient.from('deals').update(patch)).eq('id',id).select(); if(error) throw error; return data; }
 async function dealClaim(){
   const d=dealById(dealOpenId); if(!d) return;
   await dealWrite(async()=>{
-    const {data,error}=await supabaseClient.from('deals').update({rep_id:dealMe(),rep_name:dealMyName(),rep_email:dealMyEmail()||null}).eq('id',d.id).is('rep_id',null).is('rep_email',null).select();
+    const {data,error}=await sbx(supabaseClient.from('deals').update({rep_id:dealMe(),rep_name:dealMyName(),rep_email:dealMyEmail()||null})).eq('id',d.id).is('rep_id',null).is('rep_email',null).select();
     if(error) throw error; if(!data||!data.length) throw new Error('someone else claimed it first');
     await dealLog(d.id,'claim');
   },'Claimed. Add the deal details next.');
@@ -7353,7 +7474,7 @@ async function dealSaveDetails(btn){
 async function dealToggleItem(i,done){
   const d=dealById(dealOpenId); if(!d) return;
   await dealWrite(async()=>{
-    const {data,error}=await supabaseClient.from('deals').select('service_items').eq('id',d.id).single(); if(error) throw error;   // latest copy: two people may tick at once
+    const {data,error}=await sbx(supabaseClient.from('deals').select('service_items')).eq('id',d.id).single(); if(error) throw error;   // latest copy: two people may tick at once
     const items=Array.isArray(data.service_items)?data.service_items:[]; const it=items[i]; if(!it) return;
     items[i]={...it,done,by:done?dealMyName():null,at:done?new Date().toISOString():null};
     await dealPatch(d.id,{service_items:items});
@@ -7445,7 +7566,7 @@ async function dealStart(btn){
   let newId=null;
   if(btn) btn.disabled=true;
   const ok=await dealWrite(async()=>{
-    const {data,error}=await supabaseClient.from('deals').insert({stock:s,model:u?(u.model||unitTitle(u)):null,stage:'sold',stage_at:{sold:new Date().toISOString()},rep_id:dealMe(),rep_name:dealMyName(),rep_email:dealMyEmail()||null,source:'app'}).select();
+    const {data,error}=await sbx(supabaseClient.from('deals').insert({sandbox:lmSandbox(),stock:s,model:u?(u.model||unitTitle(u)):null,stage:'sold',stage_at:{sold:new Date().toISOString()},rep_id:dealMe(),rep_name:dealMyName(),rep_email:dealMyEmail()||null,source:'app'})).select();
     if(error) throw /duplicate|unique/i.test(error.message||'')?new Error(`stock #${s} already has an active deal`):error;
     newId=data&&data[0]&&data[0].id; if(newId) await dealLog(newId,'created',{stage:'sold'});
   },'Deal started');
@@ -7461,26 +7582,316 @@ function dealRowHtml(u){
   if(u.availability==='pending') return `<dt>Deal</dt><dd><span class="muted">Sold? No deal yet.</span> <button class="btn lot-maplink" onclick="openDealStart('${esc(String(u.stock).replace(/\D/g,''))}')">${svg(I.plus)} Start a deal</button></dd>`;
   return '';
 }
-function dealsSettingsHtml(){
-  const r=dealRole();
-  return `<div class="panel" style="margin-top:18px">
-    <div class="panel-head"><h3>Deals</h3><span class="sub">Choose which view of the Deals tab you see.</span></div>
-    <div class="panel-pad">
-      <span class="dl-lab" id="dlRoleLab">View as</span>
-      <div class="dl-seg" role="radiogroup" aria-labelledby="dlRoleLab">
-        <button type="button" role="radio" aria-checked="${r==='sales'}" class="dl-seg-b${r==='sales'?' on':''}" onclick="setDealRole('sales')">Sales</button>
-        <button type="button" role="radio" aria-checked="${r==='service'}" class="dl-seg-b${r==='service'?' on':''}" onclick="setDealRole('service')">Service</button></div>
-      <p class="muted" style="font-size:12.5px;margin:8px 0 0">${r==='service'?'Service sees every active deal by stage, checks off service items and handles change requests.':'Sales sees unclaimed sold units, your deals and the team’s. You add details and request changes.'}</p>
-    </div></div>`;
-}
-function setDealRole(r){ state.settings.dealRole=r==='service'?'service':'sales'; saveState(); render(); const b=$(`.dl-seg-b[onclick*="'${state.settings.dealRole}'"]`); if(b) b.focus({preventScroll:true}); }
-
 window.openDeal=openDeal; window.dealClose=dealClose; window.setDealsTab=setDealsTab; window.dealClaim=dealClaim; window.dealEdit=dealEdit;
 window.dealSaveDetails=dealSaveDetails; window.dealFillFromPaste=dealFillFromPaste; window.dealDraftSet=dealDraftSet; window.dealToggleItem=dealToggleItem;
 window.dealChangeStatus=dealChangeStatus; window.dealSendNote=dealSendNote; window.dealSetStage=dealSetStage; window.dealDeliver=dealDeliver;
 window.dealPickedUp=dealPickedUp; window.dealCancel=dealCancel; window.dealReopen=dealReopen; window.dealDismissFlag=dealDismissFlag;
-window.openDealStart=openDealStart; window.dealStart=dealStart; window.dealStartPeek=dealStartPeek; window.setDealRole=setDealRole;
+window.openDealStart=openDealStart; window.dealStart=dealStart; window.dealStartPeek=dealStartPeek;
 window.dealRefreshSheet=dealRefreshSheet;
+
+/* ---------- Roles, sandbox, Service dashboard, Move tab ----------
+   Roles: Sales, Service and Forklift each see only their tabs. For demos anyone can switch in Settings (View as);
+   locking roles to people comes later. Sandbox: a switch that points Lot Master at the Sandbox 2026 Lot Map and its
+   practice deals and moves (the database shows sandbox rows only to requests carrying x-lm-sandbox: 1). The Move tab
+   posts a unit move to Inventory Control through the post-move Edge Function (sandbox only until launch); the sheet's
+   writer (Grok, or Sandbox Grok) updates the Lot Map and the next sync confirms it here. */
+const ROLE_TABS={sales:['dashboard','study','browse','map','deals','settings'], service:['dashboard','deals','move','map','settings'], forklift:['move','map','settings']};
+const ROLE_LABEL={sales:'Sales',service:'Service',forklift:'Forklift'};
+function lmRole(){ const r=state.settings&&state.settings.dealRole; return r==='service'||r==='forklift'?r:'sales'; }
+function navItems(){ return ROLE_TABS[lmRole()].map(id=>NAV.find(n=>n.id===id)).filter(Boolean); }
+function lmSandbox(){ return !!(state.settings&&state.settings.sandbox); }
+function sbx(q){ return lmSandbox()&&q&&typeof q.setHeader==='function'?q.setHeader('x-lm-sandbox','1'):q; }
+function roleRouteOk(){ const t=ROLE_TABS[lmRole()]; if(!t.includes(route)){ route=t[0]; session=null; } }
+function modeChipHtml(){
+  const sb=lmSandbox(), r=lmRole();
+  return `<button class="mode-chip${sb?' sbx':''}" onclick="go('settings')" aria-label="Viewing as ${ROLE_LABEL[r]}${sb?', sandbox on':''}. Change in Settings">${esc(ROLE_LABEL[r])}${sb?' · Sandbox':''}</button>`;
+}
+async function setSandbox(on){
+  on=!!on; if(on===lmSandbox()) return;
+  const cur={lotLayout:state.lotLayout||null, lotPresence:state.lotPresence||null};   // each sheet keeps its own copy
+  if(on){ state.lotLive=cur; state.lotLayout=(state.lotSbx||{}).lotLayout||null; state.lotPresence=(state.lotSbx||{}).lotPresence||{map:{}}; }
+  else { state.lotSbx=cur; state.lotLayout=(state.lotLive||{}).lotLayout||null; state.lotPresence=(state.lotLive||{}).lotPresence||{map:{}}; }
+  state.settings.sandbox=on;
+  state.deals={list:[],events:[],changes:[],fetchedAt:0,seenAt:null};
+  mvMoves=[]; lotMapSel=null;
+  saveState(); render();
+  toast(on?'Sandbox on: practice data from the Sandbox 2026 Lot Map':'Sandbox off: back to the live lot','ok');
+  syncLotPresence(); dealsFetch(); movesFetch();
+}
+async function sandboxSyncNow(btn){
+  if(btn) btn.disabled=true;
+  try{ await fetch(`${SUPABASE_URL}/functions/v1/sync-lot-map?env=sandbox&force=1`,{method:'POST'}); toast('Sandbox sheet read again','ok'); }
+  catch(_){ toast('Couldn’t reach the sync. Try again in a minute.','warn'); }
+  finally{ if(btn) btn.disabled=false; syncLotPresence(); dealsFetch(); }
+}
+function setDealRole(r){
+  state.settings.dealRole=r==='service'||r==='forklift'?r:'sales'; saveState();
+  roleRouteOk(); render();
+  const b=$(`.dl-seg-b[onclick*="setDealRole('${state.settings.dealRole}')"]`); if(b) b.focus({preventScroll:true});
+}
+function dealsSettingsHtml(){
+  const r=lmRole(), sb=lmSandbox();
+  const opt=(k,t)=>`<button type="button" role="radio" aria-checked="${r===k}" class="dl-seg-b${r===k?' on':''}" onclick="setDealRole('${k}')">${t}</button>`;
+  const what={sales:'Dashboard, Study, Browse, Map and Deals: learn the floorplans, look up units, claim deals and request changes.',
+    service:'A service dashboard, Deals, Move and Map: watch every deal, check off service items, handle change requests and report moves.',
+    forklift:'Move and Map: find a unit and report its move in a few taps.'}[r];
+  return `<div class="panel" style="margin-top:18px">
+    <div class="panel-head"><h3>Role and sandbox</h3><span class="sub">For demos: switch roles freely. Roles get assigned to people at launch.</span></div>
+    <div class="panel-pad">
+      <span class="dl-lab" id="dlRoleLab">View as</span>
+      <div class="dl-seg" role="radiogroup" aria-labelledby="dlRoleLab">${opt('sales','Sales')}${opt('service','Service')}${opt('forklift','Forklift')}</div>
+      <p class="muted" style="font-size:12.5px;margin:8px 0 16px">${what}</p>
+      <div class="sbx-row">
+        <div><b>Sandbox</b><p class="muted" style="font-size:12.5px;margin:2px 0 0">${sb?'On: the Map, Deals and Move use the Sandbox 2026 Lot Map and Sandbox Inventory Control. Real deals and the live thread aren’t touched.':'Practice with the Sandbox 2026 Lot Map and Sandbox Inventory Control, kept apart from real deals.'}</p></div>
+        <button class="sw${sb?' on':''}" role="switch" aria-checked="${sb}" aria-label="Sandbox" onclick="setSandbox(${!sb})"><span></span></button>
+      </div>
+      ${sb?`<button class="btn" style="margin-top:12px" onclick="sandboxSyncNow(this)">${svg(I.refresh)} Read the sandbox sheet now</button>`:''}
+    </div></div>`;
+}
+
+/* ---- Service dashboard ---- */
+let svCat=null;
+function svPickupDay(d){ if(!d.pickup_at) return null; const t=new Date(d.pickup_at); return isNaN(t)?null:t; }
+function svScore(d){
+  const t=svPickupDay(d), h=t?(t-Date.now())/3600000:null, oc=dealOpenChanges(d).some(c=>c.status==='open');
+  let s=t?(h<0?100:h<=24?90:h<=48?70:h<=168?40:10):5;
+  if(t&&h<=48&&(DEAL_ORDER[d.stage]||0)<DEAL_ORDER.bay) s+=20;
+  if(oc) s+=30; if(d.flag==='gone'||d.flag==='unsold') s+=25; if(d.down_status==='needed') s+=15; if(!dealHasDetails(d)) s+=10;
+  return s;
+}
+function svWhen(d){
+  const t=svPickupDay(d); if(!t) return '';
+  const day=new Date(t); day.setHours(0,0,0,0); const today=new Date(); today.setHours(0,0,0,0);
+  const diff=Math.round((day-today)/86400000), time=(t.getHours()||t.getMinutes())?t.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'';
+  const label=diff<0?'Past due':diff===0?'Today':diff===1?'Tomorrow':t.toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'});
+  return label+(time?' '+time:'');
+}
+function svItems(d){ const it=Array.isArray(d.service_items)?d.service_items:[]; return it.length?`Checklist ${it.filter(i=>i.done).length} of ${it.length}`:''; }
+function svRowHtml(d,extra){
+  const st=d.hold?'Delivered · holding':DEAL_STAGE_LABEL[d.stage]||d.stage;
+  return `<button class="sv-row" onclick="openDeal('${d.id}')"><span class="sv-tag">#${esc(d.stock)}</span>
+    <span class="sv-main"><b>${esc(dealTitle(d))}</b><span class="muted">${esc([st,d.customer,d.rep_name].filter(Boolean).join(' · '))}</span>${extra||''}</span>
+    ${svg(I.chevR)}</button>`;
+}
+const SV_CATS=[['pulled','Pulled',d=>d.stage==='pulled'],['service','Service Bay',d=>d.stage==='service'],['wash','Wash Pad',d=>d.stage==='wash'],['bay','Delivery Bay',d=>d.stage==='bay'],
+  ['hold','Holding',d=>d.stage==='delivered'&&d.hold],['details','Details needed',d=>!dealHasDetails(d)],['offmap','Not on the map',d=>d.flag==='gone'||d.flag==='unsold']];
+function viewServiceDash(){
+  const ds=dealsState();
+  const head=`<div class="view-head"><div><div class="eyebrow">${esc(new Date().toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'}))}</div><h1>Today in service</h1><p>Every sold unit on its way to delivery, and what needs you.</p></div></div>`;
+  if(!authUser&&!ds.fetchedAt) return head+`<div class="panel panel-pad"><p style="margin:0">Sign in to see deals.</p></div>`;
+  if(!ds.fetchedAt) return head+`<div class="panel panel-pad center muted">${svg(I.refresh)}<p style="margin:0">Loading deals…</p></div>`;
+  const active=ds.list.filter(dealActive);
+  const todayN=active.filter(d=>/^(Today|Past due)/.test(svWhen(d))).length;
+  const changes=ds.changes.filter(c=>c.status!=='done'&&active.some(d=>d.id===c.deal_id)).slice().reverse();
+  const newCh=changes.filter(c=>c.status==='open').length;
+  const tile=(n,label,cls,target)=>`<button class="sv-tile" onclick="${target}"><b class="${cls}">${n}</b><span>${label}</span></button>`;
+  const top=active.map(d=>({d,s:svScore(d)})).filter(x=>x.s>=20).sort((a,b)=>b.s-a.s).slice(0,5);
+  const counts=Object.fromEntries(SV_CATS.map(([k,,f])=>[k,active.filter(f).length]));
+  if(!svCat||!counts[svCat]) svCat=(SV_CATS.find(([k])=>counts[k])||SV_CATS[0])[0];
+  const cat=SV_CATS.find(([k])=>k===svCat), catList=active.filter(cat[2]).sort(dealByPickup);
+  const week=active.filter(d=>{ const t=svPickupDay(d); return t&&(t-Date.now())<7*86400000; }).sort(dealByPickup);
+  return head+`
+  <div class="sv-tiles">
+    ${tile(todayN,todayN===1?'Pick-up today':'Pick-ups today',todayN?'clay':'','svJump(\'svWeek\')')}
+    ${tile(newCh,newCh===1?'New change request':'New change requests',newCh?'amber':'','svJump(\'svChanges\')')}
+    ${tile(active.length,'Active deals','',"go('deals')")}
+  </div>
+  <div class="sv-cols"><div class="sv-col">
+    <section class="panel sv-panel"><h2>Top priority</h2><p class="muted sv-sub">Ranked by pick-up time and what’s still left to do.</p>
+      ${top.length?top.map(({d},i)=>{ const w=svWhen(d), oc=dealOpenChanges(d).some(c=>c.status==='open');
+        const why=[w?`Pick-up ${w}`:'',oc?'Change waiting':'',d.flag?'Check the Lot Map':'',!dealHasDetails(d)?'Details needed':''].filter(Boolean)[0]||'';
+        const chips=[d.down_status==='needed'?'<span class="dl-chip clay">Down payment needed</span>':'',svItems(d)?`<span class="dl-chip muted">${svItems(d)}</span>`:''].join('');
+        return `<div class="sv-pri"><span class="sv-rank${i===0?' first':''}">${i+1}</span>${svRowHtml(d,`<span class="sv-why">${esc(why)}</span>${chips?`<span class="dl-chips">${chips}</span>`:''}`)}</div>`; }).join('')
+        :`<p class="dl-empty muted">Nothing urgent right now.</p>`}
+    </section>
+    <section class="panel sv-panel"><h2>Service report</h2><p class="muted sv-sub">Every active deal by where it stands.</p>
+      <div class="sv-chips" role="group" aria-label="Show">${SV_CATS.map(([k,t])=>`<button class="chip${svCat===k?' on':''}" aria-pressed="${svCat===k}" onclick="svSetCat('${k}')">${esc(t)}<span class="lm-n">${counts[k]}</span></button>`).join('')}</div>
+      <div class="sv-list">${catList.length?catList.map(d=>svRowHtml(d,`<span class="sv-why">${esc([svWhen(d)?'Pick-up '+svWhen(d):'',svItems(d)].filter(Boolean).join(' · '))}</span>`)).join(''):`<p class="dl-empty muted">None right now.</p>`}</div>
+    </section>
+  </div><div class="sv-col">
+    <section class="panel sv-panel" id="svChanges"><h2>Change requests</h2>
+      ${changes.length?changes.slice(0,8).map(c=>{ const d=dealById(c.deal_id); return `<div class="sv-ch${c.status==='open'?' open':''}">
+        <div class="sv-ch-t"><span class="sv-tag">#${esc(d.stock)}</span><span>${esc(c.summary.split('\n')[0])}${c.summary.includes('\n')?' (+ more)':''}</span></div>
+        <div class="sv-ch-m muted">${esc(c.by_name||'')} · ${esc(dealFmtWhen(c.at))}${c.status==='seen'?' · seen by '+esc(c.seen_by_name||'service'):''}</div>
+        <div class="sv-ch-b">${c.status==='open'?`<button class="btn" onclick="svChange('${c.id}','seen')">Got it</button>`:''}<button class="btn" onclick="svChange('${c.id}','done')">${svg(I.check)} Done</button><button class="btn" onclick="openDeal('${d.id}')">Open deal</button></div></div>`; }).join('')
+        :`<p class="dl-empty muted">No change requests waiting.</p>`}
+    </section>
+    <section class="panel sv-panel" id="svWeek"><h2>Pick-ups this week</h2>
+      ${week.length?week.map(d=>{ const ready=[d.stage==='bay'?'<span class="dl-chip mint">In the delivery bay</span>':`<span class="dl-chip amber">${esc(DEAL_STAGE_LABEL[d.stage]||d.stage)}</span>`,
+          svItems(d)?`<span class="dl-chip muted">${svItems(d)}</span>`:'', d.down_status==='needed'?'<span class="dl-chip clay">Down payment needed</span>':'', d.signed===false?'<span class="dl-chip clay">Needs to sign</span>':''].join('');
+        return svRowHtml(d,`<span class="sv-why">${esc(svWhen(d))}</span><span class="dl-chips">${ready}</span>`); }).join('')
+        :`<p class="dl-empty muted">No pick-ups booked in the next 7 days.</p>`}
+    </section>
+    ${dealFeedHtml().replace('class="panel dl-feed"','class="panel dl-feed" open')}
+  </div></div>`;
+}
+function svSetCat(k){ svCat=k; const sc=appScroller(), top=sc.scrollTop; render(); sc.scrollTop=top; }
+function svJump(id){ const el=$('#'+id); if(el) el.scrollIntoView({behavior:prefersReduced()?'auto':'smooth',block:'start'}); }
+async function svChange(cid,status){
+  const c=dealsState().changes.find(x=>x.id===cid); if(!c) return;
+  dealOpenId=c.deal_id; try{ await dealChangeStatus(cid,status); } finally{ if(!dealIsOpen()) dealOpenId=null; }
+}
+
+/* ---- Move tab ---- */
+const MOVES=[['lot','On lot','Back on its spot'],['service','Pulled for service','To a service bay'],['wash','Pulled to wash pad','To the wash pad'],['bay','Pulled for walkthrough or delivery','To the delivery bay']];
+const MOVE_PHRASE={lot:'on lot',service:'pulled for service',wash:'pulled to wash pad',bay:'pulled for walkthrough/delivery'};
+const MOVE_STAGE={service:'service',wash:'wash',bay:'bay'};
+let mvQuery='', mvStock=null, mvMove=null, mvNote='', mvStep='pick', mvBusy=false, mvMoves=[], mvSentAt=0;
+function mvUnits(){
+  const L=lotLayout(), out=new Map();
+  for(const s of lotSpots()) if(s.belongs) out.set(String(s.belongs),{stock:String(s.belongs),model:s.model||'',where:s.onSpot?'on':'off',cell:s.cell});
+  for(const [k,a] of Object.entries((L&&L.areas)||{})){
+    for(const sp of a.spots||[]) if(sp.stock){ const u=out.get(sp.stock)||{stock:sp.stock,model:sp.model||''}; u.where=k; u.areaCell=sp.cell; if(!u.model) u.model=sp.model||''; out.set(sp.stock,u); }
+    for(const x of a.units||[]) if(!(a.spots||[]).length&&x.stock){ const u=out.get(x.stock)||{stock:x.stock,model:x.model||''}; u.where=k; out.set(x.stock,u); }
+  }
+  return [...out.values()];
+}
+function mvInv(stock){ return state.units.find(u=>String(u.stock||'').replace(/\D/g,'')===String(stock))||null; }
+function mvWhereText(u){
+  if(!u) return '';
+  if(u.where==='on') return 'On its spot · '+lotSpotWhere(u.cell);
+  if(u.where==='off') return 'Off its spot · belongs at '+lotSpotWhere(u.cell);
+  const a=((lotLayout()||{}).areas||{})[u.where]; return (a?a.name:u.where)+(u.areaCell?' · '+u.areaCell:'');
+}
+function mvTitle(u){ const inv=mvInv(u.stock); return inv?`${unitYear(inv)} ${inv.model||unitTitle(inv)}`.trim():(u.model||'Unit'); }
+function mvSearch(q){
+  const t=String(q||'').trim().toLowerCase(); if(!t) return [];
+  const digits=t.replace(/\D/g,''), words=t.split(/\s+/).filter(Boolean);
+  const num=/^#?\d+$/.test(t);
+  const byModel=u=>{ const inv=mvInv(u.stock), hay=(u.model+' '+(inv?(inv.model||'')+' '+(inv.manufacturer||'')+' '+(inv.productLine||''):'')).toLowerCase();
+    return words.every(w=>hay.split(/[\s\-]+/).some(h=>h===w||h.startsWith(w.replace(/^#/,''))||(w.length>=3&&h.endsWith(w)))); };
+  const units=mvUnits();
+  if(num){   // digits: stock # first, then model numbers (151 → 151BH); "#151" means stock only
+    const st=units.filter(u=>u.stock.startsWith(digits));
+    return (t[0]==='#'?st:st.concat(units.filter(u=>!u.stock.startsWith(digits)&&byModel(u)))).slice(0,30);
+  }
+  return units.filter(byModel).slice(0,30);
+}
+function mvMsgText(u,move,note){ return `#${u.stock}${u.model?' '+u.model:''} ${MOVE_PHRASE[move]} (${dealMyName()}, via Lot Master${note?': '+note:''})`; }
+function mvConfirmed(stock,move){
+  const u=mvUnits().find(x=>x.stock===String(stock)); if(!u) return false;
+  return move==='lot'?u.where==='on':u.where===move;
+}
+function mvStatus(m){
+  if(!m.posted) return ['clay','Didn’t post'];
+  if(mvConfirmed(m.stock,m.move)) return ['mint','On the map'];
+  const later=mvMoves.find(x=>x.stock===m.stock&&x.at>m.at); if(later) return ['muted','Replaced by a later move'];
+  return (Date.now()-Date.parse(m.at))>20*60000?['clay','Not on the map yet']:['amber','Waiting on the Lot Map'];
+}
+async function movesFetch(){
+  if(!supabaseClient||!authUser) return;
+  try{ const {data,error}=await sbx(supabaseClient.from('lot_moves').select('*')).order('at',{ascending:false}).limit(40); if(error) throw error; mvMoves=data||[]; if(route==='move'&&!mvIsOpen()) render(); else if(mvIsOpen()&&mvStep==='sent') mvRefresh(); }
+  catch(_){ }
+}
+function viewMove(){
+  const sb=lmSandbox(), res=mvSearch(mvQuery);
+  const head=`<div class="view-head"><div><div class="eyebrow">Inventory control</div><h1>Move a unit</h1><p>${sb?'Posts to Sandbox Inventory Control. Sandbox Grok updates the sandbox sheet.':'Find a unit and pick its move. Posting is on in Sandbox until launch.'}</p></div></div>`;
+  const search=`<div class="search mv-search">${svg(I.browse)}<input id="mvq" type="search" placeholder="Stock # or model, like 3483 or 151BH" value="${esc(mvQuery)}" aria-label="Find a unit by stock number or model" oninput="mvQuery=this.value;mvRenderResults()" enterkeyhint="search" autocomplete="off"></div>`;
+  if(!lotLayout()) return head+search+`<div class="panel panel-pad"><p style="margin:0">The lot map hasn’t loaded yet. Check your connection and try again in a minute.</p></div>`;
+  const ds=dealsState(), toMove=ds.list.filter(d=>dealActive(d)&&['pulled','service','wash'].includes(d.stage)).sort(dealByPickup).slice(0,6);
+  const mine=mvMoves.filter(m=>m.by_id===dealMe()).slice(0,8), waiting=mine.filter(m=>mvStatus(m)[0]==='amber'||mvStatus(m)[0]==='clay');
+  const rows=list=>list.map(m=>{ const [k,t]=mvStatus(m); return `<div class="mv-move"><span class="sv-tag">#${esc(m.stock)}</span><span class="mv-move-t"><b>${esc((m.model?m.model+' · ':'')+MOVES.find(x=>x[0]===m.move)[1])}</b><span class="muted">${esc(dealFmtWhen(m.at))} · ${esc(m.by_name||'')}</span></span><span class="dl-chip ${k}">${t}</span></div>`; }).join('');
+  return head+search+`<div id="mvResults">${mvResultsHtml(res)}</div>`+(mvQuery.trim()?'':`
+    ${waiting.length?`<section class="panel sv-panel"><h2>Waiting on the Lot Map</h2>${rows(waiting)}</section>`:''}
+    ${toMove.length?`<section class="panel sv-panel"><h2>Sold units to move</h2><p class="muted sv-sub">From Deals: pulled and on their way to delivery.</p>${toMove.map(d=>`<button class="sv-row" onclick="mvOpen('${esc(d.stock)}')"><span class="sv-tag">#${esc(d.stock)}</span><span class="sv-main"><b>${esc(dealTitle(d))}</b><span class="muted">${esc([DEAL_STAGE_LABEL[d.stage],svWhen(d)?'Pick-up '+svWhen(d):''].filter(Boolean).join(' · '))}</span></span><span class="mv-go">Move</span></button>`).join('')}</section>`:''}
+    <section class="panel sv-panel"><h2>Recent moves</h2>${mvMoves.length?rows(mvMoves.slice(0,10)):`<p class="dl-empty muted">No moves posted from Lot Master yet.</p>`}</section>`);
+}
+function mvResultsHtml(res){
+  if(!mvQuery.trim()) return '';
+  if(!res.length) return `<p class="dl-empty muted">No unit on the Lot Map matches “${esc(mvQuery)}”. Try the stock # on the tongue jack or entry door.</p>`;
+  return `${res.length>1?`<p class="mv-note" role="status">${svg(I.alert)} <span><b>${res.length} units match.</b> Check the stock # on the tongue jack or entry door and pick that one.</span></p>`:''}
+    <div class="mv-results">${res.map(u=>{ const inv=mvInv(u.stock), im=inv&&unitImg(inv), tag=u.where==='on'?['mint','On its spot']:u.where==='off'?['clay','Off its spot']:['amber',(((lotLayout()||{}).areas||{})[u.where]||{}).name||u.where];
+      return `<button class="mv-card" onclick="mvOpen('${esc(u.stock)}')"><span class="dl-fig">${im?ghImg(im,'loading="lazy"'):svg(I.deal)}</span>
+        <span class="dl-main"><span class="dl-top"><b>#${esc(u.stock)}</b><span class="dl-chip ${tag[0]}">${esc(tag[1])}</span></span><span class="dl-title">${esc(mvTitle(u))}</span><span class="dl-who">${esc(mvWhereText(u))}</span></span></button>`; }).join('')}</div>`;
+}
+function mvRenderResults(){ const el=$('#mvResults'); if(el){ el.innerHTML=mvResultsHtml(mvSearch(mvQuery)); hydrateImages(el); } else render(); }
+function mvIsOpen(){ const b=$('#modalBack'); return !!(b&&b.classList.contains('show')&&$('#modalBox .mv')); }
+function mvOpen(stock){
+  const u=mvUnits().find(x=>x.stock===String(stock)); if(!u){ toast('That unit isn’t on the Lot Map','warn'); return; }
+  const mb=$('#modalBack'); if(mb&&mb.classList.contains('show')&&!mvIsOpen()){ if(dealIsOpen()) dealClose(); detailId=null; }
+  mvStock=u.stock; mvMove=null; mvNote=''; mvStep='pick';
+  $('#modalBox').setAttribute('aria-label','Move stock '+u.stock);
+  $('#modalBox').innerHTML=mvSheetHtml(); $('#modalBack').classList.add('show'); hydrateImages($('#modalBox'));
+  setTimeout(()=>{ const f=$('#modalBox .mv .mv-pick:not([disabled])'); if(f) f.focus({preventScroll:true}); },30);
+}
+function mvClose(){ $('#modalBack').classList.remove('show'); $('#modalBox').setAttribute('aria-label','Details'); mvStock=null; if(route==='move') render(); }
+function mvRefresh(focusSel){ const box=$('#modalBox'); if(!box||!mvIsOpen()) return; const top=box.scrollTop; box.innerHTML=mvSheetHtml(); hydrateImages(box); box.scrollTop=top; const f=focusSel&&box.querySelector(focusSel); if(f) f.focus({preventScroll:true}); }
+function mvSheetHtml(){
+  const u=mvUnits().find(x=>x.stock===mvStock)||{stock:mvStock,model:'',where:null};
+  const inv=mvInv(u.stock), im=inv&&unitImg(inv), d=dealForStock(u.stock), sb=lmSandbox();
+  const head=`<div class="flex" style="justify-content:space-between;align-items:flex-start;gap:10px">
+    <div class="dl-sheet-h">${im?`<span class="dl-sheet-fig">${ghImg(im,'')}</span>`:''}<div><div class="eyebrow">Move · #${esc(u.stock)}</div>
+      <h2 style="font-size:20px;margin:0">${esc(mvTitle(u))}</h2><p class="muted" style="margin:2px 0 0;font-size:13px">${esc(mvWhereText(u))}${d?' · Sold, '+esc(DEAL_STAGE_LABEL[d.stage]||d.stage):''}</p></div></div>
+    <button class="lm-iconbtn" onclick="mvClose()" aria-label="Close">${svg(I.x)}</button></div>`;
+  const cur=u.where==='on'?'lot':['service','wash','bay'].includes(u.where)?u.where:null;
+  if(mvStep==='pick') return `<div class="modal-body mv">${head}
+    <h3 class="mv-q">Where is it going?</h3>
+    <div class="mv-picks" role="radiogroup" aria-label="Move">${MOVES.map(([k,t,s])=>`<button type="button" role="radio" class="mv-pick${mvMove===k?' on':''}" aria-checked="${mvMove===k}" ${cur===k?'disabled':''} onclick="mvMove='${k}';mvRefresh('.mv-pick[onclick*=&quot;${k}&quot;]')"><b>${esc(t)}</b><span>${cur===k?'It’s there now':esc(s)}</span></button>`).join('')}</div>
+    <div class="field" style="margin-top:14px"><label for="mvNoteIn">Note for the thread (optional)</label><input id="mvNoteIn" type="text" maxlength="120" value="${esc(mvNote)}" placeholder="e.g. slide seal leaking, tell service" oninput="mvNote=this.value"></div>
+    <button class="btn btn-primary mv-cta" ${mvMove?'':'disabled'} onclick="mvStep='confirm';mvRefresh('.mv-cta')">Review the message</button></div>`;
+  if(mvStep==='confirm'){
+    const st=MOVE_STAGE[mvMove], dealLine=d?(st&&DEAL_ORDER[st]>DEAL_ORDER[d.stage]?`Its deal moves to ${DEAL_STAGE_LABEL[st]} when the sheet updates.`:'Its deal stays where it is.'):'Not sold, so no deal changes.';
+    return `<div class="modal-body mv">${head}
+    <p class="muted" style="font-size:13.5px;margin:14px 0 10px">Lot Master posts this in <b>${sb?'Sandbox Inventory Control':'Inventory Control'}</b>. ${sb?'Sandbox Grok':'Grok'} updates the Lot Map from it, the same as a typed message.</p>
+    <div class="mv-bubble"><span class="mv-from">Lot Master</span><span>${esc(mvMsgText(u,mvMove,mvNote.trim()))}</span></div>
+    <ul class="mv-updates"><li><b>Lot Map:</b> ${esc(mvMove==='lot'?'back on its spot.':'off its spot and into '+MOVES.find(x=>x[0]===mvMove)[2].replace(/^To /,'')+'.')}</li><li><b>Deals:</b> ${esc(dealLine)}</li><li><b>Timing:</b> the sheet updates in seconds; Lot Master confirms on its next read.</li></ul>
+    ${sb?'':`<p class="mv-note">${svg(I.alert)} <span>Posting to the live Inventory Control is off until launch. Turn on Sandbox in Settings to try it.</span></p>`}
+    <div class="flex wrap" style="gap:9px;margin-top:12px"><button class="btn btn-primary mv-cta" ${sb?'':'disabled'} onclick="mvPost(this)">${svg(I.speech)} Post to ${sb?'Sandbox ':''}Inventory Control</button><button class="btn" onclick="mvStep='pick';mvRefresh('.mv-pick.on')">Change the move</button></div></div>`;
+  }
+  const ok=mvConfirmed(u.stock,mvMove), st=MOVE_STAGE[mvMove], dealOk=d&&st&&(DEAL_ORDER[d.stage]||0)>=DEAL_ORDER[st];
+  const step=(state_,t,s)=>`<li class="mv-step ${state_}"><span class="mv-dot">${state_==='done'?svg(I.check):''}</span><span><b>${esc(t)}</b><span class="muted">${esc(s)}</span></span></li>`;
+  return `<div class="modal-body mv">${head}
+    <div class="mv-sent">${svg(I.check)}<h3>Posted</h3><p class="muted">${esc(mvMsgText(u,mvMove,mvNote.trim()))}</p></div>
+    <ol class="mv-steps">${step('done','Posted in the thread',new Date(mvSentAt).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}))}
+      ${step(ok?'done':'cur','Lot Map updated',ok?'The sheet shows the move':'Waiting for '+(sb?'Sandbox Grok':'Grok')+' to write the sheet')}
+      ${d&&st?step(dealOk?'done':'todo','Deal moved to '+DEAL_STAGE_LABEL[st],dealOk?'Updated in Deals':'Right after the sheet updates'):''}</ol>
+    <div class="flex wrap" style="gap:9px;margin-top:14px"><button class="btn btn-primary" onclick="mvClose();mvQuery='';go('move');setTimeout(()=>{const i=$('#mvq');if(i)i.focus()},60)">Move another unit</button><button class="btn" onclick="mvClose()">Done</button></div></div>`;
+}
+async function mvPost(btn){
+  if(mvBusy) return; const u=mvUnits().find(x=>x.stock===mvStock); if(!u||!mvMove) return;
+  if(!navigator.onLine){ toast('You’re offline. Try again when you’re connected.','warn'); return; }
+  mvBusy=true; if(btn) btn.disabled=true;
+  try{
+    const {data}=await supabaseClient.auth.getSession(); const tok=data&&data.session&&data.session.access_token; if(!tok) throw new Error('Sign in again to post moves.');
+    const r=await fetch(`${SUPABASE_URL}/functions/v1/post-move`,{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+tok},
+      body:JSON.stringify({stock:u.stock,model:u.model,move:mvMove,note:mvNote.trim(),name:dealMyName(),sandbox:lmSandbox()})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||!j.ok) throw new Error(j.error||('HTTP '+r.status));
+    mvSentAt=Date.now(); mvStep='sent'; mvRefresh('.mv-sent'); toast('Posted to '+(lmSandbox()?'Sandbox ':'')+'Inventory Control','ok');
+    movesFetch(); setTimeout(()=>{ syncLotPresence(); },8000);
+  }catch(e){ toast('Couldn’t post: '+String(e&&e.message||e),'warn'); if(btn) btn.disabled=false; }
+  finally{ mvBusy=false; }
+}
+
+/* ---- Map: the service yard ---- */
+let lotYardOpen=false;
+function lotYardHtml(){
+  const areas=(lotLayout()||{}).areas||{}, keys=['service','wash','bay'].filter(k=>areas[k]);
+  const body=keys.length?keys.map(k=>{ const a=areas[k], spots=a.spots||[];
+    const cells=spots.length?spots.map(s=>s.stock?`<button class="yd-spot on" onclick="lotYardTap('${esc(s.stock)}')"><b>#${esc(s.stock)}</b><span>${esc(s.model||'')}</span></button>`:`<span class="yd-spot">Open</span>`).join('')
+      :(a.units||[]).map(x=>`<button class="yd-spot on" onclick="lotYardTap('${esc(x.stock)}')"><b>#${esc(x.stock)}</b><span>${esc(x.model||'')}</span></button>`).join('')||'<span class="muted" style="font-size:13px">Empty</span>';
+    const n=spots.length?spots.filter(s=>s.stock).length+' of '+spots.length:(a.units||[]).length;
+    return `<div class="yd-area"><div class="yd-h"><b>${esc(a.name)}</b><span class="muted">${n}</span></div><div class="yd-grid">${cells}</div></div>`; }).join('')
+    :`<p class="muted" style="font-size:13px;margin:0">This sheet has no Wash Pad, Service Bay or Delivery Bay areas yet.</p>`;
+  return `<div class="lm-key-h"><b>Service yard</b><button class="lm-iconbtn" onclick="lotMapToggleYard()" aria-label="Close service yard">${svg(I.x)}</button></div>${body}`;
+}
+function lotMapToggleYard(){
+  lotYardOpen=!lotYardOpen;
+  if(lotYardOpen){ if(lotMapKeyOpen) lotMapToggleKey(); if(lotReportOpen) lotMapToggleReport(false); }
+  const el=$('#lmYard'), b=$('.lm-bar [aria-controls="lmYard"]');
+  if(el){ el.classList.toggle('show',lotYardOpen); el.innerHTML=lotYardOpen?lotYardHtml():''; }
+  if(b){ b.classList.toggle('on',lotYardOpen); b.setAttribute('aria-expanded',lotYardOpen); }
+  const f=lotYardOpen?(el&&el.querySelector('.lm-iconbtn')):b; if(f) f.focus({preventScroll:true});
+}
+function lotYardTap(stock){
+  if(lmRole()!=='sales'){ mvOpen(stock); return; }
+  const d=dealForStock(stock); if(d){ openDeal(d.id); return; }
+  const inv=mvInv(stock); if(inv) openDetail(inv.id); else toast('#'+stock+' isn’t in Lot Master’s inventory');
+}
+
+window.setSandbox=setSandbox; window.sandboxSyncNow=sandboxSyncNow; window.svSetCat=svSetCat; window.svJump=svJump; window.svChange=svChange;
+window.mvOpen=mvOpen; window.mvClose=mvClose; window.mvRefresh=mvRefresh; window.mvPost=mvPost; window.mvRenderResults=mvRenderResults;
+window.lotMapToggleYard=lotMapToggleYard; window.lotYardTap=lotYardTap;
 
 /* ---------- Send feedback ----------
    A short form (type, message, optional screenshot) posted to the send-feedback Edge Function, which saves it and
@@ -8269,8 +8680,8 @@ function wireGlobal(){
   setTimeout(()=>{ loadBrochureManifest(); },2500);   // brochure page list, so the first brochure tap opens instantly
   appScroller().addEventListener('scroll',()=>{ if(centerCands.size) scheduleCenterPick(); },{passive:true});
   window.addEventListener('resize',()=>{ if(centerCands.size) scheduleCenterPick(); if(route==='browse'){ cancelAnimationFrame(duoSync._r); duoSync._r=requestAnimationFrame(()=>{ duoSync(); fitBrowseLogoRow(); }); } if(route==='study'&&studySplitShown!==null&&studySplit()!==studySplitShown){ cancelAnimationFrame(duoSync._s); duoSync._s=requestAnimationFrame(()=>render()); } },{passive:true});
-  $('#modalBack').addEventListener('click',e=>{ if(e.target.id==='modalBack'){ if(fbIsOpen()) fbClose(); else if(gdIsOpen()) gdClose(); else if(dealIsOpen()) dealClose(); else closeDetail(); } });
-  document.addEventListener('keydown',e=>{ if(zoomOpen){ zoomKey(e); return; } if(gdIsOpen()){ if(e.key==='Escape'){ gdClose(); return; } if(e.key==='ArrowRight'){ gdGo(gdStep+1); return; } if(e.key==='ArrowLeft'){ gdGo(gdStep-1); return; } } if(e.key==='Escape'){ if(fbIsOpen()){ fbClose(); return; } if(dealIsOpen()){ dealClose(); return; } closeBrochure(); closeDetail(); } if(detailId&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||'')){ if(e.key==='ArrowLeft'){navigateToSibling(-1);} else if(e.key==='ArrowRight'){navigateToSibling(1);} }
+  $('#modalBack').addEventListener('click',e=>{ if(e.target.id==='modalBack'){ if(fbIsOpen()) fbClose(); else if(gdIsOpen()) gdClose(); else if(dealIsOpen()) dealClose(); else if(mvIsOpen()) mvClose(); else closeDetail(); } });
+  document.addEventListener('keydown',e=>{ if(zoomOpen){ zoomKey(e); return; } if(gdIsOpen()){ if(e.key==='Escape'){ gdClose(); return; } if(e.key==='ArrowRight'){ gdGo(gdStep+1); return; } if(e.key==='ArrowLeft'){ gdGo(gdStep-1); return; } } if(e.key==='Escape'){ if(fbIsOpen()){ fbClose(); return; } if(dealIsOpen()){ dealClose(); return; } if(mvIsOpen()){ mvClose(); return; } closeBrochure(); closeDetail(); } if(detailId&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||'')){ if(e.key==='ArrowLeft'){navigateToSibling(-1);} else if(e.key==='ArrowRight'){navigateToSibling(1);} }
     if(session&&route==='study'){
       const step=session.mode==='adaptive'?curStep():null;
       const isFlashcard = session.mode==='flashcard' || (session.mode==='adaptive' && step && step.kind==='card' && step.presentation==='flashcard');
