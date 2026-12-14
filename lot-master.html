@@ -1493,6 +1493,7 @@ body:has(#modalBack.show) .gd-nudge,body:has(#pdfBack.show) .gd-nudge,body:has(#
 .mode-chip.sbx{background:var(--amber-soft);border-color:color-mix(in srgb,var(--amber-ink) 40%,var(--line));color:var(--amber-ink)}
 .mode-chip:focus-visible{outline:3px solid var(--brand-ink);outline-offset:2px}
 .topbar .mode-chip{min-height:34px}
+@media (max-width:430px){ html.sbx .topbar .brand-name{display:none} }   /* phones: the mark alone leaves room for the Sandbox chip */
 .side-mode{padding:0 10px 10px}
 .side-mode .mode-chip{background:transparent;border-color:#29394f;color:#c9d6e3;min-height:36px}
 .side-mode .mode-chip.sbx{background:#3a2e0c;border-color:#7a5a12;color:#ffd166}
@@ -1550,7 +1551,7 @@ html.sbx .main{box-shadow:inset 0 3px 0 var(--amber,#f4b400)}
 .mv .btn{min-height:44px}
 .mv-q{font-size:17px;margin:16px 0 10px}
 .mv-picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.mv-pick{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:92px;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.mv-pick{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;min-height:64px;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;text-align:left;cursor:pointer}
 .mv-pick b{font-size:15px;line-height:1.25}
 .mv-pick span{font-size:12.5px;color:var(--muted)}
 .mv-pick.on{background:var(--brand-fill);border-color:var(--brand-fill);color:#fff}
@@ -3027,7 +3028,7 @@ function fmtArrival(u){ const d=arrivalLocalDay(u&&u.lotArrivalDate); return d?d
 const LOT_PRESENCE_POLL_MS=5*60*1000;
 let lotPresenceTimer=null, lotPresenceBusy=false;
 async function syncLotPresence(){
-  if(lotPresenceBusy) return; lotPresenceBusy=true;
+  if(lotPresenceBusy){ lotPresenceAgain=true; return; } lotPresenceBusy=true;   // a read already running: run once more after it
   try{
     // Lot data is for signed-in reps only: send the rep's session; without one, keep the last copy on this device.
     if(!supabaseClient||!authUser) return;
@@ -3063,13 +3064,19 @@ async function syncLotPresence(){
       }
     }catch(_){}
   }catch(_){ /* offline or not set up yet: keep the last known status */ }
-  finally{ lotPresenceBusy=false; }
+  finally{ lotPresenceBusy=false; if(lotPresenceAgain){ lotPresenceAgain=false; setTimeout(syncLotPresence,400); } }
 }
+let lotPresenceAgain=false;
 function startLotPresence(){
   syncLotPresence();
   clearInterval(lotPresenceTimer);
   lotPresenceTimer=setInterval(()=>{ if(document.visibilityState==='visible') syncLotPresence(); },LOT_PRESENCE_POLL_MS);
-  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&Date.now()-((state.lotPresence||{}).checkedAt||0)>60000) syncLotPresence(); });
+  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState!=='visible') return;
+    // Realtime misses what happened while the phone slept: catch up on the map and the moves.
+    if(Date.now()-((state.lotPresence||{}).checkedAt||0)>15000) syncLotPresence();
+    if(ROLE_TABS[lmRole()].includes('move')) movesFetch(); });
+  // While one of my moves is waiting on the Lot Map, re-read the map every 20 s in case a Realtime update was missed.
+  setInterval(()=>{ if(document.visibilityState==='visible'&&(route==='move'||mvIsOpen())&&mvMoves.some(m=>m.by_id===dealMe()&&mvStatus(m)[0]==='amber')) syncLotPresence(); },20000);
 }
 /* ---------- Lot Map tab ----------
    A top-down plan of the sales lot drawn from the dealership's "2026 Lot Map.xlsm" (sheet "LOT Map", rows 1-46). The
@@ -3339,6 +3346,7 @@ function lotSpotCardHtml(cell){
     ${todo?`<div class="lm-card-sec">To do</div><ul class="lm-todo">${todo}</ul>`:''}
     ${s.note?`<div class="lm-card-sec">Note on the sheet</div><p class="lm-note">${lotEsc(s.note)}</p>`:''}
     <div class="lm-card-actions">
+      ${s.belongs&&ROLE_TABS[lmRole()].includes('move')?`<button class="btn lm-open" onclick="mvOpen('${jsq(s.belongs)}')">${svg(I.move)} Move</button>`:''}
       ${s.track?`<a class="btn lm-open" href="${lotEsc(s.track)}" target="_blank" rel="noopener">${svg(I.truck)} Track shipment</a>`:''}
       ${open?`<button class="btn lm-open" onclick="${open}">${svg(I.browse)} Open unit</button>`:''}
     </div>
@@ -6670,6 +6678,8 @@ function viewSettings(){
   <div class="view-head"><div><div class="eyebrow">Setup</div><h1>Settings</h1>
   <p>Personal preferences, your account, and local device data.</p></div></div>
 
+  ${dealsSettingsHtml()}
+
   <div class="panel">
     <div class="panel-head"><h3>Personal Preferences</h3><span class="sub">Configure your daily goals and display choices.</span></div>
     <div class="panel-pad">
@@ -6690,8 +6700,6 @@ function viewSettings(){
         </select></div>
     </div>
   </div>
-
-  ${dealsSettingsHtml()}
 
   ${guidesPanelHtml()}
 
@@ -7000,6 +7008,7 @@ async function dealsFetch(live){
 function dealsRefresh(){
   renderNav();
   if(dealIsOpen()&&dealMode==='view') dealRefreshSheet();
+  if(mvIsOpen()&&mvStep==='sent') mvRefresh();   // the "Deal moved to…" step
   if((route==='deals'||route==='move'||(route==='dashboard'&&lmRole()==='service'))&&!dealIsOpen()&&!mvIsOpen()&&!(route==='move'&&document.activeElement&&document.activeElement.id==='mvq')){ const v=$('#view'); if(v){ const sc=appScroller(), top=sc.scrollTop; render(); sc.scrollTop=top; } }
 }
 
@@ -7635,7 +7644,7 @@ function dealsSettingsHtml(){
   const what={sales:'Dashboard, Study, Browse, Map and Deals: learn the floorplans, look up units, claim deals and request changes.',
     service:'A service dashboard, Deals, Move and Map: watch every deal, check off service items, handle change requests and report moves.',
     forklift:'Move and Map: find a unit and report its move in a few taps.'}[r];
-  return `<div class="panel" style="margin-top:18px">
+  return `<div class="panel" style="margin:0 0 18px">
     <div class="panel-head"><h3>Role and sandbox</h3><span class="sub">For demos: switch roles freely. Roles get assigned to people at launch.</span></div>
     <div class="panel-pad">
       <span class="dl-lab" id="dlRoleLab">View as</span>
@@ -7733,7 +7742,7 @@ async function svChange(cid,status){
 }
 
 /* ---- Move tab ---- */
-const MOVES=[['lot','On lot','Back on its spot'],['service','Pulled for service','To a service bay'],['wash','Pulled to wash pad','To the wash pad'],['bay','Pulled for walkthrough or delivery','To the delivery bay']];
+const MOVES=[['lot','On Lot','back on its spot'],['service','Service Bay','into a service bay'],['wash','Wash Pad','onto the wash pad'],['bay','Walkthrough/Delivery','into the delivery bay']];   // [key, button title, where the Lot Map puts it]
 const MOVE_PHRASE={lot:'on lot',service:'pulled for service',wash:'pulled to wash pad',bay:'pulled for walkthrough/delivery'};
 const MOVE_STAGE={service:'service',wash:'wash',bay:'bay'};
 let mvQuery='', mvStock=null, mvMove=null, mvNote='', mvStep='pick', mvBusy=false, mvMoves=[], mvSentAt=0;
@@ -7831,7 +7840,7 @@ function mvSheetHtml(){
   const noSpot=u.where==='listed';   // only on the Sold list: Grok has no spot to put it back on
   if(mvStep==='pick') return `<div class="modal-body mv">${head}
     <h3 class="mv-q">Where is it going?</h3>
-    <div class="mv-picks" role="radiogroup" aria-label="Move">${MOVES.map(([k,t,s])=>`<button type="button" role="radio" class="mv-pick${mvMove===k?' on':''}" aria-checked="${mvMove===k}" ${cur===k||(k==='lot'&&noSpot)?'disabled':''} onclick="mvMove='${k}';mvRefresh('.mv-pick[onclick*=&quot;${k}&quot;]')"><b>${esc(t)}</b><span>${cur===k?'It’s there now':k==='lot'&&noSpot?'No spot on the Lot Map':esc(s)}</span></button>`).join('')}</div>
+    <div class="mv-picks" role="radiogroup" aria-label="Move">${MOVES.map(([k,t,s])=>`<button type="button" role="radio" class="mv-pick${mvMove===k?' on':''}" aria-checked="${mvMove===k}" ${cur===k||(k==='lot'&&noSpot)?'disabled':''} onclick="mvMove='${k}';mvRefresh('.mv-pick[onclick*=&quot;${k}&quot;]')"><b>${esc(t).replace('/','/<wbr>')}</b>${cur===k?'<span>It’s there now</span>':k==='lot'&&noSpot?'<span>No spot on the Lot Map</span>':''}</button>`).join('')}</div>
     <div class="field" style="margin-top:14px"><label for="mvNoteIn">Note for the thread (optional)</label><input id="mvNoteIn" type="text" maxlength="120" value="${esc(mvNote)}" placeholder="e.g. slide seal leaking, tell service" oninput="mvNote=this.value"></div>
     <button class="btn btn-primary mv-cta" ${mvMove?'':'disabled'} onclick="mvStep='confirm';mvRefresh('.mv-cta')">Review the message</button></div>`;
   if(mvStep==='confirm'){
@@ -7839,7 +7848,7 @@ function mvSheetHtml(){
     return `<div class="modal-body mv">${head}
     <p class="muted" style="font-size:13.5px;margin:14px 0 10px">Lot Master posts this in <b>${sb?'Sandbox Inventory Control':'Inventory Control'}</b>. ${sb?'Sandbox Grok':'Grok'} updates the Lot Map from it, the same as a typed message.</p>
     <div class="mv-bubble"><span class="mv-from">Lot Master</span><span>${esc(mvMsgText(u,mvMove,mvNote.trim()))}</span></div>
-    <ul class="mv-updates"><li><b>Lot Map:</b> ${esc(mvMove==='lot'?'back on its spot.':'off its spot and into '+MOVES.find(x=>x[0]===mvMove)[2].replace(/^To /,'')+'.')}</li><li><b>Deals:</b> ${esc(dealLine)}</li><li><b>Timing:</b> the sheet updates in seconds; Lot Master confirms on its next read.</li></ul>
+    <ul class="mv-updates"><li><b>Lot Map:</b> ${esc(mvMove==='lot'?'back on its spot.':(u.where==='on'?'off its spot and ':'moves ')+MOVES.find(x=>x[0]===mvMove)[2]+'.')}</li><li><b>Deals:</b> ${esc(dealLine)}</li><li><b>Timing:</b> the sheet updates in seconds; Lot Master confirms on its next read.</li></ul>
     ${sb?'':`<p class="mv-note">${svg(I.alert)} <span>Posting to the live Inventory Control is off until launch. Turn on Sandbox in Settings to try it.</span></p>`}
     <div class="flex wrap" style="gap:9px;margin-top:12px"><button class="btn btn-primary mv-cta" ${sb?'':'disabled'} onclick="mvPost(this)">${svg(I.speech)} Post to ${sb?'Sandbox ':''}Inventory Control</button><button class="btn" onclick="mvStep='pick';mvRefresh('.mv-pick.on')">Change the move</button></div></div>`;
   }
