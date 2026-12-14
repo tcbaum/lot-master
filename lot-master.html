@@ -7744,6 +7744,9 @@ function mvUnits(){
     for(const sp of a.spots||[]) if(sp.stock){ const u=out.get(sp.stock)||{stock:sp.stock,model:sp.model||''}; u.where=k; u.areaCell=sp.cell; if(!u.model) u.model=sp.model||''; out.set(sp.stock,u); }
     for(const x of a.units||[]) if(!(a.spots||[]).length&&x.stock){ const u=out.get(x.stock)||{stock:x.stock,model:x.model||''}; u.where=k; out.set(x.stock,u); }
   }
+  // Pulled units live only in the sheet's Sold list (no spot, no area): take them from their deals so they can still be moved.
+  for(const d of dealsState().list) if(dealActive(d)&&d.stage!=='delivered'&&d.stock&&!out.has(String(d.stock)))
+    out.set(String(d.stock),{stock:String(d.stock),model:d.model||'',where:'listed'});
   return [...out.values()];
 }
 function mvInv(stock){ return state.units.find(u=>String(u.stock||'').replace(/\D/g,'')===String(stock))||null; }
@@ -7751,6 +7754,7 @@ function mvWhereText(u){
   if(!u) return '';
   if(u.where==='on') return 'On its spot · '+lotSpotWhere(u.cell);
   if(u.where==='off') return 'Off its spot · belongs at '+lotSpotWhere(u.cell);
+  if(u.where==='listed') return 'On the Sold list';
   const a=((lotLayout()||{}).areas||{})[u.where]; return (a?a.name:u.where)+(u.areaCell?' · '+u.areaCell:'');
 }
 function mvTitle(u){ const inv=mvInv(u.stock); return inv?`${unitYear(inv)} ${inv.model||unitTitle(inv)}`.trim():(u.model||'Unit'); }
@@ -7800,7 +7804,7 @@ function mvResultsHtml(res){
   if(!mvQuery.trim()) return '';
   if(!res.length) return `<p class="dl-empty muted">No unit on the Lot Map matches “${esc(mvQuery)}”. Try the stock # on the tongue jack or entry door.</p>`;
   return `${res.length>1?`<p class="mv-note" role="status">${svg(I.alert)} <span><b>${res.length} units match.</b> Check the stock # on the tongue jack or entry door and pick that one.</span></p>`:''}
-    <div class="mv-results">${res.map(u=>{ const inv=mvInv(u.stock), im=inv&&unitImg(inv), tag=u.where==='on'?['mint','On its spot']:u.where==='off'?['clay','Off its spot']:['amber',(((lotLayout()||{}).areas||{})[u.where]||{}).name||u.where];
+    <div class="mv-results">${res.map(u=>{ const inv=mvInv(u.stock), im=inv&&unitImg(inv), tag=u.where==='on'?['mint','On its spot']:u.where==='off'?['clay','Off its spot']:u.where==='listed'?['amber','Pulled']:['amber',(((lotLayout()||{}).areas||{})[u.where]||{}).name||u.where];
       return `<button class="mv-card" onclick="mvOpen('${esc(u.stock)}')"><span class="dl-fig">${im?ghImg(im,'loading="lazy"'):svg(I.deal)}</span>
         <span class="dl-main"><span class="dl-top"><b>#${esc(u.stock)}</b><span class="dl-chip ${tag[0]}">${esc(tag[1])}</span></span><span class="dl-title">${esc(mvTitle(u))}</span><span class="dl-who">${esc(mvWhereText(u))}</span></span></button>`; }).join('')}</div>`;
 }
@@ -7824,9 +7828,10 @@ function mvSheetHtml(){
       <h2 style="font-size:20px;margin:0">${esc(mvTitle(u))}</h2><p class="muted" style="margin:2px 0 0;font-size:13px">${esc(mvWhereText(u))}${d?' · Sold, '+esc(DEAL_STAGE_LABEL[d.stage]||d.stage):''}</p></div></div>
     <button class="lm-iconbtn" onclick="mvClose()" aria-label="Close">${svg(I.x)}</button></div>`;
   const cur=u.where==='on'?'lot':['service','wash','bay'].includes(u.where)?u.where:null;
+  const noSpot=u.where==='listed';   // only on the Sold list: Grok has no spot to put it back on
   if(mvStep==='pick') return `<div class="modal-body mv">${head}
     <h3 class="mv-q">Where is it going?</h3>
-    <div class="mv-picks" role="radiogroup" aria-label="Move">${MOVES.map(([k,t,s])=>`<button type="button" role="radio" class="mv-pick${mvMove===k?' on':''}" aria-checked="${mvMove===k}" ${cur===k?'disabled':''} onclick="mvMove='${k}';mvRefresh('.mv-pick[onclick*=&quot;${k}&quot;]')"><b>${esc(t)}</b><span>${cur===k?'It’s there now':esc(s)}</span></button>`).join('')}</div>
+    <div class="mv-picks" role="radiogroup" aria-label="Move">${MOVES.map(([k,t,s])=>`<button type="button" role="radio" class="mv-pick${mvMove===k?' on':''}" aria-checked="${mvMove===k}" ${cur===k||(k==='lot'&&noSpot)?'disabled':''} onclick="mvMove='${k}';mvRefresh('.mv-pick[onclick*=&quot;${k}&quot;]')"><b>${esc(t)}</b><span>${cur===k?'It’s there now':k==='lot'&&noSpot?'No spot on the Lot Map':esc(s)}</span></button>`).join('')}</div>
     <div class="field" style="margin-top:14px"><label for="mvNoteIn">Note for the thread (optional)</label><input id="mvNoteIn" type="text" maxlength="120" value="${esc(mvNote)}" placeholder="e.g. slide seal leaking, tell service" oninput="mvNote=this.value"></div>
     <button class="btn btn-primary mv-cta" ${mvMove?'':'disabled'} onclick="mvStep='confirm';mvRefresh('.mv-cta')">Review the message</button></div>`;
   if(mvStep==='confirm'){
