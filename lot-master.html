@@ -1744,7 +1744,7 @@ html[data-theme="dark"] .lm-road{fill:color-mix(in srgb,var(--page) 55%,#000)}
 .lm-zone{fill:color-mix(in srgb,var(--amber) 9%,transparent);stroke:color-mix(in srgb,var(--amber) 45%,transparent);stroke-width:1.5;stroke-dasharray:6 6}
 .lm-zone-t{fill:var(--amber-ink);font:800 12px var(--display);letter-spacing:.14em}
 .lm-rowmark circle{fill:var(--brand-fill);stroke:var(--card);stroke-width:1.5;filter:drop-shadow(0 2px 3px rgba(10,47,82,.25))}
-.lm-rowmark text{fill:#fff;font:800 10px var(--display)}
+.lm-rowmark text:not(.lm-rowcap){fill:#fff;font:800 10px var(--display)}   /* the number in the circle; the name beside it keeps .lm-rowcap's text colour */
 .lm-rowmark{cursor:pointer}
 .lm-rowcap{fill:var(--text);font:700 10px var(--display);paint-order:stroke;stroke:color-mix(in srgb,var(--page) 78%,var(--line));stroke-width:3px;stroke-linejoin:round}
 .lm-rowmark.mine circle{fill:#F4B400;stroke:#0A2F52}
@@ -1774,6 +1774,19 @@ html[data-theme="dark"] .lm-road{fill:color-mix(in srgb,var(--page) 55%,#000)}
 .lm-st.ss-repair .bg,.lm-st.ss-move .bg{fill:var(--amber-soft)}
 .lm-st.ss-parts .bg{fill:var(--sky-soft)}
 .lm-dot{fill:var(--amber);stroke:var(--card);stroke-width:1}
+.lm-hits-wrap{position:absolute;left:10px;top:10px;z-index:3;max-width:calc(100% - 84px);pointer-events:none}
+.lm-hits{display:flex;align-items:center;gap:4px;padding:3px;border-radius:14px;background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);pointer-events:auto}
+.lm-hits.none{padding:10px 14px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.lm-hits .lm-iconbtn{width:44px;height:44px;border:0;background:transparent}
+.lm-hits .lm-iconbtn[disabled]{opacity:.35}
+.lm-hits-t{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;min-width:0;padding:0 6px;border:0;background:transparent;color:var(--text);font:inherit;cursor:pointer}
+.lm-hits-t b{font-size:13.5px;font-variant-numeric:tabular-nums}
+.lm-hits-t span{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:160px}
+.lm-hits-t:focus-visible,.lm-hits .lm-iconbtn:focus-visible{outline:3px solid var(--brand-ink);outline-offset:-3px;border-radius:10px}
+.lm-beacon{fill:none;stroke:var(--brand-ink);stroke-width:2.5;pointer-events:none;transform-box:fill-box;transform-origin:center;animation:lmPulse 1.8s ease-out infinite}
+.lm-beacon.cur{stroke-width:3.5}
+@keyframes lmPulse{0%{opacity:.95;transform:scale(1)}75%{opacity:0;transform:scale(1.35)}100%{opacity:0;transform:scale(1.35)}}
+@media (prefers-reduced-motion:reduce){.lm-beacon{animation:none;opacity:.9}}
 .lm-st.dim{opacity:.22}
 .lm-st.hit .bg{stroke:var(--brand-ink);stroke-width:1.8}
 .lm-st.sel .bg{stroke:var(--brand-ink);stroke-width:2.5;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--brand-ink) 55%,transparent))}
@@ -3352,6 +3365,36 @@ function lotSpotMatches(s){
   return q.split(/\s+/).every(w=>hay.includes(w.replace(/^#/,'')));
 }
 function lotFiltering(){ return lotMapFilter!=='all'||!!lotMapQuery.trim(); }
+/* Search spotlight: every unit matching the search gets a pulsing ring (lot and yard), and a stepper walks through them */
+let lotHitIdx=0;
+function lotHits(){ if(!lotMapQuery.trim()) return []; return lotSpots().concat(lotYardSpots().filter(s=>!s.empty)).filter(s=>lotSpotMatches(s)); }
+function lotBeaconsSvg(){
+  const hits=lotHits(); if(!hits.length) return '';
+  const cur=hits[Math.min(lotHitIdx,hits.length-1)], many=hits.length>12;   // past 12 hits only the current one pulses (the rest keep the steady ring)
+  return hits.filter(s=>!many||s===cur).map(s=>`<rect class="lm-beacon${s===cur?' cur':''}" x="${LOT_OX+s.x-2}" y="${LOT_OY+s.y-2}" width="${s.w+4}" height="${s.h+4}" rx="7"/>`).join('');
+}
+function lotHitsHtml(){
+  if(!lotMapQuery.trim()) return '';
+  const hits=lotHits(), n=hits.length;
+  if(!n) return `<div class="lm-hits none" role="status">No units match “${lotEsc(lotMapQuery.trim())}”</div>`;
+  const i=Math.min(lotHitIdx,n-1), s=hits[i], what=[s.belongs?'#'+s.belongs:'',lotModelCode(s)].filter(Boolean).join(' ');
+  return `<div class="lm-hits" role="group" aria-label="Search matches">
+    <button class="lm-iconbtn" onclick="lotHitStep(-1)" aria-label="Previous match" ${n<2?'disabled':''}>${svg(I.chevL)}</button>
+    <button class="lm-hits-t" onclick="lotHitStep(0)" aria-label="Show match ${i+1} of ${n}: ${lotEsc(what)}"><b>${i+1} of ${n}</b><span>${lotEsc(what)}</span></button>
+    <button class="lm-iconbtn" onclick="lotHitStep(1)" aria-label="Next match" ${n<2?'disabled':''}>${svg(I.chevR)}</button>
+    <span class="sr-only" role="status">${n} ${n===1?'match':'matches'}</span></div>`;
+}
+function lotHitStep(d){
+  const hits=lotHits(); if(!hits.length) return;
+  lotHitIdx=((Math.min(lotHitIdx,hits.length-1)+d)%hits.length+hits.length)%hits.length;
+  lotMapSelect(hits[lotHitIdx].cell,{focus:true});
+  lotRefreshHits();
+}
+function lotRefreshHits(){
+  const el=$('#lmHits'); if(el) el.innerHTML=lotHitsHtml();
+  const cam=$('#lmCam'), old=cam&&cam.querySelector('#lmBeacons'); if(old) old.innerHTML=lotBeaconsSvg();
+}
+window.lotHitStep=lotHitStep;
 function lotEsc(s){ return esc(String(s==null?'':s)); }
 // zone groups: each header and the spots below it in the same column, down to the next header
 function lotGroups(){
@@ -3418,7 +3461,7 @@ function lotPlanSvg(){
     const owner=lotRowRep(g.n), mine=owner&&lotMyRep()===owner;
     marks.push(`<g class="lm-rowmark${mine?' mine':''}" data-group="${g.n}"><circle cx="${cx}" cy="${cy}" r="9"/><text x="${cx}" y="${cy}" text-anchor="middle" dominant-baseline="central">${g.n}</text>${owner?`<text class="lm-rowcap" x="${cx+14}" y="${cy}" dominant-baseline="central">${lotEsc(owner.short)}</text>`:''}</g>`);
   }
-  for(const b of (l.blocks||[])) out.push(`<g class="lm-bldg"><rect x="${LOT_OX+b.x+3}" y="${LOT_OY+b.y+3}" width="${b.w-6}" height="${b.h-9}" rx="8"/><text x="${LOT_OX+b.x+b.w/2}" y="${LOT_OY+b.y+b.h/2}" text-anchor="middle" dominant-baseline="central">Sales office</text></g>`);
+  for(const b of (l.blocks||[])) out.push(`<g class="lm-bldg${b.kind==='building'?' named':''}"><rect x="${LOT_OX+b.x+3}" y="${LOT_OY+b.y+3}" width="${b.w-6}" height="${b.h-9}" rx="8"/>${lotBldgText(b)}</g>`);
   for(const s of l.spots) out.push(lotStallSvg(s));
   // the service yard: a pad and a name per area, then its spots
   for(const [k,a] of Object.entries(l.areas||{})){ const sp=(a.spots||[]).filter(x=>x.x!=null); if(!sp.length) continue;
@@ -3426,13 +3469,21 @@ function lotPlanSvg(){
     out.push(`<rect class="lm-pad yard" x="${LOT_OX+x0-6}" y="${LOT_OY+y0+1}" width="${x1-x0+12}" height="${y1-y0+1}" rx="9"/><svg class="lm-yardicon" x="${LOT_OX+x0+3}" y="${LOT_OY+y0+(bx.h||20)/2-6}" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${I[STAGE_ICON[k]]||''}</svg><text class="lm-rowcap" x="${LOT_OX+x0+19}" y="${LOT_OY+y0+(bx.h||20)/2}" dominant-baseline="central">${lotEsc(YARD_NAMES[k]||a.name)}</text>`); }
   for(const s of lotYardSpots()) out.push(lotStallSvg(s));
   out.push(marks.join(''));
+  out.push(`<g id="lmBeacons" aria-hidden="true">${lotBeaconsSvg()}</g>`);
   out.push(`<g class="lm-north" transform="translate(${W-34} 84)"><circle r="14"/><path d="M0 -9 L5 5 L0 2 L-5 5 Z"/><text y="-20" text-anchor="middle">N</text></g>`);
   return out.join('');
+}
+// A building's name, wrapped to its width (the sheet names it, e.g. "Service & Parts Center"; an unnamed box is the sales office)
+function lotBldgText(b){
+  const name=b.name||'Sales office', max=Math.max(6,Math.floor((b.w-18)/8.4)), lines=[];
+  for(const w of name.split(/\s+/)){ const L=lines[lines.length-1]; if(L&&(L+' '+w).length<=max) lines[lines.length-1]=L+' '+w; else lines.push(w); }
+  const cx=LOT_OX+b.x+b.w/2, cy=LOT_OY+b.y+b.h/2-((lines.length-1)*17)/2-3;
+  return `<text x="${cx}" y="${cy}" text-anchor="middle" dominant-baseline="central">${lines.map((t,i)=>`<tspan x="${cx}" dy="${i?17:0}">${lotEsc(t)}</tspan>`).join('')}</text>`;
 }
 function lotSpotWhere(cell){
   { const y=lotYardSpots().find(s=>s.cell===cell); if(y) return `${YARD_NAMES[y.yard]||y.yardName} \u00b7 ${cell}`; }
   for(const g of lotGroups()){ const i=g.spots.findIndex(s=>s.cell===cell); if(i>=0){ const o=lotRowRep(g.n); return `Row ${g.n}, spot ${i+1}${o?' \u00b7 '+lotPossessive(o.short)+' lanes':''}`; } }
-  const l=lotLayout(), s=lotSpotByCell()[cell], b=l&&(l.blocks||[])[0];
+  const l=lotLayout(), s=lotSpotByCell()[cell], b=l&&(l.blocks||[]).find(x=>x.kind==='office');
   if(s&&s.r<=5) return 'Front, by the road';
   if(s&&b) return 'Beside the sales office';
   return 'On the sheet at '+cell;
@@ -3492,6 +3543,7 @@ function viewMap(){
     <div class="lm-stage">
       <div class="lm-viewport" id="lmViewport">
         <svg class="lm-svg" id="lmSvg" viewBox="0 0 ${lotPlanW()} ${lotPlanH()}" aria-label="Sales lot map"><g id="lmCam">${lotPlanSvg()}</g></svg>
+        <div id="lmHits" class="lm-hits-wrap">${lotHitsHtml()}</div>
         <div class="lm-zoom" role="group" aria-label="Map zoom">
           <button onclick="lotMapZoom(1.4)" aria-label="Zoom in">${svg(I.plus)}</button>
           <button onclick="lotMapZoom(1/1.4)" aria-label="Zoom out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
@@ -3557,6 +3609,7 @@ function lotMapSetFilter(k){ lotMapFilter=k; lotRedraw(); }
 function lotRedraw(){
   const cam=$('#lmCam'); if(!cam) return;
   cam.innerHTML=lotPlanSvg();
+  { const h=$('#lmHits'); if(h) h.innerHTML=lotHitsHtml(); }
   { const rp=$('#lmReport'); if(rp&&lotReportOpen) rp.innerHTML=lotReportHtml(); }
   const sp=lotSpots().filter(s=>!s.empty);
   document.querySelectorAll('.lm-filters .chip').forEach(b=>{ const k=(b.getAttribute('onclick').match(/'(\w+)'/)||[])[1], on=k===lotMapFilter; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on);
@@ -3598,11 +3651,12 @@ function wireMap(){
   if(lotMapPending){ const c=lotMapPending; lotMapPending=null; lotMapSelect(c,{focus:true}); }
   if(lotReportOpen){ const me=lotMyRep(); if(me&&lotReportRep()===me){ lotAreaMarkSeen(me); renderNav(); } }
   const q=$('#lmq');
-  if(q) q.oninput=e=>{ lotMapQuery=e.target.value; lotRedraw(); if(/^\s*#?\d{3,5}\s*$/.test(lotMapQuery)){ const first=lotSpots().find(s=>lotSpotMatches(s)); if(first) lotFocusCell(first.cell); } };
-  if(q) q.onkeydown=e=>{ if(e.key==='Enter'){ const first=lotSpots().find(s=>lotSpotMatches(s)); if(first) lotMapSelect(first.cell,{focus:true}); } };
+  if(q) q.oninput=e=>{ lotMapQuery=e.target.value; lotHitIdx=0; lotRedraw(); const hits=lotHits(); if(hits.length&&(/^\s*#?\d{3,5}\s*$/.test(lotMapQuery)||hits.length<=3)) lotFocusCell(hits[0].cell); };
+  if(q) q.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); const hits=lotHits(); if(!hits.length) return;
+    const curCell=hits[Math.min(lotHitIdx,hits.length-1)].cell; if(lotMapSel===curCell) lotHitStep(1); else lotHitStep(0); q.focus({preventScroll:true}); } };
   const pts=new Map(); let start=null, moved=false, pinch=null, lastTap=0;
   vp.onpointerdown=e=>{
-    if(e.target.closest('.lm-card,.lm-zoom,.lm-key,.lm-report')) return;
+    if(e.target.closest('.lm-card,.lm-zoom,.lm-hits,.lm-key,.lm-report')) return;
     vp.setPointerCapture&&vp.setPointerCapture(e.pointerId);
     pts.set(e.pointerId,{x:e.clientX,y:e.clientY}); moved=false;
     if(pts.size===1) start={x:e.clientX,y:e.clientY,cam:{...lotMapCam},target:e.target};
