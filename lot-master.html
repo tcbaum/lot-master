@@ -1506,6 +1506,64 @@ html.sbx .main{box-shadow:inset 0 3px 0 var(--amber,#f4b400)}
 .sw.on{background:var(--brand-fill);border-color:var(--brand-fill)}
 .sw.on span{transform:translateX(20px)}
 .sw:focus-visible{outline:3px solid var(--brand-ink);outline-offset:2px}
+/* Greeting card for Service and Move: headline, to-do points, a board of counts (follows the sales hero) */
+.ops-hero .dash-hero-grid{display:flex;flex-direction:column;gap:14px}
+.ops-todo{list-style:none;margin:-6px 0 14px;padding:0;display:flex;flex-direction:column;gap:5px}
+.ops-todo li{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text)}
+.ops-dot{width:8px;height:8px;border-radius:50%;background:var(--brand-fill);flex:none}
+.ops-dot.amber{background:var(--accent)} .ops-dot.clay{background:var(--clay)} .ops-dot.sky{background:var(--sky)}
+.ops-board{display:flex;flex-direction:column;gap:8px;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.ops-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ops-tile{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:72px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 80%,transparent);color:var(--text);font:inherit;text-align:left;cursor:pointer;transition:border-color .15s}
+.ops-tile b{font-size:24px;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--brand-ink)}
+.ops-tile b.clay{color:var(--clay-ink)} .ops-tile b.amber{color:var(--amber-ink)}
+.ops-tile span{font-size:12px;font-weight:600;color:var(--muted);line-height:1.25}
+.ops-tile:hover,.ops-bays:hover{border-color:var(--brand-ink)}
+.ops-tile:focus-visible,.ops-bays:focus-visible{outline:3px solid var(--brand-ink);outline-offset:2px}
+.ops-bays{display:flex;flex-direction:column;gap:6px;padding:9px 12px 10px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 80%,transparent);color:var(--text);font:inherit;text-align:left;cursor:pointer;transition:border-color .15s}
+.ops-bays-h{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.ops-bays-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+@media (max-width:560px){ .ops-bays-g{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:8px} }
+.ops-bay{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:6px;align-items:center;min-width:0}
+.ops-bay svg{width:16px;height:16px;color:var(--brand-ink);grid-row:1/3}
+.ops-bay b{font-size:16px;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--text)}
+.ops-bay b i{font-style:normal;font-size:12px;font-weight:600;color:var(--muted)}
+.ops-bay span{font-size:11.5px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (min-width:740px){
+  .ops-hero.dash-hero .dash-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:24px}
+  .ops-board{padding:0 0 0 22px;border-top:0;border-left:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+}
+/* Service report: the Your Lanes layout */
+.sv-report .lm-rep-f-l svg{width:15px;height:15px;flex:none;color:var(--brand-ink)}
+.sv-report .lm-rep-f.on .lm-rep-f-l svg{color:#fff}
+.sv-report .lm-rep-f.zero .lm-rep-f-l svg{color:var(--muted)}
+.sv-report .sv-list{margin-top:2px}
+.sv-report .lm-rep-f:last-child:nth-child(odd){grid-column:1/-1}
+.sv-report .lm-dash-foot{margin-top:10px}
+/* Requests */
+.rq-row{display:flex;align-items:flex-start;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.sv-panel h2+.sv-sub+.rq-row{border-top:0}
+.rq-main{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.rq-top{display:flex;align-items:center;gap:8px}
+.rq-top b{font-size:15px}
+.rq-title{font-size:13.5px;font-weight:600}
+.rq-note{font-size:13px;color:var(--text)}
+.rq-by{font-size:12.5px}
+.rq-acts{display:flex;flex-direction:column;gap:6px;flex:none}
+.rq-acts .btn{min-height:44px;justify-content:center}
+.rq-open{display:flex;flex-direction:column;gap:8px;margin:12px 0 2px;padding:10px 12px;border-radius:12px;background:var(--sky-soft)}
+.rq-open-row{display:flex;align-items:center;gap:10px}
+.rq-open-row .muted{font-size:12.5px}
+.sv-panel h2 .dl-count{margin-left:4px}
+/* Move: sold units grouped by stage, like Deals */
+.mv-tomove{margin-top:4px}
+.mv-group{margin-top:12px}
+.mv-group-h{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:700;margin:0}
+.mv-group-h svg{width:16px;height:16px;color:var(--brand-ink)}
+.mv-group-sub{font-size:12.5px;margin:2px 0 0}
+.mv-log .mv-log-b{padding:0 18px 12px}
+.mv-log-h{font-size:13px;font-weight:700;margin:14px 0 2px;color:var(--muted)}
+@media (max-width:520px){ .rq-acts{flex-direction:column} .rq-acts .btn{padding:0 10px;font-size:13px} }
 .sv-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 18px}
 .sv-tile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:84px;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;text-align:left;cursor:pointer;box-shadow:var(--shadow)}
 .sv-tile b{font-size:28px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--brand-ink)}
@@ -1952,6 +2010,7 @@ const I = {
   stDelivered:'<path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="m9 14.5 2 2 4-4"/>',
   stPower:'<path d="M6 12l6 6"/><path d="M6 12l-2.3 2.3a2.4 2.4 0 0 0 0 3.4l2.6 2.6a2.4 2.4 0 0 0 3.4 0L12 18"/><path d="M2.5 21.5 4.8 19.2"/><path d="M8 13 10.5 10.5M11 16l2.5-2.5"/><path d="M18 2.5l-3.5 4.5h6L17 11.5"/>',
   stOff:'<path d="M18 9.5c0 4.5-6 9.5-6 9.5s-6-5-6-9.5a6 6 0 0 1 12 0z"/><path d="M3 3l18 18"/>',
+  stArrange:'<path d="M7 3.5 3 7.5l4 4"/><path d="M3 7.5h13"/><path d="m17 12.5 4 4-4 4"/><path d="M21 16.5H8"/>',
   stHold:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',
   speech:'<path d="M21 11.5a8 8 0 0 1-8.5 8 9 9 0 0 1-3.8-.8L3 21l1.9-5.7A8 8 0 0 1 4 11.5 8 8 0 0 1 12.5 4 8 8 0 0 1 21 11.5z"/>',
 };
@@ -3398,6 +3457,7 @@ function lotSpotCardHtml(cell){
     ${s.note?`<div class="lm-card-sec">Note on the sheet</div><p class="lm-note">${lotEsc(s.note)}</p>`:''}
     <div class="lm-card-actions">
       ${s.belongs&&ROLE_TABS[lmRole()].includes('move')?`<button class="btn lm-open" onclick="mvOpen('${jsq(s.belongs)}')">${svg(I.move)} Move</button>`:''}
+      ${s.belongs&&rqCanRequest()?`<button class="btn lm-open" onclick="reqOpen('${jsq(s.belongs)}')">${svg(I.speech)} Request${rqOpenFor(s.belongs).length?' · '+rqOpenFor(s.belongs).length+' open':''}</button>`:''}
       ${s.track?`<a class="btn lm-open" href="${lotEsc(s.track)}" target="_blank" rel="noopener">${svg(I.truck)} Track shipment</a>`:''}
       ${open?`<button class="btn lm-open" onclick="${open}">${svg(I.browse)} Open unit</button>`:''}
     </div>
@@ -3626,7 +3686,7 @@ function lotPresenceRowHtml(u){
   const p=lotPresenceOf(u); if(p==null) return '';
   const t=fmtMapTime(state.lotPresence&&state.lotPresence.mapModified);
   const stk=String(u.stock||'').replace(/\D/g,''), go=!!lotSpotForStock(stk)||!lotLayout();
-  return `<dt>Lot Map</dt><dd><span class="lot-status ${p?'on':'off'}">${p?svg(I.pin)+'On lot':'Off lot'}</span>${t?`<span class="muted"> · map updated ${esc(t)}</span>`:''}${go?`<button class="btn lot-maplink" onclick="showOnMap('${stk}',event)">${svg(I.map)} ${p?'Show on map':'Show its spot'}</button>`:''}</dd>`;
+  return `<dt>Lot Map</dt><dd><span class="lot-status ${p?'on':'off'}">${p?svg(I.pin)+'On lot':'Off lot'}</span>${t?`<span class="muted"> · map updated ${esc(t)}</span>`:''}${go?`<button class="btn lot-maplink" onclick="showOnMap('${stk}',event)">${svg(I.map)} ${p?'Show on map':'Show its spot'}</button>`:''}${stk&&rqCanRequest()?`<button class="btn lot-maplink" onclick="reqOpen('${stk}',event)">${svg(I.speech)} ${rqOpenFor(stk).length?'Requested · '+rqOpenFor(stk).map(r=>REQ_LABEL[r.kind]).join(', '):'Request a move'}</button>`:''}</dd>`;
 }
 function unitAgeBadgeHtml(u){
   return unitAgeOnlyHtml(u)+lotPinHtml(u);
@@ -3979,16 +4039,16 @@ function go(r){
 function renderNav(){
   const dc=dueCounts();
   const me=lotMyRep(), an=me?lotAreaNew(me):null, mapDot=!!(an&&an.count&&!an.first);
-  const dl=dealsBadgeCount();
+  const dl=dealsBadgeCount(), rq=rqBadgeCount();
   const side=$('#sideNav'); side.innerHTML=navItems().map(n=>`
     <button class="nav-btn ${route===n.id?'active':''}" ${route===n.id?'aria-current="page"':''} onclick="go('${n.id}')">
       ${svg(n.icon)}<span>${n.label}</span>
-      ${n.id==='study'&&dc.total?`<span class="nav-badge">${dc.total}</span>`:''}${n.id==='deals'&&dl?`<span class="nav-badge" aria-label="${dl} deal${dl!==1?'s':''} with updates">${dl}</span>`:''}${n.id==='map'&&mapDot?`<span class="nav-dot" aria-label="New in your lanes"></span>`:''}
+      ${n.id==='study'&&dc.total?`<span class="nav-badge">${dc.total}</span>`:''}${n.id==='deals'&&dl?`<span class="nav-badge" aria-label="${dl} deal${dl!==1?'s':''} with updates">${dl}</span>`:''}${n.id==='map'&&mapDot?`<span class="nav-dot" aria-label="New in your lanes"></span>`:''}${n.id==='move'&&rq?`<span class="nav-badge" aria-label="${rq} request${rq!==1?'s':''} waiting">${rq}</span>`:''}
     </button>`).join('');
   const bn=$('#bottomNav');
   bn.innerHTML=navItems().map(n=>`
     <button class="bn-btn ${route===n.id?'active':''}" ${route===n.id?'aria-current="page"':''} onclick="go('${n.id}')">
-      ${n.id==='study'&&dc.total?`<span class="bn-badge">${dc.total}</span>`:''}${n.id==='deals'&&dl?`<span class="bn-badge" aria-label="${dl} deal${dl!==1?'s':''} with updates">${dl}</span>`:''}${n.id==='map'&&mapDot?`<span class="bn-dot" aria-label="New in your lanes"></span>`:''}
+      ${n.id==='study'&&dc.total?`<span class="bn-badge">${dc.total}</span>`:''}${n.id==='deals'&&dl?`<span class="bn-badge" aria-label="${dl} deal${dl!==1?'s':''} with updates">${dl}</span>`:''}${n.id==='map'&&mapDot?`<span class="bn-dot" aria-label="New in your lanes"></span>`:''}${n.id==='move'&&rq?`<span class="bn-badge" aria-label="${rq} request${rq!==1?'s':''} waiting">${rq}</span>`:''}
       ${svg(n.icon)}<span>${n.label.split(' ')[0]}</span>
     </button>`).join('');
   $('#tbDue').textContent=dc.total+' due';
@@ -7008,7 +7068,7 @@ function dealPickupSoon(d){ if(!d.pickup_at||!dealActive(d)) return false; const
 /* ---- loading and live updates ---- */
 function dealsStart(){
   if(!supabaseClient||!authUser) return;
-  dealsFetch(); movesFetch();
+  dealsFetch(); movesFetch(); reqFetch();
   clearInterval(dealsTimer);
   dealsTimer=setInterval(()=>{ if(document.visibilityState==='visible') dealsFetch(); },120000);   // backup for a dropped live connection
   if(!dealsStart._vis){ dealsStart._vis=true; document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&authUser&&Date.now()-(dealsState().fetchedAt||0)>30000) dealsFetch(); }); }
@@ -7021,6 +7081,7 @@ function dealsStart(){
         .on('postgres_changes',{event:'*',schema:'public',table:'deal_changes'},kick)
         .on('postgres_changes',{event:'*',schema:'public',table:'lot_map_layout'},()=>{ clearTimeout(dealsStart._l); dealsStart._l=setTimeout(syncLotPresence,300); })
         .on('postgres_changes',{event:'*',schema:'public',table:'lot_moves'},()=>{ clearTimeout(dealsStart._m); dealsStart._m=setTimeout(movesFetch,300); })
+        .on('postgres_changes',{event:'*',schema:'public',table:'move_requests'},()=>{ clearTimeout(dealsStart._q); dealsStart._q=setTimeout(reqFetch,300); })
         .subscribe();
     }catch(_){ dealsChannel=null; }
   }
@@ -7064,7 +7125,7 @@ function dealsRefresh(){
   renderNav();
   if(dealIsOpen()&&dealMode==='view') dealRefreshSheet();
   if(mvIsOpen()&&mvStep==='sent') mvRefresh();   // the "Deal moved to…" step
-  if((route==='deals'||route==='move'||(route==='dashboard'&&lmRole()==='service'))&&!dealIsOpen()&&!mvIsOpen()&&!(route==='move'&&document.activeElement&&document.activeElement.id==='mvq')){ const v=$('#view'); if(v){ const sc=appScroller(), top=sc.scrollTop; render(); sc.scrollTop=top; } }
+  if((route==='deals'||route==='move'||(route==='dashboard'&&lmRole()==='service'))&&!dealIsOpen()&&!mvIsOpen()&&!rqIsOpen()&&!(route==='move'&&document.activeElement&&document.activeElement.id==='mvq')){ const v=$('#view'); if(v){ const sc=appScroller(), top=sc.scrollTop; render(); sc.scrollTop=top; } }
 }
 
 /* ---- what counts as news for this person ---- */
@@ -7186,7 +7247,7 @@ function dealFeedHtml(){
   const ds=dealsState(), seen=ds.seenAt||'';
   const evs=ds.events.filter(e=>dealEventRelevant(e)||(e.actor_id&&e.actor_id===dealMe())).slice(-15).reverse();
   if(!evs.length) return '';
-  return `<details class="panel dl-feed"><summary><span>${svg(I.bolt)} Recent updates</span><span class="muted">${evs.length}</span></summary>
+  return `<details class="panel dl-feed"><summary><span>${svg(I.clock)} Change log</span><span class="muted">${evs.length}</span></summary>
     <ul>${evs.map(e=>{ const d=dealById(e.deal_id); return d?`<li class="${e.at>seen&&dealEventRelevant(e)?'new':''}"><button class="linkbtn" onclick="openDeal('${d.id}')">#${esc(d.stock)}</button> ${esc(dealEventText(e,d))}<span class="muted"> · ${esc(dealFmtWhen(e.at))}</span></li>`:''; }).join('')}</ul></details>`;
 }
 function setDealsTab(t){ dealsListTab=t==='past'?'past':'active'; render(); }
@@ -7677,10 +7738,10 @@ async function setSandbox(on){
   else { state.lotSbx=cur; state.lotLayout=(state.lotLive||{}).lotLayout||null; state.lotPresence=(state.lotLive||{}).lotPresence||{map:{}}; }
   state.settings.sandbox=on;
   state.deals={list:[],events:[],changes:[],fetchedAt:0,seenAt:null};
-  mvMoves=[]; lotMapSel=null;
+  mvMoves=[]; rqList=[]; lotMapSel=null;
   saveState(); render();
   toast(on?'Sandbox on: practice data from the Sandbox 2026 Lot Map':'Sandbox off: back to the live lot','ok');
-  syncLotPresence(); dealsFetch(); movesFetch();
+  syncLotPresence(); dealsFetch(); movesFetch(); reqFetch();
 }
 async function sandboxSyncNow(btn){
   if(btn) btn.disabled=true;
@@ -7739,56 +7800,6 @@ function svRowHtml(d,extra){
 }
 const SV_CATS=[['pulled','Pulled',d=>d.stage==='pulled'],['service','Service Bay',d=>d.stage==='service'],['wash','Wash Pad',d=>d.stage==='wash'],['bay','Delivery Bay',d=>d.stage==='bay'],
   ['hold','Holding',d=>d.stage==='delivered'&&d.hold],['details','Details needed',d=>!dealHasDetails(d)],['offmap','Not on the map',d=>d.flag==='gone'||d.flag==='unsold']];
-function viewServiceDash(){
-  const ds=dealsState();
-  const head=`<div class="view-head"><div><div class="eyebrow">${esc(new Date().toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'}))}</div><h1>Today in service</h1><p>Every sold unit on its way to delivery, and what needs you.</p></div></div>`;
-  if(!authUser&&!ds.fetchedAt) return head+`<div class="panel panel-pad"><p style="margin:0">Sign in to see deals.</p></div>`;
-  if(!ds.fetchedAt) return head+`<div class="panel panel-pad center muted">${svg(I.refresh)}<p style="margin:0">Loading deals…</p></div>`;
-  const active=ds.list.filter(dealActive);
-  const todayN=active.filter(d=>/^(Today|Past due)/.test(svWhen(d))).length;
-  const changes=ds.changes.filter(c=>c.status!=='done'&&active.some(d=>d.id===c.deal_id)).slice().reverse();
-  const newCh=changes.filter(c=>c.status==='open').length;
-  const tile=(n,label,cls,target)=>`<button class="sv-tile" onclick="${target}"><b class="${cls}">${n}</b><span>${label}</span></button>`;
-  const top=active.map(d=>({d,s:svScore(d)})).filter(x=>x.s>=20).sort((a,b)=>b.s-a.s).slice(0,5);
-  const counts=Object.fromEntries(SV_CATS.map(([k,,f])=>[k,active.filter(f).length]));
-  if(!svCat||!counts[svCat]) svCat=(SV_CATS.find(([k])=>counts[k])||SV_CATS[0])[0];
-  const cat=SV_CATS.find(([k])=>k===svCat), catList=active.filter(cat[2]).sort(dealByPickup);
-  const week=active.filter(d=>{ const t=svPickupDay(d); return t&&(t-Date.now())<7*86400000; }).sort(dealByPickup);
-  return head+`
-  <div class="sv-tiles">
-    ${tile(todayN,todayN===1?'Pick-up today':'Pick-ups today',todayN?'clay':'','svJump(\'svWeek\')')}
-    ${tile(newCh,newCh===1?'New change request':'New change requests',newCh?'amber':'','svJump(\'svChanges\')')}
-    ${tile(active.length,'Active deals','',"go('deals')")}
-  </div>
-  <div class="sv-cols"><div class="sv-col">
-    <section class="panel sv-panel"><h2>Top priority</h2><p class="muted sv-sub">Ranked by pick-up time and what’s still left to do.</p>
-      ${top.length?top.map(({d},i)=>{ const w=svWhen(d), oc=dealOpenChanges(d).some(c=>c.status==='open');
-        const why=[w?`Pick-up ${w}`:'',oc?'Change waiting':'',d.flag?'Check the Lot Map':'',!dealHasDetails(d)?'Details needed':''].filter(Boolean)[0]||'';
-        const chips=[d.down_status==='needed'?'<span class="dl-chip clay">Down payment needed</span>':'',svItems(d)?`<span class="dl-chip muted">${svItems(d)}</span>`:''].join('');
-        return `<div class="sv-pri"><span class="sv-rank${i===0?' first':''}">${i+1}</span>${svRowHtml(d,`<span class="sv-why">${esc(why)}</span>${chips?`<span class="dl-chips">${chips}</span>`:''}`)}</div>`; }).join('')
-        :`<p class="dl-empty muted">Nothing urgent right now.</p>`}
-    </section>
-    <section class="panel sv-panel"><h2>Service report</h2><p class="muted sv-sub">Every active deal by where it stands.</p>
-      <div class="sv-chips" role="group" aria-label="Show">${SV_CATS.map(([k,t])=>`<button class="chip sv-chip${svCat===k?' on':''}" aria-pressed="${svCat===k}" onclick="svSetCat('${k}')">${stIcon(k)}${esc(t)}<span class="lm-n">${counts[k]}</span></button>`).join('')}</div>
-      <div class="sv-list">${catList.length?catList.map(d=>svRowHtml(d,`<span class="sv-why">${esc([svWhen(d)?'Pick-up '+svWhen(d):'',svItems(d)].filter(Boolean).join(' · '))}</span>`)).join(''):`<p class="dl-empty muted">None right now.</p>`}</div>
-    </section>
-  </div><div class="sv-col">
-    <section class="panel sv-panel" id="svChanges"><h2>Change requests</h2>
-      ${changes.length?changes.slice(0,8).map(c=>{ const d=dealById(c.deal_id); return `<div class="sv-ch${c.status==='open'?' open':''}">
-        <div class="sv-ch-t"><span class="sv-tag">#${esc(d.stock)}</span><span>${esc(c.summary.split('\n')[0])}${c.summary.includes('\n')?' (+ more)':''}</span></div>
-        <div class="sv-ch-m muted">${esc(c.by_name||'')} · ${esc(dealFmtWhen(c.at))}${c.status==='seen'?' · seen by '+esc(c.seen_by_name||'service'):''}</div>
-        <div class="sv-ch-b">${c.status==='open'?`<button class="btn" onclick="svChange('${c.id}','seen')">Got it</button>`:''}<button class="btn" onclick="svChange('${c.id}','done')">${svg(I.check)} Done</button><button class="btn" onclick="openDeal('${d.id}')">Open deal</button></div></div>`; }).join('')
-        :`<p class="dl-empty muted">No change requests waiting.</p>`}
-    </section>
-    <section class="panel sv-panel" id="svWeek"><h2>Pick-ups this week</h2>
-      ${week.length?week.map(d=>{ const ready=[d.stage==='bay'?`<span class="dl-chip mint">${stIcon('bay')}In the delivery bay</span>`:`<span class="dl-chip amber">${stIcon(d.stage)}${esc(DEAL_STAGE_LABEL[d.stage]||d.stage)}</span>`,
-          svItems(d)?`<span class="dl-chip muted">${svItems(d)}</span>`:'', d.down_status==='needed'?'<span class="dl-chip clay">Down payment needed</span>':'', d.signed===false?'<span class="dl-chip clay">Needs to sign</span>':''].join('');
-        return svRowHtml(d,`<span class="sv-why">${esc(svWhen(d))}</span><span class="dl-chips">${ready}</span>`); }).join('')
-        :`<p class="dl-empty muted">No pick-ups booked in the next 7 days.</p>`}
-    </section>
-    ${dealFeedHtml().replace('class="panel dl-feed"','class="panel dl-feed" open')}
-  </div></div>`;
-}
 function svSetCat(k){ svCat=k; const sc=appScroller(), top=sc.scrollTop; render(); sc.scrollTop=top; }
 function svJump(id){ const el=$('#'+id); if(el) el.scrollIntoView({behavior:prefersReduced()?'auto':'smooth',block:'start'}); }
 async function svChange(cid,status){
@@ -7848,21 +7859,8 @@ function mvStatus(m){
 }
 async function movesFetch(){
   if(!supabaseClient||!authUser) return;
-  try{ const {data,error}=await sbx(supabaseClient.from('lot_moves').select('*')).order('at',{ascending:false}).limit(40); if(error) throw error; mvMoves=data||[]; if(route==='move'&&!mvIsOpen()) render(); else if(mvIsOpen()&&mvStep==='sent') mvRefresh(); }
+  try{ const {data,error}=await sbx(supabaseClient.from('lot_moves').select('*')).order('at',{ascending:false}).limit(40); if(error) throw error; mvMoves=data||[]; if(mvIsOpen()&&mvStep==='sent') mvRefresh(); else opsRerender(); }
   catch(_){ }
-}
-function viewMove(){
-  const sb=lmSandbox(), res=mvSearch(mvQuery);
-  const head=`<div class="view-head"><div><div class="eyebrow">Inventory control</div><h1>Move a unit</h1><p>${sb?'Posts to Sandbox Inventory Control. Sandbox Grok updates the sandbox sheet.':'Find a unit and pick its move. Posting is on in Sandbox until launch.'}</p></div></div>`;
-  const search=`<div class="search mv-search">${svg(I.browse)}<input id="mvq" type="search" placeholder="Stock # or model, like 3483 or 151BH" value="${esc(mvQuery)}" aria-label="Find a unit by stock number or model" oninput="mvQuery=this.value;mvRenderResults()" enterkeyhint="search" autocomplete="off"></div>`;
-  if(!lotLayout()) return head+search+`<div class="panel panel-pad"><p style="margin:0">The lot map hasn’t loaded yet. Check your connection and try again in a minute.</p></div>`;
-  const ds=dealsState(), toMove=ds.list.filter(d=>dealActive(d)&&['pulled','service','wash'].includes(d.stage)).sort(dealByPickup).slice(0,6);
-  const mine=mvMoves.filter(m=>m.by_id===dealMe()).slice(0,8), waiting=mine.filter(m=>mvStatus(m)[0]==='amber'||mvStatus(m)[0]==='clay');
-  const rows=list=>list.map(m=>{ const [k,t]=mvStatus(m); return `<div class="mv-move"><span class="mv-move-i">${stIcon(m.move)}</span><span class="sv-tag">#${esc(m.stock)}</span><span class="mv-move-t"><b>${esc((m.model?m.model+' · ':'')+MOVES.find(x=>x[0]===m.move)[1])}</b><span class="muted">${esc(dealFmtWhen(m.at))} · ${esc(m.by_name||'')}</span></span><span class="dl-chip ${k}">${t}</span></div>`; }).join('');
-  return head+search+`<div id="mvResults">${mvResultsHtml(res)}</div>`+(mvQuery.trim()?'':`
-    ${waiting.length?`<section class="panel sv-panel"><h2>Waiting on the Lot Map</h2>${rows(waiting)}</section>`:''}
-    ${toMove.length?`<section class="panel sv-panel"><h2>Sold units to move</h2><p class="muted sv-sub">From Deals: pulled and on their way to delivery.</p>${toMove.map(d=>`<button class="sv-row" onclick="mvOpen('${esc(d.stock)}')"><span class="sv-tag">#${esc(d.stock)}</span><span class="sv-main"><b>${esc(dealTitle(d))}</b><span class="muted">${esc([DEAL_STAGE_LABEL[d.stage],svWhen(d)?'Pick-up '+svWhen(d):''].filter(Boolean).join(' · '))}</span></span><span class="mv-go">Move</span></button>`).join('')}</section>`:''}
-    <section class="panel sv-panel"><h2>Recent moves</h2>${mvMoves.length?rows(mvMoves.slice(0,10)):`<p class="dl-empty muted">No moves posted from Lot Master yet.</p>`}</section>`);
 }
 function mvResultsHtml(res){
   if(!mvQuery.trim()) return '';
@@ -7877,7 +7875,7 @@ function mvIsOpen(){ const b=$('#modalBack'); return !!(b&&b.classList.contains(
 function mvOpen(stock){
   const u=mvUnits().find(x=>x.stock===String(stock)); if(!u){ toast('That unit isn’t on the Lot Map','warn'); return; }
   const mb=$('#modalBack'); if(mb&&mb.classList.contains('show')&&!mvIsOpen()){ if(dealIsOpen()) dealClose(); detailId=null; }
-  mvStock=u.stock; mvMove=null; mvNote=''; mvStep='pick';
+  mvStock=u.stock; mvMove=null; mvNote=''; mvStep='pick'; mvReqId=null;
   $('#modalBox').setAttribute('aria-label','Move stock '+u.stock);
   $('#modalBox').innerHTML=mvSheetHtml(); $('#modalBack').classList.add('show'); hydrateImages($('#modalBox'));
   setTimeout(()=>{ const f=$('#modalBox .mv .mv-pick:not([disabled])'); if(f) f.focus({preventScroll:true}); },30);
@@ -7927,9 +7925,230 @@ async function mvPost(btn){
     const j=await r.json().catch(()=>({}));
     if(!r.ok||!j.ok) throw new Error(j.error||('HTTP '+r.status));
     mvSentAt=Date.now(); mvStep='sent'; mvRefresh('.mv-sent'); toast('Posted to '+(lmSandbox()?'Sandbox ':'')+'Inventory Control','ok');
+    { const mid=j.move&&j.move.id, ids=new Set([mvReqId,...rqOpenFor(u.stock).filter(r=>r.kind===mvMove).map(r=>r.id)].filter(Boolean)); mvReqId=null;   // a matching request is now done
+      for(const id of ids) reqDone(id,mid); }
     movesFetch(); setTimeout(()=>{ syncLotPresence(); },8000);
   }catch(e){ toast('Couldn’t post: '+String(e&&e.message||e),'warn'); if(btn) btn.disabled=false; }
   finally{ mvBusy=false; }
+}
+
+/* ---- Requests: Sales and Service ask the yard team (forklift, service) for a move ---- */
+const REQ_KINDS=[['power','Power'],['arrange','Arrangement'],['service','Service Bay'],['wash','Wash Pad']];
+const REQ_LABEL=Object.fromEntries(REQ_KINDS);
+STAGE_ICON.arrange='stArrange';
+let rqList=[], rqStock=null, rqKind=null, rqNote='', rqBusy=false, rqFrom=null, mvReqId=null;
+function rqOpen(){ return rqList.filter(r=>r.status==='open').slice().sort((a,b)=>a.created_at<b.created_at?-1:1); }   // oldest first
+function rqOpenFor(stock){ return rqOpen().filter(r=>r.stock===String(stock)); }
+function rqCanRequest(){ return ['sales','service'].includes(lmRole()); }
+async function reqFetch(){
+  if(!supabaseClient||!authUser) return;
+  try{
+    const since=new Date(Date.now()-3*86400000).toISOString();
+    const {data,error}=await sbx(supabaseClient.from('move_requests').select('*')).gte('created_at',since).order('created_at',{ascending:false}).limit(80);
+    if(error) throw error;
+    const before=new Map(rqList.map(r=>[r.id,r.status]));
+    rqList=data||[];
+    // the person who asked hears when it's done
+    for(const r of rqList) if(r.by_id===dealMe()&&before.get(r.id)==='open'&&r.status==='done'&&r.done_by_id!==dealMe())
+      toast(`#${r.stock} ${REQ_LABEL[r.kind]}: done${r.done_by_name?' by '+r.done_by_name:''}`,'ok');
+    renderNav(); opsRerender();
+  }catch(_){ }
+}
+function opsRerender(){
+  if(mvIsOpen()||rqIsOpen()) { if(rqIsOpen()) rqRefresh(); return; }
+  if(route==='move'){ const a=document.activeElement;
+    if(a&&a.id==='mvq'){ const el=$('#mvRest'); if(el){ el.innerHTML=mvRestHtml(); hydrateImages(el); } return; }   // typing in search: leave it alone
+    const sc=appScroller(), top=sc.scrollTop; render(); sc.scrollTop=top; }
+  else if(route==='dashboard'&&lmRole()==='service'){ const sc=appScroller(), top=sc.scrollTop; render(); sc.scrollTop=top; }
+}
+function rqIsOpen(){ const b=$('#modalBack'); return !!(b&&b.classList.contains('show')&&$('#modalBox .rq')); }
+function rqUnitTitle(stock){ const u=mvUnits().find(x=>x.stock===String(stock)), inv=mvInv(stock); return u?mvTitle(u):inv?unitTitle(inv):'#'+stock; }
+function reqOpen(stock,ev){
+  if(ev&&ev.stopPropagation) ev.stopPropagation();
+  stock=String(stock||'').replace(/\D/g,''); if(!stock) return;
+  if(!authUser){ toast('Sign in to send requests','warn'); return; }
+  const mb=$('#modalBack'); rqFrom=null;
+  if(mb&&mb.classList.contains('show')&&!rqIsOpen()){ if(dealIsOpen()) dealClose(); if(detailId){ rqFrom=detailId; } detailId=null; }
+  rqStock=stock; rqKind=null; rqNote='';
+  $('#modalBox').setAttribute('aria-label','Request a move for stock '+stock);
+  $('#modalBox').innerHTML=rqSheetHtml(); $('#modalBack').classList.add('show'); hydrateImages($('#modalBox'));
+  setTimeout(()=>{ const f=$('#modalBox .rq .mv-pick:not([disabled])')||$('#modalBox .rq .lm-iconbtn'); if(f) f.focus({preventScroll:true}); },30);
+}
+function reqClose(){ $('#modalBack').classList.remove('show'); $('#modalBox').setAttribute('aria-label','Details'); rqStock=null;
+  const back=rqFrom; rqFrom=null; if(back) openDetail(back); else if(route==='move') opsRerender(); }
+function rqRefresh(focusSel){ const box=$('#modalBox'); if(!box||!rqIsOpen()) return; const top=box.scrollTop; box.innerHTML=rqSheetHtml(); hydrateImages(box); box.scrollTop=top; const f=focusSel&&box.querySelector(focusSel); if(f) f.focus({preventScroll:true}); }
+function rqSyncBtn(){ const b=$('#rqSend'); if(b) b.disabled=!(rqKind&&(rqKind!=='arrange'||rqNote.trim().length>=3)); }
+function rqSheetHtml(){
+  const stock=rqStock, inv=mvInv(stock), im=inv&&unitImg(inv), u=mvUnits().find(x=>x.stock===stock), open=rqOpenFor(stock);
+  const head=`<div class="flex" style="justify-content:space-between;align-items:flex-start;gap:10px">
+    <div class="dl-sheet-h">${im?`<span class="dl-sheet-fig">${ghImg(im,'')}</span>`:''}<div><div class="eyebrow">Request · #${esc(stock)}</div>
+      <h2 style="font-size:20px;margin:0">${esc(rqUnitTitle(stock))}</h2><p class="muted" style="margin:2px 0 0;font-size:13px">${esc(u?mvWhereText(u):'Not on the Lot Map')}</p></div></div>
+    <button class="lm-iconbtn" onclick="reqClose()" aria-label="Close">${svg(I.x)}</button></div>`;
+  const openHtml=open.length?`<div class="rq-open" role="status">${open.map(r=>`<div class="rq-open-row"><span class="mv-move-i">${stIcon(r.kind)}</span><span class="rq-main"><b>${esc(REQ_LABEL[r.kind])} requested</b><span class="muted">${esc(r.by_name||'')} · ${esc(dealFmtWhen(r.created_at))}${r.note?' · “'+esc(r.note)+'”':''}</span></span>${r.by_id===dealMe()?`<button class="btn" onclick="reqCancel('${r.id}')">Cancel</button>`:''}</div>`).join('')}</div>`:'';
+  const taken=new Set(open.map(r=>r.kind)), cur=u&&['service','wash','power'].includes(u.where)?u.where:null;
+  const need=rqKind==='arrange', ok=rqKind&&(!need||rqNote.trim().length>=3);
+  return `<div class="modal-body mv rq">${head}${openHtml}
+    <h3 class="mv-q">What does it need?</h3>
+    <div class="mv-picks" role="radiogroup" aria-label="Request">${REQ_KINDS.map(([k,t])=>{ const dis=taken.has(k)||cur===k;
+      return `<button type="button" role="radio" class="mv-pick${rqKind===k?' on':''}" aria-checked="${rqKind===k}" ${dis?'disabled':''} onclick="rqKind='${k}';rqRefresh('.mv-pick[onclick*=&quot;${k}&quot;]')">${stIcon(k)}<span class="mv-pick-t"><b>${esc(t)}</b>${taken.has(k)?'<span>Already requested</span>':cur===k?'<span>It’s there now</span>':''}</span></button>`; }).join('')}</div>
+    <div class="field" style="margin-top:14px"><label for="rqNoteIn">${need?'What should change?':'Note for the yard team (optional)'}</label><input id="rqNoteIn" type="text" maxlength="160" value="${esc(rqNote)}" placeholder="${need?'e.g. straighten it, or swap with #3501':'e.g. customer here at 2 PM'}" oninput="rqNote=this.value;rqSyncBtn()"></div>
+    <div class="flex wrap" style="gap:9px;margin-top:12px"><button class="btn btn-primary mv-cta" id="rqSend" onclick="reqSend(this)" ${ok?'':'disabled'}>${svg(I.speech)} Send request</button></div>
+    <p class="muted" style="font-size:12.5px;margin:10px 0 0">It shows in the Move tab for forklift and service${lmSandbox()?' (sandbox)':''}. You’ll get a note when it’s done.</p>
+  </div>`;
+}
+async function reqSend(btn){
+  if(rqBusy||!rqKind) return;
+  if(rqKind==='arrange'&&rqNote.trim().length<3){ toast('Say what should change','warn'); return; }
+  if(!navigator.onLine){ toast('You’re offline. Try again when you’re connected.','warn'); return; }
+  rqBusy=true; if(btn) btn.disabled=true;
+  try{
+    const u=mvUnits().find(x=>x.stock===rqStock), inv=mvInv(rqStock);
+    const row={stock:rqStock,model:(u&&u.model)||(inv&&[inv.productLine,inv.model].filter(Boolean).join(' '))||null,kind:rqKind,note:rqNote.trim()||null,by_name:dealMyName(),by_role:lmRole(),sandbox:lmSandbox()};
+    const {data,error}=await sbx(supabaseClient.from('move_requests').insert(row).select()); if(error) throw error;
+    if(data&&data[0]) rqList.unshift(data[0]);
+    toast(`Requested: #${rqStock} ${REQ_LABEL[rqKind]}`,'ok'); reqClose(); renderNav();
+  }catch(e){ toast('Couldn’t send the request: '+String(e&&e.message||e),'warn'); if(btn) btn.disabled=false; }
+  finally{ rqBusy=false; }
+}
+async function rqUpdate(id,patch){
+  const r=rqList.find(x=>x.id===id); if(!r) return false;
+  try{ const {error}=await sbx(supabaseClient.from('move_requests').update(patch).eq('id',id)); if(error) throw error; Object.assign(r,patch); return true; }
+  catch(e){ toast('Couldn’t update the request: '+String(e&&e.message||e),'warn'); return false; }
+}
+async function reqCancel(id){ if(await rqUpdate(id,{status:'cancelled'})){ toast('Request cancelled','ok'); renderNav(); if(rqIsOpen()) rqRefresh(); else opsRerender(); } }
+async function reqDone(id,moveId){
+  const ok=await rqUpdate(id,{status:'done',done_by_id:dealMe(),done_by_name:dealMyName(),done_at:new Date().toISOString(),...(moveId?{move_id:moveId}:{})});
+  if(ok){ renderNav(); if(!moveId){ toast('Request done','ok'); opsRerender(); } }
+}
+// "Move it": the move sheet with the request's move already picked; posting it closes the request
+function reqMoveIt(id){ const r=rqList.find(x=>x.id===id); if(!r) return; mvOpen(r.stock); if(!mvIsOpen()) return; mvMove=r.kind; mvReqId=id; if(r.note&&!mvNote) mvNote=r.note.slice(0,120); mvRefresh('.mv-pick.on'); }
+function rqRowHtml(r){
+  const canMove=r.kind!=='arrange'&&mvUnits().some(u=>u.stock===r.stock);
+  return `<div class="rq-row"><span class="mv-move-i">${stIcon(r.kind)}</span>
+    <span class="rq-main"><span class="rq-top"><span class="sv-tag">#${esc(r.stock)}</span><b>${esc(REQ_LABEL[r.kind])}</b></span>
+      <span class="rq-title">${esc(rqUnitTitle(r.stock))}</span>${r.note?`<span class="rq-note">“${esc(r.note)}”</span>`:''}
+      <span class="muted rq-by">${esc(r.by_name||'')}${r.by_role?' · '+esc(ROLE_LABEL[r.by_role]||r.by_role):''} · ${esc(dealFmtWhen(r.created_at))}</span></span>
+    <span class="rq-acts">${canMove?`<button class="btn" onclick="reqMoveIt('${r.id}')">${svg(I.move)} Move it</button>`:''}<button class="btn" onclick="reqDone('${r.id}')">${svg(I.check)} Done</button></span></div>`;
+}
+function rqBadgeCount(){ return ['forklift','service'].includes(lmRole())?rqOpen().length:0; }
+
+/* ---- The greeting card for Service and Move: a headline, to-do points and a board of counts ---- */
+function opsGreeting(){ const h=new Date().getHours(), n=((state.settings&&state.settings.userName)||'').trim().split(/\s+/)[0]; return (h<12?'Good morning':h<17?'Good afternoon':'Good evening')+(n?', '+n:''); }
+const plural=(n,one,many)=>`${n} ${n===1?one:many}`;
+function opsTile(n,label,cls,onclick){ return `<button class="ops-tile" onclick="${onclick}"><b class="${n&&cls?cls:''}">${n}</b><span>${esc(label)}</span></button>`; }
+function opsBaysHtml(){
+  const areas=(lotLayout()||{}).areas||{}, keys=['service','wash','bay','power'].filter(k=>areas[k]&&(areas[k].spots||[]).length);
+  if(!keys.length) return '';
+  const short={service:'Service',wash:'Wash Pad',bay:'Delivery',power:'Power'};
+  const say=keys.map(k=>{ const s=areas[k].spots; return `${short[k]} ${s.filter(x=>x.stock).length} of ${s.length}`; }).join(', ');
+  return `<button class="ops-bays" onclick="opsOpenYard()" aria-label="Bays in use: ${say}. Open the service yard">
+    <span class="ops-bays-h">Bays</span><span class="ops-bays-g">${keys.map(k=>{ const s=areas[k].spots, n=s.filter(x=>x.stock).length;
+      return `<span class="ops-bay">${stIcon(k)}<b>${n}<i>/${s.length}</i></b><span>${short[k]}</span></span>`; }).join('')}</span></button>`;
+}
+function opsHeroHtml(points,cta,tiles,extra){
+  const [first,...rest]=points.filter(p=>p.n);
+  const title=first?first.t:'All caught up. Nothing is waiting on you.';
+  return `<div class="glass hero-glass dash-mission dash-hero ops-hero"><div class="hero-inner dash-hero-grid">
+    <div class="dash-hero-main"><div class="eyebrow">${esc(opsGreeting())}</div><h1>${esc(title)}</h1>
+      ${rest.length?`<ul class="ops-todo">${rest.slice(0,3).map(p=>`<li><span class="ops-dot ${p.c||''}"></span>${esc(p.t)}</li>`).join('')}</ul>`:''}
+      <div class="dash-hero-actions">${cta}</div></div>
+    <div class="ops-board"><div class="ops-tiles${tiles.length===4?' four':''}">${tiles.join('')}</div>${extra||''}</div>
+  </div></div>`;
+}
+function opsOpenYard(){ go('map'); setTimeout(()=>{ if(route==='map'&&!lotYardOpen) lotMapToggleYard(); },350); }
+function opsFocusSearch(){ const i=$('#mvq'); if(i){ i.scrollIntoView({block:'center',behavior:prefersReduced()?'auto':'smooth'}); i.focus({preventScroll:true}); } }
+
+/* ---- Service dashboard ---- */
+function viewServiceDash(){
+  const ds=dealsState();
+  if(!authUser&&!ds.fetchedAt) return `<div class="panel panel-pad"><p style="margin:0">Sign in to see deals.</p></div>`;
+  if(!ds.fetchedAt) return `<div class="panel panel-pad center muted">${svg(I.refresh)}<p style="margin:0">Loading deals…</p></div>`;
+  const active=ds.list.filter(dealActive);
+  const todayN=active.filter(d=>/^(Today|Past due)/.test(svWhen(d))).length;
+  const changes=ds.changes.filter(c=>c.status!=='done'&&active.some(d=>d.id===c.deal_id)).slice().reverse();
+  const newCh=changes.filter(c=>c.status==='open').length, details=active.filter(d=>!dealHasDetails(d)).length, reqs=rqOpen().length;
+  const top=active.map(d=>({d,s:svScore(d)})).filter(x=>x.s>=20).sort((a,b)=>b.s-a.s).slice(0,5);
+  const counts=Object.fromEntries(SV_CATS.map(([k,,f])=>[k,active.filter(f).length]));
+  if(!svCat||!counts[svCat]) svCat=(SV_CATS.find(([k])=>counts[k])||SV_CATS[0])[0];
+  const cat=SV_CATS.find(([k])=>k===svCat), catList=active.filter(cat[2]).sort(dealByPickup);
+  const week=active.filter(d=>{ const t=svPickupDay(d); return t&&(t-Date.now())<7*86400000; }).sort(dealByPickup);
+  const points=[{n:newCh,t:plural(newCh,'change request is waiting.','change requests are waiting.'),c:'amber'},{n:todayN,t:plural(todayN,'pick-up today.','pick-ups today.'),c:'clay'},
+    {n:reqs,t:plural(reqs,'move request is open.','move requests are open.'),c:'sky'},{n:details,t:plural(details,'deal needs details.','deals need details.'),c:'amber'}];
+  const cta=newCh?`<button class="btn btn-primary btn-mission" onclick="svJump('svChanges')">${svg(I.clipboard)} Review change requests</button>`
+    :todayN?`<button class="btn btn-primary btn-mission" onclick="svJump('svWeek')">${svg(I.clock)} See today’s pick-ups</button>`
+    :`<button class="btn btn-primary btn-mission" onclick="go('deals')">${svg(I.deal)} Open Deals</button>`;
+  const tiles=[opsTile(todayN,todayN===1?'Pick-up today':'Pick-ups today','clay',"svJump('svWeek')"),opsTile(newCh,newCh===1?'Change request':'Change requests','amber',"svJump('svChanges')"),opsTile(active.length,'Active deals','',"go('deals')")];
+  return opsHeroHtml(points,cta,tiles)+`
+  <div class="sv-cols"><div class="sv-col">
+    <section class="panel sv-panel"><h2>Top priority</h2><p class="muted sv-sub">Ranked by pick-up time and what’s still left to do.</p>
+      ${top.length?top.map(({d},i)=>{ const w=svWhen(d), oc=dealOpenChanges(d).some(c=>c.status==='open');
+        const why=[w?`Pick-up ${w}`:'',oc?'Change waiting':'',d.flag?'Check the Lot Map':'',!dealHasDetails(d)?'Details needed':''].filter(Boolean)[0]||'';
+        const chips=[d.down_status==='needed'?'<span class="dl-chip clay">Down payment needed</span>':'',svItems(d)?`<span class="dl-chip muted">${svItems(d)}</span>`:''].join('');
+        return `<div class="sv-pri"><span class="sv-rank${i===0?' first':''}">${i+1}</span>${svRowHtml(d,`<span class="sv-why">${esc(why)}</span>${chips?`<span class="dl-chips">${chips}</span>`:''}`)}</div>`; }).join('')
+        :`<p class="dl-empty muted">Nothing urgent right now.</p>`}
+    </section>
+    <div class="panel lm-dash sv-report">
+      <div class="panel-head"><h3>${svg(I.clipboard)} Service report</h3><span class="sub">${plural(active.length,'active deal','active deals')}</span></div>
+      <div class="panel-pad">
+        <div class="lm-rep-filters" role="group" aria-label="Show">${SV_CATS.map(([k,t])=>{ const n=counts[k];
+          return `<button class="lm-rep-f${svCat===k?' on':''}${n?'':' zero'}" aria-pressed="${svCat===k}" ${n?`onclick="svSetCat('${k}')"`:'disabled'}><span class="lm-rep-f-l">${stIcon(k)}${esc(t)}</span><b>${n}</b></button>`; }).join('')}</div>
+        <div class="sv-list">${catList.length?catList.map(d=>svRowHtml(d,`<span class="sv-why">${esc([svWhen(d)?'Pick-up '+svWhen(d):'',svItems(d)].filter(Boolean).join(' · '))}</span>`)).join(''):`<p class="dl-empty muted">None right now.</p>`}</div>
+        <div class="lm-dash-foot"><span></span><button class="btn" onclick="go('deals')">${svg(I.deal)} Open Deals</button></div>
+      </div></div>
+  </div><div class="sv-col">
+    <section class="panel sv-panel" id="svChanges"><h2>Change requests</h2>
+      ${changes.length?changes.slice(0,8).map(c=>{ const d=dealById(c.deal_id); return `<div class="sv-ch${c.status==='open'?' open':''}">
+        <div class="sv-ch-t"><span class="sv-tag">#${esc(d.stock)}</span><span>${esc(c.summary.split('\n')[0])}${c.summary.includes('\n')?' (+ more)':''}</span></div>
+        <div class="sv-ch-m muted">${esc(c.by_name||'')} · ${esc(dealFmtWhen(c.at))}${c.status==='seen'?' · seen by '+esc(c.seen_by_name||'service'):''}</div>
+        <div class="sv-ch-b">${c.status==='open'?`<button class="btn" onclick="svChange('${c.id}','seen')">Got it</button>`:''}<button class="btn" onclick="svChange('${c.id}','done')">${svg(I.check)} Done</button><button class="btn" onclick="openDeal('${d.id}')">Open deal</button></div></div>`; }).join('')
+        :`<p class="dl-empty muted">No change requests waiting.</p>`}
+    </section>
+    <section class="panel sv-panel" id="svWeek"><h2>Pick-ups this week</h2>
+      ${week.length?week.map(d=>{ const ready=[d.stage==='bay'?`<span class="dl-chip mint">${stIcon('bay')}In the delivery bay</span>`:`<span class="dl-chip amber">${stIcon(d.stage)}${esc(DEAL_STAGE_LABEL[d.stage]||d.stage)}</span>`,
+          svItems(d)?`<span class="dl-chip muted">${svItems(d)}</span>`:'', d.down_status==='needed'?'<span class="dl-chip clay">Down payment needed</span>':'', d.signed===false?'<span class="dl-chip clay">Needs to sign</span>':''].join('');
+        return svRowHtml(d,`<span class="sv-why">${esc(svWhen(d))}</span><span class="dl-chips">${ready}</span>`); }).join('')
+        :`<p class="dl-empty muted">No pick-ups booked in the next 7 days.</p>`}
+    </section>
+    ${dealFeedHtml()}
+  </div></div>`;
+}
+
+/* ---- Move tab (forklift and service) ---- */
+function viewMove(){
+  const res=mvSearch(mvQuery), ds=dealsState(), active=ds.list.filter(dealActive);
+  const todayN=active.filter(d=>/^(Today|Past due)/.test(svWhen(d))).length, reqs=rqOpen();
+  const toMove=active.filter(d=>['pulled','service','wash'].includes(d.stage));
+  const waiting=mvMoves.filter(m=>m.by_id===dealMe()).slice(0,8).filter(m=>mvStatus(m)[0]==='amber'||mvStatus(m)[0]==='clay');
+  const points=[{n:reqs.length,t:plural(reqs.length,'request is waiting.','requests are waiting.'),c:'amber'},{n:todayN,t:plural(todayN,'pick-up today.','pick-ups today.'),c:'clay'},
+    {n:toMove.length,t:plural(toMove.length,'sold unit to move.','sold units to move.'),c:'sky'},{n:waiting.length,t:plural(waiting.length,'move is waiting on the Lot Map.','moves are waiting on the Lot Map.'),c:'sky'}];
+  const cta=reqs.length?`<button class="btn btn-primary btn-mission" onclick="svJump('mvReq')">${svg(I.clipboard)} See requests</button>`
+    :`<button class="btn btn-primary btn-mission" onclick="opsFocusSearch()">${svg(I.move)} Move a unit</button>`;
+  const tiles=[opsTile(todayN,todayN===1?'Pick-up today':'Pick-ups today','clay',"svJump('mvToMove')"),opsTile(active.length,'Active deals','',"svJump('mvToMove')"),opsTile(reqs.length,reqs.length===1?'Request':'Requests','amber',"svJump('mvReq')")];
+  const search=`<div class="search mv-search">${svg(I.browse)}<input id="mvq" type="search" placeholder="Stock # or model, like 3483 or 151BH" value="${esc(mvQuery)}" aria-label="Find a unit by stock number or model" oninput="mvQuery=this.value;mvRenderResults()" enterkeyhint="search" autocomplete="off"></div>`;
+  const hero=opsHeroHtml(points,cta,tiles,lotLayout()?opsBaysHtml():'');
+  if(!lotLayout()) return hero+search+`<div class="panel panel-pad"><p style="margin:0">The lot map hasn’t loaded yet. Check your connection and try again in a minute.</p></div>`;
+  return hero+search+`<div id="mvResults">${mvResultsHtml(res)}</div><div id="mvRest">${mvQuery.trim()?'':mvRestHtml()}</div>`;
+}
+function mvRestHtml(){
+  if(mvQuery.trim()) return '';
+  const ds=dealsState(), reqs=rqOpen(), mine=mvMoves.filter(m=>m.by_id===dealMe()).slice(0,8);
+  const waiting=mine.filter(m=>mvStatus(m)[0]==='amber'||mvStatus(m)[0]==='clay');
+  const rows=list=>list.map(m=>{ const [k,t]=mvStatus(m); return `<div class="mv-move"><span class="mv-move-i">${stIcon(m.move)}</span><span class="sv-tag">#${esc(m.stock)}</span><span class="mv-move-t"><b>${esc((m.model?m.model+' · ':'')+MOVES.find(x=>x[0]===m.move)[1])}</b><span class="muted">${esc(dealFmtWhen(m.at))} · ${esc(m.by_name||'')}</span></span><span class="dl-chip ${k}">${t}</span></div>`; }).join('');
+  const groups=[['pulled','Pulled','Sold and off the retail lot: next stop, a service bay.'],['service','Service Bay','In inspection: next stop, the wash pad.'],['wash','Wash Pad','Being detailed: next stop, the delivery bay.']]
+    .map(([k,t,sub])=>[k,t,sub,ds.list.filter(d=>dealActive(d)&&d.stage===k).sort(dealByPickup)]).filter(g=>g[3].length);
+  const card=d=>dealCardHtml(d).replace(`onclick="openDeal('${d.id}')"`,`onclick="mvOpen('${esc(d.stock)}')"`).replace('aria-label="Deal for stock','aria-label="Move stock');
+  const done=rqList.filter(r=>r.status!=='open').slice(0,10);
+  const logN=mvMoves.slice(0,12).length+done.length;
+  return `
+    <section class="panel sv-panel" id="mvReq"><h2>Requests <span class="dl-count">${reqs.length}</span></h2><p class="muted sv-sub">From Sales and Service: Power, Arrangement, Service Bay and Wash Pad. Oldest first.</p>
+      ${reqs.length?reqs.map(rqRowHtml).join(''):`<p class="dl-empty muted">No requests waiting.</p>`}</section>
+    ${waiting.length?`<section class="panel sv-panel"><h2>Waiting on the Lot Map</h2>${rows(waiting)}</section>`:''}
+    <section class="dl-sec mv-tomove" id="mvToMove"><h2 class="dl-sec-h">Sold units to move <span class="dl-count">${groups.reduce((n,g)=>n+g[3].length,0)}</span></h2><p class="dl-sec-sub muted">From Deals. Tap a unit to move it.</p>
+      ${groups.length?groups.map(([k,t,sub,list])=>`<div class="mv-group"><h3 class="mv-group-h">${stIcon(k)}${esc(t)} <span class="dl-count">${list.length}</span></h3><p class="muted mv-group-sub">${esc(sub)}</p><div class="dl-grid">${list.map(card).join('')}</div></div>`).join('')
+        :`<p class="dl-empty muted">No sold units waiting to move.</p>`}</section>
+    <details class="panel dl-feed mv-log"><summary><span>${svg(I.clock)} Change log</span><span class="muted">${logN}</span></summary>
+      <div class="mv-log-b">${mvMoves.length?rows(mvMoves.slice(0,12)):`<p class="dl-empty muted">No moves posted from Lot Master yet.</p>`}
+      ${done.length?`<h3 class="mv-log-h">Requests closed</h3>${done.map(r=>`<div class="mv-move"><span class="mv-move-i">${stIcon(r.kind)}</span><span class="sv-tag">#${esc(r.stock)}</span><span class="mv-move-t"><b>${esc(REQ_LABEL[r.kind])}${r.status==='cancelled'?' · cancelled':''}</b><span class="muted">${esc(r.by_name||'')} asked · ${r.status==='done'?'done by '+esc(r.done_by_name||'')+' · '+esc(dealFmtWhen(r.done_at)):esc(dealFmtWhen(r.created_at))}</span></span><span class="dl-chip ${r.status==='done'?'mint':'muted'}">${r.status==='done'?'Done':'Cancelled'}</span></div>`).join('')}`:''}</div></details>`;
 }
 
 /* ---- Map: the service yard ---- */
@@ -7959,6 +8178,7 @@ function lotYardTap(stock){
 }
 
 window.setSandbox=setSandbox; window.sandboxSyncNow=sandboxSyncNow; window.svSetCat=svSetCat; window.svJump=svJump; window.svChange=svChange;
+window.reqOpen=reqOpen; window.reqClose=reqClose; window.reqSend=reqSend; window.reqCancel=reqCancel; window.reqDone=reqDone; window.reqMoveIt=reqMoveIt; window.rqRefresh=rqRefresh; window.rqSyncBtn=rqSyncBtn; window.opsOpenYard=opsOpenYard; window.opsFocusSearch=opsFocusSearch;
 window.mvOpen=mvOpen; window.mvClose=mvClose; window.mvRefresh=mvRefresh; window.mvPost=mvPost; window.mvRenderResults=mvRenderResults;
 window.lotMapToggleYard=lotMapToggleYard; window.lotYardTap=lotYardTap;
 
@@ -8749,8 +8969,8 @@ function wireGlobal(){
   setTimeout(()=>{ loadBrochureManifest(); },2500);   // brochure page list, so the first brochure tap opens instantly
   appScroller().addEventListener('scroll',()=>{ if(centerCands.size) scheduleCenterPick(); },{passive:true});
   window.addEventListener('resize',()=>{ if(centerCands.size) scheduleCenterPick(); if(route==='browse'){ cancelAnimationFrame(duoSync._r); duoSync._r=requestAnimationFrame(()=>{ duoSync(); fitBrowseLogoRow(); }); } if(route==='study'&&studySplitShown!==null&&studySplit()!==studySplitShown){ cancelAnimationFrame(duoSync._s); duoSync._s=requestAnimationFrame(()=>render()); } },{passive:true});
-  $('#modalBack').addEventListener('click',e=>{ if(e.target.id==='modalBack'){ if(fbIsOpen()) fbClose(); else if(gdIsOpen()) gdClose(); else if(dealIsOpen()) dealClose(); else if(mvIsOpen()) mvClose(); else closeDetail(); } });
-  document.addEventListener('keydown',e=>{ if(zoomOpen){ zoomKey(e); return; } if(gdIsOpen()){ if(e.key==='Escape'){ gdClose(); return; } if(e.key==='ArrowRight'){ gdGo(gdStep+1); return; } if(e.key==='ArrowLeft'){ gdGo(gdStep-1); return; } } if(e.key==='Escape'){ if(fbIsOpen()){ fbClose(); return; } if(dealIsOpen()){ dealClose(); return; } if(mvIsOpen()){ mvClose(); return; } closeBrochure(); closeDetail(); } if(detailId&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||'')){ if(e.key==='ArrowLeft'){navigateToSibling(-1);} else if(e.key==='ArrowRight'){navigateToSibling(1);} }
+  $('#modalBack').addEventListener('click',e=>{ if(e.target.id==='modalBack'){ if(fbIsOpen()) fbClose(); else if(gdIsOpen()) gdClose(); else if(dealIsOpen()) dealClose(); else if(mvIsOpen()) mvClose(); else if(rqIsOpen()) reqClose(); else closeDetail(); } });
+  document.addEventListener('keydown',e=>{ if(zoomOpen){ zoomKey(e); return; } if(gdIsOpen()){ if(e.key==='Escape'){ gdClose(); return; } if(e.key==='ArrowRight'){ gdGo(gdStep+1); return; } if(e.key==='ArrowLeft'){ gdGo(gdStep-1); return; } } if(e.key==='Escape'){ if(fbIsOpen()){ fbClose(); return; } if(dealIsOpen()){ dealClose(); return; } if(mvIsOpen()){ mvClose(); return; } if(rqIsOpen()){ reqClose(); return; } closeBrochure(); closeDetail(); } if(detailId&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||'')){ if(e.key==='ArrowLeft'){navigateToSibling(-1);} else if(e.key==='ArrowRight'){navigateToSibling(1);} }
     if(session&&route==='study'){
       const step=session.mode==='adaptive'?curStep():null;
       const isFlashcard = session.mode==='flashcard' || (session.mode==='adaptive' && step && step.kind==='card' && step.presentation==='flashcard');
