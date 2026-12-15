@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · Lot Master</title>
+<meta name="description" content="How Lot Master, the Clear Creek RVs staff app, handles data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{color-scheme:light dark;--text:#14202E;--muted:#4E5B6B;--page:#F5F7FA;--card:#FFFFFF;--line:#DDE3EA;--brand-ink:#0F4C81}
+  @media (prefers-color-scheme:dark){:root{--text:#E8EEF5;--muted:#A9B6C5;--page:#0B1A2B;--card:#11243A;--line:#24384F;--brand-ink:#8FC3F0}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+  main{max-width:720px;margin:0 auto;padding:40px 20px 64px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 24px}
+  h1{font-size:28px;line-height:1.2;margin:0 0 6px}
+  h2{font-size:18px;margin:28px 0 6px}
+  p,li{color:var(--text)} .muted{color:var(--muted);font-size:14px}
+  ul{padding-left:20px;margin:6px 0}
+  a{color:var(--brand-ink)}
+  a:focus-visible{outline:3px solid var(--brand-ink);outline-offset:2px;border-radius:4px}
+  .top{display:flex;align-items:center;gap:10px;margin-bottom:22px;font-weight:700;color:var(--brand-ink)}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">Lot Master · Clear Creek RVs</div>
+  <div class="card">
+    <h1>Privacy</h1>
+    <p class="muted">Last updated December 15, 2026</p>
+    <p>Lot Master is an internal app for Clear Creek RVs staff. It helps the team learn our floorplans, find units on the lot, and follow sold units through to delivery. It is not offered to the public.</p>
+
+    <h2>What we keep</h2>
+    <ul>
+      <li><b>Your account:</b> your name, your work email and a password (stored securely by our sign-in provider, never readable by us).</li>
+      <li><b>Your training progress:</b> which floorplans you have studied and how you did, so it follows you between devices.</li>
+      <li><b>Deal tracking:</b> details staff enter about sold units, such as the customer’s name, pick-up times, paperwork and payment status, and service notes. Only signed-in staff can see them.</li>
+      <li><b>Lot moves and requests:</b> who moved or requested a unit, and when.</li>
+      <li><b>Feedback you send:</b> your message and any screenshot you attach.</li>
+    </ul>
+
+    <h2>Google data</h2>
+    <p>Lot Master reads the dealership’s own Lot Map spreadsheet from Google Drive, with read-only access, to show where units sit on the lot. It does not read, change or share any other Google Drive files, and it does not access anyone else’s Google account. Use of information received from Google APIs follows the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including its Limited Use requirements.</p>
+
+    <h2>How it is used and shared</h2>
+    <p>This information is used only to run Lot Master for Clear Creek RVs. We do not sell it, use it for advertising, or share it outside the dealership, except with the services that host the app (Supabase for accounts and data, GitHub Pages for the app itself, and Resend for sign-in and feedback emails).</p>
+
+    <h2>Your choices</h2>
+    <p>You can ask us to correct or delete your account and its data at any time.</p>
+
+    <h2>Contact</h2>
+    <p>Questions: <a href="mailto:feedback@lotmaster.pro">feedback@lotmaster.pro</a></p>
+  </div>
+</main>
+</body>
+</html>
