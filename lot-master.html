@@ -1133,6 +1133,12 @@ img[data-loading]{background:linear-gradient(90deg,var(--card-2) 25%,color-mix(i
   .topbar .tb-due{background:var(--amber);color:#3a2606;font-weight:700;font-size:12.5px;padding:4px 11px;border-radius:20px;font-family:var(--display)}
   /* Cloud sync pill (calm icon capsule): syncing -> brief "Saved" -> hidden; pending / offline / error stay up.
      Hidden, it collapses to zero width (and cancels .tb-actions' 9px gap) so it never leaves an empty slot. */
+  /* Sync (15 Dec): a 2px line along the top bar's bottom edge while saving; problems show as a dot on Settings. Nothing moves. */
+  .topbar .sync-line{position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none;opacity:0;transition:opacity .3s;
+    background:linear-gradient(90deg,transparent,var(--brand-ink) 35%,var(--brand-ink) 65%,transparent) 0 0/40% 100% no-repeat}
+  .topbar .sync-line.on{opacity:.75;animation:syncLine 1.2s ease-in-out infinite}
+  @keyframes syncLine{from{background-position:-40% 0}to{background-position:140% 0}}
+  @media (prefers-reduced-motion:reduce){ .topbar .sync-line.on{animation:none;background-size:100% 100%;opacity:.45} }
   .topbar .sync-pill{display:inline-flex;align-items:center;gap:5px;height:24px;max-width:170px;padding:0 9px;border-radius:20px;
     font-family:var(--display);font-size:11.5px;font-weight:700;line-height:1;white-space:nowrap;user-select:none;-webkit-user-select:none;flex-shrink:0;overflow:hidden;
     transition:opacity .24s cubic-bezier(.2,.9,.3,1),transform .24s cubic-bezier(.2,.9,.3,1),max-width .24s cubic-bezier(.2,.9,.3,1),padding .24s cubic-bezier(.2,.9,.3,1),margin .24s cubic-bezier(.2,.9,.3,1),background-color .22s cubic-bezier(.2,.9,.3,1),color .22s cubic-bezier(.2,.9,.3,1)}
@@ -1350,6 +1356,8 @@ body:has(#modalBack.show) .gd-nudge,body:has(#pdfBack.show) .gd-nudge,body:has(#
 .dl-role b{color:var(--text)}
 .dl-role .linkbtn{min-height:44px;padding:0 4px}
 .dl-headact .btn{min-height:44px}
+.dl-tabrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px}
+.dl-tabrow .dl-tabs{margin:0}
 .dl-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin:0 0 18px}
 .dl-tab{min-height:40px;padding:0 16px;border-radius:9px;border:0;background:none;color:var(--muted);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .dl-tab b{font-variant-numeric:tabular-nums;margin-left:4px}
@@ -1691,6 +1699,12 @@ html.sbx .main{box-shadow:inset 0 3px 0 var(--amber,#f4b400)}
 .nav-dot{top:10px;left:30px}
 .bn-btn{position:relative}
 .bn-dot{top:6px;left:calc(50% + 8px)}
+.nav-dot.sync-error,.bn-dot.sync-error,.nav-dot.sync-offline,.bn-dot.sync-offline{background:var(--clay-ink)}
+.sync-banner{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;margin:0 0 16px;background:var(--clay-soft);color:var(--clay-ink)}
+.sync-banner svg{width:22px;height:22px;flex-shrink:0}
+.sync-banner div{flex:1;display:flex;flex-direction:column;gap:2px}
+.sync-banner span{color:var(--text);font-size:13.5px}
+.sync-banner .btn{min-height:44px;flex-shrink:0}
 .lm-dash .panel-head h3{display:flex;gap:8px;align-items:center}
 .lm-dash .panel-head h3 svg{width:18px;height:18px;color:var(--brand-ink)}
 .lm-dash-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
@@ -1785,6 +1799,9 @@ html[data-theme="dark"] .lm-road{fill:color-mix(in srgb,var(--page) 55%,#000)}
 .lm-mk.mk-P rect{fill:var(--brand-soft);stroke:var(--brand-ink)} .lm-mk.mk-P text{fill:var(--brand-ink)}
 .lm-mk.mk-R rect{fill:var(--clay-soft);stroke:var(--clay-ink)} .lm-mk.mk-R text{fill:var(--clay-ink)}
 .lm-st.dim .lm-mk,.lm-st.dim .lm-dot{opacity:.6}
+.lm-mk.mk-off rect{fill:var(--card);stroke:var(--muted)} .lm-mk.mk-off svg{stroke:var(--muted)}
+.lm-keygrid .k-mk.mk-off{background:var(--card)!important;color:var(--muted);border-color:var(--muted)!important;margin-left:-3px}
+.lm-keygrid .k-mk.mk-off svg{width:10px;height:10px;stroke-width:2.6}
 .lm-mk-i{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:4px;font-size:10.5px;font-weight:800;line-height:1;border:1px solid}
 .lm-mk-i.mk-P,.lm-keygrid .k-mk.mk-P{background:var(--brand-soft)!important;color:var(--brand-ink);border-color:var(--brand-ink)!important}
 .lm-mk-i.mk-R,.lm-keygrid .k-mk.mk-R{background:var(--clay-soft)!important;color:var(--clay-ink);border-color:var(--clay-ink)!important}
@@ -1920,7 +1937,7 @@ html[data-theme="dark"] .lm-road{fill:color-mix(in srgb,var(--page) 55%,#000)}
         </button>
         <span id="tbMode"></span>
         <span class="tb-due" id="tbDue">0 due</span>
-        <span class="sync-pill is-hidden" id="syncPill" role="status" aria-live="polite"></span>
+        <span class="sync-line" id="syncPill" aria-hidden="true"></span><span class="sr-only" id="syncLive" role="status" aria-live="polite"></span>
       </div>
     </header>
     <main class="view" id="view"></main>
@@ -3454,14 +3471,14 @@ function lotGroupCaption(g){
 }
 function lotStallSvg(s){
   const st=lotSpotState(s), x=LOT_OX+s.x+1.5, y=LOT_OY+s.y+1.5, w=s.w-3, h=s.h-3, tall=s.tall;
-  const status=s.status, marks=s.empty?[]:[lotNeedsPhotos(s)&&'P',lotNeedsRepair(s)&&'R'].filter(Boolean), req=lotReqsOf(s).length>0;
+  const status=s.status, marks=s.empty?[]:[st==='away'&&'off',lotNeedsPhotos(s)&&'P',lotNeedsRepair(s)&&'R'].filter(Boolean), req=lotReqsOf(s).length>0;
   const MK=11, MG=2, mkW=marks.length?marks.length*(MK+MG):0;
   const dim=lotFiltering()&&!lotSpotMatches(s);
   const cls=`lm-st st-${st}${status?' ss-'+status:''}${dim?' dim':''}${lotMapSel===s.cell?' sel':''}${lotFiltering()&&!dim&&!s.empty?' hit':''}`;
   const top=s.belongs||'';
-  const right={yard:lotModelCode(s),here:lotModelCode(s),away:'Off lot',arrived:'Arrived',incoming:'Inbound',reserved:'Reserved',open:status==='out'?'Not in stock':'Open',empty:''}[st];
+  const right={yard:lotModelCode(s),here:lotModelCode(s),away:lotModelCode(s),arrived:'Arrived',incoming:'Inbound',reserved:'Reserved',open:status==='out'?'Not in stock':'Open',empty:''}[st];
   const left=top||(s.empty?(s.yard?'Open':''):lotModelCode(s));
-  const name=s.empty?(s.yard?`${s.yardName} ${s.cell}, open`:'Open space'):s.yard?`Stock ${top}, ${lotModelCode(s)}, ${s.yardName} ${s.cell}`:`${top?'Stock '+top+', ':''}${lotModelCode(s)}, ${LOT_STATE_LABEL[st]}${status?', '+LOT_STATUS[status].short:''}`+`${marks.includes('P')?', needs photos':''}${marks.includes('R')?', needs repair':''}${req?', open request':''}`;
+  const name=s.empty?(s.yard?`${s.yardName} ${s.cell}, open`:'Open space'):s.yard?`Stock ${top}, ${lotModelCode(s)}, ${s.yardName} ${s.cell}`:`${top?'Stock '+top+', ':''}${lotModelCode(s)}, ${LOT_STATE_LABEL[st]}${status?', '+LOT_STATUS[status].short:''}`+`${marks.includes('P')&&status!=='photos'?', needs photos':''}${marks.includes('R')&&status!=='repair'&&status!=='parts'?', needs repair':''}${req?', open request':''}`;
   const stripe=status&&status!=='out'?status:st;
   const showStripe=!s.empty&&!['open','reserved','empty'].includes(stripe);
   let text='';
@@ -3474,7 +3491,7 @@ function lotStallSvg(s){
     ${showStripe?(tall?`<rect class="stripe sp-${stripe}" x="${x}" y="${y}" width="${w}" height="3.5" rx="1.5"/>`:`<rect class="stripe sp-${stripe}" x="${x}" y="${y}" width="3.5" height="${h}" rx="1.5"/>`):''}
     ${text}
     ${marks.map((m,i)=>{ const n=marks.length, bx=tall?x+w/2-MK/2:x+w-6-(n-i)*(MK+MG)+MG, by=tall?y+h-6-(n-i)*(MK+MG)+MG:y+h/2-MK/2;
-      return `<g class="lm-mk mk-${m}" aria-hidden="true"><rect x="${bx}" y="${by}" width="${MK}" height="${MK}" rx="3"/><text x="${bx+MK/2}" y="${by+MK/2+.5}" text-anchor="middle" dominant-baseline="central">${m}</text></g>`; }).join('')}
+      return `<g class="lm-mk mk-${m}" aria-hidden="true"><rect x="${bx}" y="${by}" width="${MK}" height="${MK}" rx="3"/>${m==='off'?`<svg x="${bx+1.5}" y="${by+1.5}" width="${MK-3}" height="${MK-3}" viewBox="0 0 24 24" fill="none" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">${I.stOff}</svg>`:`<text x="${bx+MK/2}" y="${by+MK/2+.5}" text-anchor="middle" dominant-baseline="central">${m}</text>`}</g>`; }).join('')}
     ${req?`<circle class="lm-dot" cx="${x+w-1}" cy="${y+1}" r="3.8"/>`:''}
   </g>`;
 }
@@ -3600,7 +3617,7 @@ function viewMap(){
         <div class="lm-key${lotMapKeyOpen?' show':''}" id="lmKey" role="region" aria-label="Map key">
           <div class="lm-key-h"><b>Map key</b><button class="lm-iconbtn" onclick="lotMapToggleKey()" aria-label="Close map key">${svg(I.x)}</button></div>
           <div class="lm-keygrid">
-            <span><i class="k k-here"></i>In its spot</span><span><i class="k k-away"></i>Off lot</span><span><i class="k k-incoming"></i>Inbound</span><span><i class="k k-arrived"></i>Arrived</span>
+            <span><i class="k k-here"></i>In its spot</span><span><i class="k k-away"></i><i class="k k-mk mk-off">${svg(I.stOff)}</i>Off lot</span><span><i class="k k-incoming"></i>Inbound</span><span><i class="k k-arrived"></i>Arrived</span>
             <span><i class="k k-open"></i>Reserved / not in stock</span><span><i class="k k-sold"></i>Sold</span><span><i class="k k-repair"></i>Repair</span><span><i class="k k-parts"></i>Parts hold</span><span><i class="k k-move"></i>Needs moving</span>
             <span><i class="k k-dot"></i>Open request</span><span><i class="k k-mk mk-P">P</i>Needs photos</span><span><i class="k k-mk mk-R">R</i>Needs repair</span>
             <span class="lm-key-wide">Inbound = OTW on the sheet. Tap a spot for its notes and to-dos.</span>
@@ -3632,10 +3649,10 @@ function lotSvgPoint(cx,cy){ const vp=$('#lmViewport'), r=vp.getBoundingClientRe
 function lotZoomAt(f,px,py){ const c=lotMapCam, nw=c.w/f, r=nw/c.w; lotMapCam=lotCamClamp({x:px-(px-c.x)*r,y:py-(py-c.y)*r,w:nw,h:c.h*r}); lotCamApply(); }
 function lotMapZoom(f){ const c=lotMapCam; lotZoomAt(f,c.x+c.w/2,c.y+c.h/2); }
 function lotMapFit(){ lotMapCam=lotCamClamp(lotCamFit()); lotCamApply(); }
-function lotFocusCell(cell,span){
+function lotFocusCell(cell,span,exact){
   const s=lotSpotByCell()[cell]; if(!s) return;
   const x=LOT_OX+s.x+s.w/2, y=LOT_OY+s.y+s.h/2, {w,h}=lotVpSize(), a=w/h, side=w>=700;
-  const cw=Math.min(lotMapCam.w,span||(side?900:520)), ch=cw/a;
+  const cw=exact&&span?span:Math.min(lotMapCam.w,span||(side?900:520)), ch=cw/a;
   lotMapCam=lotCamClamp({x:x-cw*(side?.3:.5),y:y-ch*(side?.5:.3),w:cw,h:ch}); lotCamApply();   // keep the spot clear of the details card
 }
 function lotMapSelect(cell,opts){
@@ -3661,7 +3678,7 @@ function lotFitHits(){
   const hits=lotHits(); if(!hits.length||!lotMapCam) return;
   const pad=30, x0=Math.min(...hits.map(s=>s.x)), y0=Math.min(...hits.map(s=>s.y)), x1=Math.max(...hits.map(s=>s.x+s.w)), y1=Math.max(...hits.map(s=>s.y+s.h));
   const {w,h}=lotVpSize(), a=w/h; let cw=x1-x0+pad*2, ch=y1-y0+pad*2; if(cw/ch<a) cw=ch*a; else ch=cw/a;
-  if(cw/w>1.4){ lotFocusCell(hits[0].cell); return; }   // past ~1.4 plan units a pixel the spot numbers get too small to read
+  if(cw/w>1.4){ lotFocusCell(hits[0].cell,Math.min(900,Math.max(380,w*1.25)),true); return; }   // past ~1.4 plan units a pixel the spot numbers get too small to read: fly to the first at a readable zoom
   lotMapCam=lotCamClamp({x:LOT_OX+(x0+x1)/2-cw/2,y:LOT_OY+(y0+y1)/2-ch/2,w:cw,h:ch}); lotCamApply();
 }
 function lotReduceMotion(){ try{ return matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(_){ return false; } }
@@ -4156,16 +4173,16 @@ function go(r){
 function renderNav(){
   const dc=dueCounts();
   const me=lotMyRep(), an=me?lotAreaNew(me):null, mapDot=!!(an&&an.count&&!an.first);
-  const dl=dealsBadgeCount(), rq=rqBadgeCount();
+  const dl=dealsBadgeCount(), rq=rqBadgeCount(), sp=syncProblem();
   const side=$('#sideNav'); side.innerHTML=navItems().map(n=>`
     <button class="nav-btn ${route===n.id?'active':''}" ${route===n.id?'aria-current="page"':''} onclick="go('${n.id}')">
       ${svg(n.icon)}<span>${n.label}</span>
-      ${n.id==='study'&&dc.total?`<span class="nav-badge">${dc.total}</span>`:''}${n.id==='deals'&&dl?`<span class="nav-badge" aria-label="${dl} deal${dl!==1?'s':''} with updates">${dl}</span>`:''}${n.id==='map'&&mapDot?`<span class="nav-dot" aria-label="New in your lanes"></span>`:''}${n.id==='move'&&rq?`<span class="nav-badge" aria-label="${rq} request${rq!==1?'s':''} waiting">${rq}</span>`:''}
+      ${n.id==='settings'&&sp?`<span class="nav-dot sync-${sp.kind}" aria-hidden="true"></span><span class="sr-only">, ${esc(sp.text)}</span>`:''}${n.id==='study'&&dc.total?`<span class="nav-badge">${dc.total}</span>`:''}${n.id==='deals'&&dl?`<span class="nav-badge" aria-label="${dl} deal${dl!==1?'s':''} with updates">${dl}</span>`:''}${n.id==='map'&&mapDot?`<span class="nav-dot" aria-label="New in your lanes"></span>`:''}${n.id==='move'&&rq?`<span class="nav-badge" aria-label="${rq} request${rq!==1?'s':''} waiting">${rq}</span>`:''}
     </button>`).join('');
   const bn=$('#bottomNav');
   bn.innerHTML=navItems().map(n=>`
     <button class="bn-btn ${route===n.id?'active':''}" ${route===n.id?'aria-current="page"':''} onclick="go('${n.id}')">
-      ${n.id==='study'&&dc.total?`<span class="bn-badge">${dc.total}</span>`:''}${n.id==='deals'&&dl?`<span class="bn-badge" aria-label="${dl} deal${dl!==1?'s':''} with updates">${dl}</span>`:''}${n.id==='map'&&mapDot?`<span class="bn-dot" aria-label="New in your lanes"></span>`:''}${n.id==='move'&&rq?`<span class="bn-badge" aria-label="${rq} request${rq!==1?'s':''} waiting">${rq}</span>`:''}
+      ${n.id==='settings'&&sp?`<span class="bn-dot sync-${sp.kind}" aria-hidden="true"></span><span class="sr-only">, ${esc(sp.text)}</span>`:''}${n.id==='study'&&dc.total?`<span class="bn-badge">${dc.total}</span>`:''}${n.id==='deals'&&dl?`<span class="bn-badge" aria-label="${dl} deal${dl!==1?'s':''} with updates">${dl}</span>`:''}${n.id==='map'&&mapDot?`<span class="bn-dot" aria-label="New in your lanes"></span>`:''}${n.id==='move'&&rq?`<span class="bn-badge" aria-label="${rq} request${rq!==1?'s':''} waiting">${rq}</span>`:''}
       ${svg(n.icon)}<span>${n.label.split(' ')[0]}</span>
     </button>`).join('');
   $('#tbDue').textContent=dc.total+' due';
@@ -6905,6 +6922,7 @@ function viewSettings(){
   return `
   <div class="view-head"><div><div class="eyebrow">Setup</div><h1>Settings</h1>
   <p>Personal preferences, your account, and local device data.</p></div></div>
+  ${syncBannerHtml()}
 
   ${dealsSettingsHtml()}
 
@@ -7332,15 +7350,14 @@ const dealByPickup=(a,b)=>(a.pickup_at?Date.parse(a.pickup_at):9e15)-(b.pickup_a
 function viewDeals(){
   const ds=dealsState(), role=dealRole(), me=dealMe();
   const head=`<div class="view-head"><div><div class="eyebrow">Sales to service</div><h1>Deals</h1>
-    <p>Every sold unit from Sold to Delivered. Stages follow the 2026 Lot Map.</p></div>
-    <div class="dl-headact"><span class="dl-role">Viewing as <b>${role==='service'?'Service':'Sales'}</b> · <button class="linkbtn" onclick="go('settings')">Change</button></span>
-      <button class="btn" onclick="openDealStart()">${svg(I.plus)} Start a deal</button></div></div>`;
+    <p>Every sold unit from Sold to Delivered. Stages follow the 2026 Lot Map.</p></div></div>`;
   if(!authUser&&!ds.fetchedAt) return head+`<div class="panel panel-pad"><p style="margin:0">Sign in to see deals.</p></div>`;
   if(!ds.fetchedAt) return head+`<div class="panel panel-pad center muted">${svg(I.refresh)}<p style="margin:0">Loading deals…</p></div>`;
   const active=ds.list.filter(dealActive), past=ds.list.filter(d=>!dealActive(d));
   const tabs=`<div class="dl-tabs" role="tablist" aria-label="Which deals">
     <button role="tab" class="dl-tab${dealsListTab==='active'?' on':''}" aria-selected="${dealsListTab==='active'}" onclick="setDealsTab('active')">Active <b>${active.length}</b></button>
     <button role="tab" class="dl-tab${dealsListTab==='past'?' on':''}" aria-selected="${dealsListTab==='past'}" onclick="setDealsTab('past')">Completed <b>${past.length}</b></button></div>`;
+  const tabRow=`<div class="dl-tabrow">${tabs}<button class="lm-iconbtn dl-add" onclick="openDealStart()" aria-label="Start a deal" title="Start a deal">${svg(I.plus)}</button></div>`;
   let body='';
   if(dealsListTab==='past'){
     body=dealSection('Completed and fallen through',past.slice().sort((a,b)=>String(b.completed_at||b.updated_at).localeCompare(String(a.completed_at||a.updated_at))),`Nothing completed in the last ${DEAL_ARCHIVE_DAYS} days.`,`Kept here for ${DEAL_ARCHIVE_DAYS} days after completion.`);
@@ -7358,7 +7375,7 @@ function viewDeals(){
       dealSection('Team deals',team,'');
   }
   const feed=dealFeedHtml();
-  return head+tabs+body+feed;
+  return head+tabRow+body+feed;
 }
 function dealFeedHtml(){
   const ds=dealsState(), seen=ds.seenAt||'';
@@ -8010,7 +8027,7 @@ function mvSheetHtml(){
   const noSpot=u.where==='listed';   // only on the Sold list: Grok has no spot to put it back on
   if(mvStep==='pick') return `<div class="modal-body mv">${head}
     <h3 class="mv-q">Where is it going?</h3>
-    <div class="mv-picks" role="radiogroup" aria-label="Move">${MOVES.map(([k,t,s])=>`<button type="button" role="radio" class="mv-pick${mvMove===k?' on':''}" aria-checked="${mvMove===k}" ${cur===k||(k==='lot'&&noSpot)?'disabled':''} onclick="mvMove='${k}';mvRefresh('.mv-pick[onclick*=&quot;${k}&quot;]')">${stIcon(k)}<span class="mv-pick-t"><b>${esc(t).replace('/','/<wbr>')}</b>${cur===k?'<span>It’s there now</span>':k==='lot'&&noSpot?'<span>No spot on the Lot Map</span>':''}</span></button>`).join('')}</div>
+    <div class="mv-picks" role="radiogroup" aria-label="Move">${MOVES.map(([k,t,s])=>`<button type="button" role="radio" class="mv-pick${mvMove===k?' on':''}" aria-checked="${mvMove===k}" ${cur===k||(k==='lot'&&noSpot)?'disabled':''} onclick="mvMove='${k}';mvRefresh('.mv-pick[onclick*=&quot;${k}&quot;]')">${stIcon(k)}<span class="mv-pick-t"><b>${esc(t).replace('/','/<wbr>')}</b>${cur===k?'<span>Current Location</span>':k==='lot'&&noSpot?'<span>No spot on the Lot Map</span>':''}</span></button>`).join('')}</div>
     <div class="field" style="margin-top:14px"><label for="mvNoteIn">Note for the thread (optional)</label><input id="mvNoteIn" type="text" maxlength="120" value="${esc(mvNote)}" placeholder="e.g. slide seal leaking, tell service" oninput="mvNote=this.value"></div>
     <button class="btn btn-primary mv-cta" ${mvMove?'':'disabled'} onclick="mvStep='confirm';mvRefresh('.mv-cta')">Review the message</button></div>`;
   if(mvStep==='confirm'){
@@ -8107,7 +8124,7 @@ function rqSheetHtml(){
   return `<div class="modal-body mv rq">${head}${openHtml}
     <h3 class="mv-q">What does it need?</h3>
     <div class="mv-picks" role="radiogroup" aria-label="Request">${REQ_KINDS.map(([k,t])=>{ const dis=taken.has(k)||cur===k;
-      return `<button type="button" role="radio" class="mv-pick${rqKind===k?' on':''}" aria-checked="${rqKind===k}" ${dis?'disabled':''} onclick="rqKind='${k}';rqRefresh('.mv-pick[onclick*=&quot;${k}&quot;]')">${stIcon(k)}<span class="mv-pick-t"><b>${esc(t)}</b>${taken.has(k)?'<span>Already requested</span>':cur===k?'<span>It’s there now</span>':''}</span></button>`; }).join('')}</div>
+      return `<button type="button" role="radio" class="mv-pick${rqKind===k?' on':''}" aria-checked="${rqKind===k}" ${dis?'disabled':''} onclick="rqKind='${k}';rqRefresh('.mv-pick[onclick*=&quot;${k}&quot;]')">${stIcon(k)}<span class="mv-pick-t"><b>${esc(t)}</b>${taken.has(k)?'<span>Already requested</span>':cur===k?'<span>Current Location</span>':''}</span></button>`; }).join('')}</div>
     <div class="field" style="margin-top:14px"><label for="rqNoteIn">${need?'What should change?':'Note for the yard team (optional)'}</label><input id="rqNoteIn" type="text" maxlength="160" value="${esc(rqNote)}" placeholder="${need?'e.g. straighten it, or swap with #3501':'e.g. customer here at 2 PM'}" oninput="rqNote=this.value;rqSyncBtn()"></div>
     <div class="flex wrap" style="gap:9px;margin-top:12px"><button class="btn btn-primary mv-cta" id="rqSend" onclick="reqSend(this)" ${ok?'':'disabled'}>${svg(I.speech)} Send request</button></div>
     <p class="muted" style="font-size:12.5px;margin:10px 0 0">It shows in the Move tab for forklift and service${lmSandbox()?' (sandbox)':''}. You’ll get a note when it’s done.</p>
@@ -8899,24 +8916,36 @@ function setSyncPill(el,cls,icon,label){
   el.innerHTML=`${SYNC_PILL_ICONS[icon]}<span>${esc(label)}</span>`;
 }
 function hideSyncPill(el){ el.className='sync-pill is-hidden'; el.dataset.label=''; }
+function syncProblem(){   // what's worth a rep's attention: offline with unsaved changes, or a save the server rejected
+  if(!supabaseClient||!authUser) return null;
+  const pending=pendingSyncCount();
+  if(!navigator.onLine&&pending>0) return {kind:'offline',text:`Offline · ${pending} change${pending!==1?'s':''} waiting`,more:'They are saved on this device and upload when you are back online.'};
+  if(remoteSyncStatus.lastError||remoteSyncStatus.pullError) return {kind:'error',text:'Sync error',more:'Your progress is safe on this device. Try again, or check your connection.'};
+  return null;
+}
+let syncLastProblem='';
 function updateSyncPill(){
   const el=$('#syncPill'); if(!el) return;
-  if(!supabaseClient||!authUser){ clearTimeout(syncSavedTimer); syncWasPushing=false; hideSyncPill(el); return; }
-  const pending=pendingSyncCount();
-  const hasError=!!(remoteSyncStatus.lastError||remoteSyncStatus.pullError);   // a rejected save outranks "pending": it won't clear on its own
-  if(remoteSyncStatus.pushing){ clearTimeout(syncSavedTimer); syncWasPushing=true; setSyncPill(el,'syncing','sync','Syncing…'); return; }
-  if(!navigator.onLine&&pending>0){ clearTimeout(syncSavedTimer); syncWasPushing=false; setSyncPill(el,'offline','wifiOff',`Offline · ${pending}`); return; }
-  if(hasError){ clearTimeout(syncSavedTimer); syncWasPushing=false; setSyncPill(el,'error','alert','Sync error'); return; }
-  if(pending>0){ clearTimeout(syncSavedTimer); setSyncPill(el,'pending','clock',`${pending} pending`); return; }
-  if(syncWasPushing){   // a push just finished cleanly: confirm, then fade out
-    syncWasPushing=false;
-    setSyncPill(el,'saved','check','Saved');
-    clearTimeout(syncSavedTimer);
-    syncSavedTimer=setTimeout(()=>{ if(!remoteSyncStatus.pushing&&pendingSyncCount()===0&&el.classList.contains('saved')) hideSyncPill(el); },1500);
-    return;
-  }
-  if(!el.classList.contains('saved')) hideSyncPill(el);   // idle and caught up (unless inside the 1.5s "Saved" window)
+  el.classList.toggle('on',!!(supabaseClient&&authUser&&remoteSyncStatus.pushing));
+  const pr=syncProblem(), key=pr?pr.kind+pr.text:'';
+  if(key===syncLastProblem) return;
+  syncLastProblem=key;
+  const live=$('#syncLive'); if(live) live.textContent=pr?pr.text:'';
+  if($('#sideNav')&&$('#bottomNav')) renderNav();   // the dot on Settings
+  const b=$('#syncBanner'); if(b) b.outerHTML=syncBannerHtml();
 }
+function syncBannerHtml(){
+  const pr=syncProblem();
+  if(!pr) return '<div id="syncBanner" hidden></div>';
+  return `<div id="syncBanner" class="sync-banner ${pr.kind}" role="status">${SYNC_PILL_ICONS[pr.kind==='offline'?'wifiOff':'alert']}<div><b>${esc(pr.text)}</b><span>${esc(pr.more)}</span></div>${pr.kind==='error'?`<button class="btn" onclick="syncRetry(this)">Try again</button>`:''}</div>`;
+}
+async function syncRetry(btn){
+  if(btn) btn.disabled=true;
+  remoteSyncStatus.lastError=null; remoteSyncStatus.pullError=null;
+  try{ await pullRemoteToLocal(); await pushLocalToRemote(); }catch(_){ }
+  updateSyncPill(); if(btn) btn.disabled=false;
+}
+window.syncRetry=syncRetry;
 async function pushLocalToRemote(){
   if(!supabaseClient||!authUser) return;
   remoteSyncStatus.pushing=true; updateSyncPill();
