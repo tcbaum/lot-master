@@ -3396,7 +3396,8 @@ function lotSpotState(s){
   if(!s.belongs) return s.reserved?'reserved':'open';
   const n=lotNoteOf(s);
   if(lotIsOtw(s)) return 'incoming';                                  // OTW: on its way
-  if(/\brepl\.?\s*sold\b/i.test(n)) return 'replace';                 // a duplicate assigned to replace a sold unit, not placed yet
+  if(lotInYard(s.belongs)) return 'away';                             // in a service bay, wash pad, delivery bay or on power
+  if(/(^|[^(])\brepl\.?\s*sold\b/i.test(n)) return 'replace';         // a duplicate assigned to replace a sold unit, not placed yet ("(Repl. sold …)" = placed earlier)
   if(/^\s*arrived\b/i.test(n)) return 'arrived';                      // here, waiting to be placed
   if(/\(?pulled on\b/i.test(n)) return 'away';                          // pulled off its spot
   if(s.reserved){ const hit=lotUnitFor(s.belongs); return hit&&hit.kind==='new'&&hit.u.availability==='active'?'arrived':'reserved'; }   // no telling note: as before
@@ -3408,6 +3409,7 @@ const LOT_STATE_LABEL={yard:'In the service yard',here:'In its spot',away:'Off l
 // R: repair (R letter, orange repair or cyan parts fill, or repair/broken/damage in the note). Inbound: OTW in its cell.
 const LOT_PHOTO_RE=/\b(photos?|pics?|pictures?)\b/i, LOT_REPAIR_RE=/\b(repair(s|ed|ing)?|broken|damaged?|damages)\b/i;
 function lotNoteOf(s){ return String((s&&s.note)||''); }
+function lotInYard(stk){ const L=lotLayout(); stk=String(stk||''); return !!stk&&Object.values((L&&L.areas)||{}).some(a=>(a.units||[]).some(u=>String(u.stock)===stk)); }
 function lotNeedsPhotos(s){ return !!s&&!s.empty&&(s.status==='photos'||(s.todo||[]).includes('P')||LOT_PHOTO_RE.test(lotNoteOf(s))||(!!s.reserved&&!!s.belongs&&['arrived','replace'].includes(lotSpotState(s)))); }   // the P in "#P" counts once the unit is on the property
 function lotNeedsRepair(s){ return !!s&&!s.empty&&(s.status==='repair'||s.status==='parts'||(s.todo||[]).includes('R')||LOT_REPAIR_RE.test(lotNoteOf(s))); }
 function lotIsOtw(s){ return !!s&&!s.empty&&!s.onSpot&&/\bOTW\b/i.test(lotNoteOf(s)); }
