@@ -1786,6 +1786,8 @@ html[data-theme="dark"] .lm-road{fill:color-mix(in srgb,var(--page) 55%,#000)}
 .lm-st.st-away .bg{fill:color-mix(in srgb,var(--card) 55%,transparent);stroke:var(--muted);stroke-dasharray:5 4}
 .lm-st.st-incoming .bg{fill:color-mix(in srgb,var(--sky-soft) 70%,transparent);stroke:var(--sky);stroke-dasharray:5 4}
 .lm-st.st-arrived .bg{fill:var(--sky-soft);stroke:var(--sky)}
+.lm-st.st-replace .bg{fill:var(--amber-soft);stroke:var(--amber-ink);stroke-dasharray:4 3}
+.lm-st .stripe.sp-replace{fill:var(--amber-ink)}
 .lm-st.st-reserved .bg,.lm-st.st-open .bg{fill:transparent;stroke:var(--muted);stroke-dasharray:2 4}
 .lm-st.st-empty .bg{fill:transparent;stroke:color-mix(in srgb,var(--line) 70%,transparent);stroke-dasharray:2 4}
 .lm-st.st-empty{cursor:default}
@@ -1812,7 +1814,13 @@ html[data-theme="dark"] .lm-road{fill:color-mix(in srgb,var(--page) 55%,#000)}
 .lm-reqs{list-style:none;padding-left:0}
 .lm-reqs li{display:flex;align-items:center;gap:7px}
 .lm-reqs li svg{width:16px;height:16px;flex-shrink:0;color:var(--amber-ink)}
-.lm-hits-wrap{position:absolute;left:10px;top:10px;z-index:3;max-width:calc(100% - 84px);pointer-events:none}
+.lm-hits-wrap{position:absolute;left:10px;top:10px;z-index:3;max-width:calc(100% - 84px);pointer-events:none;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.lm-side{pointer-events:auto;max-width:300px;padding:7px 11px;border-radius:14px;background:color-mix(in srgb,var(--card) 94%,transparent);border:1px solid var(--line);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:13px;color:var(--text)}
+.lm-side-h{display:block;color:var(--muted);font-size:11.5px;font-weight:700;letter-spacing:.02em;margin-bottom:3px}
+.lm-side ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
+.lm-side li{line-height:1.35;font-size:12.5px}
+.lm-side li span{color:var(--muted)}
+.lm-side-more{display:block;color:var(--muted);font-size:12px;margin-top:4px}
 .lm-hits{display:flex;align-items:center;gap:4px;padding:3px;border-radius:14px;background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);pointer-events:auto}
 .lm-hits.none{padding:10px 14px;font-size:13.5px;font-weight:600;color:var(--muted)}
 .lm-hits .lm-iconbtn{width:44px;height:44px;border:0;background:transparent}
@@ -3196,6 +3204,8 @@ async function syncLotPresence(){
       if(lr&&lr.layout&&Array.isArray(lr.layout.spots)){
         const row=lr;
         if(sb){ const m={}; for(const s of row.layout.spots) if(s.belongs) m[String(s.belongs)]=!!s.onSpot; for(const a of Object.values(row.layout.areas||{})) for(const u of a.units||[]) m[u.stock]=false;
+          for(const g of row.layout.dups||[]) for(const u of g.units||[]) if(!(u.stock in m)) m[u.stock]=!u.otw;
+          for(const u of row.layout.offProperty||[]) m[u.stock]=false;
           state.lotPresence={map:m, mapModified:row.file_modified||null, checkedAt:Date.now()}; }
         const lchanged=JSON.stringify(((state.lotLayout||{}).layout)||null)!==JSON.stringify(row.layout);
         state.lotLayout={layout:row.layout, syncedAt:row.synced_at||null, fileModified:row.file_modified||null};
@@ -3381,20 +3391,34 @@ function lotSpotState(s){
   if(!s||s.empty) return 'empty';
   if(s.yard) return 'yard';
   if(s.onSpot) return 'here';
-  if(s.reserved){ if(!s.belongs) return 'reserved'; if(lotIsOtw(s)) return 'incoming';   // inbound = on its way (OTW on the sheet)
-    const hit=lotUnitFor(s.belongs); return /^\s*arrived\b/i.test(lotNoteOf(s))||(hit&&hit.kind==='new'&&hit.u.availability==='active')?'arrived':'reserved'; }
-  if(s.belongs) return 'away';
+  // A label with no stock # ("# …", or "#P …" where P = needs photos) means the unit isn't in its spot; its stock # sits
+  // beside the box. What that means comes from the note.
+  if(!s.belongs) return s.reserved?'reserved':'open';
+  const n=lotNoteOf(s);
+  if(lotIsOtw(s)) return 'incoming';                                  // OTW: on its way
+  if(/\brepl\.?\s*sold\b/i.test(n)) return 'replace';                 // a duplicate assigned to replace a sold unit, not placed yet
+  if(/^\s*arrived\b/i.test(n)) return 'arrived';                      // here, waiting to be placed
+  if(/\(?pulled on\b/i.test(n)) return 'away';                          // pulled off its spot
+  if(s.reserved){ const hit=lotUnitFor(s.belongs); return hit&&hit.kind==='new'&&hit.u.availability==='active'?'arrived':'reserved'; }   // no telling note: as before
+  return 'away';
   return 'open';
 }
-const LOT_STATE_LABEL={yard:'In the service yard',here:'In its spot',away:'Off lot',arrived:'Arrived',incoming:'Inbound',reserved:'Reserved spot',open:'Open: model not in stock',empty:'Open space'};
+const LOT_STATE_LABEL={yard:'In the service yard',here:'In its spot',away:'Off lot',arrived:'Arrived',incoming:'Inbound',replace:'Replacement waiting',reserved:'Reserved spot',open:'Open: model not in stock',empty:'Open space'};
 // What a unit needs, read from the sheet. P: photos (P letter, grey fill, or photos/pictures/pics in the note).
 // R: repair (R letter, orange repair or cyan parts fill, or repair/broken/damage in the note). Inbound: OTW in its cell.
 const LOT_PHOTO_RE=/\b(photos?|pics?|pictures?)\b/i, LOT_REPAIR_RE=/\b(repair(s|ed|ing)?|broken|damaged?|damages)\b/i;
 function lotNoteOf(s){ return String((s&&s.note)||''); }
-function lotNeedsPhotos(s){ return !!s&&!s.empty&&(s.status==='photos'||(s.todo||[]).includes('P')||LOT_PHOTO_RE.test(lotNoteOf(s))); }
+function lotNeedsPhotos(s){ return !!s&&!s.empty&&(s.status==='photos'||(s.todo||[]).includes('P')||LOT_PHOTO_RE.test(lotNoteOf(s))||(!!s.reserved&&!!s.belongs&&['arrived','replace'].includes(lotSpotState(s)))); }   // the P in "#P" counts once the unit is on the property
 function lotNeedsRepair(s){ return !!s&&!s.empty&&(s.status==='repair'||s.status==='parts'||(s.todo||[]).includes('R')||LOT_REPAIR_RE.test(lotNoteOf(s))); }
 function lotIsOtw(s){ return !!s&&!s.empty&&!s.onSpot&&/\bOTW\b/i.test(lotNoteOf(s)); }
-function lotReqsOf(s){ return s&&!s.empty&&s.belongs&&typeof rqOpenFor==='function'?rqOpenFor(s.belongs):[]; }
+function lotReqsOf(s){ return s&&!s.empty&&s.belongs&&typeof rqOpenFor==='function'?rqOpenFor(s.belongs).concat(lotPlaceReqs().filter(r=>r.stock===String(s.belongs))):[]; }
+// Units on the property waiting for their spot (Arrived, or a duplicate replacing a sold unit), read from the sheet: no row is
+// stored, and each clears itself once the sheet shows the stock # in its spot's label.
+function lotPlaceReqs(){
+  if(!lotLayout()) return [];
+  return lotSpots().filter(s=>s.belongs&&['arrived','replace'].includes(lotSpotState(s))).map(s=>{ const rp=lotSpotState(s)==='replace';
+    return {id:'place-'+s.belongs, stock:String(s.belongs), kind:'place', status:'open', derived:true, cell:s.cell, replace:rp, note:(rp?'Replaces a sold unit':'Arrived')+' · '+lotSpotWhere(s.cell)}; });
+}
 function lotInFilter(s,k){
   const st=lotSpotState(s);
   if(k==='off') return st==='away';
@@ -3415,6 +3439,31 @@ function lotSpotMatches(s){
   return q.split(/\s+/).every(w=>hay.includes(w.replace(/^#/,'')));
 }
 function lotFiltering(){ return lotMapFilter!=='all'||!!lotMapQuery.trim(); }
+// Units listed below the lot that have no spot: DUPLICATES (more of a floorplan on display, by brand; they replace a sold
+// one) and OFF PROPERTY (away for now). Read from the sheet by the sync into layout.dups / layout.offProperty.
+function lotBrandName(b){ return String(b||'').toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()); }
+function lotSideUnits(){
+  const L=lotLayout(), out=[];
+  for(const g of (L&&L.dups)||[]) for(const u of g.units||[]) out.push({...u, where:'dups', brand:g.brand?lotBrandName(g.brand):''});
+  for(const u of (L&&L.offProperty)||[]) out.push({...u, where:'offprop'});
+  return out;
+}
+function lotSideWhere(u,short){
+  if(!u) return '';
+  if(u.where==='offprop') return 'Off property'+(u.note?' · '+u.note.replace(/\s*-[A-Z]{2,3}\s*$/,'').replace(/^Return EST/i,'back'):'');
+  return 'Duplicates'+(u.brand&&!short?' · '+u.brand:'')+(u.otw?' · On its way':u.arrived?' · Arrived':u.dol!=null?` · ${u.dol} day${u.dol===1?'':'s'}${short?'':' on lot'}`:'');
+}
+function lotSideMatches(){
+  const t=lotMapQuery.trim().toLowerCase(); if(!t) return [];
+  const digits=t.replace(/\D/g,''), words=t.split(/\s+/).filter(Boolean).map(w=>w.replace(/^#/,''));
+  return lotSideUnits().filter(u=>/^#?\d+$/.test(t)?u.stock.startsWith(digits)||(u.model||'').toLowerCase().includes(digits)
+    :words.every(w=>(u.stock+' '+(u.model||'')+' '+(u.brand||'')).toLowerCase().includes(w)));
+}
+function lotSideHtml(hasHits){
+  const side=lotSideMatches(); if(!side.length) return '';
+  const rows=side.slice(0,3).map(u=>`<li><b>#${lotEsc(u.stock)}</b> ${lotEsc(u.model||'')} <span>· ${lotEsc(lotSideWhere(u,true))}</span></li>`).join('');
+  return `<div class="lm-side" role="status"><span class="lm-side-h">${hasHits?'Also below the lot':'Below the lot, no spot'}</span><ul>${rows}</ul>${side.length>3?`<span class="lm-side-more">+${side.length-3} more · search the stock # to narrow it</span>`:''}</div>`;
+}
 /* Search spotlight: every unit matching the search gets a pulsing ring (lot and yard), and a stepper walks through them */
 let lotHitIdx=0;
 // a search looks in the yard too; a filter alone steps through the lot spots (a unit in the yard is also on its home spot)
@@ -3427,14 +3476,15 @@ function lotBeaconsSvg(){
 }
 function lotHitsHtml(){
   if(!lotFiltering()) return '';
-  const hits=lotHits(), n=hits.length;
+  const hits=lotHits(), n=hits.length, side=lotSideHtml(n>0);
+  if(!n&&side) return side;
   if(!n) return `<div class="lm-hits none" role="status">${lotMapQuery.trim()?`No units match “${lotEsc(lotMapQuery.trim())}”${lotMapFilter!=='all'?' in this filter':''}`:lotEsc(LOT_FILTER_NONE[lotMapFilter]||'No units match')}</div>`;
   const i=Math.min(lotHitIdx,n-1), s=hits[i], what=[s.belongs?'#'+s.belongs:'',lotModelCode(s)].filter(Boolean).join(' ');
   return `<div class="lm-hits" role="group" aria-label="Search matches">
     <button class="lm-iconbtn" onclick="lotHitStep(-1)" aria-label="Previous match" ${n<2?'disabled':''}>${svg(I.chevL)}</button>
     <button class="lm-hits-t" onclick="lotHitStep(0)" aria-label="Show match ${i+1} of ${n}: ${lotEsc(what)}"><b>${i+1} of ${n}</b><span>${lotEsc(what)}</span></button>
     <button class="lm-iconbtn" onclick="lotHitStep(1)" aria-label="Next match" ${n<2?'disabled':''}>${svg(I.chevR)}</button>
-    <span class="sr-only" role="status">${n} ${n===1?'match':'matches'}</span></div>`;
+    <span class="sr-only" role="status">${n} ${n===1?'match':'matches'}</span></div>${side}`;
 }
 function lotHitStep(d){
   const hits=lotHits(); if(!hits.length) return;
@@ -3476,7 +3526,7 @@ function lotStallSvg(s){
   const dim=lotFiltering()&&!lotSpotMatches(s);
   const cls=`lm-st st-${st}${status?' ss-'+status:''}${dim?' dim':''}${lotMapSel===s.cell?' sel':''}${lotFiltering()&&!dim&&!s.empty?' hit':''}`;
   const top=s.belongs||'';
-  const right={yard:lotModelCode(s),here:lotModelCode(s),away:lotModelCode(s),arrived:'Arrived',incoming:'Inbound',reserved:'Reserved',open:status==='out'?'Not in stock':'Open',empty:''}[st];
+  const right={yard:lotModelCode(s),here:lotModelCode(s),away:lotModelCode(s),arrived:'Arrived',incoming:'Inbound',replace:'To place',reserved:'Reserved',open:status==='out'?'Not in stock':'Open',empty:''}[st];
   const left=top||(s.empty?(s.yard?'Open':''):lotModelCode(s));
   const name=s.empty?(s.yard?`${s.yardName} ${s.cell}, open`:'Open space'):s.yard?`Stock ${top}, ${lotModelCode(s)}, ${s.yardName} ${s.cell}`:`${top?'Stock '+top+', ':''}${lotModelCode(s)}, ${LOT_STATE_LABEL[st]}${status?', '+LOT_STATUS[status].short:''}`+`${marks.includes('P')&&status!=='photos'?', needs photos':''}${marks.includes('R')&&status!=='repair'&&status!=='parts'?', needs repair':''}${req?', open request':''}`;
   const stripe=status&&status!=='out'?status:st;
@@ -3736,7 +3786,7 @@ function wireMap(){
     const curCell=hits[Math.min(lotHitIdx,hits.length-1)].cell; if(lotMapSel===curCell) lotHitStep(1); else lotHitStep(0); q.focus({preventScroll:true}); } };
   const pts=new Map(); let start=null, moved=false, pinch=null, lastTap=0;
   vp.onpointerdown=e=>{
-    if(e.target.closest('.lm-card,.lm-zoom,.lm-hits,.lm-key,.lm-report')) return;
+    if(e.target.closest('.lm-card,.lm-zoom,.lm-hits,.lm-side,.lm-key,.lm-report')) return;
     vp.setPointerCapture&&vp.setPointerCapture(e.pointerId);
     pts.set(e.pointerId,{x:e.clientX,y:e.clientY}); moved=false;
     if(pts.size===1) start={x:e.clientX,y:e.clientY,cam:{...lotMapCam},target:e.target};
@@ -3820,7 +3870,8 @@ function lotPresenceRowHtml(u){
   const p=lotPresenceOf(u); if(p==null) return '';
   const t=fmtMapTime(state.lotPresence&&state.lotPresence.mapModified);
   const stk=String(u.stock||'').replace(/\D/g,''), go=!!lotSpotForStock(stk)||!lotLayout();
-  return `<dt>Lot Map</dt><dd><span class="lot-status ${p?'on':'off'}">${p?svg(I.pin)+'On lot':'Off lot'}</span>${t?`<span class="muted"> · map updated ${esc(t)}</span>`:''}${go?`<button class="btn lot-maplink" onclick="showOnMap('${stk}',event)">${svg(I.map)} ${p?'Show on map':'Show its spot'}</button>`:''}${stk&&rqCanRequest()?`<button class="btn lot-maplink" onclick="reqOpen('${stk}',event)">${svg(I.speech)} ${rqOpenFor(stk).length?'Requested · '+rqOpenFor(stk).map(r=>REQ_LABEL[r.kind]).join(', '):'Request a move'}</button>`:''}</dd>`;
+  const side=!lotSpotForStock(stk)&&lotSideUnits().find(x=>x.stock===stk);
+  return `<dt>Lot Map</dt><dd><span class="lot-status ${p?'on':'off'}">${p?svg(I.pin)+'On lot':'Off lot'}</span>${side?`<span class="muted"> · ${esc(lotSideWhere(side))}</span>`:''}${t?`<span class="muted"> · map updated ${esc(t)}</span>`:''}${go?`<button class="btn lot-maplink" onclick="showOnMap('${stk}',event)">${svg(I.map)} ${p?'Show on map':'Show its spot'}</button>`:''}${stk&&rqCanRequest()?`<button class="btn lot-maplink" onclick="reqOpen('${stk}',event)">${svg(I.speech)} ${rqOpenFor(stk).length?'Requested · '+rqOpenFor(stk).map(r=>REQ_LABEL[r.kind]).join(', '):'Request a move'}</button>`:''}</dd>`;
 }
 function unitAgeBadgeHtml(u){
   return unitAgeOnlyHtml(u)+lotPinHtml(u);
@@ -7853,7 +7904,7 @@ window.dealRefreshSheet=dealRefreshSheet;
    locking roles to people comes later. Sandbox: a switch that points Lot Master at the Sandbox 2026 Lot Map and its
    practice deals and moves (the database shows sandbox rows only to requests carrying x-lm-sandbox: 1). The Move tab
    posts a unit move to Inventory Control through the post-move Edge Function (sandbox only until launch); the sheet's
-   writer (Grok, or Sandbox Grok) updates the Lot Map and the next sync confirms it here. */
+   writer (Grok, or Lotso in sandbox) updates the Lot Map and the next sync confirms it here. */
 const ROLE_TABS={sales:['dashboard','study','browse','map','deals','settings'], service:['dashboard','deals','move','map','settings'], forklift:['move','map','settings']};
 const ROLE_LABEL={sales:'Sales',service:'Service',forklift:'Forklift'};
 function lmRole(){ const r=state.settings&&state.settings.dealRole; return r==='service'||r==='forklift'?r:'sales'; }
@@ -7948,11 +7999,14 @@ const MOVE_STAGE={service:'service',wash:'wash',bay:'bay'};
 let mvQuery='', mvStock=null, mvMove=null, mvNote='', mvStep='pick', mvBusy=false, mvMoves=[], mvSentAt=0;
 function mvUnits(){
   const L=lotLayout(), out=new Map();
-  for(const s of lotSpots()) if(s.belongs) out.set(String(s.belongs),{stock:String(s.belongs),model:s.model||'',where:s.onSpot?'on':'off',cell:s.cell});
+  for(const s of lotSpots()) if(s.belongs){ const st=lotSpotState(s);
+    out.set(String(s.belongs),{stock:String(s.belongs),model:s.model||'',where:s.onSpot?'on':st==='incoming'?'spotw':st==='arrived'||st==='replace'?'toplace':'off',cell:s.cell,replace:st==='replace'}); }
   for(const [k,a] of Object.entries((L&&L.areas)||{})){
     for(const sp of a.spots||[]) if(sp.stock){ const u=out.get(sp.stock)||{stock:sp.stock,model:sp.model||''}; u.where=k; u.areaCell=sp.cell; if(!u.model) u.model=sp.model||''; out.set(sp.stock,u); }
     for(const x of a.units||[]) if(!(a.spots||[]).length&&x.stock){ const u=out.get(x.stock)||{stock:x.stock,model:x.model||''}; u.where=k; out.set(x.stock,u); }
   }
+  // Duplicates and Off Property (no spot): findable, so the yard can move a duplicate; OTW and off-property can't move yet.
+  for(const x of lotSideUnits()) if(!out.has(x.stock)) out.set(x.stock,{stock:x.stock,model:x.model||'',where:x.where==='offprop'?'offprop':x.otw?'dupotw':'dups',side:x});
   // Pulled units live only in the sheet's Sold list (no spot, no area): take them from their deals so they can still be moved.
   for(const d of dealsState().list) if(dealActive(d)&&d.stage!=='delivered'&&d.stock&&!out.has(String(d.stock)))
     out.set(String(d.stock),{stock:String(d.stock),model:d.model||'',where:'listed'});
@@ -7963,7 +8017,10 @@ function mvWhereText(u){
   if(!u) return '';
   if(u.where==='on') return 'On its spot · '+lotSpotWhere(u.cell);
   if(u.where==='off') return 'Off its spot · belongs at '+lotSpotWhere(u.cell);
+  if(u.where==='toplace') return (u.replace?'Replaces a sold unit':'Arrived')+' · waiting for '+lotSpotWhere(u.cell);
+  if(u.where==='spotw') return 'On its way · will go to '+lotSpotWhere(u.cell);
   if(u.where==='listed') return 'On the Sold list';
+  if(u.side) return lotSideWhere(u.side);
   const a=((lotLayout()||{}).areas||{})[u.where]; return (a?a.name:u.where)+(u.areaCell?' · '+u.areaCell:'');
 }
 function mvTitle(u){ const inv=mvInv(u.stock); return inv?`${unitYear(inv)} ${inv.model||unitTitle(inv)}`.trim():(u.model||'Unit'); }
@@ -7983,7 +8040,7 @@ function mvSearch(q){
 function mvMsgText(u,move,note){ return `#${u.stock}${u.model?' '+u.model:''} ${MOVE_PHRASE[move]} (${dealMyName()}, via Lot Master${note?': '+note:''})`; }
 function mvConfirmed(stock,move){
   const u=mvUnits().find(x=>x.stock===String(stock)); if(!u) return false;
-  return move==='lot'?u.where==='on':u.where===move;
+  return move==='lot'?(u.where==='on'||u.where==='dups'):u.where===move;
 }
 function mvStatus(m){
   if(!m.posted) return ['clay','Didn’t post'];
@@ -8000,9 +8057,9 @@ function mvResultsHtml(res){
   if(!mvQuery.trim()) return '';
   if(!res.length) return `<p class="dl-empty muted">No unit on the Lot Map matches “${esc(mvQuery)}”. Try the stock # on the tongue jack or entry door.</p>`;
   return `${res.length>1?`<p class="mv-note" role="status">${svg(I.alert)} <span><b>${res.length} units match.</b> Check the stock # on the tongue jack or entry door and pick that one.</span></p>`:''}
-    <div class="mv-results">${res.map(u=>{ const inv=mvInv(u.stock), im=inv&&unitImg(inv), tag=u.where==='on'?['mint','On its spot']:u.where==='off'?['clay','Off its spot']:u.where==='listed'?['amber','Pulled']:[u.where==='power'?'sky':'amber',(((lotLayout()||{}).areas||{})[u.where]||{}).name||u.where];
+    <div class="mv-results">${res.map(u=>{ const inv=mvInv(u.stock), im=inv&&unitImg(inv), tag=u.where==='on'?['mint','On its spot']:u.where==='off'?['clay','Off its spot']:u.where==='listed'?['amber','Pulled']:u.where==='dups'?['sky','Duplicate']:u.where==='dupotw'||u.where==='spotw'?['amber','On its way']:u.where==='toplace'?['amber','To place']:u.where==='offprop'?['clay','Off property']:[u.where==='power'?'sky':'amber',(((lotLayout()||{}).areas||{})[u.where]||{}).name||u.where];
       return `<button class="mv-card" onclick="mvOpen('${esc(u.stock)}')"><span class="dl-fig">${im?ghImg(im,'loading="lazy"'):svg(I.deal)}</span>
-        <span class="dl-main"><span class="dl-top"><b>#${esc(u.stock)}</b><span class="dl-chip ${tag[0]}">${stIcon(u.where)}${esc(tag[1])}</span></span><span class="dl-title">${esc(mvTitle(u))}</span><span class="dl-who">${esc(mvWhereText(u))}</span></span></button>`; }).join('')}</div>`;
+        <span class="dl-main"><span class="dl-top"><b>#${esc(u.stock)}</b><span class="dl-chip ${tag[0]}">${stIcon({dups:'lot',dupotw:'hold',spotw:'hold',toplace:'lot',offprop:'off'}[u.where]||u.where)}${esc(tag[1])}</span></span><span class="dl-title">${esc(mvTitle(u))}</span><span class="dl-who">${esc(mvWhereText(u))}</span></span></button>`; }).join('')}</div>`;
 }
 function mvRenderResults(){ const el=$('#mvResults'); if(el){ el.innerHTML=mvResultsHtml(mvSearch(mvQuery)); hydrateImages(el); } else render(); }
 function mvIsOpen(){ const b=$('#modalBack'); return !!(b&&b.classList.contains('show')&&$('#modalBox .mv')); }
@@ -8023,19 +8080,20 @@ function mvSheetHtml(){
     <div class="dl-sheet-h">${im?`<span class="dl-sheet-fig">${ghImg(im,'')}</span>`:''}<div><div class="eyebrow">Move · #${esc(u.stock)}</div>
       <h2 style="font-size:20px;margin:0">${esc(mvTitle(u))}</h2><p class="muted" style="margin:2px 0 0;font-size:13px">${esc(mvWhereText(u))}${d?' · Sold, '+esc(DEAL_STAGE_LABEL[d.stage]||d.stage):''}</p></div></div>
     <button class="lm-iconbtn" onclick="mvClose()" aria-label="Close">${svg(I.x)}</button></div>`;
-  const cur=u.where==='on'?'lot':['service','wash','bay','power'].includes(u.where)?u.where:null;
+  const cur=u.where==='on'||u.where==='dups'?'lot':['service','wash','bay','power'].includes(u.where)?u.where:null;
   const noSpot=u.where==='listed';   // only on the Sold list: Grok has no spot to put it back on
+  const away=u.where==='dupotw'||u.where==='spotw'||u.where==='offprop';   // not on the property: nothing to move yet
   if(mvStep==='pick') return `<div class="modal-body mv">${head}
-    <h3 class="mv-q">Where is it going?</h3>
-    <div class="mv-picks" role="radiogroup" aria-label="Move">${MOVES.map(([k,t,s])=>`<button type="button" role="radio" class="mv-pick${mvMove===k?' on':''}" aria-checked="${mvMove===k}" ${cur===k||(k==='lot'&&noSpot)?'disabled':''} onclick="mvMove='${k}';mvRefresh('.mv-pick[onclick*=&quot;${k}&quot;]')">${stIcon(k)}<span class="mv-pick-t"><b>${esc(t).replace('/','/<wbr>')}</b>${cur===k?'<span>Current Location</span>':k==='lot'&&noSpot?'<span>No spot on the Lot Map</span>':''}</span></button>`).join('')}</div>
+    <h3 class="mv-q">Where is it going?</h3>${away?`<p class="mv-note">${svg(I.alert)} <span>${u.where==='dupotw'||u.where==='spotw'?'This unit is on its way. It can be moved once it arrives.':'This unit is off the property. It can be moved once it’s back.'}</span></p>`:''}
+    <div class="mv-picks" role="radiogroup" aria-label="Move">${MOVES.map(([k,t,s])=>`<button type="button" role="radio" class="mv-pick${mvMove===k?' on':''}" aria-checked="${mvMove===k}" ${away||cur===k||(k==='lot'&&noSpot)?'disabled':''} onclick="mvMove='${k}';mvRefresh('.mv-pick[onclick*=&quot;${k}&quot;]')">${stIcon(k)}<span class="mv-pick-t"><b>${esc(t).replace('/','/<wbr>')}</b>${cur===k?'<span>Current Location</span>':k==='lot'&&noSpot?'<span>No spot on the Lot Map</span>':''}</span></button>`).join('')}</div>
     <div class="field" style="margin-top:14px"><label for="mvNoteIn">Note for the thread (optional)</label><input id="mvNoteIn" type="text" maxlength="120" value="${esc(mvNote)}" placeholder="e.g. slide seal leaking, tell service" oninput="mvNote=this.value"></div>
     <button class="btn btn-primary mv-cta" ${mvMove?'':'disabled'} onclick="mvStep='confirm';mvRefresh('.mv-cta')">Review the message</button></div>`;
   if(mvStep==='confirm'){
     const st=MOVE_STAGE[mvMove], dealLine=d?(st&&DEAL_ORDER[st]>DEAL_ORDER[d.stage]?`Its deal moves to ${DEAL_STAGE_LABEL[st]} when the sheet updates.`:'Its deal stays where it is.'):'Not sold, so no deal changes.';
     return `<div class="modal-body mv">${head}
-    <p class="muted" style="font-size:13.5px;margin:14px 0 10px">Lot Master posts this in <b>${sb?'Sandbox Inventory Control':'Inventory Control'}</b>. ${sb?'Sandbox Grok':'Grok'} updates the Lot Map from it, the same as a typed message.</p>
+    <p class="muted" style="font-size:13.5px;margin:14px 0 10px">Lot Master posts this in <b>${sb?'Sandbox Inventory Control':'Inventory Control'}</b>. ${sb?'Lotso':'Grok'} updates the Lot Map from it, the same as a typed message.</p>
     <div class="mv-bubble"><span class="mv-from">Lot Master</span><span>${esc(mvMsgText(u,mvMove,mvNote.trim()))}</span></div>
-    <ul class="mv-updates"><li><b>Lot Map:</b> ${esc(mvMove==='lot'?'back on its spot.':(u.where==='on'?'off its spot and ':'moves ')+MOVES.find(x=>x[0]===mvMove)[2]+'.')}</li><li><b>Deals:</b> ${esc(dealLine)}</li><li><b>Timing:</b> the sheet updates in seconds; Lot Master confirms on its next read.</li></ul>
+    <ul class="mv-updates"><li><b>Lot Map:</b> ${esc(mvMove==='lot'?(u.where==='toplace'?'placed in its spot.':'back on its spot.'):(u.where==='on'?'off its spot and ':'moves ')+MOVES.find(x=>x[0]===mvMove)[2]+'.')}</li><li><b>Deals:</b> ${esc(dealLine)}</li><li><b>Timing:</b> the sheet updates in seconds; Lot Master confirms on its next read.</li></ul>
     ${sb?'':`<p class="mv-note">${svg(I.alert)} <span>Posting to the live Inventory Control is off until launch. Turn on Sandbox in Settings to try it.</span></p>`}
     <div class="flex wrap" style="gap:9px;margin-top:12px"><button class="btn btn-primary mv-cta" ${sb?'':'disabled'} onclick="mvPost(this)">${svg(I.speech)} Post to ${sb?'Sandbox ':''}Inventory Control</button><button class="btn" onclick="mvStep='pick';mvRefresh('.mv-pick.on')">Change the move</button></div></div>`;
   }
@@ -8044,7 +8102,7 @@ function mvSheetHtml(){
   return `<div class="modal-body mv">${head}
     <div class="mv-sent">${svg(I.check)}<h3>Posted</h3><p class="muted">${esc(mvMsgText(u,mvMove,mvNote.trim()))}</p></div>
     <ol class="mv-steps">${step('done','Posted in the thread',new Date(mvSentAt).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}))}
-      ${step(ok?'done':'cur','Lot Map updated',ok?'The sheet shows the move':'Waiting for '+(sb?'Sandbox Grok':'Grok')+' to write the sheet')}
+      ${step(ok?'done':'cur','Lot Map updated',ok?'The sheet shows the move':'Waiting for '+(sb?'Lotso':'Grok')+' to write the sheet')}
       ${d&&st?step(dealOk?'done':'todo','Deal moved to '+DEAL_STAGE_LABEL[st],dealOk?'Updated in Deals':'Right after the sheet updates'):''}</ol>
     <div class="flex wrap" style="gap:9px;margin-top:14px"><button class="btn btn-primary" onclick="mvClose();mvQuery='';go('move');setTimeout(()=>{const i=$('#mvq');if(i)i.focus()},60)">Move another unit</button><button class="btn" onclick="mvClose()">Done</button></div></div>`;
 }
@@ -8068,7 +8126,8 @@ async function mvPost(btn){
 
 /* ---- Requests: Sales and Service ask the yard team (forklift, service) for a move ---- */
 const REQ_KINDS=[['power','Power'],['arrange','Arrangement'],['service','Service Bay'],['wash','Wash Pad']];
-const REQ_LABEL=Object.fromEntries(REQ_KINDS);
+const REQ_LABEL=Object.assign(Object.fromEntries(REQ_KINDS),{place:'Place on lot'});
+STAGE_ICON.place='stLot';
 STAGE_ICON.arrange='stArrange';
 let rqList=[], rqStock=null, rqKind=null, rqNote='', rqBusy=false, rqFrom=null, mvReqId=null;
 function rqOpen(){ return rqList.filter(r=>r.status==='open').slice().sort((a,b)=>a.created_at<b.created_at?-1:1); }   // oldest first
@@ -8155,16 +8214,18 @@ async function reqDone(id,moveId){
   if(ok){ renderNav(); if(!moveId){ toast('Request done','ok'); opsRerender(); } }
 }
 // "Move it": the move sheet with the request's move already picked; posting it closes the request
-function reqMoveIt(id){ const r=rqList.find(x=>x.id===id); if(!r) return; mvOpen(r.stock); if(!mvIsOpen()) return; mvMove=r.kind; mvReqId=id; if(r.note&&!mvNote) mvNote=r.note.slice(0,120); mvRefresh('.mv-pick.on'); }
+function reqMoveIt(id){ const r=rqList.find(x=>x.id===id)||lotPlaceReqs().find(x=>x.id===id); if(!r) return; mvOpen(r.stock); if(!mvIsOpen()) return;
+  if(r.derived){ mvMove='lot'; mvReqId=null; mvRefresh('.mv-pick.on'); return; }   // placing it: On Lot
+  mvMove=r.kind; mvReqId=id; if(r.note&&!mvNote) mvNote=r.note.slice(0,120); mvRefresh('.mv-pick.on'); }
 function rqRowHtml(r){
   const canMove=r.kind!=='arrange'&&mvUnits().some(u=>u.stock===r.stock);
   return `<div class="rq-row"><span class="mv-move-i">${stIcon(r.kind)}</span>
     <span class="rq-main"><span class="rq-top"><span class="sv-tag">#${esc(r.stock)}</span><b>${esc(REQ_LABEL[r.kind])}</b></span>
-      <span class="rq-title">${esc(rqUnitTitle(r.stock))}</span>${r.note?`<span class="rq-note">“${esc(r.note)}”</span>`:''}
-      <span class="muted rq-by">${esc(r.by_name||'')}${r.by_role?' · '+esc(ROLE_LABEL[r.by_role]||r.by_role):''} · ${esc(dealFmtWhen(r.created_at))}</span></span>
-    <span class="rq-acts">${canMove?`<button class="btn" onclick="reqMoveIt('${r.id}')">${svg(I.move)} Move it</button>`:''}<button class="btn" onclick="reqDone('${r.id}')">${svg(I.check)} Done</button></span></div>`;
+      <span class="rq-title">${esc(rqUnitTitle(r.stock))}</span>${r.derived?`<span class="muted rq-by">${esc(r.note)}</span>`:`${r.note?`<span class="rq-note">“${esc(r.note)}”</span>`:''}
+      <span class="muted rq-by">${esc(r.by_name||'')}${r.by_role?' · '+esc(ROLE_LABEL[r.by_role]||r.by_role):''} · ${esc(dealFmtWhen(r.created_at))}</span>`}</span>
+    <span class="rq-acts">${canMove?`<button class="btn" onclick="reqMoveIt('${r.id}')">${svg(I.move)} Move it</button>`:''}${r.derived?'':`<button class="btn" onclick="reqDone('${r.id}')">${svg(I.check)} Done</button>`}</span></div>`;
 }
-function rqBadgeCount(){ return ['forklift','service'].includes(lmRole())?rqOpen().length:0; }
+function rqBadgeCount(){ return ['forklift','service'].includes(lmRole())?rqOpen().length+lotPlaceReqs().length:0; }
 
 /* ---- The greeting card for Service and Move: a headline, to-do points and a board of counts ---- */
 function opsGreeting(){ const h=new Date().getHours(), n=((state.settings&&state.settings.userName)||'').trim().split(/\s+/)[0]; return (h<12?'Good morning':h<17?'Good afternoon':'Good evening')+(n?', '+n:''); }
@@ -8253,9 +8314,11 @@ function viewMove(){
   const todayN=active.filter(d=>/^(Today|Past due)/.test(svWhen(d))).length, reqs=rqOpen();
   const toMove=active.filter(d=>['pulled','service','wash'].includes(d.stage));
   const waiting=mvMoves.filter(m=>m.by_id===dealMe()).slice(0,8).filter(m=>mvStatus(m)[0]==='amber'||mvStatus(m)[0]==='clay');
-  const points=[{n:reqs.length,t:plural(reqs.length,'request is waiting.','requests are waiting.'),c:'amber'},{n:todayN,t:plural(todayN,'pick-up today.','pick-ups today.'),c:'clay'},
+  const placeN=lotPlaceReqs().length;
+  const points=[{n:reqs.length,t:plural(reqs.length,'request is waiting.','requests are waiting.'),c:'amber'},{n:placeN,t:plural(placeN,'unit is waiting to be placed.','units are waiting to be placed.'),c:'amber'},{n:todayN,t:plural(todayN,'pick-up today.','pick-ups today.'),c:'clay'},
     {n:toMove.length,t:plural(toMove.length,'sold unit to move.','sold units to move.'),c:'sky'},{n:waiting.length,t:plural(waiting.length,'move is waiting on the Lot Map.','moves are waiting on the Lot Map.'),c:'sky'}];
   const cta=reqs.length?`<button class="btn btn-primary btn-mission" onclick="svJump('mvReq')">${svg(I.clipboard)} See requests</button>`
+    :placeN?`<button class="btn btn-primary btn-mission" onclick="svJump('mvPlace')">${svg(I.pin)} See units to place</button>`
     :`<button class="btn btn-primary btn-mission" onclick="opsFocusSearch()">${svg(I.move)} Move a unit</button>`;
   const tiles=[opsTile(todayN,todayN===1?'Pick-up today':'Pick-ups today','clay',"svJump('mvToMove')"),opsTile(active.length,'Active deals','',"svJump('mvToMove')"),opsTile(reqs.length,reqs.length===1?'Request':'Requests','amber',"svJump('mvReq')")];
   const search=`<div class="search mv-search">${svg(I.browse)}<input id="mvq" type="search" placeholder="Stock # or model, like 3483 or 151BH" value="${esc(mvQuery)}" aria-label="Find a unit by stock number or model" oninput="mvQuery=this.value;mvRenderResults()" enterkeyhint="search" autocomplete="off"></div>`;
@@ -8276,6 +8339,7 @@ function mvRestHtml(){
   return `
     <section class="panel sv-panel" id="mvReq"><h2>Requests <span class="dl-count">${reqs.length}</span></h2><p class="muted sv-sub">From Sales and Service: Power, Arrangement, Service Bay and Wash Pad. Oldest first.</p>
       ${reqs.length?reqs.map(rqRowHtml).join(''):`<p class="dl-empty muted">No requests waiting.</p>`}</section>
+    ${(()=>{ const pl=lotPlaceReqs(); return pl.length?`<section class="panel sv-panel" id="mvPlace"><h2>Waiting to be placed <span class="dl-count">${pl.length}</span></h2><p class="muted sv-sub">Arrived units and duplicates replacing a sold unit, from the Lot Map. Each one clears when the sheet shows it in its spot.</p>${pl.map(rqRowHtml).join('')}</section>`:''; })()}
     ${waiting.length?`<section class="panel sv-panel"><h2>Waiting on the Lot Map</h2>${rows(waiting)}</section>`:''}
     <section class="dl-sec mv-tomove" id="mvToMove"><h2 class="dl-sec-h">Sold units to move <span class="dl-count">${groups.reduce((n,g)=>n+g[3].length,0)}</span></h2><p class="dl-sec-sub muted">From Deals. Tap a unit to move it.</p>
       ${groups.length?groups.map(([k,t,sub,list])=>`<div class="mv-group"><h3 class="mv-group-h">${stIcon(k)}${esc(t)} <span class="dl-count">${list.length}</span></h3><p class="muted mv-group-sub">${esc(sub)}</p><div class="dl-grid">${list.map(card).join('')}</div></div>`).join('')
