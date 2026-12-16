@@ -1761,10 +1761,10 @@
         "Dual awnings | 10' and 11'",
         "50-amp, 2nd A/C ready | Wired and framed"
       ],
-      "stock": "",
-      "webPrice": "",
+      "stock": "3682",
+      "webPrice": 71671,
       "unlockPrice": "",
-      "availability": "",
+      "availability": "on-order",
       "specs": {
         "sleeps": 6,
         "hitch": 830,
@@ -1781,7 +1781,8 @@
         "Kitchen Hutch Creating Additional High and Low Storage",
         "Private Master Suite Featuring His and Her Wardrobe with Pull Out Drawers",
         "Extended Entertaining Capabilities with Dual Exterior Awnings"
-      ]
+      ],
+      "liveYear": "2027"
     },
     {
       "id": "grand-design-imagine-aim-15rba",
@@ -2877,7 +2878,7 @@
       "stock": "3664",
       "webPrice": 109245,
       "unlockPrice": 107995,
-      "availability": "on-order",
+      "availability": "active",
       "liveYear": "2027",
       "keyFeatures": [
         "13' garage | Happi-Jac rollover sofas optional",
@@ -4956,10 +4957,10 @@
         "Outdoor griddle | Plus a 1.7 cu ft outdoor fridge",
         "Pantry and pull-out trash"
       ],
-      "stock": "",
-      "webPrice": "",
+      "stock": "3680",
+      "webPrice": 56452,
       "unlockPrice": "",
-      "availability": "",
+      "availability": "on-order",
       "specs": {
         "sleeps": 10,
         "hitch": 803,
@@ -4974,7 +4975,8 @@
         "Two Residential-Sized Beds",
         "Outside Kitchen with 20' Awning",
         "Large Campsite Window"
-      ]
+      ],
+      "liveYear": "2027"
     },
     {
       "id": "grand-design-transcend-315rkt",
@@ -5457,9 +5459,9 @@
         "Solar and inverter prep | 600W solar, 2000W inverter"
       ],
       "stock": "3334",
-      "webPrice": 23695,
-      "unlockPrice": 22995,
-      "availability": "pending",
+      "webPrice": 20695,
+      "unlockPrice": 19995,
+      "availability": "active",
       "liveYear": "2026",
       "lotArrivalDate": "2026-03-02",
       "specs": {
@@ -5850,10 +5852,10 @@
         "Front kitchen counter | Lots of storage",
         "Pull-out trash and pet dish"
       ],
-      "stock": "",
-      "webPrice": "",
+      "stock": "3676",
+      "webPrice": 42217,
       "unlockPrice": "",
-      "availability": "",
+      "availability": "active",
       "specs": {
         "sleeps": 8,
         "hitch": 635,
@@ -5869,7 +5871,9 @@
         "Outside Kitchen with 17' Awning for Entertaining Purposes",
         "60\" Roll-Over Sofa",
         "Ample Countertop Space and Storage"
-      ]
+      ],
+      "lotArrivalDate": "2026-12-16T14:00:03.846Z",
+      "liveYear": "2027"
     },
     {
       "id": "grand-design-transcend-xplor-26rbx",
@@ -6894,6 +6898,32 @@
   "arrivalTrackingSince": "2026-10-18T01:07:49.068Z",
   "usedUnits": [
     {
+      "stock": "3675",
+      "year": "2025",
+      "make": "Keystone",
+      "model": "Coleman Lantern",
+      "floorplan": "25REX",
+      "category": "travel-trailer",
+      "webPrice": 26995,
+      "unlockPrice": 26995,
+      "availability": "active",
+      "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2025-keystone-coleman-lantern-3675",
+      "firstSeen": "2026-12-16T14:00:03.846Z"
+    },
+    {
+      "stock": "3674",
+      "year": "2026",
+      "make": "Forest River",
+      "model": "Viking",
+      "floorplan": "26BH",
+      "category": "travel-trailer",
+      "webPrice": 18995,
+      "unlockPrice": 18995,
+      "availability": "active",
+      "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2026-forest-river-viking-3674",
+      "firstSeen": "2026-12-16T14:00:03.846Z"
+    },
+    {
       "stock": "3661",
       "year": "2025",
       "make": "Forest River",
@@ -7000,7 +7030,7 @@
       "category": "fifth-wheel",
       "webPrice": 94995,
       "unlockPrice": 94995,
-      "availability": "on-order",
+      "availability": "active",
       "url": "https://www.clearcreekrvs.com/inventory/used/fifth-wheel-2026-alliance-rv-paradigm-3629",
       "firstSeen": "2026-12-07T19:17:50.597Z"
     },
