@@ -1781,6 +1781,8 @@ html.sbx .main{box-shadow:inset 0 3px 0 var(--amber,#f4b400)}
 .mv-bubble{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:16px 16px 16px 4px;background:var(--card);border:1px solid var(--line);font-size:15px;font-weight:500;line-height:1.45}
 .mv-from{font-size:12px;font-weight:700;color:var(--muted)}
 .mv-updates{margin:12px 0 0;padding-left:18px;font-size:13.5px;line-height:1.5;display:grid;gap:4px}
+.mv-ask{width:100%;justify-content:center;margin-top:9px}
+.mv-ask-h{font-size:12.5px;margin:6px 0 0;text-align:center}
 .mv-sent{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;margin:16px 0 6px}
 .mv-sent>svg{width:44px;height:44px;padding:10px;border-radius:50%;background:var(--mint-soft);color:var(--mint-ink);box-sizing:border-box}
 .mv-sent h3{margin:4px 0 0;font-size:19px}
@@ -7252,7 +7254,7 @@ function viewSettings(){
   <div class="panel" style="margin-top:18px">
     <div class="panel-head"><h3>Feedback</h3><span class="sub">Lot Master gets better with your feedback.</span></div>
     <div class="panel-pad fb-panel">
-      <p style="font-size:13.5px;margin:0 0 12px">Something wrong, missing or slow, or an idea that would help you sell? Tell us here. A screenshot helps.</p>
+      <p style="font-size:13.5px;margin:0 0 12px">Something wrong, missing or slow, or an idea that would make your day easier? Tell us here. A screenshot helps.</p>
       <button class="btn" onclick="openFeedback()">${svg(I.speech)} Send feedback</button>
     </div>
   </div>
@@ -7365,7 +7367,7 @@ const GUIDES=[
   {id:'move', tab:'move', roles:['service','forklift'], title:'Move', blurb:'Post moves and work requests', icon:'move', v:1, whatsNew:'', steps:[
     {t:'Start here', b:'The top card says what’s waiting: requests, replacements to place and staged units, with the Bays board below. Tap Bays to open the service yard on the Map.', alt:'The Move tab’s top card ringed'},
     {t:'Find a unit', b:'Type a stock # or a model like 151BH. Each result says where the unit is right now. Tap it to move it.', alt:'The search box and a result ringed'},
-    {t:'Pick where it’s going', b:'On Lot, Service Bay, Wash Pad, Walkthrough/Delivery, Power or Staged. Greyed out means it’s already there, or it isn’t on the property yet. Add a note for the thread if it helps.', alt:'The six moves ringed'},
+    {t:'Pick where it’s going', b:'On Lot, Service Bay, Wash Pad, Walkthrough/Delivery, Power or Staged. Greyed out means it’s already there, or it isn’t on the property yet. Add a note if it helps. Service can tap Ask a driver to do it instead.', alt:'The six moves ringed'},
     {t:'Review and post', b:'See the exact message and what changes on the Lot Map and the deal, then tap Post. In Sandbox it goes to Sandbox Inventory Control; the live thread opens at launch.', alt:'The message preview and Post button ringed'},
     {t:'Watch it land', b:'The bot writes the move into the lot sheet, usually within seconds. Your move goes from Waiting on the Lot Map to On the map. If it didn’t post, Try again or Copy message.', alt:'The posted confirmation ringed'},
     {t:'Requests', b:'Sales and Service ask here, oldest first. Move it opens the move with the spot already picked, and posting it closes the request. Done is for work that isn’t a move, with Undo for a few seconds.', alt:'A request with Move it and Done ringed'},
@@ -8489,7 +8491,10 @@ function mvSheetHtml(){
     <h3 class="mv-q">Where is it going?</h3>${away?`<p class="mv-note">${svg(I.alert)} <span>${u.where==='dupotw'||u.where==='spotw'?'This unit is on its way. It can be moved once it arrives.':'This unit is off the property. It can be moved once it’s back.'}</span></p>`:''}
     <div class="mv-picks" role="radiogroup" aria-label="Move">${MOVES.map(([k,t,s])=>`<button type="button" role="radio" class="mv-pick${mvMove===k?' on':''}" aria-checked="${mvMove===k}" ${away||cur===k||(k==='lot'&&noSpot)?'disabled':''} onclick="mvMove='${k}';mvRefresh('.mv-pick[onclick*=&quot;${k}&quot;]')">${stIcon(k)}<span class="mv-pick-t"><b>${esc(t).replace('/','/<wbr>')}</b>${cur===k?'<span>Current Location</span>':k==='lot'&&noSpot?'<span>No spot on the Lot Map</span>':''}</span></button>`).join('')}</div>
     <div class="field" style="margin-top:14px"><label for="mvNoteIn">Note for the thread (optional)</label><input id="mvNoteIn" type="text" maxlength="120" value="${esc(mvNote)}" placeholder="e.g. slide seal leaking, tell service" oninput="mvNote=this.value"></div>
-    <button class="btn btn-primary mv-cta" ${mvMove?'':'disabled'} onclick="mvStep='confirm';mvErr=null;mvRefresh('.mv-cta')">Review the message</button></div>`;
+    <button class="btn btn-primary mv-cta" ${mvMove?'':'disabled'} onclick="mvStep='confirm';mvErr=null;mvRefresh('.mv-cta')">Review the message</button>
+    ${lmRole()==='service'?(()=>{ const asked=mvMove&&rqOpenFor(u.stock).some(r=>r.kind===mvMove);
+      return `<button class="btn mv-ask" id="mvAsk" ${mvMove&&!asked?'':'disabled'} onclick="mvAsk(this)">${svg(I.speech)} ${asked?'Already asked a driver':'Ask a driver to do it'}</button>
+      <p class="muted mv-ask-h">Sends it to the Move tab as a request. A driver moves it or checks it off.</p>`; })():''}</div>`;
   if(mvStep==='confirm'){
     const st=MOVE_STAGE[mvMove], dealLine=d?(st&&DEAL_ORDER[st]>DEAL_ORDER[d.stage]?`Its deal moves to ${DEAL_STAGE_LABEL[st]} when the sheet updates.`:'Its deal stays where it is.'):'Not sold, so no deal changes.';
     return `<div class="modal-body mv">${head}
@@ -8536,7 +8541,12 @@ async function mvCopyMsg(){
 
 /* ---- Requests: Sales and Service ask the yard team (forklift, service) for a move ---- */
 const REQ_KINDS=[['power','Power'],['arrange','Arrangement'],['service','Service Bay'],['wash','Wash Pad']];
-const REQ_LABEL=Object.assign(Object.fromEntries(REQ_KINDS),{place:'Place on lot',staged:'Staged'});
+// Service managers can ask the drivers for any of the six moves (Ask a driver in the Move sheet, or Request on the Map).
+const REQ_KINDS_SERVICE=REQ_KINDS.concat([['bay','Walkthrough/Delivery'],['lot','On Lot'],['staged','Staged']]);
+const REQ_LABEL=Object.assign(Object.fromEntries(REQ_KINDS_SERVICE),{place:'Place on lot'});
+function rqKinds(){ return lmRole()==='service'?REQ_KINDS_SERVICE:REQ_KINDS; }
+// Where the unit already is, as a request or move key (so that one is greyed out); null if it's elsewhere.
+function rqCurKind(u){ return !u?null:(u.where==='on'||u.where==='dups')?'lot':['service','wash','bay','power','staged'].includes(u.where)?u.where:null; }
 STAGE_ICON.place='stLot';
 STAGE_ICON.arrange='stArrange';
 let rqList=[], rqStock=null, rqKind=null, rqNote='', rqBusy=false, rqFrom=null, mvReqId=null;
@@ -8588,12 +8598,12 @@ function rqSheetHtml(){
       <h2 style="font-size:20px;margin:0">${esc(rqUnitTitle(stock))}</h2><p class="muted" style="margin:2px 0 0;font-size:13px">${esc(u?mvWhereText(u):'Not on the Lot Map')}</p></div></div>
     <button class="lm-iconbtn" onclick="reqClose()" aria-label="Close">${svg(I.x)}</button></div>`;
   const openHtml=open.length?`<div class="rq-open" role="status">${open.map(r=>`<div class="rq-open-row"><span class="mv-move-i">${stIcon(r.kind)}</span><span class="rq-main"><b>${esc(REQ_LABEL[r.kind])} requested</b><span class="muted">${esc(r.by_name||'')} · ${esc(dealFmtWhen(r.created_at))}${r.note?' · “'+esc(r.note)+'”':''}</span></span>${r.by_id===dealMe()?`<button class="btn" onclick="reqCancel('${r.id}')">Cancel</button>`:''}</div>`).join('')}</div>`:'';
-  const taken=new Set(open.map(r=>r.kind)), cur=u&&['service','wash','power'].includes(u.where)?u.where:null;
+  const taken=new Set(open.map(r=>r.kind)), cur=rqCurKind(u), noSpot=!!u&&u.where==='listed';
   const need=rqKind==='arrange', ok=rqKind&&(!need||rqNote.trim().length>=3);
   return `<div class="modal-body mv rq">${head}${openHtml}
     <h3 class="mv-q">What does it need?</h3>
-    <div class="mv-picks" role="radiogroup" aria-label="Request">${REQ_KINDS.map(([k,t])=>{ const dis=taken.has(k)||cur===k;
-      return `<button type="button" role="radio" class="mv-pick${rqKind===k?' on':''}" aria-checked="${rqKind===k}" ${dis?'disabled':''} onclick="rqKind='${k}';rqRefresh('.mv-pick[onclick*=&quot;${k}&quot;]')">${stIcon(k)}<span class="mv-pick-t"><b>${esc(t)}</b>${taken.has(k)?'<span>Already requested</span>':cur===k?'<span>Current Location</span>':''}</span></button>`; }).join('')}</div>
+    <div class="mv-picks" role="radiogroup" aria-label="Request">${rqKinds().map(([k,t])=>{ const dis=taken.has(k)||cur===k||(k==='lot'&&noSpot);
+      return `<button type="button" role="radio" class="mv-pick${rqKind===k?' on':''}" aria-checked="${rqKind===k}" ${dis?'disabled':''} onclick="rqKind='${k}';rqRefresh('.mv-pick[onclick*=&quot;${k}&quot;]')">${stIcon(k)}<span class="mv-pick-t"><b>${esc(t).replace('/','/<wbr>')}</b>${taken.has(k)?'<span>Already requested</span>':cur===k?'<span>Current Location</span>':''}</span></button>`; }).join('')}</div>
     <div class="field" style="margin-top:14px"><label for="rqNoteIn">${need?'What should change?':'Note for the yard team (optional)'}</label><input id="rqNoteIn" type="text" maxlength="160" value="${esc(rqNote)}" placeholder="${need?'e.g. straighten it, or swap with #3501':'e.g. customer here at 2 PM'}" oninput="rqNote=this.value;rqSyncBtn()"></div>
     <div class="flex wrap" style="gap:9px;margin-top:12px"><button class="btn btn-primary mv-cta" id="rqSend" onclick="reqSend(this)" ${ok?'':'disabled'}>${svg(I.speech)} Send request</button></div>
     <p class="muted" style="font-size:12.5px;margin:10px 0 0">It shows in the Move tab for forklift and service${lmSandbox()?' (sandbox)':''}. You’ll get a note when it’s done.</p>
@@ -8605,14 +8615,32 @@ async function reqSend(btn){
   if(!navigator.onLine){ toast('You’re offline. Try again when you’re connected.','warn'); return; }
   rqBusy=true; if(btn) btn.disabled=true;
   try{
-    const u=mvUnits().find(x=>x.stock===rqStock), inv=mvInv(rqStock);
-    const row={stock:rqStock,model:(u&&u.model)||(inv&&[inv.productLine,inv.model].filter(Boolean).join(' '))||null,kind:rqKind,note:rqNote.trim()||null,by_name:dealMyName(),by_role:lmRole(),sandbox:lmSandbox()};
-    const {data,error}=await sbx(supabaseClient.from('move_requests').insert(row).select()); if(error) throw error;
-    if(data&&data[0]) rqList.unshift(data[0]);
+    await rqInsert(rqStock,rqKind,rqNote);
     toast(`Requested: #${rqStock} ${REQ_LABEL[rqKind]}`,'ok'); reqClose(); renderNav();
   }catch(e){ toast('Couldn’t send the request: '+String(e&&e.message||e),'warn'); if(btn) btn.disabled=false; }
   finally{ rqBusy=false; }
 }
+async function rqInsert(stock,kind,note){
+    const u=mvUnits().find(x=>x.stock===stock), inv=mvInv(stock);
+    const row={stock:stock,model:(u&&u.model)||(inv&&[inv.productLine,inv.model].filter(Boolean).join(' '))||null,kind,note:String(note||'').trim()||null,by_name:dealMyName(),by_role:lmRole(),sandbox:lmSandbox()};
+    const {data,error}=await sbx(supabaseClient.from('move_requests').insert(row).select()); if(error) throw error;
+    if(data&&data[0]) rqList.unshift(data[0]);
+}
+// Service: "Ask a driver" in the Move sheet sends the picked move (and note) to the drivers as a request.
+async function mvAsk(btn){
+  if(rqBusy||!mvMove||!mvStock) return;
+  if(!authUser){ toast('Sign in to send requests','warn'); return; }
+  if(!navigator.onLine){ toast('You’re offline. Try again when you’re connected.','warn'); return; }
+  rqBusy=true; if(btn) btn.disabled=true;
+  const stock=mvStock, kind=mvMove;
+  try{
+    await rqInsert(stock,kind,mvNote);
+    mvClose(); renderNav(); opsRerender();
+    toast(`Asked the drivers: #${stock} ${REQ_LABEL[kind]}`,'ok');
+  }catch(e){ toast('Couldn’t send the request: '+String(e&&e.message||e),'warn'); if(btn) btn.disabled=false; }
+  finally{ rqBusy=false; }
+}
+window.mvAsk=mvAsk;
 async function rqUpdate(id,patch){
   const r=rqList.find(x=>x.id===id); if(!r) return false;
   try{ const {error}=await sbx(supabaseClient.from('move_requests').update(patch).eq('id',id)); if(error) throw error; Object.assign(r,patch); return true; }
