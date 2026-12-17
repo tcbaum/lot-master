@@ -54,21 +54,21 @@ What success looks like: a driver or service manager can see exactly which stall
 
 ### 2. Moving into a stall (app and post-move)
 - In the Move sheet, picking **Service Bay** or **Walkthrough/Delivery** opens two more small steps: **West or South**, then **the stall**. Stalls show as numbered tiles: open ones tappable; taken ones greyed with what's in them (a stock #, or "Customer"); the unit's current stall marked.
-- The message names the stall: `#3359 TRAN 24BHX pulled for service to West 3 (Name, via Lot Master)` and `… pulled for walkthrough/delivery to South 5 (…)`. Typed messages without a stall still work (see Lotso).
+- The message names the stall: `#3359 TRAN 24BHX pulled for service to West 3 (Name, via Lot Master)` and `#3242 REF 250ML pulled for walkthrough/delivery to West 3 (…)`. Typed bay moves without a stall are left for the team to catch up in Lot Master (see Lotso).
 - `lot_moves` records the bay set and stall.
 - The Bays board shows **West n/6** and **South n/10** (customer rigs count as taken), plus Wash Pad and Power. Tapping a set opens it on the Map.
 - On the Map's yard panel and stall cards, each stall shows its unit with a **Service**, **Delivery** or **Customer** chip (the existing stage icons; Customer gets a simple person icon).
 - Requests for Service Bay or Walkthrough/Delivery stay as they are (any stall). Asking for a specific stall comes with Next up.
 
-### 3. Customer rigs (Service only)
-- On a free stall (its card on the Map, or the stall list that opens from the Bays board), Service taps **Occupy for a customer** and types a short note ("5th wheel, brakes").
+### 3. Customer rigs (Service and Forklift)
+- On a free stall (its card on the Map, or the stall list that opens from the Bays board), Service or a driver taps **Occupy for a customer** and types a short note ("5th wheel, brakes").
 - It posts `West 3 occupied by a customer (Name, via Lot Master: 5th wheel, brakes)`. Lotso writes `CUSTOMER – 5th wheel, brakes` into the stall.
 - On an occupied stall, **Free this stall** posts `West 3 open (Name, via Lot Master)` and Lotso clears it.
 
 ### 4. Lotso (sandbox sheet)
 - Knows West and South Bays and their numbered stalls.
 - `… pulled for service to West 3` or `… for walkthrough/delivery to South 5`: puts the unit's label in that stall (pulling it off its spot first, as today). If that stall is taken, it says so in the log and leaves the unit where it was.
-- Typed without a stall (`pulled for service`): the first open stall, South first for service and West first for delivery *(my call; easy to swap)*.
+- Typed in GroupMe without a stall (`pulled for service`): Lotso leaves it alone for now and logs it; the team catches it up in Lot Master. Lot Master's own messages always name the stall, e.g. `#3242 REF 250ML pulled for walkthrough/delivery to West 3 (Taylor, via Lot Master)`.
 - `West 3 occupied …` and `West 3 open …`: write or clear the customer label.
 - `#3687 … arrived`: in the unit's note, replace `OTW` and its date with `Arrived MM/DD/YY` and leave the rest. A unit already marked Arrived is left alone.
 - Old "Service Bays" / "Delivery Bays" labels keep working if they ever reappear.
@@ -98,4 +98,4 @@ Each step is tested before it ships, and each deploy or push waits for Taylor's 
 - Database column names and checks.
 
 ## Open questions
-- None blocking. The two calls marked *(my call)* above can be swapped any time.
+None. Approved by Taylor 17 Dec.
