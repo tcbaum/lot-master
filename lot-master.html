@@ -1749,6 +1749,11 @@ html[data-theme="dark"] .lm-road{fill:color-mix(in srgb,var(--page) 55%,#000)}
 .lm-bldg rect{fill:var(--card-2);stroke:var(--line);stroke-width:2;filter:drop-shadow(0 4px 6px rgba(10,47,82,.18))}
 .lm-bldg text{fill:var(--text);font:700 14px var(--display);letter-spacing:.02em}
 .lm-bldg.muted text{fill:var(--muted)}
+.lm-parking rect{fill:color-mix(in srgb,var(--page) 70%,var(--line));stroke:var(--line);stroke-width:1.5}
+.lm-parking line{stroke:var(--muted);stroke-width:1.2;stroke-dasharray:6 5;opacity:.55}
+.lm-parking text{fill:var(--muted);font:700 12.5px var(--display)}
+.lm-driveway rect{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:7 6;opacity:.7}
+.lm-driveway text{fill:var(--muted);font:600 12px var(--display);letter-spacing:.06em}
 .lm-park rect{fill:none;stroke:var(--muted);stroke-width:1.5;opacity:.6}
 .lm-park text,.lm-hint{fill:var(--muted);font:600 11px var(--display)}
 .lm-pad{fill:color-mix(in srgb,var(--brand-soft) 75%,transparent);stroke:color-mix(in srgb,var(--brand) 18%,transparent);stroke-width:1}
@@ -3365,14 +3370,17 @@ function lotSpots(){ return lotAllSpots().filter(s=>!s.empty); }
 function lotSpotByCell(){ const m={}; for(const s of lotAllSpots()) m[s.cell]=s; for(const s of lotYardSpots()) m[s.cell]=s; return m; }
 // The service yard below the lot (sheet rows 47+): each area's spots, drawn where the sheet puts them. Kept out of
 // lotAllSpots() so the lot's rows, filters, counts and reports stay about the sales lot.
-const YARD_NAMES={wash:'Wash Pad',bay:'Delivery Bays',service:'Service Bays',power:'Power'};
+const YARD_NAMES={wash:'Wash Pad',bay:'Delivery Bays',service:'Service Bays',power:'Power',staged:'Staged'};
 function lotYardSpots(){
   const out=[];
-  for(const [k,a] of Object.entries((lotLayout()||{}).areas||{})) for(const sp of a.spots||[]) if(sp.x!=null)
+  for(const [k,a] of Object.entries((lotLayout()||{}).areas||{})) if(k!=='staged') for(const sp of a.spots||[]) if(sp.x!=null)   // Staged is a list, not drawn
     out.push({cell:sp.cell,x:sp.x,y:sp.y,w:sp.w,h:sp.h,tall:sp.tall,belongs:sp.stock||null,onSpot:!!sp.stock,model:sp.model||'',empty:!sp.stock,yard:k,yardName:a.name||YARD_NAMES[k],todo:[],status:null});
   return out;
 }
-function lotYardBottom(){ let b=0; for(const a of Object.values((lotLayout()||{}).areas||{})){ for(const sp of a.spots||[]) if(sp.x!=null) b=Math.max(b,sp.y+sp.h); } return b; }
+function lotYardBottom(){ const L=lotLayout()||{}; let b=0; for(const [k,a] of Object.entries(L.areas||{})){ if(k==='staged') continue; for(const sp of a.spots||[]) if(sp.x!=null) b=Math.max(b,sp.y+sp.h); }
+  for(const x of L.blocks||[]) b=Math.max(b,x.y+x.h); return b; }   // drives and parking can run past the lot rows
+function lotStagedUnits(){ const a=((lotLayout()||{}).areas||{}).staged; return a?(a.units||[]).filter(u=>u.stock):[]; }
+function lotIsStaged(stk){ stk=String(stk||''); return !!stk&&lotStagedUnits().some(u=>String(u.stock)===stk); }
 function lotPlanW(){ const l=lotLayout(); return LOT_OX+(l?l.width:1000)+40; }
 function lotPlanH(){ const l=lotLayout(); return LOT_OY+(l?Math.max(l.height,lotYardBottom()+14):800)+40; }
 function lotUnitFor(stock){
@@ -3418,7 +3426,7 @@ function lotReqsOf(s){ return s&&!s.empty&&s.belongs&&typeof rqOpenFor==='functi
 // stored, and each clears itself once the sheet shows the stock # in its spot's label.
 function lotPlaceReqs(){
   if(!lotLayout()) return [];
-  return lotSpots().filter(s=>s.belongs&&['arrived','replace'].includes(lotSpotState(s))).map(s=>{ const rp=lotSpotState(s)==='replace';
+  return lotSpots().filter(s=>s.belongs&&lotSpotState(s)==='replace').map(s=>{ const rp=true;   // replacements only: arrived units go to Staged, then Service
     return {id:'place-'+s.belongs, stock:String(s.belongs), kind:'place', status:'open', derived:true, cell:s.cell, replace:rp, note:(rp?'Replaces a sold unit':'Arrived')+' · '+lotSpotWhere(s.cell)}; });
 }
 function lotInFilter(s,k){
@@ -3568,10 +3576,16 @@ function lotPlanSvg(){
     const owner=lotRowRep(g.n), mine=owner&&lotMyRep()===owner;
     marks.push(`<g class="lm-rowmark${mine?' mine':''}" data-group="${g.n}"><circle cx="${cx}" cy="${cy}" r="9"/><text x="${cx}" y="${cy}" text-anchor="middle" dominant-baseline="central">${g.n}</text>${owner?`<text class="lm-rowcap" x="${cx+14}" y="${cy}" dominant-baseline="central">${lotEsc(owner.short)}</text>`:''}</g>`);
   }
-  for(const b of (l.blocks||[])) out.push(`<g class="lm-bldg${b.kind==='building'?' named':''}"><rect x="${LOT_OX+b.x+3}" y="${LOT_OY+b.y+3}" width="${b.w-6}" height="${b.h-9}" rx="8"/>${lotBldgText(b)}</g>`);
+  for(const b of (l.blocks||[])){
+    const bx=LOT_OX+b.x, by=LOT_OY+b.y;
+    if(b.kind==='drive'){ out.push(`<g class="lm-driveway" aria-hidden="true"><rect x="${bx+3}" y="${by+3}" width="${b.w-6}" height="${b.h-6}" rx="10"/><text x="${bx+b.w/2}" y="${by+b.h/2}" text-anchor="middle" dominant-baseline="central">Drive</text></g>`); continue; }
+    if(b.kind==='parking'){ const n=Math.max(2,Math.floor((b.h-20)/34)), lines=Array.from({length:n-1},(_,i)=>`<line x1="${bx+10}" x2="${bx+b.w-10}" y1="${by+10+(i+1)*(b.h-20)/n}" y2="${by+10+(i+1)*(b.h-20)/n}"/>`).join('');
+      out.push(`<g class="lm-parking"><rect x="${bx+3}" y="${by+3}" width="${b.w-6}" height="${b.h-6}" rx="8"/>${lines}${lotBldgText(b)}</g>`); continue; }
+    out.push(`<g class="lm-bldg${b.kind==='building'?' named':''}"><rect x="${bx+3}" y="${by+3}" width="${b.w-6}" height="${b.h-9}" rx="8"/>${lotBldgText(b)}</g>`);
+  }
   for(const s of l.spots) out.push(lotStallSvg(s));
   // the service yard: a pad and a name per area, then its spots
-  for(const [k,a] of Object.entries(l.areas||{})){ const sp=(a.spots||[]).filter(x=>x.x!=null); if(!sp.length) continue;
+  for(const [k,a] of Object.entries(l.areas||{})){ if(k==='staged') continue; const sp=(a.spots||[]).filter(x=>x.x!=null); if(!sp.length) continue;
     const bx=a.box||sp[0], x0=Math.min(bx.x,...sp.map(x=>x.x)), x1=Math.max(...sp.map(x=>x.x+x.w)), y0=bx.y, y1=Math.max(...sp.map(x=>x.y+x.h));
     out.push(`<rect class="lm-pad yard" x="${LOT_OX+x0-6}" y="${LOT_OY+y0+1}" width="${x1-x0+12}" height="${y1-y0+1}" rx="9"/><svg class="lm-yardicon" x="${LOT_OX+x0+3}" y="${LOT_OY+y0+(bx.h||20)/2-6}" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${I[STAGE_ICON[k]]||''}</svg><text class="lm-rowcap" x="${LOT_OX+x0+19}" y="${LOT_OY+y0+(bx.h||20)/2}" dominant-baseline="central">${lotEsc(YARD_NAMES[k]||a.name)}</text>`); }
   for(const s of lotYardSpots()) out.push(lotStallSvg(s));
@@ -3602,6 +3616,7 @@ function lotSpotCardHtml(cell){
   const inYard=!s.yard&&s.belongs?lotYardSpots().find(y=>y.belongs===s.belongs):null;
   const chips=[`<span class="lm-chip c-${st}">${s.yard?stIcon(s.yard):st==='here'?stIcon('lot'):st==='away'?stIcon('off'):''}${s.yard?lotEsc(s.yardName):LOT_STATE_LABEL[st]}</span>`];
   if(inYard) chips.push(`<button class="lm-chip c-yard" onclick="lotMapSelect('${inYard.cell}',{focus:true})">${stIcon(inYard.yard)}In ${lotEsc(inYard.yardName)} · ${inYard.cell}</button>`);
+  else if(s.belongs&&!s.onSpot&&lotIsStaged(s.belongs)) chips.push(`<span class="lm-chip c-yard">${stIcon('staged')}Staged</span>`);
   if(s.status) chips.push(`<span class="lm-chip c-${s.status}">${s.status==='sold'?stIcon('sold'):''}${LOT_STATUS[s.status].label}</span>`);
   if(lotNeedsPhotos(s)&&s.status!=='photos') chips.push(`<span class="lm-chip c-photos"><b class="lm-mk-i mk-P" aria-hidden="true">P</b>Needs photos</span>`);
   if(lotNeedsRepair(s)&&!['repair','parts'].includes(s.status)) chips.push(`<span class="lm-chip c-needr"><b class="lm-mk-i mk-R" aria-hidden="true">R</b>Needs repair</span>`);
@@ -7211,7 +7226,7 @@ window.openGuide=openGuide; window.gdGo=gdGo; window.gdClose=gdClose; window.gdT
    on sign-out. Completed deals stay listed for 30 days. "View as" in Settings picks the sales or service view. */
 const DEAL_STAGES=[['sold','Sold'],['pulled','Pulled'],['service','Service Bay'],['wash','Wash Pad'],['bay','Delivery Bay'],['delivered','Delivered']];
 const DEAL_STAGE_LABEL=Object.fromEntries(DEAL_STAGES);
-const STAGE_ICON={sold:'stSold',pulled:'stPulled',service:'stService',wash:'stWash',bay:'stBay',delivered:'stDelivered',hold:'stHold',cancelled:'x',lot:'stLot',on:'stLot',off:'stOff',listed:'stPulled',power:'stPower',offmap:'stOff',details:'clipboard'};
+const STAGE_ICON={staged:'stHold',sold:'stSold',pulled:'stPulled',service:'stService',wash:'stWash',bay:'stBay',delivered:'stDelivered',hold:'stHold',cancelled:'x',lot:'stLot',on:'stLot',off:'stOff',listed:'stPulled',power:'stPower',offmap:'stOff',details:'clipboard'};
 function stIcon(k){ const n=STAGE_ICON[k]; return n&&I[n]?svg(I[n]):''; }
 // A deal's stage as a chip: icon + words
 function dealStageChip(d,text){ const k=d.stage==='delivered'&&d.hold&&!d.completed_at?'hold':d.stage; return `<span class="dl-stage s-${esc(d.stage)}">${stIcon(k)}${esc(text)}</span>`; }
@@ -7378,6 +7393,7 @@ function dealCardHtml(d){
   if(d.down_status==='needed'&&dealActive(d)) chips.push(['clay','Down payment needed']);
   if(dealPickupSoon(d)) chips.push(['clay','Pick-up soon, not in bay']);
   if(d.hold&&!d.completed_at) chips.push(['sky','Holding for pick-up']);
+  if(dealActive(d)&&lotIsStaged(d.stock)) chips.push(['amber','Staged']);   // set aside between stages; the stage doesn't change
   if(d.stage==='cancelled') chips.push(['muted','Fell through']);
   const cur=DEAL_ORDER[d.stage]||0, done=!!d.completed_at;
   const dots=DEAL_STAGES.map(([k,l],i)=>`<span class="dl-dot${i+1<cur||done?' done':i+1===cur?' cur':''}" title="${esc(l)}"></span>`).join('');
@@ -7995,8 +8011,8 @@ async function svChange(cid,status){
 }
 
 /* ---- Move tab ---- */
-const MOVES=[['lot','On Lot','back on its spot'],['service','Service Bay','into a service bay'],['wash','Wash Pad','onto the wash pad'],['bay','Walkthrough/Delivery','into the delivery bay'],['power','Power','onto power']];   // [key, button title, where the Lot Map puts it]
-const MOVE_PHRASE={lot:'on lot',service:'pulled for service',wash:'pulled to wash pad',bay:'pulled for walkthrough/delivery',power:'pulled to power'};
+const MOVES=[['lot','On Lot','back on its spot'],['service','Service Bay','into a service bay'],['wash','Wash Pad','onto the wash pad'],['bay','Walkthrough/Delivery','into the delivery bay'],['power','Power','onto power'],['staged','Staged','into Staged (set aside until its next move)']];   // [key, button title, where the Lot Map puts it]
+const MOVE_PHRASE={lot:'on lot',service:'pulled for service',wash:'pulled to wash pad',bay:'pulled for walkthrough/delivery',power:'pulled to power',staged:'staged'};
 const MOVE_STAGE={service:'service',wash:'wash',bay:'bay'};
 let mvQuery='', mvStock=null, mvMove=null, mvNote='', mvStep='pick', mvBusy=false, mvMoves=[], mvSentAt=0;
 function mvUnits(){
@@ -8022,6 +8038,7 @@ function mvWhereText(u){
   if(u.where==='toplace') return (u.replace?'Replaces a sold unit':'Arrived')+' · waiting for '+lotSpotWhere(u.cell);
   if(u.where==='spotw') return 'On its way · will go to '+lotSpotWhere(u.cell);
   if(u.where==='listed') return 'On the Sold list';
+  if(u.where==='staged') return 'Staged · set aside until its next move';
   if(u.side) return lotSideWhere(u.side);
   const a=((lotLayout()||{}).areas||{})[u.where]; return (a?a.name:u.where)+(u.areaCell?' · '+u.areaCell:'');
 }
@@ -8059,7 +8076,7 @@ function mvResultsHtml(res){
   if(!mvQuery.trim()) return '';
   if(!res.length) return `<p class="dl-empty muted">No unit on the Lot Map matches “${esc(mvQuery)}”. Try the stock # on the tongue jack or entry door.</p>`;
   return `${res.length>1?`<p class="mv-note" role="status">${svg(I.alert)} <span><b>${res.length} units match.</b> Check the stock # on the tongue jack or entry door and pick that one.</span></p>`:''}
-    <div class="mv-results">${res.map(u=>{ const inv=mvInv(u.stock), im=inv&&unitImg(inv), tag=u.where==='on'?['mint','On its spot']:u.where==='off'?['clay','Off its spot']:u.where==='listed'?['amber','Pulled']:u.where==='dups'?['sky','Duplicate']:u.where==='dupotw'||u.where==='spotw'?['amber','On its way']:u.where==='toplace'?['amber','To place']:u.where==='offprop'?['clay','Off property']:[u.where==='power'?'sky':'amber',(((lotLayout()||{}).areas||{})[u.where]||{}).name||u.where];
+    <div class="mv-results">${res.map(u=>{ const inv=mvInv(u.stock), im=inv&&unitImg(inv), tag=u.where==='on'?['mint','On its spot']:u.where==='off'?['clay','Off its spot']:u.where==='listed'?['amber','Pulled']:u.where==='dups'?['sky','Duplicate']:u.where==='dupotw'||u.where==='spotw'?['amber','On its way']:u.where==='toplace'?['amber','To place']:u.where==='offprop'?['clay','Off property']:u.where==='staged'?['amber','Staged']:[u.where==='power'?'sky':'amber',(((lotLayout()||{}).areas||{})[u.where]||{}).name||u.where];
       return `<button class="mv-card" onclick="mvOpen('${esc(u.stock)}')"><span class="dl-fig">${im?ghImg(im,'loading="lazy"'):svg(I.deal)}</span>
         <span class="dl-main"><span class="dl-top"><b>#${esc(u.stock)}</b><span class="dl-chip ${tag[0]}">${stIcon({dups:'lot',dupotw:'hold',spotw:'hold',toplace:'lot',offprop:'off'}[u.where]||u.where)}${esc(tag[1])}</span></span><span class="dl-title">${esc(mvTitle(u))}</span><span class="dl-who">${esc(mvWhereText(u))}</span></span></button>`; }).join('')}</div>`;
 }
@@ -8082,7 +8099,7 @@ function mvSheetHtml(){
     <div class="dl-sheet-h">${im?`<span class="dl-sheet-fig">${ghImg(im,'')}</span>`:''}<div><div class="eyebrow">Move · #${esc(u.stock)}</div>
       <h2 style="font-size:20px;margin:0">${esc(mvTitle(u))}</h2><p class="muted" style="margin:2px 0 0;font-size:13px">${esc(mvWhereText(u))}${d?' · Sold, '+esc(DEAL_STAGE_LABEL[d.stage]||d.stage):''}</p></div></div>
     <button class="lm-iconbtn" onclick="mvClose()" aria-label="Close">${svg(I.x)}</button></div>`;
-  const cur=u.where==='on'||u.where==='dups'?'lot':['service','wash','bay','power'].includes(u.where)?u.where:null;
+  const cur=u.where==='on'||u.where==='dups'?'lot':['service','wash','bay','power','staged'].includes(u.where)?u.where:null;
   const noSpot=u.where==='listed';   // only on the Sold list: Grok has no spot to put it back on
   const away=u.where==='dupotw'||u.where==='spotw'||u.where==='offprop';   // not on the property: nothing to move yet
   if(mvStep==='pick') return `<div class="modal-body mv">${head}
@@ -8128,7 +8145,7 @@ async function mvPost(btn){
 
 /* ---- Requests: Sales and Service ask the yard team (forklift, service) for a move ---- */
 const REQ_KINDS=[['power','Power'],['arrange','Arrangement'],['service','Service Bay'],['wash','Wash Pad']];
-const REQ_LABEL=Object.assign(Object.fromEntries(REQ_KINDS),{place:'Place on lot'});
+const REQ_LABEL=Object.assign(Object.fromEntries(REQ_KINDS),{place:'Place on lot',staged:'Staged'});
 STAGE_ICON.place='stLot';
 STAGE_ICON.arrange='stArrange';
 let rqList=[], rqStock=null, rqKind=null, rqNote='', rqBusy=false, rqFrom=null, mvReqId=null;
@@ -8216,8 +8233,8 @@ async function reqDone(id,moveId){
   if(ok){ renderNav(); if(!moveId){ toast('Request done','ok'); opsRerender(); } }
 }
 // "Move it": the move sheet with the request's move already picked; posting it closes the request
-function reqMoveIt(id){ const r=rqList.find(x=>x.id===id)||lotPlaceReqs().find(x=>x.id===id); if(!r) return; mvOpen(r.stock); if(!mvIsOpen()) return;
-  if(r.derived){ mvMove='lot'; mvReqId=null; mvRefresh('.mv-pick.on'); return; }   // placing it: On Lot
+function reqMoveIt(id){ const r=rqList.find(x=>x.id===id)||lotPlaceReqs().find(x=>x.id===id)||(String(id).startsWith('staged-')?{id,stock:String(id).slice(7),kind:'staged',derived:true}:null); if(!r) return; mvOpen(r.stock); if(!mvIsOpen()) return;
+  if(r.derived){ mvReqId=null; if(r.kind==='place'){ mvMove='lot'; mvRefresh('.mv-pick.on'); } return; }   // placing a replacement: On Lot; a staged unit: pick its next move
   mvMove=r.kind; mvReqId=id; if(r.note&&!mvNote) mvNote=r.note.slice(0,120); mvRefresh('.mv-pick.on'); }
 function rqRowHtml(r){
   const canMove=r.kind!=='arrange'&&mvUnits().some(u=>u.stock===r.stock);
@@ -8317,10 +8334,10 @@ function viewMove(){
   const toMove=active.filter(d=>['pulled','service','wash'].includes(d.stage));
   const waiting=mvMoves.filter(m=>m.by_id===dealMe()).slice(0,8).filter(m=>mvStatus(m)[0]==='amber'||mvStatus(m)[0]==='clay');
   const placeN=lotPlaceReqs().length;
-  const points=[{n:reqs.length,t:plural(reqs.length,'request is waiting.','requests are waiting.'),c:'amber'},{n:placeN,t:plural(placeN,'unit is waiting to be placed.','units are waiting to be placed.'),c:'amber'},{n:todayN,t:plural(todayN,'pick-up today.','pick-ups today.'),c:'clay'},
+  const points=[{n:reqs.length,t:plural(reqs.length,'request is waiting.','requests are waiting.'),c:'amber'},{n:placeN,t:plural(placeN,'replacement is waiting to be placed.','replacements are waiting to be placed.'),c:'amber'},{n:lotStagedUnits().length,t:plural(lotStagedUnits().length,'unit is staged.','units are staged.'),c:'sky'},{n:todayN,t:plural(todayN,'pick-up today.','pick-ups today.'),c:'clay'},
     {n:toMove.length,t:plural(toMove.length,'sold unit to move.','sold units to move.'),c:'sky'},{n:waiting.length,t:plural(waiting.length,'move is waiting on the Lot Map.','moves are waiting on the Lot Map.'),c:'sky'}];
   const cta=reqs.length?`<button class="btn btn-primary btn-mission" onclick="svJump('mvReq')">${svg(I.clipboard)} See requests</button>`
-    :placeN?`<button class="btn btn-primary btn-mission" onclick="svJump('mvPlace')">${svg(I.pin)} See units to place</button>`
+    :placeN?`<button class="btn btn-primary btn-mission" onclick="svJump('mvPlace')">${svg(I.pin)} See replacements</button>`
     :`<button class="btn btn-primary btn-mission" onclick="opsFocusSearch()">${svg(I.move)} Move a unit</button>`;
   const tiles=[opsTile(todayN,todayN===1?'Pick-up today':'Pick-ups today','clay',"svJump('mvToMove')"),opsTile(active.length,'Active deals','',"svJump('mvToMove')"),opsTile(reqs.length,reqs.length===1?'Request':'Requests','amber',"svJump('mvReq')")];
   const search=`<div class="search mv-search">${svg(I.browse)}<input id="mvq" type="search" placeholder="Stock # or model, like 3483 or 151BH" value="${esc(mvQuery)}" aria-label="Find a unit by stock number or model" oninput="mvQuery=this.value;mvRenderResults()" enterkeyhint="search" autocomplete="off"></div>`;
@@ -8341,7 +8358,11 @@ function mvRestHtml(){
   return `
     <section class="panel sv-panel" id="mvReq"><h2>Requests <span class="dl-count">${reqs.length}</span></h2><p class="muted sv-sub">From Sales and Service: Power, Arrangement, Service Bay and Wash Pad. Oldest first.</p>
       ${reqs.length?reqs.map(rqRowHtml).join(''):`<p class="dl-empty muted">No requests waiting.</p>`}</section>
-    ${(()=>{ const pl=lotPlaceReqs(); return pl.length?`<section class="panel sv-panel" id="mvPlace"><h2>Waiting to be placed <span class="dl-count">${pl.length}</span></h2><p class="muted sv-sub">Arrived units and duplicates replacing a sold unit, from the Lot Map. Each one clears when the sheet shows it in its spot.</p>${pl.map(rqRowHtml).join('')}</section>`:''; })()}
+    ${(()=>{ const pl=lotPlaceReqs(); return pl.length?`<section class="panel sv-panel" id="mvPlace"><h2>Replacements to place <span class="dl-count">${pl.length}</span></h2><p class="muted sv-sub">Duplicates assigned to a sold unit’s spot, from the Lot Map. Each one clears when the sheet shows it in its spot.</p>${pl.map(rqRowHtml).join('')}</section>`:''; })()}
+    ${(()=>{ const st=lotStagedUnits(); if(!st.length) return ''; const ds=dealsState().list;
+      const rows=st.map(x=>{ const d=ds.find(dd=>String(dd.stock)===String(x.stock)&&dealActive(dd)); return {id:'staged-'+x.stock, stock:String(x.stock), kind:'staged', derived:true,
+        note:d?'Sold · '+(DEAL_STAGE_LABEL[d.stage]||d.stage)+(dealFmtPickup(d)?' · pick-up '+dealFmtPickup(d):''):'Set aside until its next move'}; });
+      return `<section class="panel sv-panel" id="mvStaged"><h2>Staged <span class="dl-count">${st.length}</span></h2><p class="muted sv-sub">Units set aside off the sales lot until their next move: just arrived, not fit to show, or a deal waiting on its pick-up.</p>${rows.map(rqRowHtml).join('')}</section>`; })()}
     ${waiting.length?`<section class="panel sv-panel"><h2>Waiting on the Lot Map</h2>${rows(waiting)}</section>`:''}
     <section class="dl-sec mv-tomove" id="mvToMove"><h2 class="dl-sec-h">Sold units to move <span class="dl-count">${groups.reduce((n,g)=>n+g[3].length,0)}</span></h2><p class="dl-sec-sub muted">From Deals. Tap a unit to move it.</p>
       ${groups.length?groups.map(([k,t,sub,list])=>`<div class="mv-group"><h3 class="mv-group-h">${stIcon(k)}${esc(t)} <span class="dl-count">${list.length}</span></h3><p class="muted mv-group-sub">${esc(sub)}</p><div class="dl-grid">${list.map(card).join('')}</div></div>`).join('')
