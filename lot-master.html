@@ -171,6 +171,24 @@ a{color:var(--brand-deep)}
 .panel{background:var(--card);background:color-mix(in srgb,var(--card) 86%,transparent);-webkit-backdrop-filter:saturate(140%) blur(var(--glass-blur));backdrop-filter:saturate(140%) blur(var(--glass-blur));border:1px solid color-mix(in srgb,var(--line) 60%,transparent);border-radius:var(--radius-lg);box-shadow:var(--shadow),inset 0 1px 0 var(--glass-hi)}
 .panel-pad{padding:20px}
 .panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+@media (max-width:600px){ .settings-view .panel-head{flex-direction:column;align-items:flex-start;gap:3px} .settings-view .panel-head .sub{text-align:left} }
+.settings-view .btn,.fb .btn,.settings-view .dl-seg-b{min-height:44px}
+.settings-view .sw::after{content:'';position:absolute;inset:-6px -2px}
+.settings-view label.flex{min-height:44px}
+.settings-view details>summary{min-height:44px}
+#gate .gate-link{min-height:44px}
+.so-ask{flex-basis:100%;display:flex;flex-direction:column;gap:8px;margin-top:4px;padding:12px 14px;border-radius:12px;background:var(--amber-soft);font-size:13.5px}
+.pw-wrap{position:relative}
+.pw-wrap input{padding-right:72px}
+.pw-eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);min-height:44px;min-width:56px;padding:0 10px;border:0;border-radius:9px;background:none;color:var(--brand-ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.pw-eye:focus-visible{outline:3px solid var(--brand-ink);outline-offset:-3px}
+.gate-err{display:flex;gap:8px;align-items:flex-start;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:var(--clay-soft);color:var(--text);font-size:13.5px;font-weight:600}
+.gate-err svg,.gate-field-err svg{width:17px;height:17px;flex:none;color:var(--clay-ink);margin-top:1px}
+.gate-field-err{display:flex;gap:6px;align-items:flex-start;margin:6px 0 0;font-size:13px;font-weight:600;color:var(--clay-ink)}
+#gate input[aria-invalid="true"]{border-color:var(--clay-ink);box-shadow:0 0 0 1px var(--clay-ink)}
+.gate-retry{display:flex;margin-top:8px;min-height:44px}
+.fb-err{margin:12px 0 0}
+.fb-err a{color:var(--brand-ink);font-weight:700}
 .panel-head h3{font-size:15.5px}
 .panel-head .sub{font-size:12.5px;color:var(--muted)}
 
@@ -454,6 +472,17 @@ img[data-loading]{background:linear-gradient(90deg,var(--card-2) 25%,color-mix(i
 .lot-pin.on.go{box-shadow:inset 0 0 0 1.5px var(--mint-ink)}
 @media (hover:hover){ .lot-pin.go:hover{filter:brightness(.95);box-shadow:inset 0 0 0 1.5px currentColor} }
 .lot-maplink{min-height:44px;margin-left:10px;padding:0 14px;font-size:13px;vertical-align:middle}
+.row-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.row-acts .lot-maplink{margin-left:0}
+.nowrap{white-space:nowrap}
+.unit-quick{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:10px 0 2px;font-size:14px;color:var(--text)}
+.unit-quick .uq-price{font-size:18px;color:var(--brand-ink)}
+.unit-quick .uq-unlock{color:var(--mint-ink);font-weight:700}
+.unit-quick .uq-sep{color:var(--muted)}
+@media (max-width:520px){ .tl-long{display:none} }
+/* 44px tap areas on small controls, same look */
+.dash-pulse-icon-btn,.welcome-dismiss,.welcome-opt-out,.dash-pulse-view-all,.layout-rail .chip,.fpill-solo,.stock-toggle{position:relative}
+.dash-pulse-icon-btn::after,.welcome-dismiss::after,.welcome-opt-out::after,.dash-pulse-view-all::after,.layout-rail .chip::after,.fpill-solo::after,.stock-toggle::after,.modal-x::after,.modal-zoom-pill::after{content:'';position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
 .lot-maplink svg{width:16px;height:16px}
 .lot-pin.on svg{width:13px;height:13px;stroke-width:2.4}
 .lot-pin.off{height:20px;padding:0 7px;border-radius:999px;background:var(--amber-soft);color:var(--amber-ink);font-size:11px;font-weight:700;white-space:nowrap}
@@ -1362,7 +1391,7 @@ body:has(#modalBack.show) .gd-nudge,body:has(#pdfBack.show) .gd-nudge,body:has(#
 .dl-tabrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px}
 .dl-tabrow .dl-tabs{margin:0}
 .dl-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin:0 0 18px}
-.dl-tab{min-height:40px;padding:0 16px;border-radius:9px;border:0;background:none;color:var(--muted);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.dl-tab{min-height:44px;padding:0 16px;border-radius:9px;border:0;background:none;color:var(--muted);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .dl-tab b{font-variant-numeric:tabular-nums;margin-left:4px}
 .dl-tab.on{background:var(--brand-fill);color:#fff}
 .dl-tab:focus-visible{outline:3px solid var(--brand-ink);outline-offset:2px}
@@ -1412,7 +1441,8 @@ body:has(#modalBack.show) .gd-nudge,body:has(#pdfBack.show) .gd-nudge,body:has(#
 .dl-feed ul{list-style:none;margin:0;padding:0 18px 12px;display:grid;gap:2px}
 .dl-feed li{font-size:13.5px;padding:6px 0;border-top:1px solid var(--line-2)}
 .dl-feed li.new{font-weight:600}
-.dl-feed li .linkbtn{padding:0;min-height:0;margin-right:4px;font-size:13.5px}
+.dl-feed li .linkbtn{padding:0;min-height:0;margin-right:4px;font-size:13.5px;position:relative}
+.dl-feed li .linkbtn::after{content:'';position:absolute;inset:-12px -8px}   /* 44px tap area */
 /* the deal sheet */
 .modal:has(.deal){max-width:640px}
 .deal .btn{min-height:44px}
@@ -1470,6 +1500,34 @@ body:has(#modalBack.show) .gd-nudge,body:has(#pdfBack.show) .gd-nudge,body:has(#
 .dl-pick:focus-visible{outline:3px solid var(--brand-ink);outline-offset:2px}
 .dl-note .fb-msg{min-height:48px;flex:1}
 .dl-tl summary{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;list-style:none}
+.dl-stagebox{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.dl-stagebox>summary{display:flex;align-items:center;gap:10px;min-height:44px;padding:10px 12px;cursor:pointer;list-style:none;border-radius:12px}
+.dl-stagebox>summary::-webkit-details-marker{display:none}
+.dl-stagebox>summary:focus-visible{outline:3px solid var(--brand-ink);outline-offset:2px}
+.dl-stagebox-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:14px}
+.dl-stagebox-t .muted{font-size:12.5px}
+.dl-stagebox-t .dl-dots{margin:6px 0 0}
+.dl-stagebox-more{flex:none;display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--brand-ink)}
+.dl-stagebox-more::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-3px;transition:transform .2s}
+.dl-stagebox[open] .dl-stagebox-more::after{transform:rotate(-135deg);margin-top:3px}
+.dl-stagebox .dl-steps{margin:0;padding:4px 12px 2px;border-top:1px solid var(--line-2)}
+.dl-stagebox .dl-steps .dl-step:first-child{padding-top:10px}
+.dl-stagebox .dl-steps .dl-step:first-child::before{top:36px}
+.dl-acts-note{font-size:12.5px;align-self:center}
+.dl-msgs-h{display:flex;align-items:center;gap:6px}
+.dl-msgs{list-style:none;margin:8px 0 10px;padding:0;display:grid;gap:8px}
+.dl-msgs li{display:flex;flex-direction:column;gap:2px;padding:9px 12px;border-radius:12px;background:var(--brand-soft);font-size:14px;max-width:92%}
+.dl-msgs li.me{justify-self:end;background:var(--card);border:1px solid var(--line)}
+.dl-msg-h{display:flex;gap:8px;align-items:baseline;font-size:12.5px}
+.dl-empty-stages{font-size:13.5px;margin:4px 0 16px}
+.dl-discard{margin:14px 0 4px;padding:12px 14px;border-radius:12px;background:var(--amber-soft);display:flex;flex-direction:column;gap:2px;font-size:14px}
+.dl-discard .muted{font-size:13px}
+.dl-field-err{display:flex;gap:6px;align-items:center;margin:6px 0 0;font-size:13px;font-weight:600;color:var(--clay-ink)}
+.dl-field-err svg{width:16px;height:16px;flex:none}
+.field input[aria-invalid="true"]{border-color:var(--clay-ink);box-shadow:0 0 0 1px var(--clay-ink)}
+.dl-from{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--sky-soft);color:var(--brand-ink);font-size:11px;font-weight:700;vertical-align:1px}
+.dl-filled input,.dl-filled textarea{background:var(--sky-soft)}
+.dl-save-err{margin-top:8px}
 .dl-tl summary::-webkit-details-marker{display:none}
 .dl-tl summary h3{margin:0}
 .dl-tl summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin-left:auto;transition:transform .2s}
@@ -1598,6 +1656,18 @@ html.sbx .main{box-shadow:inset 0 3px 0 var(--amber,#f4b400)}
 .sv-main b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sv-main .muted{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sv-why{font-size:13px;font-weight:600;color:var(--amber-ink)}
+.sv-why.urgent,.sv-day.urgent{color:var(--clay-ink)}
+.sv-title{display:flex;align-items:center;gap:8px;min-width:0}
+.sv-title b{min-width:0}
+.sv-main .muted{white-space:normal}
+.sv-rank{margin-top:10px}
+.sv-day{font-size:12.5px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:var(--muted);margin:14px 0 2px}
+.sv-panel h2+.sv-day{margin-top:8px}
+.sv-day+.sv-row{border-top:0}
+.dl-loaderr{display:flex;gap:12px;align-items:flex-start}
+.dl-loaderr>svg{width:22px;height:22px;flex:none;color:var(--clay-ink);margin-top:1px}
+.dl-loaderr p{margin:4px 0 10px;font-size:13.5px}
+@media (max-width:819px){ .sv-cols{flex-direction:column;align-items:stretch} .sv-col{display:contents} #svChanges.has-open{order:-1} }
 .sv-chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
 .sv-chips .chip{min-height:44px;display:inline-flex;align-items:center;gap:6px}
 .sv-chip svg{width:15px;height:15px;flex:none}
@@ -3665,7 +3735,9 @@ function viewMap(){
   if(!l) return `<div class="view-head"><div><h1>Lot map</h1></div></div>
     <div class="panel"><div class="empty"><div class="ec">${svg(I.map)}</div><h3>No lot map yet</h3><p>The map appears once the lot map sync has run. Check your connection and try again in a minute.</p><button class="btn" onclick="syncLotPresence()">${svg(I.refresh)} Try again</button></div></div>`;
   const spots=lotSpots().filter(s=>!s.empty);
-  const filters=[['all','All'],['off','Off lot'],['incoming','Inbound'],['arrived','Arrived'],['photos','Photos'],['repair','Repair'],['requests','Requests'],['todo','Notes & to-dos']];
+  // Chip order per role (Taylor, 16 Dec): sales reach for Photos early; service and forklift for Inbound and Repair.
+  const FL={all:'All',off:'Off lot',incoming:'Inbound',arrived:'Arrived',photos:'Photos',repair:'Repair',requests:'Requests',todo:'Notes & to-dos'};
+  const filters=(lmRole()==='sales'?['all','arrived','photos','incoming','off','repair','requests','todo']:['all','arrived','incoming','repair','requests','off','todo','photos']).map(k=>[k,FL[k]]);
   const cnt=k=>spots.filter(s=>lotInFilter(s,k)).length;
   const open=lotMapSearchOpen||!!lotMapQuery;
   return `<div class="lotmap" id="lotmap">
@@ -3892,12 +3964,24 @@ function lotPinHtml(u){
           :`<span class="lot-pin off${go?' go':''}"${go?act+` aria-label="Off lot: show where stock ${stk} belongs on the map" title="Off lot · show its spot on the map"`:` title="Off lot"`}>Off lot</span>`;
 }
 function fmtMapTime(iso){ const d=iso?new Date(iso):null; if(!d||isNaN(d)) return ''; return d.toLocaleString([], {month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}); }
+// Where a unit is, in the Map's own words (Inbound, Arrived, To place, Staged, a yard area), or null to fall back to on/off.
+function lotUnitPlace(stk){
+  stk=String(stk||'').replace(/\D/g,''); if(!stk||!lotLayout()) return null;
+  if(lotIsStaged(stk)) return ['off','Staged'];
+  for(const [k,a] of Object.entries(lotLayout().areas||{})){ if(k==='staged') continue;
+    if((a.spots||[]).some(x=>String(x.stock)===stk)||(a.units||[]).some(x=>String(x.stock)===stk)) return ['off',a.name||'Service yard']; }
+  const sp=lotSpotForStock(stk); if(!sp) return null;
+  const st=lotSpotState(sp);
+  return st==='here'?['on','On lot']:st==='incoming'?['off','Inbound']:st==='arrived'?['off','Arrived']:st==='replace'?['off','To place']:null;
+}
 function lotPresenceRowHtml(u){
   const p=lotPresenceOf(u); if(p==null) return '';
   const t=fmtMapTime(state.lotPresence&&state.lotPresence.mapModified);
   const stk=String(u.stock||'').replace(/\D/g,''), go=!!lotSpotForStock(stk)||!lotLayout();
   const side=!lotSpotForStock(stk)&&lotSideUnits().find(x=>x.stock===stk);
-  return `<dt>Lot Map</dt><dd><span class="lot-status ${p?'on':'off'}">${p?svg(I.pin)+'On lot':'Off lot'}</span>${side?`<span class="muted"> · ${esc(lotSideWhere(side))}</span>`:''}${t?`<span class="muted"> · map updated ${esc(t)}</span>`:''}${go?`<button class="btn lot-maplink" onclick="showOnMap('${stk}',event)">${svg(I.map)} ${p?'Show on map':'Show its spot'}</button>`:''}${stk&&rqCanRequest()?`<button class="btn lot-maplink" onclick="reqOpen('${stk}',event)">${svg(I.speech)} ${rqOpenFor(stk).length?'Requested · '+rqOpenFor(stk).map(r=>REQ_LABEL[r.kind]).join(', '):'Request a move'}</button>`:''}</dd>`;
+  const pl=lotUnitPlace(stk), on=pl?pl[0]==='on':p, label=pl?pl[1]:(p?'On lot':'Off lot');
+  const acts=(go?`<button class="btn lot-maplink" onclick="showOnMap('${stk}',event)">${svg(I.map)} ${on?'Show on map':'Show its spot'}</button>`:'')+(stk&&rqCanRequest()?`<button class="btn lot-maplink" onclick="reqOpen('${stk}',event)">${svg(I.speech)} ${rqOpenFor(stk).length?'Requested · '+rqOpenFor(stk).map(r=>REQ_LABEL[r.kind]).join(', '):'Request a move'}</button>`:'');
+  return `<dt>Lot Map</dt><dd><span class="lot-status ${on?'on':'off'}">${on?svg(I.pin):''}${esc(label)}</span>${side?`<span class="muted"> · ${esc(lotSideWhere(side))}</span>`:''}${t?`<span class="muted"> · map updated ${esc(t)}</span>`:''}${acts?`<span class="row-acts">${acts}</span>`:''}</dd>`;
 }
 function unitAgeBadgeHtml(u){
   return unitAgeOnlyHtml(u)+lotPinHtml(u);
@@ -4569,7 +4653,7 @@ function viewDashboard(){
   ${lotAreaDashHtml()}
   ${dashboardPulseHtml()}
   <div class="panel">
-    <div class="panel-head"><h3>Your training queue</h3><span class="sub">${queue.length} floorplan${queue.length!==1?'s':''} · due first, then weakest</span></div>
+    <div class="panel-head"><h3>Your training queue</h3><span class="sub">${(()=>{ const dc=dueCounts(now); return `${dc.total} due today${dc.total?` · ${dc.reviewDue} to review, ${dc.newToday} new`:''}`; })()}</span></div>
     <div class="panel-pad" data-pool="dom" data-pool-label="Training queue">
       ${queue.length? queue.slice(0,6).map(u=>{
         const isDue=isReviewDue(u.srs,now), m=unitMastery(u), im=unitImg(u);
@@ -4582,7 +4666,7 @@ function viewDashboard(){
       }).join('') + (queue.length>6?`<p class="muted" style="text-align:center;font-size:12.5px;margin:6px 0 0">+${queue.length-6} more in your queue</p>`:'')
       : neverStudied
         ? `<div class="center muted" style="padding:24px 0">${svg(I.play)}<p>Nothing studied yet — your queue fills in once you've started your first session.</p>
-           <div class="empty-actions" style="margin-top:10px"><button class="btn btn-primary" onclick="startFirstTraining()">${svg(I.play)} Start Training</button></div></div>`
+           <div class="empty-actions" style="margin-top:10px"><button class="btn" onclick="startFirstTraining()">${svg(I.play)} Start Training</button></div></div>`
         : `<div class="center muted" style="padding:24px 0">${svg(I.check)}<p>Nothing due or weak right now — you're all caught up.</p></div>`}
     </div>
   </div>
@@ -5729,10 +5813,13 @@ function browseUnitPasses(u){
 }
 function browseEmptyHtml(){
   const f=bf(), any=browseFilterCount()>0||f.hideInactives;
+  if(filt.q) return `<div class="empty"><p>No units match “${esc(filt.q)}”${any?' with these filters':''}.</p><p class="muted">Try a stock # or model, like 3483 or 151BH.</p><div class="empty-actions"><button class="btn" onclick="clearBrowseSearch()">${svg(I.x)} Clear search</button>${browseFilterCount()>0?`<button class="btn" onclick="resetBrowseFilters()">Reset filters</button>`:''}</div></div>`;
   return any
     ? `<div class="empty"><p>No units match these filters.</p>${browseFilterCount()>0?`<button class="btn" onclick="resetBrowseFilters()">Reset filters</button>`:`<p class="muted">Turn off “Hide Inactives” to see the full lot.</p>`}</div>`
     : `<div class="empty"><p>No units match. Clear a filter and try again.</p></div>`;
 }
+function clearBrowseSearch(){ filt.q=''; const i=$('#bq'); if(i){ i.value=''; i.dispatchEvent(new Event('input',{bubbles:true})); i.focus({preventScroll:true}); } else render(); }
+window.clearBrowseSearch=clearBrowseSearch;
 function browseSearchActive(){ const f=bf(); return !!(filt.q||f.layouts.length||f.availability!=='all'||f.age!=='all'); }   // search text, a Layout chip, or an availability route from the Dashboard shows a flat result list, not the drill-down
 function viewBrowse(){
   if(browseStock==='used'&&usedUnitsList().length) return viewBrowseUsed();
@@ -6463,11 +6550,15 @@ function openDetail(id){ detailId=id; fbLastUnitId=id; activeBrowseTab='specs'; 
         ${u.productLine?`<div class="muted">${esc(u.productLine)}</div>`:''}</div>
         <span class="badge badge-${st}">${statusLabel(st)}</span>
       </div>
+      ${(()=>{ const stk=String(u.stock||'').replace(/\D/g,''), pr=u.webPrice||u.price, pl=stk?lotUnitPlace(stk):null, pres=lotPresenceOf(u);
+        const where=pl?pl[1]:pres==null?'':pres?'On lot':'Off lot', on=pl?pl[0]==='on':!!pres;
+        const bits=[pr?`<b class="uq-price">${esc(formatPrice(pr))}</b>`:'', u.unlockPrice&&u.unlockPrice!==pr?`<span class="uq-unlock">Unlock ${esc(formatPrice(u.unlockPrice))}</span>`:'', stk?`<span>Stk #${esc(stk)}</span>`:'', where?`<span class="lot-status ${on?'on':'off'}">${on?svg(I.pin):''}${esc(where)}</span>`:''].filter(Boolean);
+        return bits.length?`<div class="unit-quick">${bits.join('<span class="uq-sep" aria-hidden="true">·</span>')}</div>`:''; })()}
       ${u.location?`<div class="fc-a-loc" style="margin:14px 0">${svg(I.pin)} ${esc(u.location)}</div>`:''}
 
       <div class="seg-tabs" role="tablist">
         <button class="seg-tab active" id="segTabSpecs" role="tab" aria-selected="true" onclick="setBrowseTab('specs')">${svg(I.clipboard)} Specs &amp; Details</button>
-        <button class="seg-tab" id="segTabScripts" role="tab" aria-selected="false" onclick="setBrowseTab('scripts')">${svg(I.speech)} ${featTabLabel}</button>
+        <button class="seg-tab" id="segTabScripts" role="tab" aria-selected="false" onclick="setBrowseTab('scripts')">${svg(I.speech)} ${featTabLabel.replace('Top 10 ','<span class="tl-long">Top 10 </span>')}</button>
       </div>
 
       <div class="seg-panel" id="segPanelSpecs">
@@ -6480,7 +6571,7 @@ function openDetail(id){ detailId=id; fbLastUnitId=id; activeBrowseTab='specs'; 
           ${u.sleeps&&!u.specs?`<dt>Sleeps</dt><dd>${esc(u.sleeps)}</dd>`:''}
           ${u.slides&&!u.specs?`<dt>Slides</dt><dd>${esc(u.slides)}</dd>`:''}
           ${u.price?`<dt>Price</dt><dd>${esc(formatPrice(u.price))}</dd>`:''}
-          ${u.webPrice?`<dt>Web Price</dt><dd style="color:var(--sky);font-weight:700">${esc(formatPrice(u.webPrice))}</dd>`:''}
+          ${u.webPrice?`<dt>Web Price</dt><dd style="color:var(--brand-ink);font-weight:700">${esc(formatPrice(u.webPrice))}</dd>`:''}
           ${u.unlockPrice?`<dt>Unlock Price</dt><dd style="color:var(--mint-ink);font-weight:700">${esc(formatPrice(u.unlockPrice))}</dd>`:''}
           ${u.stock?`<dt>Stock #</dt><dd>${esc(u.stock)}</dd>`:''}
           ${lotPresenceRowHtml(u)}
@@ -6508,7 +6599,7 @@ function openDetail(id){ detailId=id; fbLastUnitId=id; activeBrowseTab='specs'; 
       </div>
       <div class="flex wrap" style="gap:9px">
         <button class="btn" onclick="studyUnitLine('${jsq(u.productLine||'')}')">${svg(I.study)} Study</button>
-        <button class="btn btn-danger right" onclick="deleteUnit('${u.id}')">${svg(I.trash)} Remove</button>
+        ${u.seed?'':`<button class="btn btn-danger right" onclick="deleteUnit('${u.id}')">${svg(I.trash)} Remove</button>`}
       </div>
     </div>`;
   if(inPane){ box.dataset.uid=id; duoSelId=id; duoMarkSelected(); box.scrollTop=0; }
@@ -7000,7 +7091,7 @@ function deleteUnit(id){ if(!confirm('Remove this unit and its card?')) return; 
 function viewSettings(){
   const s=state.settings;
   const imgCount=state.units.filter(u=>unitImg(u)).length;
-  return `
+  return `<div class="settings-view">
   <div class="view-head"><div><div class="eyebrow">Setup</div><h1>Settings</h1>
   <p>Personal preferences, your account, and local device data.</p></div></div>
   ${syncBannerHtml()}
@@ -7010,7 +7101,7 @@ function viewSettings(){
   <div class="panel">
     <div class="panel-head"><h3>Personal Preferences</h3><span class="sub">Configure your daily goals and display choices.</span></div>
     <div class="panel-pad">
-      <div class="field"><label>Your name</label><input type="text" maxlength="40" placeholder="e.g. Alex" value="${esc(s.userName||'')}" onchange="setRepName(this.value)">
+      <div class="field"><label for="setName">Your name</label><input id="setName" type="text" maxlength="40" autocomplete="name" autocapitalize="words" placeholder="e.g. Alex" value="${esc(s.userName||'')}" onchange="setRepName(this.value)">
         <p class="muted" style="font-size:12px;margin:6px 0 0">${authUser?'Saved to your account — it follows you to any device you sign in on.':'Shown on your dashboard.'}</p></div>
       <div class="field"><label>New cards per day (limit)</label><input type="number" min="0" aria-label="New cards per day (limit)" value="${s.newLimit}" onchange="state.settings.newLimit=Math.max(0,+this.value||0);saveState();toast('Saved')"></div>
       <div class="field"><label>Reviews per day (target)</label><input type="number" min="0" aria-label="Reviews per day (target)" value="${s.reviewLimit}" onchange="state.settings.reviewLimit=Math.max(0,+this.value||0);saveState();toast('Saved')"></div>
@@ -7039,15 +7130,15 @@ function viewSettings(){
   </div>
 
   <div class="panel" style="margin-top:18px">
-    <div class="panel-head"><h3>Local Device Data</h3><span class="sub">Manage offline data stored on this browser.</span></div>
+    <div class="panel-head"><h3>Inventory and images</h3><span class="sub">Kept on this device so Lot Master works offline.</span></div>
     <div class="panel-pad">
       <div class="flex wrap" style="gap:9px;align-items:center">
-        <button class="btn" onclick="forceSyncGithub(this)">${svg(I.refresh)} Force Sync</button>
+        <button class="btn" onclick="forceSyncGithub(this)">${svg(I.refresh)} Refresh inventory</button>
       </div>
       <p class="muted" style="font-size:12px;margin:8px 0 0">Pulls the latest inventory, prices and stock, and clears stored floorplan images so the newest versions download as you view them. Study progress is untouched.</p>
       <p class="muted" style="font-size:12px;margin:6px 0 0">${ghSyncStatus.lastSyncAt
         ? `Last synced ${new Date(ghSyncStatus.lastSyncAt).toLocaleString()} · ${ghSyncStatus.unitCount} floorplans.`
-        : (ghSyncStatus.lastError ? `Last sync attempt failed: ${esc(ghSyncStatus.lastError)}.` : 'Not yet synced — tap Force Sync to pull the latest inventory and images.')}</p>
+        : (ghSyncStatus.lastError ? `Last sync attempt failed: ${esc(ghSyncStatus.lastError)}.` : 'Not yet synced. Tap Refresh inventory to pull the latest inventory and images.')}</p>
     </div>
   </div>
 
@@ -7066,8 +7157,9 @@ function viewSettings(){
           <input type="checkbox" ${(state.progress&&state.progress.incognito)?'checked':''} onchange="authToggleIncognito(this.checked)"> <span style="font-size:13.5px">Incognito mode — hide me from leaderboards</span>
         </label>
         <div class="flex wrap" style="gap:9px">
-          <button class="btn btn-primary" onclick="syncProgressNow(this)">${svg(I.refresh)} Sync now</button>
-          <button class="btn" onclick="authSignOut()">${svg(I.x)} Sign out</button>
+          <button class="btn" onclick="syncProgressNow(this)">${svg(I.refresh)} Sync my progress</button>
+          ${setSignoutAsk?'':`<button class="btn" onclick="setSignoutAsk=true;render();setTimeout(()=>{const b=$('.so-ask .btn');if(b)b.focus()},30)">${svg(I.x)} Sign out</button>`}
+          ${setSignoutAsk?`<div class="so-ask" role="alert"><span><b>Sign out?</b> You’ll need your password to sign back in.</span><div class="flex wrap" style="gap:8px"><button class="btn" onclick="setSignoutAsk=false;render()">Stay signed in</button><button class="btn" onclick="setSignoutAsk=false;authSignOut()">Sign out</button></div></div>`:''}
         </div>
         ${syncStatusLines()}
         ` : `<p class="muted" style="font-size:13px;margin:0">Not signed in.</p>`}
@@ -7080,7 +7172,7 @@ function viewSettings(){
       ${state.units.length} units · ${imgCount} with images · Local storage status: ${storageOK?'Persisted':'⚠ Not persisting — export to keep your data'}.
       <br>Display: screen ${screen.width}×${screen.height} · window ${innerWidth}×${innerHeight}${window.visualViewport?` · visible ${Math.round(visualViewport.width)}×${Math.round(visualViewport.height)}`:''} · ${navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)?'home-screen app':'browser'} · nav gap fix ${getComputedStyle(document.documentElement).getPropertyValue('--gap-b').trim()||'0px'}
     </div>
-  </details>`;
+  </details></div>`;
 }
 function resetProgress(){ if(!confirm('Are you sure? This will wipe all your flashcard mastery scores and streaks. This cannot be undone.')) return; for(const u of state.units){ u.srs=newSRS(); u.mastery={score:0,level:'Learning',everMastered:false}; } state.xp=0; state.progress={streak:{current:0,longest:0,lastDay:null},stats:{correct:0,answered:0},badges:{}}; saveState(); toast('Progress reset','ok'); render(); }
 
@@ -7203,6 +7295,7 @@ function guidesPanelHtml(){
 function gdNudgeFor(r){
   if(!r||(r==='study'&&session)||!state.units.length) return null;
   if(r==='dashboard'&&lmRole()!=='sales') return null;   // the Dashboard guide covers the sales dashboard only
+  if(r==='dashboard'&&!(state.settings&&state.settings.onboardingDismissed)&&!state.units.some(u=>u.srs&&u.srs.reviews>0)) return null;   // the Quick start card is already showing: one welcome at a time
   if(['#modalBack','#pdfBack','#zoomBack'].some(q=>{ const l=$(q); return l&&l.classList.contains('show'); })) return null;   // never over a sheet
   const g=GUIDES.find(x=>x.tab===r); if(!g) return null;
   const n=gdState().nudged[g.id]||0; if(n>=g.v) return null;
@@ -7220,7 +7313,7 @@ function gdNudge(){
   el.innerHTML=`<span class="gd-nudge-ic">${svg(I.book)}</span>
     <span class="gd-nudge-t">${it.update?`<b>What’s new in ${esc(it.g.title)}</b><span>${esc(it.g.whatsNew)}</span>`
       :`<b>New to ${esc(it.g.title)}?</b><span>This short guide shows how it works.</span>`}</span>
-    <span class="gd-nudge-a"><button class="btn btn-primary" onclick="openGuide('${it.g.id}')">Show me</button>
+    <span class="gd-nudge-a"><button class="btn" onclick="openGuide('${it.g.id}')">Show me</button>
       <button class="btn" onclick="gdNudgeDismiss('${it.g.id}')">Not now</button></span>`;
   document.body.appendChild(el);
 }
@@ -7250,7 +7343,7 @@ const DEAL_FIELDS=[   // what a change request compares, in the order the summar
   ['need_keys','Keys'],['down_payment','Down payment'],['down_status','Down payment status'],['owed','Owed'],
   ['trade','Trade'],['trade_stock','Trade stock #'],['tow_vehicle','Tow vehicle'],['notes','Notes']];
 let dealOpenId=null, dealMode='view', dealDraft=null, dealBusy=false, dealsTimer=null, dealsChannel=null, dealsFetching=false, dealsRefetch=false;
-let dealsListTab='active', dealConfirmCancel=false;
+let dealsListTab='active', dealConfirmCancel=false, dealConfirmDiscard=false, dealErr=null, dealFieldErr=null, dealFilled=new Set();
 function dealsState(){ if(!state.deals||typeof state.deals!=='object') state.deals={list:[],events:[],changes:[],fetchedAt:0,seenAt:null}; return state.deals; }
 function dealRole(){ return (state.settings&&state.settings.dealRole)==='service'?'service':'sales'; }
 function dealMe(){ return authUser&&authUser.id||null; }
@@ -7309,6 +7402,18 @@ function dealsStop(){
   state.deals={list:[],events:[],changes:[],fetchedAt:0,seenAt:null};   // customer details stay with the account, not the device
   saveState();
 }
+let dealsLoadErr=null;
+// First load hasn't arrived: say why if it failed (or there's no signal) and offer Try again, instead of spinning forever.
+function dealsLoadingHtml(){
+  const w=!navigator.onLine?'offline':dealsLoadErr;
+  if(!w) return `<div class="panel panel-pad center muted" role="status">${svg(I.refresh)}<p style="margin:0">Loading deals…</p></div>`;
+  const [t,sub]=w==='offline'?['You’re offline, so deals can’t load yet.','They’ll show here once you have signal.']
+    :w==='auth'?['Your sign-in ran out, so deals didn’t load.','Sign in again in Settings, then try again.']
+    :['Deals didn’t load.','Check your signal and try again.'];
+  return `<div class="panel panel-pad dl-loaderr" role="alert">${svg(I.alert)}<div><b>${t}</b><p class="muted">${sub}</p><button class="btn" onclick="dealsRetry()">${svg(I.refresh)} Try again</button></div></div>`;
+}
+function dealsRetry(){ dealsLoadErr=null; render(); if(!supabaseClient&&typeof initSupabase==='function') initSupabase(); dealsFetch(); setTimeout(()=>{ if(!dealsState().fetchedAt&&!dealsFetching&&!dealsLoadErr){ dealsLoadErr='failed'; render(); } },12000); }
+window.dealsRetry=dealsRetry;
 async function dealsFetch(live){
   if(!supabaseClient||!authUser) return;
   if(dealsFetching){ dealsRefetch=true; return; }
@@ -7333,7 +7438,8 @@ async function dealsFetch(live){
     saveState();
     if(hadAny&&live){ const fresh=events.filter(e=>!before.has(e.id)&&dealEventRelevant(e)); if(fresh.length) dealToast(fresh); }
     dealsRefresh();
-  }catch(_){ /* offline or not set up: keep the copy on this device */ }
+    dealsLoadErr=null;
+  }catch(e){ /* offline or not set up: keep the copy on this device */ if(!dealsState().fetchedAt){ { const m=String(e&&e.message||e); dealsLoadErr=/jwt|expired|not authenticated|auth session/i.test(m)?'auth':'failed'; } dealsRefresh(); } }
   finally{ dealsFetching=false; if(dealsRefetch){ dealsRefetch=false; setTimeout(()=>dealsFetch(live),50); } }
 }
 // Re-draw whatever shows deals right now, without disturbing a form that's being filled in.
@@ -7434,7 +7540,7 @@ function viewDeals(){
   const head=`<div class="view-head"><div><div class="eyebrow">Sales to service</div><h1>Deals</h1>
     <p>Every sold unit from Sold to Delivered. Stages follow the 2026 Lot Map.</p></div></div>`;
   if(!authUser&&!ds.fetchedAt) return head+`<div class="panel panel-pad"><p style="margin:0">Sign in to see deals.</p></div>`;
-  if(!ds.fetchedAt) return head+`<div class="panel panel-pad center muted">${svg(I.refresh)}<p style="margin:0">Loading deals…</p></div>`;
+  if(!ds.fetchedAt) return head+dealsLoadingHtml();
   const active=ds.list.filter(dealActive), past=ds.list.filter(d=>!dealActive(d));
   const tabs=`<div class="dl-tabs" role="tablist" aria-label="Which deals">
     <button role="tab" class="dl-tab${dealsListTab==='active'?' on':''}" aria-selected="${dealsListTab==='active'}" onclick="setDealsTab('active')">Active <b>${active.length}</b></button>
@@ -7448,8 +7554,9 @@ function viewDeals(){
     body=(needs.length?dealSection('Needs you',needs.sort(dealByPickup),'',"Change requests to check off, and units the Lot Map can't place."):'')+
       DEAL_STAGES.map(([k,l])=>{
         const list=active.filter(d=>d.stage===k).sort(dealByPickup);
-        return dealSection(k==='delivered'?'Delivered, holding for pick-up':l,list,k==='delivered'?'':`No units at ${l}.`);
-      }).join('');
+        return dealSection(k==='delivered'?'Delivered, holding for pick-up':l,list,'');
+      }).join('')+(()=>{ const empty=DEAL_STAGES.filter(([k])=>k!=='delivered'&&!active.some(d=>d.stage===k)).map(([,l])=>l);
+        return empty.length?`<p class="dl-empty-stages muted">Nothing at ${esc(empty.length>1?empty.slice(0,-1).join(', ')+' or '+empty[empty.length-1]:empty[0])}.</p>`:''; })();
   } else {
     const un=active.filter(d=>!dealHasRep(d)).sort(dealByPickup), mine=active.filter(d=>dealMine(d)).sort(dealByPickup), team=active.filter(d=>dealHasRep(d)&&!dealMine(d)).sort(dealByPickup);
     body=dealSection('Unclaimed',un,'','Sold units nobody has claimed yet. Open yours and tap Claim.')+
@@ -7475,7 +7582,7 @@ function dealIsOpen(){ const b=$('#modalBack'); return !!(b&&b.classList.contain
 function openDeal(id,mode){
   const d=dealById(id); if(!d){ toast('That deal isn’t loaded yet','warn'); return; }
   const mb=$('#modalBack'); if(mb&&mb.classList.contains('show')&&!dealIsOpen()){ closeZoom&&closeZoom(); detailId=null; }
-  dealOpenId=id; dealMode=mode||'view'; dealConfirmCancel=false;
+  dealOpenId=id; dealMode=mode||'view'; dealConfirmCancel=false; dealConfirmDiscard=false; dealErr=null; dealFieldErr=null; dealFilled=new Set();
   if(dealMode==='edit') dealDraft=dealDraftFrom(d);
   $('#modalBox').setAttribute('aria-label','Deal for stock '+d.stock);
   $('#modalBox').innerHTML=dealSheetHtml(d);
@@ -7483,12 +7590,25 @@ function openDeal(id,mode){
   hydrateImages($('#modalBox'));
   const f=$('#modalBox .deal [data-autofocus]')||$('#modalBox .deal .lm-iconbtn'); if(f) setTimeout(()=>f.focus({preventScroll:true}),30);
 }
-function dealClose(){ $('#modalBack').classList.remove('show'); $('#modalBox').setAttribute('aria-label','Details'); dealOpenId=null; dealDraft=null; dealMode='view'; }
+function dealClose(){ $('#modalBack').classList.remove('show'); $('#modalBox').setAttribute('aria-label','Details'); dealOpenId=null; dealDraft=null; dealMode='view'; dealConfirmDiscard=false; dealErr=null; dealFieldErr=null; dealFilled=new Set(); }
+// Unsaved typing (or a pasted email) in the details form?
+function dealDirty(){
+  if(dealMode!=='edit'||!dealDraft) return false; const d=dealById(dealOpenId); if(!d) return false;
+  const a={...dealDraft}, b=dealDraftFrom(d); return JSON.stringify(a)!==JSON.stringify(b);
+}
+// X, the backdrop and Escape come here: ask before throwing away what was typed.
+function dealTryClose(){
+  if(dealDirty()&&!dealConfirmDiscard){ dealConfirmDiscard=true; dealRefreshSheet('.dl-discard .btn'); const b=$('#modalBox'); if(b) b.scrollTop=0; return; }
+  dealClose();
+}
+window.dealTryClose=dealTryClose;
 function dealRefreshSheet(focusSel){
   const d=dealById(dealOpenId), box=$('#modalBox'); if(!d||!box){ return; }
   const body=box.querySelector('.modal-body'), top=body?body.scrollTop:0;
   const activeSel=focusSel||(document.activeElement&&document.activeElement.id?'#'+document.activeElement.id:null);
+  const note=($('#dlNote')||{}).value||'', stOpen=!!(box.querySelector('.dl-stagebox')||{}).open;
   box.innerHTML=dealSheetHtml(d); hydrateImages(box);
+  { const n=box.querySelector('#dlNote'); if(n&&note) n.value=note; const sb=box.querySelector('.dl-stagebox'); if(sb&&stOpen) sb.open=true; }
   const nb=box.querySelector('.modal-body'); if(nb) nb.scrollTop=top;
   const f=activeSel&&box.querySelector(activeSel); if(f) f.focus({preventScroll:true});
 }
@@ -7499,11 +7619,11 @@ function dealSheetHtml(d){
         <div class="eyebrow">Deal · #${esc(d.stock)}</div>
         <h2 style="font-size:20px;margin:0">${esc(dealTitle(d))}</h2>
         <p class="muted" style="margin:2px 0 0;font-size:13px">${esc([dealSub(d), d.rep_name?(mine?'Your deal':d.rep_name+'’s deal'):'Unclaimed'].filter(Boolean).join(' · '))}</p></div></div>
-      <button class="lm-iconbtn" onclick="dealClose()" aria-label="Close deal">${svg(I.x)}</button></div>`;
+      <button class="lm-iconbtn" onclick="dealTryClose()" aria-label="Close deal">${svg(I.x)}</button></div>`;
   if(dealMode==='edit') return `<div class="modal-body deal">${head}${dealFormHtml(d)}</div>`;
   if(dealMode==='assign') return `<div class="modal-body deal">${head}${dealAssignHtml(d)}</div>`;
   if(dealMode==='start') return `<div class="modal-body deal">${head}</div>`;
-  return `<div class="modal-body deal">${head}${dealFlagHtml(d)}${dealStagesHtml(d)}${dealActionsHtml(d,mine,role)}${dealDetailsHtml(d,mine)}${dealItemsHtml(d,role)}${dealChangesHtml(d,role,mine)}${dealNoteHtml(d)}${dealTimelineHtml(d)}${dealFooterHtml(d,mine,role)}</div>`;
+  return `<div class="modal-body deal">${head}${dealFlagHtml(d)}${dealStageBoxHtml(d)}${dealActionsHtml(d,mine,role)}${dealDetailsHtml(d,mine)}${dealItemsHtml(d,role)}${dealChangesHtml(d,role,mine)}${dealNoteHtml(d)}${dealTimelineHtml(d)}${dealFooterHtml(d,mine,role)}</div>`;
 }
 function dealFlagHtml(d){
   if(!dealActive(d)||!d.flag||d.flag==='dismissed') return '';
@@ -7511,6 +7631,15 @@ function dealFlagHtml(d){
     <div class="flex wrap" style="gap:8px"><button class="btn" onclick="dealCancel(true)">Deal fell through</button><button class="btn" onclick="dealDismissFlag()">Keep the deal</button></div></div></div>`;
   return `<div class="dl-flag" role="status">${svg(I.alert)}<div><b>This unit is no longer on the Lot Map</b><p>Was it delivered or picked up?</p>
     <div class="flex wrap" style="gap:8px"><button class="btn" onclick="dealDeliver(false)">Mark delivered</button><button class="btn" onclick="dealDismissFlag()">Dismiss</button></div></div></div>`;
+}
+// One line at the top (the card's bar and where it is now); tap it for every stage.
+function dealStageBoxHtml(d){
+  if(d.stage==='cancelled') return dealStagesHtml(d);
+  const cur=DEAL_ORDER[d.stage]||0, done=!!d.completed_at;
+  const dots=DEAL_STAGES.map(([k,l],i)=>`<span class="dl-dot${i+1<cur||done?' done':i+1===cur?' cur':''}"></span>`).join('');
+  const now=done?(d.picked_up_at?'Delivered and picked up':'Delivered'):d.stage==='delivered'&&d.hold?'Delivered, holding for pick-up':DEAL_STAGE_LABEL[d.stage]||d.stage;
+  const meta=dealStageMeta(d,d.stage);
+  return `<details class="dl-stagebox"><summary><span class="dl-stagebox-t"><b>${done?'Complete':'Now'}: ${esc(now)}</b>${meta?`<span class="muted">${esc(meta)}</span>`:''}<span class="dl-dots" aria-hidden="true">${dots}</span></span><span class="dl-stagebox-more">All stages</span></summary>${dealStagesHtml(d)}</details>`;
 }
 function dealStageMeta(d,k){
   const at=(d.stage_at||{})[k]; if(!at) return '';
@@ -7532,6 +7661,7 @@ function dealStagesHtml(d){
 function dealActionsHtml(d,mine,role){
   if(!dealActive(d)){
     if(d.stage==='cancelled') return `<div class="dl-acts"><button class="btn" onclick="dealReopen()">${svg(I.refresh)} Reopen the deal</button></div>`;
+    if(d.completed_at&&(mine||role==='service')) return `<div class="dl-acts"><button class="btn" onclick="dealReopen()">${svg(I.refresh)} Reopen the deal</button><span class="muted dl-acts-note">Marked delivered by mistake? This puts it back in Active.</span></div>`;
     return '';
   }
   const acts=[];
@@ -7569,7 +7699,7 @@ function dealItemsHtml(d,role){
   const can=role==='service'&&dealActive(d), n=items.filter(i=>i.done).length;
   return `<section class="dl-block"><div class="dl-block-h"><h3>Service checklist</h3><span class="muted">${n} of ${items.length} done</span></div>
     <ul class="dl-items">${items.map((it,i)=>`<li><label class="dl-item${it.done?' done':''}${can?'':' ro'}"><input type="checkbox" id="dlItem${i}" ${it.done?'checked':''} ${can?`onchange="dealToggleItem(${i},this.checked)"`:'disabled'}><span>${esc(it.t)}${it.done&&it.by?`<span class="muted"> · ${esc(it.by)}${it.at?', '+esc(dealFmtWhen(it.at)):''}</span>`:''}</span></label></li>`).join('')}</ul>
-    ${role!=='service'?'<p class="muted dl-hint">Service checks these off. Switch to the service view in Settings to test it.</p>':''}</section>`;
+    ${role!=='service'?`<p class="muted dl-hint">Service checks these off.${lmSandbox()?' Switch to the service view in Settings to test it.':''}</p>`:''}</section>`;
 }
 function dealChangesHtml(d,role,mine){
   const cs=dealsState().changes.filter(c=>c.deal_id===d.id).slice().reverse(); if(!cs.length) return '';
@@ -7581,7 +7711,9 @@ function dealChangesHtml(d,role,mine){
 }
 function dealNoteHtml(d){
   if(!dealActive(d)) return '';
-  return `<section class="dl-block"><label class="fb-label" for="dlNote">Message about this deal</label>
+  const notes=dealEvents(d).filter(e=>e.kind==='note'&&e.text), last=notes.slice(-3);
+  const list=last.length?`<ul class="dl-msgs">${last.map(e=>`<li class="${e.actor_id&&e.actor_id===dealMe()?'me':''}"><span class="dl-msg-h"><b>${esc(e.actor_id&&e.actor_id===dealMe()?'You':e.actor_name||'Someone')}</b><span class="muted">${esc(dealFmtWhen(e.at))}</span></span><span>${esc(e.text)}</span></li>`).join('')}</ul>${notes.length>3?`<p class="muted dl-hint">${notes.length-3} earlier in the Timeline.</p>`:''}`:'';
+  return `<section class="dl-block"><h3 class="dl-msgs-h">Messages${notes.length?` <span class="dl-count">${notes.length}</span>`:''}</h3>${list}<label class="fb-label" for="dlNote">${last.length?'Reply':'Message about this deal'}</label>
     <div class="dl-note"><textarea id="dlNote" class="fb-msg" rows="2" maxlength="1000" placeholder="e.g. Customer’s hitch is 2 in., not 2-5/16 in."></textarea>
     <button class="btn" onclick="dealSendNote(this)">${svg(I.speech)} Send</button></div></section>`;
 }
@@ -7611,31 +7743,41 @@ function dealDraftFrom(d){
 function dealFormHtml(d){
   const f=dealDraft||dealDraftFrom(d), first=!dealHasDetails(d);
   const seg=(name,val,opts)=>`<div class="dl-seg" role="radiogroup" aria-label="${esc(name)}">${opts.map(([v,l])=>`<button type="button" role="radio" aria-checked="${f[val]===v}" class="dl-seg-b${f[val]===v?' on':''}" onclick="dealDraftSet('${val}','${v}')">${esc(l)}</button>`).join('')}</div>`;
-  const inp=(id,label,val,type='text',extra='')=>`<div class="field"><label for="${id}">${esc(label)}</label><input id="${id}" type="${type}" value="${esc(f[val])}" oninput="dealDraft.${val}=this.value" ${extra}></div>`;
-  return `<div class="dl-form">
+  const from=k=>dealFilled.has(k)?' <span class="dl-from">From email</span>':'';
+  const inp=(id,label,val,type='text',extra='')=>{ const bad=dealFieldErr===val;
+    return `<div class="field${dealFilled.has(val)?' dl-filled':''}"><label for="${id}">${esc(label)}${from(val)}</label><input id="${id}" type="${type}" value="${esc(f[val])}" oninput="dealDraft.${val}=this.value;dealFieldTouched(this,'${val}')" ${bad?`aria-invalid="true" aria-describedby="${id}Err"`:''} ${extra}>${bad?`<p class="dl-field-err" id="${id}Err">${svg(I.alert)} Add the customer’s name.</p>`:''}</div>`; };
+  const discard=dealConfirmDiscard?`<div class="dl-discard" role="alert"><b>Discard your changes?</b><span class="muted">What you typed${f.paste?' and the pasted email':''} will be lost.</span><div class="flex wrap" style="gap:8px;margin-top:8px"><button class="btn" onclick="dealConfirmDiscard=false;dealRefreshSheet('#dlCustomer')">Keep editing</button><button class="btn" onclick="dealClose()">Discard</button></div></div>`:'';
+  const err=dealErr?`<p class="mv-note mv-err dl-save-err" role="alert">${svg(I.alert)} <span><b>${esc(dealErr.msg)}</b>${dealErr.more?' '+esc(dealErr.more):''}${dealErr.detail?` <span class="mv-err-d">(${esc(dealErr.detail)})</span>`:''}</span></p>`:'';
+  return `${discard}<div class="dl-form">
     ${first||(dealRole()==='service'&&!dealMine(d))?'':`<p class="dl-note-change">${svg(I.alert)} Details are already with service, so saving sends them a change request to check off.</p>`}
     <details class="dl-paste" ${first&&!f.customer?'open':''}><summary>${svg(I.clipboard)} Paste the service email</summary>
       <p class="muted" style="font-size:12.5px;margin:6px 0">Copy the whole email (subject line too) and paste it here. Check each field after it fills in.</p>
-      <textarea id="dlPaste" class="fb-msg" rows="6" placeholder="Jane Doe PU 12/19 10am, Trade #3511, Signed 12/10&#10;&#10;Service:&#10;PDI&#10;…" oninput="dealDraft.paste=this.value">${esc(f.paste)}</textarea>
+      <textarea id="dlPaste" class="fb-msg" rows="6" placeholder="e.g. Jane Doe PU 12/19 10am, Trade #3511, Signed 12/10 …" oninput="dealDraft.paste=this.value">${esc(f.paste)}</textarea>
       <button class="btn" style="margin-top:8px" onclick="dealFillFromPaste()">${svg(I.bolt)} Fill the form</button></details>
-    ${inp('dlCustomer','Customer name','customer','text','autocomplete="off" maxlength="80" data-autofocus')}
+    ${inp('dlCustomer','Customer name','customer','text','autocomplete="off" autocapitalize="words" maxlength="80" data-autofocus')}
     <div class="dl-2">${inp('dlPDate','Pick-up date','pdate','date')}${inp('dlPTime','Pick-up time','ptime','time')}</div>
     ${inp('dlPNote','Pick-up note (optional)','pickup_note','text','maxlength="80" placeholder="e.g. after 3 PM"')}
-    <div class="field"><span class="dl-lab">Paperwork</span>${seg('Paperwork','signed',[['yes','Signed'],['no','Needs to sign']])}</div>
+    <div class="field${dealFilled.has('signed')?' dl-filled':''}"><span class="dl-lab">Paperwork${from('signed')}</span>${seg('Paperwork','signed',[['yes','Signed'],['no','Needs to sign']])}</div>
     ${f.signed==='yes'?inp('dlSDate','Signed on','signed_date','date'):''}
-    <label class="dl-check"><input type="checkbox" ${f.need_keys?'checked':''} onchange="dealDraft.need_keys=this.checked"> Need keys</label>
+    <label class="dl-check${dealFilled.has('need_keys')?' dl-filled':''}"><input type="checkbox" ${f.need_keys?'checked':''} onchange="dealDraft.need_keys=this.checked;dealFilled.delete('need_keys')"> Need keys${from('need_keys')}</label>
     <div class="dl-2">${inp('dlDown','Down payment ($)','down_payment','number','min="0" step="0.01" inputmode="decimal"')}${inp('dlOwed','Owed ($)','owed','number','min="0" step="0.01" inputmode="decimal"')}</div>
-    <div class="field"><span class="dl-lab">Down payment</span>${seg('Down payment status','down_status',[['collected','Collected'],['needed','Still needed']])}</div>
-    <div class="dl-2">${inp('dlTrade','Trade (year, make, model)','trade','text','maxlength="100" placeholder="e.g. 2015 Jayco Jay Flight, or No trade"')}${inp('dlTradeStk','Trade stock #','trade_stock','text','maxlength="12"')}</div>
+    <div class="field${dealFilled.has('down_status')?' dl-filled':''}"><span class="dl-lab">Down payment${from('down_status')}</span>${seg('Down payment status','down_status',[['collected','Collected'],['needed','Still needed']])}</div>
+    <div class="dl-2">${inp('dlTrade','Trade (year, make, model)','trade','text','maxlength="100" placeholder="e.g. 2015 Jayco Jay Flight, or No trade"')}${inp('dlTradeStk','Trade stock #','trade_stock','text','maxlength="12" inputmode="numeric" autocomplete="off"')}</div>
     ${inp('dlTow','Tow vehicle (year, make, model)','tow_vehicle','text','maxlength="100" placeholder="e.g. 2020 Ford F-150"')}
-    <div class="field"><label for="dlItems">Service items (one per line)</label><textarea id="dlItems" class="fb-msg" rows="4" placeholder="State inspection, temp tags&#10;PDI&#10;Walkthrough&#10;Do not winterize" oninput="dealDraft.items=this.value">${esc(f.items)}</textarea></div>
-    <div class="field"><label for="dlNotes">Notes for service</label><textarea id="dlNotes" class="fb-msg" rows="3" maxlength="2000" oninput="dealDraft.notes=this.value">${esc(f.notes)}</textarea></div>
-    <div class="flex wrap" style="gap:9px;margin-top:6px">
+    <div class="field${dealFilled.has('items')?' dl-filled':''}"><label for="dlItems">Service items (one per line)${from('items')}</label><textarea id="dlItems" class="fb-msg" rows="4" placeholder="e.g. PDI" oninput="dealDraft.items=this.value;dealFieldTouched(this,'items')">${esc(f.items)}</textarea></div>
+    <div class="field${dealFilled.has('notes')?' dl-filled':''}"><label for="dlNotes">Notes for service${from('notes')}</label><textarea id="dlNotes" class="fb-msg" rows="3" maxlength="2000" oninput="dealDraft.notes=this.value;dealFieldTouched(this,'notes')">${esc(f.notes)}</textarea></div>
+    ${err}<div class="flex wrap" style="gap:9px;margin-top:6px">
       <button class="btn btn-primary" id="dlSave" onclick="dealSaveDetails(this)">${svg(I.check)} ${dealRole()==='service'&&!dealMine(d)?'Save details':first?'Save and send to service':'Send change request'}</button>
-      <button class="btn" onclick="dealMode='view';dealDraft=null;dealRefreshSheet()">Cancel</button></div>
+      <button class="btn" onclick="dealMode='view';dealDraft=null;dealErr=null;dealFieldErr=null;dealFilled=new Set();dealRefreshSheet()">Cancel</button></div>
   </div>`;
 }
-function dealDraftSet(k,v){ if(!dealDraft) return; dealDraft[k]=dealDraft[k]===v?'':v; dealRefreshSheet(`.dl-seg-b[onclick*="'${k}','${v}'"]`); }
+// Typing in a field clears its error and its "From email" mark, without redrawing the form (the keyboard stays up).
+function dealFieldTouched(el,k){
+  if(k&&dealFilled.delete(k)){ const fd=el.closest('.field'); if(fd){ fd.classList.remove('dl-filled'); const t=fd.querySelector('.dl-from'); if(t) t.remove(); } }
+  if(el.getAttribute('aria-invalid')==='true'&&String(el.value).trim()){ el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); const m=$('#'+el.id+'Err'); if(m) m.remove(); dealFieldErr=null; }
+}
+window.dealFieldTouched=dealFieldTouched;
+function dealDraftSet(k,v){ if(!dealDraft) return; dealFilled.delete(k); dealDraft[k]=dealDraft[k]===v?'':v; dealRefreshSheet(`.dl-seg-b[onclick*="'${k}','${v}'"]`); }
 // The service email template: "(Name) PU, Trade stock #/ no trade, Signed with signed date or needs to sign", then
 // Service: (one item per line), Finance: (Down payment- $, Owed: $, CUSTOMER HAS SIGNED, NEED KEYS), TRADE-,
 // TOW VEHICLE-, Sales Person-. Anything it can't place goes into Notes.
@@ -7700,6 +7842,7 @@ function dealFillFromPaste(){
   const p=dealParseEmail(dealDraft.paste||''), keys=Object.keys(p).filter(k=>k!=='salesperson');
   if(!keys.length){ toast('Nothing in that text matched the service email. Fill in the form instead.','warn'); return; }
   for(const k of keys){ if(k==='notes'&&dealDraft.notes&&!dealDraft.notes.includes(p.notes)) dealDraft.notes=dealDraft.notes+'\n'+p.notes; else dealDraft[k]=p[k]; }
+  dealFilled=new Set(keys); if(dealFieldErr&&dealDraft[dealFieldErr]) dealFieldErr=null;
   dealRefreshSheet('#dlCustomer');
   const d=dealById(dealOpenId), sp=p.salesperson, mine=dealMyName();
   const warn=sp&&mine&&!mine.toLowerCase().includes(sp.toLowerCase().split(' ')[0])?` The email names ${sp} as the salesperson.`:'';
@@ -7768,12 +7911,21 @@ async function dealAssignSave(btn){
 window.dealAssignOpen=dealAssignOpen; window.dealAssignSave=dealAssignSave;
 
 /* ---- writes ---- */
-async function dealWrite(fn,okMsg){
+// Plain words for a failed write. opt.onError gets {msg, more, detail} to show in the sheet; otherwise a toast.
+function dealErrWords(raw){
+  const m=String(raw||'');
+  if(m==='offline'||!navigator.onLine) return {msg:'You’re offline, so this didn’t save.',more:'Nothing is lost here. Try again when you have signal.'};
+  if(/jwt|expired|not authenticated|auth session|sign in/i.test(m)) return {msg:'Your sign-in ran out, so this didn’t save.',more:'Sign in again in Settings, then try again. What you typed stays here.'};
+  if(/claimed it first/i.test(m)) return {msg:'Someone else claimed this deal first.'};
+  return {msg:'Didn’t save. Check your signal and try again.',detail:/fetch|network/i.test(m)?'':m};
+}
+async function dealWrite(fn,okMsg,opt){
   if(dealBusy) return false;
-  if(!supabaseClient||!authUser||!navigator.onLine){ toast('You’re offline. Try again when you’re connected.','warn'); return false; }
+  const fail=raw=>{ const w=dealErrWords(raw); if(opt&&opt.onError) opt.onError(w); else toast(w.msg+(w.more?' '+w.more:''),'warn'); };
+  if(!supabaseClient||!authUser||!navigator.onLine){ fail('offline'); return false; }
   dealBusy=true;
-  try{ await fn(); if(okMsg) toast(okMsg,'ok'); await dealsFetch(); return true; }
-  catch(e){ toast('Couldn’t save: '+String(e&&e.message||e),'warn'); return false; }
+  try{ await fn(); if(okMsg) toast(okMsg,'ok',opt&&opt.undo?{label:'Undo',fn:opt.undo}:null); await dealsFetch(); return true; }
+  catch(e){ fail(String(e&&e.message||e)); return false; }
   finally{ dealBusy=false; }
 }
 async function dealLog(dealId,kind,extra){
@@ -7789,14 +7941,14 @@ async function dealClaim(){
     await dealLog(d.id,'claim');
   },'Claimed. Add the deal details next.');
 }
-function dealEdit(){ const d=dealById(dealOpenId); if(!d) return; dealMode='edit'; dealDraft=dealDraftFrom(d); dealRefreshSheet(dealHasDetails(d)?'#dlCustomer':'#dlPaste'); }
+function dealEdit(){ const d=dealById(dealOpenId); if(!d) return; dealMode='edit'; dealDraft=dealDraftFrom(d); dealErr=null; dealFieldErr=null; dealFilled=new Set(); dealConfirmDiscard=false; dealRefreshSheet(dealHasDetails(d)?'#dlCustomer':'#dlPaste'); }
 async function dealSaveDetails(btn){
   const d=dealById(dealOpenId); if(!d||!dealDraft) return;
   const row=dealDraftToRow(dealDraft,d), first=!dealHasDetails(d);
-  if(!row.customer){ toast('Add the customer’s name first','warn'); const c=$('#dlCustomer'); if(c) c.focus(); return; }
+  if(!row.customer){ dealFieldErr='customer'; dealErr=null; dealRefreshSheet('#dlCustomer'); const c=$('#dlCustomer'); if(c) c.scrollIntoView({block:'center'}); return; }
   const {lines,diff}=dealDiff(d,row);
   if(!first&&!lines.length){ dealMode='view'; dealDraft=null; dealRefreshSheet(); toast('No changes to send'); return; }
-  if(btn){ btn.disabled=true; }
+  if(btn){ btn.disabled=true; } dealErr=null;
   const ok=await dealWrite(async()=>{
     const svc=dealRole()==='service'&&!dealMine(d);
     await dealPatch(d.id,{...row,...(first?{details_at:new Date().toISOString()}:{}),...(dealHasRep(d)||svc?{}:{rep_id:dealMe(),rep_name:dealMyName(),rep_email:dealMyEmail()||null})});
@@ -7808,9 +7960,10 @@ async function dealSaveDetails(btn){
       if(error) throw error;
       await dealLog(d.id,'change',{text:lines.length>1?`${lines[0]} (+${lines.length-1} more)`:lines[0]});
     }
-  },first?(dealRole()==='service'&&!dealMine(d)?'Details saved':'Sent to service'):(dealRole()==='service'&&!dealMine(d)?'Details updated':'Change request sent to service'));
+  },first?(dealRole()==='service'&&!dealMine(d)?'Details saved':'Sent to service'):(dealRole()==='service'&&!dealMine(d)?'Details updated':'Change request sent to service'),
+  {onError:w=>{ dealErr=w; if(dealIsOpen()&&dealMode==='edit'){ dealRefreshSheet('#dlSave'); const e=$('#modalBox .dl-save-err'); if(e) e.scrollIntoView({block:'center'}); } else toast(w.msg,'warn'); }});
   if(btn) btn.disabled=false;
-  if(ok){ dealMode='view'; dealDraft=null; dealRefreshSheet(); }
+  if(ok){ dealMode='view'; dealDraft=null; dealErr=null; dealFilled=new Set(); dealRefreshSheet(); }
 }
 async function dealToggleItem(i,done){
   const d=dealById(dealOpenId); if(!d) return;
@@ -7823,6 +7976,7 @@ async function dealToggleItem(i,done){
   });
 }
 async function dealChangeStatus(id,status){
+  const prev=dealsState().changes.find(x=>x.id===id), before=prev?{status:prev.status,seen_by_name:prev.seen_by_name||null,seen_at:prev.seen_at||null,done_by_name:null,done_at:null}:null;
   const d=dealById(dealOpenId); if(!d) return;
   const now=new Date().toISOString(), me=dealMyName();
   await dealWrite(async()=>{
@@ -7830,8 +7984,12 @@ async function dealChangeStatus(id,status){
     const c=dealsState().changes.find(x=>x.id===id); if(status==='done'&&c&&!c.seen_at){ patch.seen_by_name=me; patch.seen_at=now; }
     const {error}=await supabaseClient.from('deal_changes').update(patch).eq('id',id); if(error) throw error;
     await dealLog(d.id,status);
-  },status==='seen'?'Marked as seen':'Marked as done');
+  },status==='seen'?'Marked as seen':'Marked as done',status==='done'&&before?{undo:()=>dealChangeUndo(id,before)}:null);
 }
+async function dealChangeUndo(id,before){
+  await dealWrite(async()=>{ const {error}=await supabaseClient.from('deal_changes').update(before).eq('id',id); if(error) throw error; },'Change request back on the list');
+}
+window.dealChangeUndo=dealChangeUndo;
 async function dealSendNote(btn){
   const d=dealById(dealOpenId), t=($('#dlNote')||{}).value; if(!d) return;
   if(!t||!t.trim()){ toast('Write a message first','warn'); return; }
@@ -7846,15 +8004,21 @@ async function dealSetStage(k){
 }
 async function dealDeliver(hold){
   const d=dealById(dealOpenId); if(!d) return;
-  const now=new Date().toISOString();
+  const now=new Date().toISOString(), before={stage:d.stage,hold:!!d.hold,flag:d.flag||null,stage_at:{...(d.stage_at||{})},completed_at:d.completed_at||null};
   await dealWrite(async()=>{ await dealPatch(d.id,{stage:'delivered',hold:!!hold,flag:null,stage_at:{...(d.stage_at||{}),delivered:now},completed_at:hold?null:now}); await dealLog(d.id,'delivered',{stage:'delivered',text:hold?'hold':null}); },
-    hold?'Delivered, holding for pick-up':'Delivered. The deal is complete.');
+    hold?'Delivered, holding for pick-up':'Delivered. The deal is complete.',{undo:()=>dealUndo(d.id,before)});
 }
 async function dealPickedUp(){
   const d=dealById(dealOpenId); if(!d) return;
-  const now=new Date().toISOString();
-  await dealWrite(async()=>{ await dealPatch(d.id,{hold:false,picked_up_at:now,completed_at:now}); await dealLog(d.id,'pickup'); },'Picked up. The deal is complete.');
+  const now=new Date().toISOString(), before={hold:!!d.hold,picked_up_at:d.picked_up_at||null,completed_at:d.completed_at||null};
+  await dealWrite(async()=>{ await dealPatch(d.id,{hold:false,picked_up_at:now,completed_at:now}); await dealLog(d.id,'pickup'); },'Picked up. The deal is complete.',{undo:()=>dealUndo(d.id,before)});
 }
+// Undo from the toast: put the deal back exactly as it was.
+async function dealUndo(id,before){
+  await dealWrite(async()=>{ await dealPatch(id,before); await dealLog(id,'reopen',{stage:before.stage||null,text:'undo'}); },'Undone. The deal is active again.');
+  if(dealIsOpen()&&dealOpenId===id) dealRefreshSheet();
+}
+window.dealUndo=dealUndo;
 async function dealCancel(sure){
   const d=dealById(dealOpenId); if(!d||!sure) return;
   dealConfirmCancel=false;
@@ -7919,8 +8083,8 @@ async function dealStart(btn){
 function dealRowHtml(u){
   if(!authUser||!u||!u.stock) return '';
   const d=dealForStock(u.stock);
-  if(d) return `<dt>Deal</dt><dd>${dealStageChip(d,d.hold?'Delivered · holding':DEAL_STAGE_LABEL[d.stage]||d.stage)}<span class="muted"> · ${esc(d.rep_name||'Unclaimed')}</span> <button class="btn lot-maplink" onclick="openDeal('${d.id}')">${svg(I.deal)} Open deal</button></dd>`;
-  if(u.availability==='pending') return `<dt>Deal</dt><dd><span class="muted">Sold? No deal yet.</span> <button class="btn lot-maplink" onclick="openDealStart('${esc(String(u.stock).replace(/\D/g,''))}')">${svg(I.plus)} Start a deal</button></dd>`;
+  if(d) return `<dt>Deal</dt><dd><span class="nowrap">${dealStageChip(d,d.hold?'Delivered · holding':DEAL_STAGE_LABEL[d.stage]||d.stage)}<span class="muted"> · ${esc(d.rep_name||'Unclaimed')}</span></span><span class="row-acts"><button class="btn lot-maplink" onclick="openDeal('${d.id}')">${svg(I.deal)} Open deal</button></span></dd>`;
+  if(u.availability==='pending') return `<dt>Deal</dt><dd><span class="muted">Sold? No deal yet.</span><span class="row-acts"><button class="btn lot-maplink" onclick="openDealStart('${esc(String(u.stock).replace(/\D/g,''))}')">${svg(I.plus)} Start a deal</button></span></dd>`;
   return '';
 }
 window.openDeal=openDeal; window.dealClose=dealClose; window.setDealsTab=setDealsTab; window.dealClaim=dealClaim; window.dealEdit=dealEdit;
@@ -8010,10 +8174,12 @@ function svWhen(d){
 function svItems(d){ const it=Array.isArray(d.service_items)?d.service_items:[]; return it.length?`Checklist ${it.filter(i=>i.done).length} of ${it.length}`:''; }
 function svRowHtml(d,extra){
   const st=d.hold?'Delivered · holding':DEAL_STAGE_LABEL[d.stage]||d.stage;
-  return `<button class="sv-row" onclick="openDeal('${d.id}')"><span class="sv-tag">#${esc(d.stock)}</span>
-    <span class="sv-main"><b>${esc(dealTitle(d))}</b><span class="muted">${esc([st,d.customer,d.rep_name].filter(Boolean).join(' · '))}</span>${extra||''}</span>
+  return `<button class="sv-row" onclick="openDeal('${d.id}')">
+    <span class="sv-main"><span class="sv-title"><span class="sv-tag">#${esc(d.stock)}</span><b>${esc(dealTitle(d))}</b></span><span class="muted">${esc([st,d.customer,d.rep_name].filter(Boolean).join(' · '))}</span>${extra||''}</span>
     ${svg(I.chevR)}</button>`;
 }
+// Today and past-due pick-ups read in red; later ones stay amber.
+function svWhyCls(d){ return /^(Today|Past due)/.test(svWhen(d))?' urgent':''; }
 const SV_CATS=[['pulled','Pulled',d=>d.stage==='pulled'],['service','Service Bay',d=>d.stage==='service'],['wash','Wash Pad',d=>d.stage==='wash'],['bay','Delivery Bay',d=>d.stage==='bay'],
   ['hold','Holding',d=>d.stage==='delivered'&&d.hold],['details','Details needed',d=>!dealHasDetails(d)],['offmap','Not on the map',d=>d.flag==='gone'||d.flag==='unsold']];
 function svSetCat(k){ svCat=k; const sc=appScroller(), top=sc.scrollTop; render(); sc.scrollTop=top; }
@@ -8298,12 +8464,12 @@ function opsFocusSearch(){ const i=$('#mvq'); if(i){ i.scrollIntoView({block:'ce
 function viewServiceDash(){
   const ds=dealsState();
   if(!authUser&&!ds.fetchedAt) return `<div class="panel panel-pad"><p style="margin:0">Sign in to see deals.</p></div>`;
-  if(!ds.fetchedAt) return `<div class="panel panel-pad center muted">${svg(I.refresh)}<p style="margin:0">Loading deals…</p></div>`;
+  if(!ds.fetchedAt) return dealsLoadingHtml();
   const active=ds.list.filter(dealActive);
   const todayN=active.filter(d=>/^(Today|Past due)/.test(svWhen(d))).length;
   const changes=ds.changes.filter(c=>c.status!=='done'&&active.some(d=>d.id===c.deal_id)).slice().reverse();
   const newCh=changes.filter(c=>c.status==='open').length, details=active.filter(d=>!dealHasDetails(d)).length, reqs=rqOpen().length;
-  const top=active.map(d=>({d,s:svScore(d)})).filter(x=>x.s>=20).sort((a,b)=>b.s-a.s).slice(0,5);
+  const top=active.map(d=>({d,s:svScore(d)})).filter(x=>x.s>=20).sort((a,b)=>b.s-a.s).slice(0,3);
   const counts=Object.fromEntries(SV_CATS.map(([k,,f])=>[k,active.filter(f).length]));
   if(!svCat||!counts[svCat]) svCat=(SV_CATS.find(([k])=>counts[k])||SV_CATS[0])[0];
   const cat=SV_CATS.find(([k])=>k===svCat), catList=active.filter(cat[2]).sort(dealByPickup);
@@ -8314,13 +8480,14 @@ function viewServiceDash(){
     :todayN?`<button class="btn btn-primary btn-mission" onclick="svJump('svWeek')">${svg(I.clock)} See today’s pick-ups</button>`
     :`<button class="btn btn-primary btn-mission" onclick="go('deals')">${svg(I.deal)} Open Deals</button>`;
   const tiles=[opsTile(todayN,todayN===1?'Pick-up today':'Pick-ups today','clay',"svJump('svWeek')"),opsTile(newCh,newCh===1?'Change request':'Change requests','amber',"svJump('svChanges')"),opsTile(active.length,'Active deals','',"go('deals')")];
+  if(!active.length) return opsHeroHtml(points,cta,tiles)+dealFeedHtml();   // nothing active: the greeting says so; no empty panels
   return opsHeroHtml(points,cta,tiles)+`
   <div class="sv-cols"><div class="sv-col">
     <section class="panel sv-panel"><h2>Top priority</h2><p class="muted sv-sub">Ranked by pick-up time and what’s still left to do.</p>
       ${top.length?top.map(({d},i)=>{ const w=svWhen(d), oc=dealOpenChanges(d).some(c=>c.status==='open');
         const why=[w?`Pick-up ${w}`:'',oc?'Change waiting':'',d.flag?'Check the Lot Map':'',!dealHasDetails(d)?'Details needed':''].filter(Boolean)[0]||'';
         const chips=[d.down_status==='needed'?'<span class="dl-chip clay">Down payment needed</span>':'',svItems(d)?`<span class="dl-chip muted">${svItems(d)}</span>`:''].join('');
-        return `<div class="sv-pri"><span class="sv-rank${i===0?' first':''}">${i+1}</span>${svRowHtml(d,`<span class="sv-why">${esc(why)}</span>${chips?`<span class="dl-chips">${chips}</span>`:''}`)}</div>`; }).join('')
+        return `<div class="sv-pri"><span class="sv-rank${i===0?' first':''}">${i+1}</span>${svRowHtml(d,`<span class="sv-why${w&&why.startsWith('Pick-up')?svWhyCls(d):''}">${esc(why)}</span>${chips?`<span class="dl-chips">${chips}</span>`:''}`)}</div>`; }).join('')
         :`<p class="dl-empty muted">Nothing urgent right now.</p>`}
     </section>
     <div class="panel lm-dash sv-report">
@@ -8328,11 +8495,11 @@ function viewServiceDash(){
       <div class="panel-pad">
         <div class="lm-rep-filters" role="group" aria-label="Show">${SV_CATS.map(([k,t])=>{ const n=counts[k];
           return `<button class="lm-rep-f${svCat===k?' on':''}${n?'':' zero'}" aria-pressed="${svCat===k}" ${n?`onclick="svSetCat('${k}')"`:'disabled'}><span class="lm-rep-f-l">${stIcon(k)}${esc(t)}</span><b>${n}</b></button>`; }).join('')}</div>
-        <div class="sv-list">${catList.length?catList.map(d=>svRowHtml(d,`<span class="sv-why">${esc([svWhen(d)?'Pick-up '+svWhen(d):'',svItems(d)].filter(Boolean).join(' · '))}</span>`)).join(''):`<p class="dl-empty muted">None right now.</p>`}</div>
+        <div class="sv-list">${catList.length?catList.map(d=>svRowHtml(d,`<span class="sv-why${svWhyCls(d)}">${esc([svWhen(d)?'Pick-up '+svWhen(d):'',svItems(d)].filter(Boolean).join(' · '))}</span>`)).join(''):`<p class="dl-empty muted">None right now.</p>`}</div>
         <div class="lm-dash-foot"><span></span><button class="btn" onclick="go('deals')">${svg(I.deal)} Open Deals</button></div>
       </div></div>
   </div><div class="sv-col">
-    <section class="panel sv-panel" id="svChanges"><h2>Change requests</h2>
+    <section class="panel sv-panel${changes.length?' has-open':''}" id="svChanges"><h2>Change requests${changes.length?` <span class="dl-count">${changes.length}</span>`:''}</h2>
       ${changes.length?changes.slice(0,8).map(c=>{ const d=dealById(c.deal_id); return `<div class="sv-ch${c.status==='open'?' open':''}">
         <div class="sv-ch-t"><span class="sv-tag">#${esc(d.stock)}</span><span>${esc(c.summary.split('\n')[0])}${c.summary.includes('\n')?' (+ more)':''}</span></div>
         <div class="sv-ch-m muted">${esc(c.by_name||'')} · ${esc(dealFmtWhen(c.at))}${c.status==='seen'?' · seen by '+esc(c.seen_by_name||'service'):''}</div>
@@ -8340,9 +8507,13 @@ function viewServiceDash(){
         :`<p class="dl-empty muted">No change requests waiting.</p>`}
     </section>
     <section class="panel sv-panel" id="svWeek"><h2>Pick-ups this week</h2>
-      ${week.length?week.map(d=>{ const ready=[d.stage==='bay'?`<span class="dl-chip mint">${stIcon('bay')}In the delivery bay</span>`:`<span class="dl-chip amber">${stIcon(d.stage)}${esc(DEAL_STAGE_LABEL[d.stage]||d.stage)}</span>`,
-          svItems(d)?`<span class="dl-chip muted">${svItems(d)}</span>`:'', d.down_status==='needed'?'<span class="dl-chip clay">Down payment needed</span>':'', d.signed===false?'<span class="dl-chip clay">Needs to sign</span>':''].join('');
-        return svRowHtml(d,`<span class="sv-why">${esc(svWhen(d))}</span><span class="dl-chips">${ready}</span>`); }).join('')
+      ${week.length?(()=>{ let lastDay='';
+        return week.map(d=>{ const w=svWhen(d), t=svPickupDay(d), day=/^(Today|Tomorrow|Past due)/.test(w)?w.match(/^(Today|Tomorrow|Past due)/)[1]:t.toLocaleDateString([], {weekday:'long',month:'short',day:'numeric'});
+          const time=(t.getHours()||t.getMinutes())?t.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'No time set';
+          const ready=[d.stage==='bay'?`<span class="dl-chip mint">${stIcon('bay')}In the delivery bay</span>`:'',
+            svItems(d)?`<span class="dl-chip muted">${svItems(d)}</span>`:'', d.down_status==='needed'?'<span class="dl-chip clay">Down payment needed</span>':'', d.signed===false?'<span class="dl-chip clay">Needs to sign</span>':''].join('');
+          const hd=day!==lastDay?`<h3 class="sv-day${day==='Today'||day==='Past due'?' urgent':''}">${esc(day)}</h3>`:''; lastDay=day;
+          return hd+svRowHtml(d,`<span class="sv-why${svWhyCls(d)}">${esc(time)}</span>${ready?`<span class="dl-chips">${ready}</span>`:''}`); }).join(''); })()
         :`<p class="dl-empty muted">No pick-ups booked in the next 7 days.</p>`}
     </section>
     ${dealFeedHtml()}
@@ -8435,7 +8606,7 @@ window.lotMapToggleYard=lotMapToggleYard; window.lotYardTap=lotYardTap;
    A short form (type, message, optional screenshot) posted to the send-feedback Edge Function, which saves it and
    emails feedback@lotmaster.pro. Lot Master adds the screen, the unit last opened, the device and the app version. */
 let fbPrevRoute='dashboard', fbLastUnitId=null;
-let fb={kind:null, msg:'', img:null, busy:false};
+let fb={kind:null, msg:'', img:null, busy:false}, fbErr=null;
 const FB_KINDS=[['wrong','Something’s wrong'],['missing','Something’s missing'],['slow','Slow or confusing'],['idea','An idea']];
 const FB_SCREENS={dashboard:'Dashboard',study:'Study',browse:'Browse',map:'Map',settings:'Settings'};
 function fbContext(){
@@ -8470,8 +8641,9 @@ function fbHtml(){
     <div class="fb-count muted" id="fbCount" aria-live="polite">${fb.msg.length?`${fb.msg.length} / 4,000`:''}</div>
     <div class="fb-shot">${fb.img?`<img src="${fb.img.url}" alt="Your screenshot"><div><b>Screenshot added</b><button type="button" class="linkbtn" onclick="fbClearImg()">Remove</button></div>`
       :`<label class="btn fb-add">${svg(I.img)} Add a screenshot or photo<input type="file" accept="image/*" class="sr-only" onchange="fbPickImg(this)"></label>`}</div>
-    <details class="fb-ctx"><summary>Sent with your feedback</summary>
+    <details class="fb-ctx"><summary>Also sent: your email, this screen, the unit you had open, your device and app version</summary>
       <ul>${[['From',authUser&&authUser.email||storedAuthEmail()||''],['Screen',c.screen],['Unit',c.unit||'None open'],['Device',c.device],['App',c.app]].map(([k,v])=>`<li><span>${k}</span>${esc(v)}</li>`).join('')}</ul></details>
+    ${fbErr?`<p class="mv-note mv-err fb-err" role="alert">${svg(I.alert)} <span><b>${esc(fbErr.msg)}</b>${fbErr.mail?` You can also email <a href="mailto:feedback@lotmaster.pro">feedback@lotmaster.pro</a>.`:''}${fbErr.detail?` <span class="mv-err-d">(${esc(fbErr.detail)})</span>`:''}</span></p>`:''}
     <div class="flex wrap" style="gap:9px;margin-top:14px">
       <button class="btn btn-primary" id="fbSend" onclick="fbSend(this)">${svg(I.mail)} Send</button>
       <button class="btn" onclick="fbClose()">Cancel</button>
@@ -8482,7 +8654,7 @@ function fbHtml(){
 function fbIsOpen(){ const b=$('#modalBack'); return !!(b&&b.classList.contains('show')&&$('#modalBox .fb')); }
 function fbClose(){ $('#modalBack').classList.remove('show'); $('#modalBox').setAttribute('aria-label','Details'); }
 function fbRefresh(focusSel){ const box=$('#modalBox'); if(!box) return; box.innerHTML=fbHtml(); const f=focusSel&&box.querySelector(focusSel); if(f) f.focus({preventScroll:true}); }
-function fbSetKind(k){ fb.kind=k; fbRefresh(`.fb-kind[onclick*="'${k}'"]`); }
+function fbSetKind(k){ fb.kind=k; if(fbErr&&/type/.test(fbErr.msg)) fbErr=null; fbRefresh(`.fb-kind[onclick*="'${k}'"]`); }
 function fbCount(){ const el=$('#fbCount'); if(el) el.textContent=fb.msg.length?`${fb.msg.length.toLocaleString()} / 4,000`:''; }
 function fbClearImg(){ fb.img=null; fbRefresh('.fb-add'); }
 // Shrink a picked image to at most 1600px on its long side, as JPEG, before it's sent.
@@ -8502,9 +8674,10 @@ async function fbPickImg(input){
 }
 async function fbSend(btn){
   if(fb.busy) return;
-  if(!fb.kind){ toast('Pick a type of feedback first','warn'); const k=$('.fb-kind'); if(k) k.focus(); return; }
-  if(!fb.msg.trim()){ toast('Write a short message first','warn'); const m=$('#fbMsg'); if(m) m.focus(); return; }
-  if(!supabaseClient||!navigator.onLine){ toast('You’re offline. Try again when you’re connected, or email feedback@lotmaster.pro.','warn'); return; }
+  if(!fb.kind){ fbErr={msg:'Pick a type of feedback first.'}; fbRefresh('.fb-kind'); return; }
+  if(!fb.msg.trim()){ fbErr={msg:'Write a short message first.'}; fbRefresh('#fbMsg'); return; }
+  if(!supabaseClient||!navigator.onLine){ fbErr={msg:'You’re offline, so this didn’t send. Your message is still here.',mail:true}; fbRefresh('#fbSend'); return; }
+  fbErr=null;
   fb.busy=true; if(btn){ btn.disabled=true; btn.innerHTML=`${svg(I.refresh)} Sending…`; }
   try{
     const {data}=await supabaseClient.auth.getSession(); const tok=data&&data.session&&data.session.access_token;
@@ -8514,11 +8687,12 @@ async function fbSend(btn){
       body:JSON.stringify({kind:fb.kind,message:fb.msg.trim(),context:fbContext(),image:fb.img?{data:fb.img.data,type:fb.img.type}:null})});
     const out=await r.json().catch(()=>({}));
     if(!r.ok||!out.ok) throw new Error(out.error||`Couldn’t send (error ${r.status}).`);
-    fb={kind:null,msg:'',img:null,busy:false};
+    fb={kind:null,msg:'',img:null,busy:false}; fbErr=null;
     fbClose(); toast('Thanks! Your feedback was sent.','ok');
   }catch(e){
-    fb.busy=false; if(btn){ btn.disabled=false; btn.innerHTML=`${svg(I.mail)} Send`; }
-    toast(String(e&&e.message||e),'warn');
+    fb.busy=false; const m=String(e&&e.message||e);
+    fbErr=/sign in/i.test(m)?{msg:'Your sign-in ran out, so this didn’t send. Sign in again, then send it. Your message is still here.'}:{msg:'Didn’t send. Check your signal and try again. Your message is still here.',mail:true,detail:/fetch|network/i.test(m)?'':m};
+    fbRefresh('#fbSend');
   }
 }
 window.openFeedback=openFeedback; window.fbClose=fbClose; window.fbSetKind=fbSetKind; window.fbCount=fbCount; window.fbClearImg=fbClearImg; window.fbPickImg=fbPickImg; window.fbSend=fbSend;
@@ -8587,7 +8761,7 @@ function gateCardHtml(){
     <form onsubmit="event.preventDefault();authSignUp(document.getElementById('gateGo'))" novalidate>
       <div class="field"><label for="authName">Your name</label><input id="authName" type="text" autocomplete="name" autocapitalize="words" placeholder="First and last name" value="${esc(currentRepName())}"></div>
       <div class="field"><label for="authEmail">Work email</label><input id="authEmail" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@clearcreekrvs.com"></div>
-      <div class="field"><label for="authPassword">Create a password</label><input id="authPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters"><div class="hint">At least 8 characters.</div></div>
+      <div class="field"><label for="authPassword">Create a password</label><div class="pw-wrap"><input id="authPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters"><button type="button" class="pw-eye" aria-pressed="false" aria-label="Show password" onclick="gatePwToggle(this)">Show</button></div><div class="hint">At least 8 characters.</div></div>
       <button id="gateGo" type="submit" class="btn btn-primary gate-primary">${svg(I.bolt)} Create account</button>
     </form>
     <div class="gate-links" style="justify-content:center"><span class="muted" style="font-size:13.5px">Already have an account?</span><button class="gate-link" onclick="gateSetMode('signin')">Sign in</button></div>`;
@@ -8607,7 +8781,7 @@ function gateCardHtml(){
       <div class="field"><label for="resetCode">${AUTH_CODE_LEN}-digit code</label>
         <input id="resetCode" class="auth-code-input" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="10" placeholder="${'0'.repeat(AUTH_CODE_LEN)}"
           oninput="this.value=this.value.replace(/\D/g,'').slice(0,10); if(this.value.length===${AUTH_CODE_LEN}){ const p=document.getElementById('authPassword'); if(p&&!p.value) p.focus(); }"></div>
-      <div class="field"><label for="authPassword">New password</label><input id="authPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters"></div>
+      <div class="field"><label for="authPassword">New password</label><div class="pw-wrap"><input id="authPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters"><button type="button" class="pw-eye" aria-pressed="false" aria-label="Show password" onclick="gatePwToggle(this)">Show</button></div></div>
       <button id="gateGo" type="submit" class="btn btn-primary gate-primary">${svg(I.check)} Save and sign in</button>
     </form>
     <div class="gate-links">
@@ -8624,7 +8798,7 @@ function gateCardHtml(){
     <h2 id="gateHead">Choose a new password</h2>
     <p class="gate-lede">${authUser&&authUser.email?`For <b style="color:var(--text)">${esc(authUser.email)}</b>. `:''}You'll use it to sign in from now on.</p>
     <form onsubmit="event.preventDefault();gateSaveNewPassword(document.getElementById('gateGo'))" novalidate>
-      <div class="field"><label for="authPassword">New password</label><input id="authPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters"></div>
+      <div class="field"><label for="authPassword">New password</label><div class="pw-wrap"><input id="authPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters"><button type="button" class="pw-eye" aria-pressed="false" aria-label="Show password" onclick="gatePwToggle(this)">Show</button></div></div>
       <button id="gateGo" type="submit" class="btn btn-primary gate-primary">${svg(I.check)} Save and open Lot Master</button>
     </form>`;
   // sign in (default)
@@ -8632,10 +8806,10 @@ function gateCardHtml(){
     <h2 id="gateHead">Welcome back</h2>
     <p class="gate-lede">Sign in with your Clear Creek RVs work email.</p>
     ${gateNotice?`<div class="gate-note" role="status">${svg(I.alert)}<span>${esc(gateNotice)}</span></div>`:''}
-    ${authLibFailed?`<div class="gate-note" role="status">${svg(I.alert)}<span>Can't reach sign-in right now. Check your connection, then <button class="gate-link" style="min-height:0" onclick="gateRetry(this)">try again</button>.</span></div>`:''}
+    ${authLibFailed?`<div class="gate-note" role="status">${svg(I.alert)}<span>Can't reach sign-in right now. Check your connection.<button class="btn gate-retry" onclick="gateRetry(this)">${svg(I.refresh)} Try again</button></span></div>`:''}
     <form onsubmit="event.preventDefault();authSignIn(document.getElementById('gateGo'))" novalidate>
       <div class="field"><label for="authEmail">Work email</label><input id="authEmail" type="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="you@clearcreekrvs.com"></div>
-      <div class="field"><label for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="Password"></div>
+      <div class="field"><label for="authPassword">Password</label><div class="pw-wrap"><input id="authPassword" type="password" autocomplete="current-password" placeholder="Password"><button type="button" class="pw-eye" aria-pressed="false" aria-label="Show password" onclick="gatePwToggle(this)">Show</button></div></div>
       <button id="gateGo" type="submit" class="btn btn-primary gate-primary">${svg(I.play)} Sign in</button>
     </form>
     <div class="gate-links"><button class="gate-link" onclick="gateSetMode('forgot')">Forgot password?</button></div>
@@ -8662,12 +8836,27 @@ function updateGate(){
     </div>`;
   Object.entries(keep).forEach(([id,v])=>{ const i=g.querySelector('#'+id); if(i&&!i.value&&v) i.value=v; });
   g.hidden=false;
+  g.oninput=e=>{ const t=e.target; if(t&&t.getAttribute&&t.getAttribute('aria-invalid')) gateErrClear(); };
   if(state.authPending) authResendTick();
   if(gateMode==='resetCode') gateResetTick();
   if(gateShownFor!==key){ gateShownFor=key; setTimeout(()=>{ const f=g.querySelector('#authCode, #authName, #authEmail, #authPassword'); if(f) f.focus({preventScroll:true}); },60); }
   return true;
 }
 function gateSetMode(m){ if(m!=='signin') gateNotice=''; gateMode=m; updateGate(); }
+// Errors on the front door stay inside the card, under the field they're about, until that field changes.
+function gateErrClear(){ const g=$('#gate'); if(!g) return; g.querySelectorAll('.gate-err,.gate-field-err').forEach(e=>e.remove()); g.querySelectorAll('[aria-invalid]').forEach(e=>{ e.removeAttribute('aria-invalid'); e.removeAttribute('aria-describedby'); }); }
+function gateErrShow(msg,fid){
+  const g=$('#gate'); if(!g||g.hidden){ toast(msg,'warn'); return; }
+  gateErrClear();
+  const mk=(tag,cls)=>{ const e=document.createElement(tag); e.className=cls; e.setAttribute('role','alert'); e.innerHTML=svg(I.alert)+'<span></span>'; e.lastChild.textContent=msg; return e; };
+  const el=fid&&g.querySelector('#'+fid);
+  if(el){ const e=mk('p','gate-field-err'); e.id=fid+'Err'; (el.closest('.pw-wrap')||el).insertAdjacentElement('afterend',e); el.setAttribute('aria-invalid','true'); el.setAttribute('aria-describedby',e.id); el.focus({preventScroll:true}); return; }
+  const go=g.querySelector('#gateGo, #authVerifyBtn'), e=mk('div','gate-err');
+  if(go) go.insertAdjacentElement('beforebegin',e); else { const c=g.querySelector('.gate-card'); if(c) c.prepend(e); }
+}
+// Show/Hide on password fields, so a rep can check what they typed on a phone.
+function gatePwToggle(b){ const i=b.previousElementSibling; if(!i) return; const show=i.type==='password'; i.type=show?'text':'password'; b.textContent=show?'Hide':'Show'; b.setAttribute('aria-pressed',String(show)); b.setAttribute('aria-label',show?'Hide password':'Show password'); i.focus({preventScroll:true}); }
+window.gatePwToggle=gatePwToggle;
 let gateResetTimer=0;
 function gateResetTick(){
   clearInterval(gateResetTimer);
@@ -8679,9 +8868,9 @@ function gateCancelReset(){ state.authReset=null; saveState(); gateMode='signin'
 async function gateConfirmReset(btn){
   const r=state.authReset; if(!r) return;
   const token=(($('#resetCode')||{}).value||'').replace(/\D/g,''), pw=(($('#authPassword')||{}).value||'');
-  if(token.length<6||token.length>10){ toast('Enter the code from the email.','warn'); const c=$('#resetCode'); if(c) c.focus(); return; }
-  if(pw.length<8){ toast('Choose a longer password (at least 8 characters).','warn'); const p=$('#authPassword'); if(p) p.focus(); return; }
-  if(!supabaseClient && !(await initSupabase())){ toast('Can\u2019t reach sign-in right now. Check your connection.','warn'); return; }
+  if(token.length<6||token.length>10){ gateErrShow('Enter the code from the email.','resetCode'); const c=$('#resetCode'); if(c) c.focus(); return; }
+  if(pw.length<8){ gateErrShow('Choose a longer password (at least 8 characters).','authPassword'); const p=$('#authPassword'); if(p) p.focus(); return; }
+  if(!supabaseClient && !(await initSupabase())){ gateErrShow('Can\u2019t reach sign-in right now. Check your connection.'); return; }
   if(btn){ btn.disabled=true; btn.innerHTML=svg(I.refresh)+' Saving\u2026'; }
   gateResetting=true;
   try{
@@ -8694,7 +8883,7 @@ async function gateConfirmReset(btn){
     toast('Password saved. Welcome back','ok');
   }catch(err){
     gateResetting=false;   // stay on this screen with what the rep typed; just say what went wrong
-    toast(authFriendlyError(err),'warn');
+    gateErrShow(authFriendlyError(err));
     if(btn){ btn.disabled=false; btn.innerHTML=svg(I.check)+' Save and sign in'; }
     const c=$('#resetCode'); if(c){ c.select(); c.focus(); }
   }
@@ -8703,25 +8892,25 @@ window.gateConfirmReset=gateConfirmReset; window.gateCancelReset=gateCancelReset
 async function gateRetry(btn){ if(btn) btn.disabled=true; authReady=false; await initSupabase(); updateGate(); }
 async function gateSendReset(btn,again){
   const email=again&&state.authReset?state.authReset.email:(($('#authEmail')||{}).value||'').trim();
-  if(!email){ toast('Enter your work email.','warn'); return; }
-  if(!supabaseClient && !(await initSupabase())){ toast('Can\u2019t reach sign-in right now. Check your connection.','warn'); return; }
+  if(!email){ gateErrShow('Enter your work email.','authEmail'); return; }
+  if(!supabaseClient && !(await initSupabase())){ gateErrShow('Can\u2019t reach sign-in right now. Check your connection.'); return; }
   if(btn) btn.disabled=true;
   const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:authRedirectUrl()});
   if(btn) btn.disabled=false;
-  if(error&&!/rate|too many|security purposes/i.test(error.message||'')){ toast(authFriendlyError(error),'warn'); return; }
-  if(error){ toast(authFriendlyError(error),'warn'); return; }
+  if(error&&!/rate|too many|security purposes/i.test(error.message||'')){ gateErrShow(authFriendlyError(error)); return; }
+  if(error){ gateErrShow(authFriendlyError(error)); return; }
   state.authReset={email,sentAt:Date.now()}; saveState();
   if(again) toast('New code sent','ok');
   gateSetMode('resetCode');
 }
 async function gateSaveNewPassword(btn){
   const pw=(($('#authPassword')||{}).value||'');
-  if(pw.length<8){ toast('Choose a longer password (at least 8 characters).','warn'); return; }
-  if(!supabaseClient){ toast('Can\u2019t reach sign-in right now. Check your connection.','warn'); return; }
+  if(pw.length<8){ gateErrShow('Choose a longer password (at least 8 characters).','authPassword'); return; }
+  if(!supabaseClient){ gateErrShow('Can\u2019t reach sign-in right now. Check your connection.'); return; }
   if(btn) btn.disabled=true;
   const {error}=await supabaseClient.auth.updateUser({password:pw});
   if(btn) btn.disabled=false;
-  if(error){ toast(authFriendlyError(error),'warn'); return; }
+  if(error){ gateErrShow(authFriendlyError(error)); return; }
   gateMode='signin'; toast('Password saved','ok'); render();
 }
 window.gateSetMode=gateSetMode; window.gateRetry=gateRetry; window.gateSendReset=gateSendReset; window.gateSaveNewPassword=gateSaveNewPassword;
@@ -8748,14 +8937,14 @@ let authPendingPw='';   // the password just chosen at sign-up, in memory only (
 function authSetPending(email){ state.authPending={email,sentAt:Date.now()}; saveState(); }
 function authClearPending(){ if(state.authPending){ state.authPending=null; saveState(); } }
 async function authSignUp(btn){
-  if(!supabaseClient && !(await initSupabase())){ toast('Account sign-in is unavailable right now. Check your connection.','warn'); return; }
   const {email,password}=authFieldVals();
-  if(!email||!password){ toast('Enter your work email and a password.','warn'); return; }
+  if(!email||!password){ gateErrShow(!email?'Enter your work email.':'Create a password (at least 8 characters).',!email?'authEmail':'authPassword'); return; }
   const typedName=(($('#authName')||{}).value||'').trim();
-  if($('#authName')&&!typedName){ toast('Enter your name.','warn'); $('#authName').focus(); return; }
+  if($('#authName')&&!typedName){ gateErrShow('Enter your name.','authName'); $('#authName').focus(); return; }
   if(typedName){ state.settings=state.settings||{}; state.settings.userName=typedName; saveState(); }
-  if(!/@clearcreekrvs\.com$/i.test(email)){ toast('Use your @clearcreekrvs.com work email to create an account.','warn'); const e=$('#authEmail'); if(e) e.focus(); return; }
-  if(password.length<8){ toast('Choose a longer password (at least 8 characters).','warn'); return; }
+  if(!/@clearcreekrvs\.com$/i.test(email)){ gateErrShow('Use your @clearcreekrvs.com work email to create an account.','authEmail'); const e=$('#authEmail'); if(e) e.focus(); return; }
+  if(password.length<8){ gateErrShow('Choose a longer password (at least 8 characters).','authPassword'); return; }
+  if(!supabaseClient && !(await initSupabase())){ gateErrShow('Can’t reach sign-in right now. Check your connection, then try again.'); return; }
   if(btn) btn.disabled=true;
   try{
     const name=currentRepName();
@@ -8763,16 +8952,16 @@ async function authSignUp(btn){
     if(error) throw error;
     if(data.session){ toast('Account created','ok'); }                       // confirmation turned off: already signed in
     else if(data.user&&Array.isArray(data.user.identities)&&!data.user.identities.length){
-      toast('That email already has an account. Sign in instead.','warn');      // Supabase's answer for an existing address
+      gateErrShow('That email already has an account. Sign in instead.');      // Supabase's answer for an existing address
     } else { authPendingPw=password; authSetPending(email); render(); setTimeout(()=>{ const c=$('#authCode'); if(c) c.focus(); },80); }
-  }catch(err){ toast(authFriendlyError(err),'warn'); }
+  }catch(err){ gateErrShow(authFriendlyError(err)); }
   if(btn) btn.disabled=false;
 }
 async function authVerifyCode(btn){
   const p=state.authPending; if(!p) return;
-  if(!supabaseClient && !(await initSupabase())){ toast('Can’t reach the account service right now. Check your connection.','warn'); return; }
+  if(!supabaseClient && !(await initSupabase())){ gateErrShow('Can’t reach the account service right now. Check your connection.'); return; }
   const el=$('#authCode'), token=((el&&el.value)||'').replace(/\D/g,'');
-  if(token.length<6||token.length>10){ toast('Enter the code from the email.','warn'); if(el) el.focus(); return; }
+  if(token.length<6||token.length>10){ gateErrShow('Enter the code from the email.','authCode'); if(el) el.focus(); return; }
   if(btn){ btn.disabled=true; btn.innerHTML=svg(I.refresh)+' Checking…'; }
   let res=await supabaseClient.auth.verifyOtp({email:p.email,token,type:'signup'});
   if(res.error&&!/rate|too many/i.test(res.error.message||'')) res=await supabaseClient.auth.verifyOtp({email:p.email,token,type:'email'});
@@ -8783,7 +8972,7 @@ async function authVerifyCode(btn){
     if(!si.error) res=si;
   }
   if(res.error){
-    toast(authFriendlyError(res.error),'warn');
+    gateErrShow(authFriendlyError(res.error));
     if(btn){ btn.disabled=false; btn.innerHTML=svg(I.check)+' Verify'; }
     if(el){ el.select(); el.focus(); }
     return;
@@ -8796,10 +8985,10 @@ async function authVerifyCode(btn){
 }
 async function authResendCode(btn){
   const p=state.authPending; if(!p) return;
-  if(!supabaseClient && !(await initSupabase())){ toast('Can’t reach the account service right now. Check your connection.','warn'); return; }
+  if(!supabaseClient && !(await initSupabase())){ gateErrShow('Can’t reach the account service right now. Check your connection.'); return; }
   if(btn) btn.disabled=true;
   const {error}=await supabaseClient.auth.resend({type:'signup',email:p.email,options:{emailRedirectTo:authRedirectUrl()}});
-  if(error){ toast(authFriendlyError(error),'warn'); if(btn) btn.disabled=false; return; }
+  if(error){ gateErrShow(authFriendlyError(error)); if(btn) btn.disabled=false; return; }
   authSetPending(p.email); toast('New code sent','ok'); render();
 }
 function authUseDifferentEmail(){ authClearPending(); render(); setTimeout(()=>{ const e=$('#authEmail'); if(e) e.focus(); },80); }
@@ -8817,9 +9006,9 @@ function authResendTick(){
 }
 window.authVerifyCode=authVerifyCode; window.authResendCode=authResendCode; window.authUseDifferentEmail=authUseDifferentEmail;
 async function authSignIn(btn){
-  if(!supabaseClient && !(await initSupabase())){ toast('Account sign-in is unavailable right now — check your connection.','warn'); return; }
   const {email,password}=authFieldVals();
-  if(!email||!password){ toast('Enter your work email and password.','warn'); return; }
+  if(!email||!password){ gateErrShow(!email?'Enter your work email.':'Enter your password.',!email?'authEmail':'authPassword'); return; }
+  if(!supabaseClient && !(await initSupabase())){ gateErrShow('Can’t reach sign-in right now. Check your connection, then try again.'); return; }
   if(btn) btn.disabled=true;
   try{
     const {error}=await supabaseClient.auth.signInWithPassword({email,password});
@@ -8831,12 +9020,13 @@ async function authSignIn(btn){
       // finish the sign-up here: send a fresh code and show the code step
       const r=await supabaseClient.auth.resend({type:'signup',email,options:{emailRedirectTo:authRedirectUrl()}});
       authSetPending(email); render();
-      toast(r.error?authFriendlyError(r.error):'This account needs its email code. We sent a new one.','warn');
-    } else toast(authFriendlyError(err),'warn');
+      gateErrShow(r.error?authFriendlyError(r.error):'This account needs its email code. We sent a new one.');
+    } else gateErrShow(authFriendlyError(err));
   }
   if(btn) btn.disabled=false;
 }
 // Settings "Sync now": download first (so newer cloud progress wins where it should), then upload everything reviewed here.
+let setSignoutAsk=false;
 async function syncProgressNow(btn){
   if(!supabaseClient||!authUser) return;
   if(btn){ btn.disabled=true; btn.innerHTML=svg(I.refresh)+' Syncing…'; }
@@ -8844,7 +9034,7 @@ async function syncProgressNow(btn){
   await pushLocalToRemote();
   const err=remoteSyncStatus.lastError||remoteSyncStatus.pullError;
   toast(err?('Sync failed — '+err):'Progress synced',err?'warn':'ok');
-  if(route==='settings') render(); else if(btn&&btn.isConnected){ btn.disabled=false; btn.innerHTML=svg(I.refresh)+' Sync now'; }
+  if(route==='settings') render(); else if(btn&&btn.isConnected){ btn.disabled=false; btn.innerHTML=svg(I.refresh)+' Sync my progress'; }
 }
 function syncStatusLines(){
   const st=remoteSyncStatus, out=[];
@@ -9230,8 +9420,8 @@ function wireGlobal(){
   setTimeout(()=>{ loadBrochureManifest(); },2500);   // brochure page list, so the first brochure tap opens instantly
   appScroller().addEventListener('scroll',()=>{ if(centerCands.size) scheduleCenterPick(); },{passive:true});
   window.addEventListener('resize',()=>{ if(centerCands.size) scheduleCenterPick(); if(route==='browse'){ cancelAnimationFrame(duoSync._r); duoSync._r=requestAnimationFrame(()=>{ duoSync(); fitBrowseLogoRow(); }); } if(route==='study'&&studySplitShown!==null&&studySplit()!==studySplitShown){ cancelAnimationFrame(duoSync._s); duoSync._s=requestAnimationFrame(()=>render()); } },{passive:true});
-  $('#modalBack').addEventListener('click',e=>{ if(e.target.id==='modalBack'){ if(fbIsOpen()) fbClose(); else if(gdIsOpen()) gdClose(); else if(dealIsOpen()) dealClose(); else if(mvIsOpen()) mvClose(); else if(rqIsOpen()) reqClose(); else closeDetail(); } });
-  document.addEventListener('keydown',e=>{ if(zoomOpen){ zoomKey(e); return; } if(gdIsOpen()){ if(e.key==='Escape'){ gdClose(); return; } if(e.key==='ArrowRight'){ gdGo(gdStep+1); return; } if(e.key==='ArrowLeft'){ gdGo(gdStep-1); return; } } if(e.key==='Escape'){ if(fbIsOpen()){ fbClose(); return; } if(dealIsOpen()){ dealClose(); return; } if(mvIsOpen()){ mvClose(); return; } if(rqIsOpen()){ reqClose(); return; } closeBrochure(); closeDetail(); } if(detailId&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||'')){ if(e.key==='ArrowLeft'){navigateToSibling(-1);} else if(e.key==='ArrowRight'){navigateToSibling(1);} }
+  $('#modalBack').addEventListener('click',e=>{ if(e.target.id==='modalBack'){ if(fbIsOpen()) fbClose(); else if(gdIsOpen()) gdClose(); else if(dealIsOpen()) dealTryClose(); else if(mvIsOpen()) mvClose(); else if(rqIsOpen()) reqClose(); else closeDetail(); } });
+  document.addEventListener('keydown',e=>{ if(zoomOpen){ zoomKey(e); return; } if(gdIsOpen()){ if(e.key==='Escape'){ gdClose(); return; } if(e.key==='ArrowRight'){ gdGo(gdStep+1); return; } if(e.key==='ArrowLeft'){ gdGo(gdStep-1); return; } } if(e.key==='Escape'){ if(fbIsOpen()){ fbClose(); return; } if(dealIsOpen()){ dealTryClose(); return; } if(mvIsOpen()){ mvClose(); return; } if(rqIsOpen()){ reqClose(); return; } closeBrochure(); closeDetail(); } if(detailId&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||'')){ if(e.key==='ArrowLeft'){navigateToSibling(-1);} else if(e.key==='ArrowRight'){navigateToSibling(1);} }
     if(session&&route==='study'){
       const step=session.mode==='adaptive'?curStep():null;
       const isFlashcard = session.mode==='flashcard' || (session.mode==='adaptive' && step && step.kind==='card' && step.presentation==='flashcard');
