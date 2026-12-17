@@ -7182,13 +7182,13 @@ function resetProgress(){ if(!confirm('Are you sure? This will wipe all your fla
    time a rep opens it; bump a guide's v (and set whatsNew) after a major change to that tab and its nudge returns once
    as "What's new". Seen/nudged state lives in state.guides on this device. */
 const GUIDES=[
-  {id:'dashboard', tab:'dashboard', title:'Dashboard', blurb:'Your day at a glance', icon:'dash', v:1, whatsNew:'', steps:[
-    {t:'Start here every day', b:'The Dashboard is home base. The top card tells you what to work on next. Tap Start Training and Lot Master builds a short session for you.', alt:'The Dashboard with its top card ringed'},
-    {t:'How ready you are', b:'Once you’ve studied, the top card shows your readiness: lines that are pitch-ready, in progress or need work. The count in the top bar is how many floorplans are due today.', alt:'The readiness ring and line counts ringed'},
-    {t:'Your Lanes', b:'The rows you look after on the lot, with a count for each thing that needs attention. Tap a chip to open that group on the Map.', alt:'The Your Lanes card ringed'},
-    {t:'Inventory rails', b:'Swipe sideways through Fresh on the Lot, Inbound Pipeline, Priority (300 days or more), Under Contract and Used on the Lot. View all opens the full list.', alt:'The Fresh on the Lot rail ringed'},
-    {t:'Unit cards', b:'Each card shows the stock #, days on the lot and the price. Tap a card for full details. The green pin opens its spot on the Map; “Off lot” means it isn’t on its spot.', alt:'A unit card ringed'},
-    {t:'Your queue and badges', b:'At the bottom: your training queue, due floorplans first and then your weakest, and the badges you’ve earned.', alt:'The training queue and badges ringed'},
+  {id:'dashboard', tab:'dashboard', title:'Dashboard', blurb:'Your day at a glance', icon:'dash', v:2, whatsNew:'One Start button, and your training queue now shows the same count as the top bar.', steps:[
+    {t:'Start here every day', b:'The top card tells you what to work on next. Pick a length (1 minute, 3 minutes or everything due), then tap Start Session. Before your first session it says Start Training instead.', alt:'The Dashboard’s top card ringed'},
+    {t:'How ready you are', b:'Your readiness across every line: how many are pitch-ready, in progress or need work. The number in the top bar is how many floorplans are due today.', alt:'The readiness ring and line counts ringed'},
+    {t:'Your Lanes', b:'The rows you look after on the lot, with a count for each thing that needs attention: arrived, inbound, photos, repairs, off lot and notes. Tap one to see those units on the Map.', alt:'The Your Lanes card ringed'},
+    {t:'Inventory rails', b:'Swipe sideways through Fresh on the Lot, Inbound Pipeline, Priority (300 days or more), Under Contract and Used on the Lot. View all opens the full list in Browse.', alt:'The Fresh on the Lot rail ringed'},
+    {t:'Unit cards', b:'Each card shows the stock #, days on the lot and the price. Tap it for the full details. “Off lot” means the unit isn’t on its spot right now.', alt:'A unit card ringed'},
+    {t:'Your training queue', b:'Due floorplans first, then your weakest. The count matches the top bar: what’s due for review plus today’s new ones. Your badges sit just below.', alt:'The training queue ringed'},
   ]},
   {id:'study', tab:'study', title:'Study', blurb:'Modes, progress and pitch drills', icon:'study', v:1, whatsNew:'', steps:[
     {t:'Two ways to study', b:'Floorplans teaches you to recognize every floorplan on the lot. Pitches & Features drills the top features and Say it lines for each line.', alt:'The Floorplans and Pitches & Features tabs ringed'},
@@ -7200,14 +7200,14 @@ const GUIDES=[
     {t:'Pitches & Features', b:'Run a quick drill across every line, or pick one line. Questions come from each line’s top features and the exact Say it lines.', alt:'The pitch drill setup ringed'},
     {t:'Badges', b:'Earn badges as you go. Three perfect full-line drills earn that line’s badge, and every line in a brand earns the brand.', alt:'The Achievements panel ringed'},
   ]},
-  {id:'browse', tab:'browse', title:'Browse', blurb:'Find any unit and its details', icon:'browse', v:1, whatsNew:'', steps:[
-    {t:'New and used', b:'Switch between new and used inventory at the top. The used count shows how many are on the lot.', alt:'The New and Used tabs ringed'},
-    {t:'Search anything', b:'Search by brand, model, feature or stock #. Results update as you type.', alt:'The search box ringed'},
-    {t:'Filter the lot', b:'Hide inactive units, set a length or weight range, or tap a layout like Bunkhouse or Rear Living.', alt:'The filters ringed'},
-    {t:'Drill down', b:'Tap a manufacturer, then a line, to see every floorplan in it.', alt:'The Grand Design tile ringed'},
-    {t:'Unit details', b:'Open any unit for its floorplan, price, stock # and days on the lot, with specs and Key Highlights below. Swipe sideways to move to the next unit.', alt:'A unit’s details ringed'},
-    {t:'Where it’s parked', b:'The Lot Map line says whether the unit is on its spot. Tap Show its spot to see it on the Map.', alt:'The Lot Map line ringed'},
-    {t:'Pitch scripts and brochure', b:'Open the line’s top features and Say it lines from the pitch tab, or the manufacturer’s brochure to show a customer.', alt:'The detail tabs ringed'},
+  {id:'browse', tab:'browse', title:'Browse', blurb:'Find any unit and its details', icon:'browse', v:2, whatsNew:'Price, stock # and where the unit is now sit right under its name.', steps:[
+    {t:'New and used', b:'Switch between new units and used units. The count shows how many used units are on the lot.', alt:'The New and Used switch ringed'},
+    {t:'Search anything', b:'Type a stock #, a model like 151BH, a brand or a feature. Nothing found? Tap Clear search and try the stock # on the tongue jack or entry door.', alt:'The search box ringed'},
+    {t:'Filter the lot', b:'Hide units that aren’t on the lot, set a length or weight range, or pick a layout like Bunkhouse or Couples.', alt:'The filters ringed'},
+    {t:'Drill down', b:'Tap a manufacturer, then a brand, then a line to see every floorplan in it.', alt:'The Grand Design tile ringed'},
+    {t:'Price and stock # first', b:'Open a unit and the line under its name gives you the web price, the unlock price, the stock # and where the unit is right now.', alt:'The price and stock line ringed'},
+    {t:'Where it’s parked', b:'The Lot Map line uses the same words as the Map: On lot, Inbound, Arrived, To place, Staged or a service area. Show on map takes you to its spot, and Request a move asks the yard team. A sold unit shows its deal here too.', alt:'The Lot Map and Deal lines ringed'},
+    {t:'Pitch scripts and brochure', b:'Switch to Pitch Scripts for the top features and what to say, or open the brochure from the Specs tab.', alt:'The Specs and Pitch Scripts tabs ringed'},
   ]},
   {id:'map', tab:'map', title:'Map', blurb:'Find units and work your lanes', icon:'map', v:1, whatsNew:'', steps:[
     {t:'The whole lot', b:'The sales lot, drawn from the lot sheet. Each row shows who looks after it, and your rows are gold.', alt:'A row label ringed on the lot map'},
@@ -7217,12 +7217,21 @@ const GUIDES=[
     {t:'Your status report', b:'Tap the clipboard for your status report: a chip for each group, with counts. Tap a chip to see its units, then a unit to jump to its spot.', alt:'The status report ringed'},
     {t:'The key', b:'Tap the key button to see what each color and mark on the map means.', alt:'The map key ringed'},
   ]},
-  {id:'settings', tab:'settings', title:'Settings', blurb:'Preferences, feedback and sync', icon:'settings', v:1, whatsNew:'', steps:[
+  {id:'deals', tab:'deals', title:'Deals', blurb:'Follow a sold unit to delivery', icon:'deal', v:1, whatsNew:'', steps:[
+    {t:'Every sold unit', b:'Units turn up here when they’re marked sold on the Lot Map. Unclaimed ones are waiting for their salesperson, then come My deals and Team deals. The + starts a deal by hand.', alt:'The deal lists ringed'},
+    {t:'Claim yours', b:'Open a unit you sold and tap Claim this deal. It moves to My deals.', alt:'The Claim this deal button ringed'},
+    {t:'Paste the service email', b:'Tap Add deal details, then paste the whole service email, subject line too, and tap Fill the form.', alt:'The paste box ringed'},
+    {t:'Check it, then send', b:'Every field that came from the email is tagged From email. Check each one, fix anything that’s off, then tap Save and send to service. Later edits go to service as a change request.', alt:'The fields filled from the email ringed'},
+    {t:'Where it is now', b:'The bar at the top shows the deal’s stage, which follows the Lot Map: Sold, Pulled, Service Bay, Wash Pad, Delivery Bay, Delivered. Tap All stages for the dates.', alt:'The stage bar ringed'},
+    {t:'Messages', b:'Talk with service right on the deal. The latest messages show here, and Reply sends yours.', alt:'The messages ringed'},
+    {t:'Delivered', b:'Once the unit is delivered, tap Mark delivered, or Delivered, holding for pick-up. Tapped it by mistake? Use Undo in the message, or Reopen the deal from Completed.', alt:'The delivered buttons ringed'},
+  ]},
+  {id:'settings', tab:'settings', title:'Settings', blurb:'Preferences, feedback and sync', icon:'settings', v:2, whatsNew:'Force Sync is now Refresh inventory, and Sync my progress is under Account.', steps:[
     {t:'Your preferences', b:'Set your name, how many new floorplans and reviews you take on each day, what a flashcard shows first, and light or dark mode.', alt:'Personal preferences ringed'},
     {t:'Guides', b:'Every tab has a short guide like this one. Open them here anytime.', alt:'The Guides list ringed'},
     {t:'Send feedback', b:'Something wrong, missing or slow, or an idea? Send it here, with a screenshot if it helps. It goes straight to the team.', alt:'The Feedback panel ringed'},
-    {t:'Force Sync', b:'Pulls the latest inventory, prices and stock. Use it if something looks out of date. Your study progress is untouched.', alt:'The Force Sync button ringed'},
-    {t:'Your account', b:'See who you’re signed in as, and sign out. System Diagnostics helps if something isn’t working.', alt:'The Account panel ringed'},
+    {t:'Refresh inventory', b:'Pulls the latest inventory, prices and stock. Use it if something looks out of date. Your study progress is untouched.', alt:'The Refresh inventory button ringed'},
+    {t:'Your account', b:'See who you’re signed in as. Sync my progress saves your study progress to your account (it also happens on its own). Sign out asks first, since you’ll need your password to get back in.', alt:'The Account panel ringed'},
   ]},
 ];
 let gdOpenId=null, gdStep=0;
@@ -7294,7 +7303,7 @@ function guidesPanelHtml(){
 // One-time nudge per tab (and once more after a guide's version goes up)
 function gdNudgeFor(r){
   if(!r||(r==='study'&&session)||!state.units.length) return null;
-  if(r==='dashboard'&&lmRole()!=='sales') return null;   // the Dashboard guide covers the sales dashboard only
+  if((r==='dashboard'||r==='deals')&&lmRole()!=='sales') return null;   // these guides cover the sales side only (service guides come later)
   if(r==='dashboard'&&!(state.settings&&state.settings.onboardingDismissed)&&!state.units.some(u=>u.srs&&u.srs.reviews>0)) return null;   // the Quick start card is already showing: one welcome at a time
   if(['#modalBack','#pdfBack','#zoomBack'].some(q=>{ const l=$(q); return l&&l.classList.contains('show'); })) return null;   // never over a sheet
   const g=GUIDES.find(x=>x.tab===r); if(!g) return null;
