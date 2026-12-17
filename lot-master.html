@@ -1406,7 +1406,7 @@ html.gated body{overflow:hidden}
 .gd-head .eyebrow{margin:0}
 .gd-grid{display:flex;flex-direction:column;gap:14px}
 .gd-fig{margin:0;display:flex;justify-content:center;background:var(--card-2);border-radius:16px;padding:12px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.gd-img{display:block;height:min(46vh,430px);width:auto;max-width:100%;object-fit:contain;border-radius:14px;box-shadow:0 6px 20px rgba(10,47,82,.18);pointer-events:none}
+.gd-img{display:block;height:min(46vh,430px);width:auto;aspect-ratio:390/844;max-width:100%;object-fit:contain;border-radius:14px;box-shadow:0 6px 20px rgba(10,47,82,.18);pointer-events:none}
 .gd-count{font-size:12px;font-weight:600;color:var(--muted);margin:0 0 4px;font-variant-numeric:tabular-nums}
 .gd-text h2{font-size:19px;margin:0 0 6px;letter-spacing:-.01em}
 .gd-text p:last-child{font-size:14.5px;line-height:1.5;margin:0;color:var(--text)}
@@ -1424,7 +1424,14 @@ html.gated body{overflow:hidden}
   .gd-img{height:min(62vh,520px)}
   .gd-side{display:flex;flex-direction:column;justify-content:center;flex:1;min-width:0}
 }
-@media (prefers-reduced-motion:reduce){.gd-dot::after{transition:none}}
+.gd-fig{position:relative;overflow:hidden}
+.gd-img-in{position:absolute;top:12px;left:50%;animation:gdImgIn .26s cubic-bezier(.2,.8,.2,1) both}
+.gd-img-in{z-index:1}
+@keyframes gdImgIn{from{opacity:0;transform:translateX(calc(-50% + var(--gd-dx,14px)))}to{opacity:1;transform:translateX(-50%)}}
+.gd-img-in.back{--gd-dx:-14px}
+.gd-text.gd-in{animation:gdTxtIn .24s ease both}
+@keyframes gdTxtIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.gd-dot::after{transition:none}.gd-img-in,.gd-text.gd-in{animation:none}}
 body:has(#modalBack.show) .gd-nudge,body:has(#pdfBack.show) .gd-nudge,body:has(#zoomBack.show) .gd-nudge{display:none}
 .gd-nudge{position:fixed;z-index:80;left:12px;right:12px;bottom:calc(max(16px, var(--bnav-h,0px) + 10px));display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:16px;
   background:var(--card);border:1px solid var(--line);box-shadow:0 10px 30px rgba(10,47,82,.22);animation:gdIn .25s cubic-bezier(.2,.9,.3,1)}
@@ -7367,6 +7374,7 @@ function openGuide(id,step){
   $('#modalBox').setAttribute('aria-label',`${g.title} guide`);
   $('#modalBox').innerHTML=gdHtml(); $('#modalBack').classList.add('show');
   hydrateImages($('#modalBox')); gdWireSwipe(); gdPrefetch();
+  requestAnimationFrame(()=>requestAnimationFrame(gdFitText));   // measure once the sheet has its final width
 }
 function gdHtml(){
   const g=gdGuide(gdOpenId), s=g.steps[gdStep], last=gdStep===g.steps.length-1;
@@ -7382,24 +7390,72 @@ function gdHtml(){
           <p>${esc(s.b)}</p>
         </div>
         <div class="gd-dots" role="group" aria-label="Steps">${g.steps.map((x,i)=>`<button class="gd-dot${i===gdStep?' on':''}" onclick="gdGo(${i})" aria-label="Step ${i+1}: ${esc(x.t)}"${i===gdStep?' aria-current="step"':''}></button>`).join('')}</div>
-        <div class="gd-nav">
-          <button class="btn" onclick="gdGo(${gdStep-1})" ${gdStep?'':'disabled'}>${svg(I.chevL)} Back</button>
-          ${last?`<button class="btn btn-primary" onclick="gdTry()">Try it ${svg(I.chevR)}</button>`
-                :`<button class="btn btn-primary" onclick="gdGo(${gdStep+1})">Next ${svg(I.chevR)}</button>`}
-        </div>
+        <div class="gd-nav">${gdNavHtml(g)}</div>
       </div>
     </div>
   </div>`;
 }
+function gdNavHtml(g){
+  const last=gdStep===g.steps.length-1;
+  return `<button class="btn" onclick="gdGo(${gdStep-1})" ${gdStep?'':'disabled'}>${svg(I.chevL)} Back</button>
+          ${last?`<button class="btn btn-primary" onclick="gdTry()">Try it ${svg(I.chevR)}</button>`
+                :`<button class="btn btn-primary" onclick="gdGo(${gdStep+1})">Next ${svg(I.chevR)}</button>`}`;
+}
+// Next / Back change the step in place: the text, dots and buttons update, and the new screenshot fades in over the old
+// one only once it is loaded and decoded. Rebuilding the whole viewer used to show an empty frame between pictures.
 function gdGo(n){
-  const g=gdGuide(gdOpenId); if(!g||n<0||n>=g.steps.length) return;
+  const g=gdGuide(gdOpenId); if(!g||n<0||n>=g.steps.length||n===gdStep) return;
   const fwd=n>gdStep; gdStep=n;
+  const s=g.steps[n];
   if(n===g.steps.length-1){ gdState().viewed[g.id]=g.v; saveState(); }
-  const box=$('#modalBox'); box.innerHTML=gdHtml(); hydrateImages(box); gdWireSwipe(); gdPrefetch();
+  const box=$('#modalBox'), fig=$('#gdFig'), tx=box.querySelector('.gd-text');
+  if(!fig||!tx){ box.innerHTML=gdHtml(); hydrateImages(box); gdWireSwipe(); gdFitText(); }
+  else {
+    tx.querySelector('.gd-count').textContent=`Step ${n+1} of ${g.steps.length}`;
+    tx.querySelector('h2').textContent=s.t; tx.querySelector('p:last-child').textContent=s.b;
+    tx.classList.remove('gd-in','fwd','back'); void tx.offsetWidth; tx.classList.add('gd-in',fwd?'fwd':'back');
+    box.querySelectorAll('.gd-dot').forEach((d,i)=>{ d.classList.toggle('on',i===n); if(i===n) d.setAttribute('aria-current','step'); else d.removeAttribute('aria-current'); });
+    box.querySelector('.gd-nav').innerHTML=gdNavHtml(g);
+    gdSwapImg(fig,gdImg(g,n),s.alt||s.t,fwd);
+  }
+  gdPrefetch();
   const f=box.querySelector(fwd&&n===g.steps.length-1?'.gd-nav .btn-primary':'.gd-dot.on')||box.querySelector('.gd-nav .btn-primary');
   if(f) f.focus({preventScroll:true});
 }
-function gdPrefetch(){ const g=gdGuide(gdOpenId); if(!g) return; [gdStep+1,gdStep-1].forEach(i=>{ if(i>=0&&i<g.steps.length){ const im=new Image(); im.src=gdImg(g,i); } }); }
+// The screenshot as a ready-to-show URL: from this session's cache, else fetched through the image cache.
+async function gdLoadUrl(url){
+  if(hydratedUrlCache.has(url)) return hydratedUrlCache.get(url);
+  const res=await fetchAndCacheImage(url); if(!res) return null;
+  const b=URL.createObjectURL(await res.blob()); if(!hydratedUrlCache.has(url)) hydratedUrlCache.set(url,b);
+  return hydratedUrlCache.get(url);
+}
+async function gdSwapImg(fig,url,alt,fwd){
+  fig.dataset.want=url;
+  let src=null; try{ src=await gdLoadUrl(url); }catch(_){}
+  if(fig.dataset.want!==url||!fig.isConnected) return;   // a later step was asked for meanwhile
+  const im=document.createElement('img');
+  im.className='gd-img'; im.alt=alt; im.width=390; im.height=844; im.src=src||url;
+  try{ await im.decode(); }catch(_){}
+  if(fig.dataset.want!==url||!fig.isConnected) return;
+  const old=[...fig.querySelectorAll('img')];
+  if(prefersReduced()){ old.forEach(o=>o.remove()); fig.appendChild(im); return; }
+  const dir=fwd?'fwd':'back';
+  old.forEach(o=>o.classList.remove('gd-img-in','fwd','back'));   // the old picture stays put underneath while the new one fades in over it
+  im.classList.add('gd-img-in',dir); fig.appendChild(im);
+  setTimeout(()=>{ old.forEach(o=>o.remove()); im.classList.remove('gd-img-in','fwd','back'); },280);
+}
+// Keep Back/Next in one place on every step: the text block is as tall as the longest step's text.
+function gdFitText(){
+  const g=gdGuide(gdOpenId), tx=$('#modalBox .gd-text'); if(!g||!tx) return;
+  const probe=tx.cloneNode(true); probe.removeAttribute('aria-live');
+  Object.assign(probe.style,{position:'absolute',visibility:'hidden',width:tx.offsetWidth+'px',minHeight:'0'});   // layout sizes: the sheet may still be scaling in
+  tx.parentNode.appendChild(probe);
+  let h=0;
+  for(const st of g.steps){ probe.querySelector('h2').textContent=st.t; probe.querySelector('p:last-child').textContent=st.b; h=Math.max(h,probe.offsetHeight); }
+  probe.remove(); if(h) tx.style.minHeight=Math.ceil(h)+'px';
+}
+window.addEventListener('resize',()=>{ clearTimeout(gdFitText._t); gdFitText._t=setTimeout(()=>{ const tx=$('#modalBox .gd-text'); if(gdIsOpen()&&tx){ tx.style.minHeight=''; gdFitText(); } },150); });   // a Duo turned sideways rewraps the text
+function gdPrefetch(){ const g=gdGuide(gdOpenId); if(!g) return; [gdStep+1,gdStep-1,gdStep+2].forEach(i=>{ if(i>=0&&i<g.steps.length) gdLoadUrl(gdImg(g,i)).catch(()=>{}); }); }
 function gdWireSwipe(){
   const f=$('#gdFig'); if(!f) return; let x0=null,y0=null;
   f.addEventListener('pointerdown',e=>{ x0=e.clientX; y0=e.clientY; });
