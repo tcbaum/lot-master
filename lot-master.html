@@ -6564,6 +6564,7 @@ function openUsedDetail(stock){
       <p class="muted used-note">Photos and full specs are on Clear Creek's website.</p>
     </div>`;
   $('#modalBack').classList.add('show');
+  hydrateImages($('#modalBox'));   // load the floorplan even when this unit's card hasn't been on screen yet (opened from the Map)
 }
 function openUsedZoom(stock){
   const u=usedUnitsList().find(x=>String(x.stock)===String(stock)); const im=u&&usedImg(u); if(!im) return;
