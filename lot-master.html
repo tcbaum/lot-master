@@ -7308,9 +7308,10 @@ function resetProgress(){ if(!confirm('Are you sure? This will wipe all your fla
    A short guide per tab (Settings → Guides). Each step is a phone screenshot with the part being explained ringed in
    gold (guides/<id>-<n>.webp, captured automatically), a title and two or three lines. Each tab nudges once, the first
    time a rep opens it; bump a guide's v (and set whatsNew) after a major change to that tab and its nudge returns once
-   as "What's new". Seen/nudged state lives in state.guides on this device. */
+   as "What's new". Seen/nudged state lives in state.guides on this device. roles says who sees a guide (list and nudge):
+   Service and Forklift get their own Dashboard and Move guides, and never the sales-only ones. */
 const GUIDES=[
-  {id:'dashboard', tab:'dashboard', title:'Dashboard', blurb:'Your day at a glance', icon:'dash', v:2, whatsNew:'One Start button, and your training queue now shows the same count as the top bar.', steps:[
+  {id:'dashboard', tab:'dashboard', roles:['sales'], title:'Dashboard', blurb:'Your day at a glance', icon:'dash', v:2, whatsNew:'One Start button, and your training queue now shows the same count as the top bar.', steps:[
     {t:'Start here every day', b:'The top card tells you what to work on next. Pick a length (1 minute, 3 minutes or everything due), then tap Start Session. Before your first session it says Start Training instead.', alt:'The Dashboard’s top card ringed'},
     {t:'How ready you are', b:'Your readiness across every line: how many are pitch-ready, in progress or need work. The number in the top bar is how many floorplans are due today.', alt:'The readiness ring and line counts ringed'},
     {t:'Your Lanes', b:'The rows you look after on the lot, with a count for each thing that needs attention: arrived, inbound, photos, repairs, off lot and notes. Tap one to see those units on the Map.', alt:'The Your Lanes card ringed'},
@@ -7318,7 +7319,14 @@ const GUIDES=[
     {t:'Unit cards', b:'Each card shows the stock #, days on the lot and the price. Tap it for the full details. “Off lot” means the unit isn’t on its spot right now.', alt:'A unit card ringed'},
     {t:'Your training queue', b:'Due floorplans first, then your weakest. The count matches the top bar: what’s due for review plus today’s new ones. Your badges sit just below.', alt:'The training queue ringed'},
   ]},
-  {id:'study', tab:'study', title:'Study', blurb:'Sessions, pitch drills and progress', icon:'study', v:2, whatsNew:'A simpler Study: one Start button, a session screen without the tab bar, and buttons to rate each card.', steps:[
+  {id:'svdash', tab:'dashboard', roles:['service'], title:'Service dashboard', blurb:'What needs service first', icon:'clipboard', v:1, whatsNew:'', steps:[
+    {t:'Start here', b:'The top card says what’s waiting on you: pick-ups today, new change requests and active deals. The gold button jumps to the most urgent list.', alt:'The Service dashboard’s top card ringed'},
+    {t:'Change requests', b:'When sales edits a deal after the details are in, it lands here. Tap Got it when you’ve seen it and Done when it’s handled, or Open deal for the whole picture.', alt:'A change request with its Got it and Done buttons ringed'},
+    {t:'Top priority', b:'The three deals that need you most, ranked by pick-up time and what’s still left to do. Tap one to open its deal.', alt:'The Top priority list ringed'},
+    {t:'Service report', b:'Every active deal by stage: Pulled, Service Bay, Wash Pad, Delivery Bay, Holding, Details needed and Not on the map. Tap a stage to see its deals.', alt:'The Service report chips ringed'},
+    {t:'Pick-ups this week', b:'Every customer pick-up in the next seven days, by day, with what’s still left to do on each unit.', alt:'The Pick-ups this week list ringed'},
+  ]},
+  {id:'study', tab:'study', roles:['sales'], title:'Study', blurb:'Sessions, pitch drills and progress', icon:'study', v:2, whatsNew:'A simpler Study: one Start button, a session screen without the tab bar, and buttons to rate each card.', steps:[
     {t:'Start here', b:'The top card shows how many floorplans are due and how long a session takes. Tap Start. Session options set the length (5, 10 or 20 cards) and the question type; Mixed is recommended.', alt:'The floorplans due card ringed'},
     {t:'Practice something specific', b:'Search a manufacturer, a line or a layout like Bunkhouse and tap it. The top card then studies just that group. Tap Whole lot to go back.', alt:'The search list ringed'},
     {t:'Multiple choice', b:'Pick the model that matches the floorplan. The app grades it for you and shows the right answer, then tap Next. Shaky floorplans come as these.', alt:'An answered multiple choice card ringed'},
@@ -7328,7 +7336,7 @@ const GUIDES=[
     {t:'When you finish', b:'See how your readiness moved, which floorplans reached mastered, any badges you earned and which ones need work. Re-drill the misses or keep going. ✕ ends a session any time.', alt:'The end of session card ringed'},
     {t:'Pitches & Features', b:'Your weakest line is one tap away. All lines lets you drill any line or a quick mix of all of them, using each line’s top features and exact Say it lines.', alt:'The pitches card ringed'},
   ]},
-  {id:'browse', tab:'browse', title:'Browse', blurb:'Find any unit and its details', icon:'browse', v:2, whatsNew:'Price, stock # and where the unit is now sit right under its name.', steps:[
+  {id:'browse', tab:'browse', roles:['sales'], title:'Browse', blurb:'Find any unit and its details', icon:'browse', v:2, whatsNew:'Price, stock # and where the unit is now sit right under its name.', steps:[
     {t:'New and used', b:'Switch between new units and used units. The count shows how many used units are on the lot.', alt:'The New and Used switch ringed'},
     {t:'Search anything', b:'Type a stock #, a model like 151BH, a brand or a feature. Nothing found? Tap Clear search and try the stock # on the tongue jack or entry door.', alt:'The search box ringed'},
     {t:'Filter the lot', b:'Hide units that aren’t on the lot, set a length or weight range, or pick a layout like Bunkhouse or Couples.', alt:'The filters ringed'},
@@ -7337,7 +7345,7 @@ const GUIDES=[
     {t:'Where it’s parked', b:'The Lot Map line uses the same words as the Map: On lot, Inbound, Arrived, To place, Staged or a service area. Show on map takes you to its spot, and Request a move asks the yard team. A sold unit shows its deal here too.', alt:'The Lot Map and Deal lines ringed'},
     {t:'Pitch scripts and brochure', b:'Switch to Pitch Scripts for the top features and what to say, or open the brochure from the Specs tab.', alt:'The Specs and Pitch Scripts tabs ringed'},
   ]},
-  {id:'map', tab:'map', title:'Map', blurb:'Find units and work your lanes', icon:'map', v:1, whatsNew:'', steps:[
+  {id:'map', tab:'map', roles:['sales','service','forklift'], title:'Map', blurb:'Find units and work your lanes', icon:'map', v:1, whatsNew:'', steps:[
     {t:'The whole lot', b:'The sales lot, drawn from the lot sheet. Each row shows who looks after it, and your rows are gold.', alt:'A row label ringed on the lot map'},
     {t:'Zoom and move', b:'Pinch or double-tap to zoom, and drag to move around. On a computer, scroll to zoom.', alt:'The lot map ringed'},
     {t:'Filter the map', b:'Tap a filter for units that are off lot, inbound (OTW), arrived, need photos (P) or repair (R), have an open request (yellow dot), or have notes and to-dos, then step through them one by one. Search finds a stock # or model.', alt:'The map filters ringed'},
@@ -7345,7 +7353,7 @@ const GUIDES=[
     {t:'Your status report', b:'Tap the clipboard for your status report: a chip for each group, with counts. Tap a chip to see its units, then a unit to jump to its spot.', alt:'The status report ringed'},
     {t:'The key', b:'Tap the key button to see what each color and mark on the map means.', alt:'The map key ringed'},
   ]},
-  {id:'deals', tab:'deals', title:'Deals', blurb:'Follow a sold unit to delivery', icon:'deal', v:1, whatsNew:'', steps:[
+  {id:'deals', tab:'deals', roles:['sales'], title:'Deals', blurb:'Follow a sold unit to delivery', icon:'deal', v:1, whatsNew:'', steps:[
     {t:'Every sold unit', b:'Units turn up here when they’re marked sold on the Lot Map. Unclaimed ones are waiting for their salesperson, then come My deals and Team deals. The + starts a deal by hand.', alt:'The deal lists ringed'},
     {t:'Claim yours', b:'Open a unit you sold and tap Claim this deal. It moves to My deals.', alt:'The Claim this deal button ringed'},
     {t:'Paste the service email', b:'Tap Add deal details, then paste the whole service email, subject line too, and tap Fill the form.', alt:'The paste box ringed'},
@@ -7354,7 +7362,16 @@ const GUIDES=[
     {t:'Messages', b:'Talk with service right on the deal. The latest messages show here, and Reply sends yours.', alt:'The messages ringed'},
     {t:'Delivered', b:'Once the unit is delivered, tap Mark delivered, or Delivered, holding for pick-up. Tapped it by mistake? Use Undo in the message, or Reopen the deal from Completed.', alt:'The delivered buttons ringed'},
   ]},
-  {id:'settings', tab:'settings', title:'Settings', blurb:'Preferences, feedback and sync', icon:'settings', v:2, whatsNew:'Force Sync is now Refresh inventory, and Sync my progress is under Account.', steps:[
+  {id:'move', tab:'move', roles:['service','forklift'], title:'Move', blurb:'Post moves and work requests', icon:'move', v:1, whatsNew:'', steps:[
+    {t:'Start here', b:'The top card says what’s waiting: requests, replacements to place and staged units, with the Bays board below. Tap Bays to open the service yard on the Map.', alt:'The Move tab’s top card ringed'},
+    {t:'Find a unit', b:'Type a stock # or a model like 151BH. Each result says where the unit is right now. Tap it to move it.', alt:'The search box and a result ringed'},
+    {t:'Pick where it’s going', b:'On Lot, Service Bay, Wash Pad, Walkthrough/Delivery, Power or Staged. Greyed out means it’s already there, or it isn’t on the property yet. Add a note for the thread if it helps.', alt:'The six moves ringed'},
+    {t:'Review and post', b:'See the exact message and what changes on the Lot Map and the deal, then tap Post. In Sandbox it goes to Sandbox Inventory Control; the live thread opens at launch.', alt:'The message preview and Post button ringed'},
+    {t:'Watch it land', b:'The bot writes the move into the lot sheet, usually within seconds. Your move goes from Waiting on the Lot Map to On the map. If it didn’t post, Try again or Copy message.', alt:'The posted confirmation ringed'},
+    {t:'Requests', b:'Sales and Service ask here, oldest first. Move it opens the move with the spot already picked, and posting it closes the request. Done is for work that isn’t a move, with Undo for a few seconds.', alt:'A request with Move it and Done ringed'},
+    {t:'Staged and sold units', b:'Staged units wait for their next move, and sold units are grouped by their next stop. Tap Move it or a unit to move it on.', alt:'The Staged list ringed'},
+  ]},
+  {id:'settings', tab:'settings', roles:['sales','service','forklift'], title:'Settings', blurb:'Preferences, feedback and sync', icon:'settings', v:2, whatsNew:'Force Sync is now Refresh inventory, and Sync my progress is under Account.', steps:[
     {t:'Your preferences', b:'Set your name, how many new floorplans and reviews you take on each day, what a flashcard shows first, and light or dark mode.', alt:'Personal preferences ringed'},
     {t:'Guides', b:'Every tab has a short guide like this one. Open them here anytime.', alt:'The Guides list ringed'},
     {t:'Send feedback', b:'Something wrong, missing or slow, or an idea? Send it here, with a screenshot if it helps. It goes straight to the team.', alt:'The Feedback panel ringed'},
@@ -7365,6 +7382,8 @@ const GUIDES=[
 let gdOpenId=null, gdStep=0;
 function gdState(){ if(!state.guides||typeof state.guides!=='object') state.guides={nudged:{},viewed:{}}; state.guides.nudged=state.guides.nudged||{}; state.guides.viewed=state.guides.viewed||{}; return state.guides; }
 function gdGuide(id){ return GUIDES.find(g=>g.id===id); }
+function gdForRole(g){ return (g.roles||['sales']).includes(lmRole()); }
+function gdGuides(){ const tabs=ROLE_TABS[lmRole()]||[]; return GUIDES.filter(gdForRole).sort((a,b)=>tabs.indexOf(a.tab)-tabs.indexOf(b.tab)); }   // in the order of the role's tabs
 function gdImg(g,i){ return `${GITHUB_CONFIG.baseUrl}/guides/${g.id}-${i+1}.webp`; }
 function gdIsOpen(){ const b=$('#modalBack'); return !!(b&&b.classList.contains('show')&&$('#modalBox .gd')); }
 function openGuide(id,step){
@@ -7470,7 +7489,7 @@ function guidesPanelHtml(){
   const st=gdState();
   return `<div class="panel" style="margin-top:18px">
     <div class="panel-head"><h3>Guides</h3><span class="sub">A short walkthrough for every tab.</span></div>
-    <div class="gd-list">${GUIDES.map(g=>{ const seen=st.viewed[g.id]>=g.v;
+    <div class="gd-list">${gdGuides().map(g=>{ const seen=st.viewed[g.id]>=g.v;
       return `<button class="gd-row" onclick="openGuide('${g.id}')">
         <span class="gd-row-ic">${svg(I[g.icon])}</span>
         <span class="gd-row-t"><b>${esc(g.title)}</b><span>${esc(g.blurb)} · ${g.steps.length} steps</span></span>
@@ -7480,10 +7499,9 @@ function guidesPanelHtml(){
 // One-time nudge per tab (and once more after a guide's version goes up)
 function gdNudgeFor(r){
   if(!r||(r==='study'&&session)||!state.units.length) return null;
-  if((r==='dashboard'||r==='deals')&&lmRole()!=='sales') return null;   // these guides cover the sales side only (service guides come later)
-  if(r==='dashboard'&&!(state.settings&&state.settings.onboardingDismissed)&&!state.units.some(u=>u.srs&&u.srs.reviews>0)) return null;   // the Quick start card is already showing: one welcome at a time
+  if(r==='dashboard'&&lmRole()==='sales'&&!(state.settings&&state.settings.onboardingDismissed)&&!state.units.some(u=>u.srs&&u.srs.reviews>0)) return null;   // the Quick start card is already showing: one welcome at a time
   if(['#modalBack','#pdfBack','#zoomBack'].some(q=>{ const l=$(q); return l&&l.classList.contains('show'); })) return null;   // never over a sheet
-  const g=GUIDES.find(x=>x.tab===r); if(!g) return null;
+  const g=gdGuides().find(x=>x.tab===r); if(!g) return null;   // the guide for this tab and this role
   const n=gdState().nudged[g.id]||0; if(n>=g.v) return null;
   return {g, update:n>0&&!!g.whatsNew};
 }
