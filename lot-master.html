@@ -748,11 +748,14 @@ body.study-focus .view{padding-top:max(10px,env(safe-area-inset-top));padding-bo
 .st-x{flex:none;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);cursor:pointer}
 .st-x svg{width:20px;height:20px}
 .st-x:focus-visible{outline:3px solid var(--brand-ink);outline-offset:2px}
+.pitch-line{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:4px 2px 10px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--brand-ink)}
+.pitch-done .btn-primary{min-width:200px;min-height:50px;justify-content:center}
 .mc-result{display:flex;align-items:center;gap:8px;margin:4px 18px 16px;font-size:15px;font-weight:700}
 .mc-result svg{width:20px;height:20px;flex:none}
 .mc-result.ok{color:var(--mint-ink)} .mc-result.no{color:var(--clay-ink)}
 .st-actions{position:sticky;bottom:0;z-index:4;display:flex;gap:10px;padding:12px 0 calc(4px + env(safe-area-inset-bottom));margin-top:12px;background:linear-gradient(to top,var(--page) 70%,transparent)}
-.st-actions .btn{flex:1;min-height:52px;font-size:16px}
+.st-actions .btn{flex:1;min-height:52px;font-size:16px;justify-content:center}
+.panel .st-actions{background:linear-gradient(to top,var(--card) 70%,transparent)}
 .st-count{flex:none;font-size:13.5px;font-weight:700;color:var(--muted);min-width:52px;text-align:right}
 .study-bar{display:flex;align-items:center;gap:14px;margin-bottom:18px}
 .study-prog{flex:1;height:7px;border-radius:20px;background:var(--card-2);border:1px solid var(--line);overflow:hidden}
@@ -1062,6 +1065,34 @@ body.study-focus .view{padding-top:max(10px,env(safe-area-inset-top));padding-bo
    Phone: stacked (mission, then a slim readiness strip). >=740px (Duo unfolded, desktop): two columns, readiness on
    the right behind a divider. Everything is scoped under .dash-hero so the big .btn-mission on Study / Pitches is
    untouched. */
+.st-today .eyebrow,.st-pitch .eyebrow{margin-bottom:6px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-ink)}
+.st-home{display:grid;gap:14px;max-width:1100px}
+@media(min-width:820px){.st-home{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}}
+.st-big{font-size:26px;line-height:1.15;margin:0 0 4px;color:var(--text)}
+.st-mid{font-size:20px;margin:0 0 2px;color:var(--text)}
+.st-sub{margin:0 0 14px;font-size:14px;color:var(--muted)}
+.st-start{width:100%;min-height:54px;justify-content:center;font-size:17px;font-weight:700;border-radius:14px}
+.st-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
+.st-row .btn{min-height:44px}
+.st-pick svg,.st-link svg{width:17px;height:17px}
+.st-link{background:none;border-color:transparent;color:var(--brand-ink);box-shadow:none}
+.st-scope{display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.st-scope svg{width:14px;height:14px}
+.st-opts{margin-top:14px;border-top:1px solid var(--line);padding-top:4px}
+.st-opts summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;font-size:14px;color:var(--text)}
+.st-opts summary .muted{font-weight:500;font-size:13px}
+.st-opts .field{margin:8px 0 14px}
+.st-backhead{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.st-back{min-height:44px;flex:none}
+.st-back svg{width:17px;height:17px}
+.spk .search{margin:0}
+.spk .search input{min-height:46px;font-size:16px}
+.spk-list{list-style:none;margin:10px 0 0;padding:0;max-height:min(56vh,460px);overflow:auto}
+.spk-group{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:12px 4px 4px}
+.spk-row{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:46px;padding:0 12px;border:0;border-radius:10px;background:none;color:var(--text);font:inherit;font-size:15px;text-align:left;cursor:pointer}
+.spk-row:hover{background:var(--card-2)} .spk-row.on{background:var(--brand-soft);color:var(--brand-ink);font-weight:650}
+.spk-row:focus-visible{outline:2px solid var(--brand-ink);outline-offset:-2px}
+.spk-none{margin:12px 4px 0;font-size:14px}
 .btn-mission{width:100%;justify-content:center;padding:16px 20px;font-size:16.5px;font-weight:700;border-radius:14px;margin-bottom:14px}
 .btn-mission svg{width:20px;height:20px}
 .dash-hero.hero-glass{padding:20px 22px}
@@ -4743,46 +4774,99 @@ const STUDY_FOCUS=[
 function viewStudySetup(){
   if(!state.units.length) return `<div class="view-head"><div><h1>Study</h1></div></div>
     <div class="panel"><div class="empty"><div class="ec">${svg(I.study)}</div><h3>${emptySyncCopy().title}</h3><p>${emptySyncCopy().body}</p>${emptySyncActionsHtml()}</div></div>`;
-  const toggle=`<div class="seg-tabs" role="tablist" style="margin-bottom:16px">
-    <button class="seg-tab ${studyTab==='floorplans'?'active':''}" role="tab" aria-selected="${studyTab==='floorplans'}" onclick="setStudyTab('floorplans')">${svg(I.study)} Floorplans</button>
-    <button class="seg-tab ${studyTab==='pitches'?'active':''}" role="tab" aria-selected="${studyTab==='pitches'}" onclick="setStudyTab('pitches')">${svg(I.speech)} Pitches &amp; Features</button>
-  </div>`;
-  if(studyTab==='pitches') return `<div class="view-head"><div><div class="eyebrow">Session</div><h1>Study</h1></div></div>${toggle}<div class="seg-fade">${viewPitchSetup()}</div>`;
-  const dc=dueCounts();
-  const mfgs=[...new Set(state.units.map(u=>classifyUnit(u).mf).filter(Boolean))].sort();
-  const lines=[...new Set(state.units.map(u=>u.productLine).filter(Boolean))].sort();
-  const cats=CATEGORIES.filter(c=>state.units.some(u=>(u.tags||[]).includes(c.id)));
+  if(studyTab==='pitches') return `<div class="view-head st-backhead"><button class="btn st-back" onclick="setStudyTab('floorplans')">${svg(I.chevL)} Back</button><div><div class="eyebrow">Pitches &amp; features</div><h1>All lines</h1></div></div><div class="seg-fade">${viewPitchSetup()}</div>`;
   G.scope=G.scope||'all'; G.length=G.length||10;
+  // A re-drill or the dashboard queue are one-off scopes: home always offers the rep's own pick.
+  if(String(G.scope).startsWith('ids:')||G.scope==='queue'){ G.scope=G._homeScope||'all'; G.length=G._homeLength||G.length; }
   const n=Math.min(buildAdaptiveUnits(G.scope,0).length, G.length);
+  const due=studyDueIn(G.scope), label=studyScopeLabel(G.scope), mins=Math.max(1,Math.round(n*20/60));
+  const focus=STUDY_FOCUS.find(f=>f.id===(G.focus||'mixed'))||STUDY_FOCUS[0];
+  const w=studyWeakestLine();
   return `
-  <div class="view-head"><div><div class="eyebrow">Session</div><h1>Study</h1>
-  <p>An adaptive session mixes question types to match what you already know. Ratings feed the Anki-style schedule so weak floorplans come back sooner.</p></div></div>
-  ${toggle}
-  <div class="panel panel-pad adaptive-setup seg-fade">
-    <button class="btn btn-primary btn-mission" onclick="startAdaptiveSession()" ${n?'':'disabled'}>${svg(I.play)} Start Adaptive Session</button>
-    <p class="muted" style="text-align:center;font-size:12.5px;margin:8px 0 20px">${n?`${n} floorplan${n!==1?'s':''} — ${(G.focus||'mixed')==='mixed'?'recognition for what\'s shaky, recall for what\'s solid, quick match rounds for what you\'ve got down.':(G.focus==='mc'?'all multiple choice.':'all flashcards.')}`:'No floorplans match this filter.'}</p>
-    <div class="field"><label>Scope</label>
-      <div class="chips" style="margin:0 0 8px">
-        <button class="chip ${G.scope==='all'?'on':''}" onclick="setAdaptiveScope('all')">Whole lot (${state.units.length})</button>
-      </div>
-      <div class="map-grid">
-        <select class="sel" style="width:100%" aria-label="Study one manufacturer" onchange="if(this.value)setAdaptiveScope('mfg',this.value)">
-          <option value="">Manufacturer…</option>${mfgs.map(m=>`<option ${G.scope==='mfg:'+m?'selected':''}>${esc(m)}</option>`).join('')}</select>
-        <select class="sel" style="width:100%" aria-label="Study one product line" onchange="if(this.value)setAdaptiveScope('line',this.value)">
-          <option value="">Product line…</option>${lines.map(l=>`<option ${G.scope==='line:'+l?'selected':''}>${esc(l)}</option>`).join('')}</select>
-      </div>
-      ${cats.length?`<div class="chips" style="margin-top:8px">${cats.map(c=>`<button class="chip ${G.scope==='cat:'+c.id?'on':''}" onclick="setAdaptiveScope('cat','${c.id}')">${c.label}</button>`).join('')}</div>`:''}
+  <div class="view-head"><div><h1>Study</h1></div></div>
+  <div class="st-home">
+  <section class="panel panel-pad st-today seg-fade" aria-labelledby="stTodayH">
+    <div class="eyebrow">Floorplans · ${esc(label)}</div>
+    <h2 id="stTodayH" class="st-big">${due?`${due} floorplan${due!==1?'s':''} due`:`Practice ${n} floorplan${n!==1?'s':''}`}</h2>
+    <p class="st-sub">${n?`This session: ${n} · about ${mins} min`:'Nothing to study in this group.'}</p>
+    <button class="btn btn-primary st-start" onclick="startAdaptiveSession()" ${n?'':'disabled'}>Start</button>
+    <div class="st-row">
+      <button class="btn st-pick" onclick="studyPickerOpen()">${svg(I.browse)} Practice something specific</button>
+      ${G.scope!=='all'?`<button class="chip on st-scope" onclick="studyPickScope('all')" aria-label="Clear ${esc(label)}, study the whole lot">${esc(label)} ${svg(I.x)}</button>`:''}
     </div>
-    <div class="field"><label>Session length</label>
-      <div class="chips" style="margin:0">${[5,10,20].map(len=>`<button class="chip ${G.length===len?'on':''}" onclick="setAdaptiveLength(${len})">${len} cards</button>`).join('')}</div>
-    </div>
-    <div class="field"><label>Focus</label>
-      <div class="chips" style="margin:0">${STUDY_FOCUS.map(f=>`<button class="chip ${(G.focus||'mixed')===f.id?'on':''}" onclick="setAdaptiveFocus('${f.id}')">${f.label}</button>`).join('')}</div>
-      <p class="muted" style="font-size:12px;margin:6px 0 0">${(STUDY_FOCUS.find(f=>f.id===(G.focus||'mixed'))||STUDY_FOCUS[0]).hint}</p>
-    </div>
+    <details class="st-opts"><summary>Session options <span class="muted">${G.length} cards · ${esc(focus.label)}</span></summary>
+      <div class="field"><label>Length</label>
+        <div class="chips" style="margin:0">${[5,10,20].map(len=>`<button class="chip ${G.length===len?'on':''}" aria-pressed="${G.length===len}" onclick="setAdaptiveLength(${len})">${len} cards</button>`).join('')}</div></div>
+      <div class="field" style="margin-bottom:0"><label>Question type</label>
+        <div class="chips" style="margin:0">${STUDY_FOCUS.map(f=>`<button class="chip ${(G.focus||'mixed')===f.id?'on':''}" aria-pressed="${(G.focus||'mixed')===f.id}" onclick="setAdaptiveFocus('${f.id}')">${f.label}</button>`).join('')}</div>
+        <p class="muted" style="font-size:12.5px;margin:6px 0 0">${focus.hint}</p></div>
+    </details>
+  </section>
+  ${w?`<section class="panel panel-pad st-pitch seg-fade" aria-labelledby="stPitchH">
+    <div class="eyebrow">Pitches &amp; features</div>
+    <h3 id="stPitchH" class="st-mid">${esc(w.label)}</h3>
+    <p class="st-sub">${w.mastered} of ${w.total} mastered · your weakest line</p>
+    <div class="st-row"><button class="btn" onclick="startPitchDrill('${w.key}')">Start drill</button><button class="btn st-link" onclick="setStudyTab('pitches')">All lines ${svg(I.chevR)}</button></div>
+  </section>`:''}
   </div>
 `;
 }
+// Due now in a scope: reviews due plus today's share of new floorplans (the same rule as the badge count).
+function studyDueIn(scope){
+  if(scope==='all') return dueCounts().total;
+  const now=Date.now(); let r=0,nw=0;
+  for(const u of adaptivePool(scope)){ if(isReviewDue(u.srs,now)) r++; else if(isNew(u.srs)) nw++; }
+  return r+Math.min(nw,state.settings.newLimit||20);
+}
+function studyScopeLabel(scope){
+  scope=scope||'all';
+  if(scope==='all') return 'Whole lot'; if(scope.startsWith('ids:')) return 'Missed floorplans'; if(scope==='queue') return 'Your queue';
+  return scopeLabel(scope);
+}
+// The pitch line with the least mastered (by share), so the home card always offers the most useful drill.
+function studyWeakestLine(){
+  let best=null;
+  for(const {key} of featureLines()){
+    const p=lineProgressSummary(key); if(!p.total) continue;
+    const r=p.mastered/p.total;
+    if(!best||r<best.r||(r===best.r&&p.total>best.total)) best={key,label:FEATURE_LINE_LABELS[key]||key,mastered:p.mastered,total:p.total,r};
+  }
+  return best;
+}
+// "Practice something specific": one searchable list instead of a wall of selects and chips.
+function studyPickerRows(){
+  const rows=[{scope:'all',label:'Whole lot',group:'',n:state.units.length}];
+  const add=(group,type,vals,lab)=>vals.forEach(v=>{ const sc=type+':'+v, n=adaptivePool(sc).length; if(n) rows.push({scope:sc,label:lab?lab(v):v,group,n}); });
+  add('Manufacturers','mfg',[...new Set(state.units.map(u=>classifyUnit(u).mf).filter(Boolean))].sort());
+  add('Product lines','line',[...new Set(state.units.map(u=>u.productLine).filter(Boolean))].sort());
+  add('Layouts','cat',CATEGORIES.filter(c=>state.units.some(u=>(u.tags||[]).includes(c.id))).map(c=>c.id),id=>CAT_LABEL[id]||id);
+  return rows;
+}
+function studyPickerOpen(){
+  const rows=studyPickerRows(); let g='';
+  const list=rows.map(r=>{ const head=r.group&&r.group!==g?`<li class="spk-group" aria-hidden="true">${esc(r.group)}</li>`:''; if(r.group) g=r.group;
+    return `${head}<li><button class="spk-row ${G.scope===r.scope?'on':''}" data-scope="${esc(r.scope)}" data-q="${esc((r.label+' '+r.group).toLowerCase())}" aria-current="${G.scope===r.scope}" onclick="studyPickScope(this.dataset.scope)"><span>${esc(r.label)}</span><span class="muted">${r.n}</span></button></li>`; }).join('');
+  $('#modalBox').setAttribute('aria-label','Practice something specific');
+  $('#modalBox').innerHTML=`<div class="modal-body spk">
+    <div class="flex" style="justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px">
+      <h2 style="font-size:19px;margin:0">Practice something specific</h2>
+      <button class="lm-iconbtn" onclick="studyPickerClose()" aria-label="Close">${svg(I.x)}</button></div>
+    <div class="search">${svg(I.browse)}<input id="spkSearch" type="search" placeholder="Search a line, maker or layout" autocomplete="off" aria-label="Search manufacturers, lines and layouts" oninput="studyPickerFilter(this.value)"></div>
+    <ul class="spk-list">${list}</ul>
+    <p class="muted spk-none" role="status" hidden>Nothing matches. Try a shorter word.</p>
+  </div>`;
+  $('#modalBack').classList.add('show');
+  setTimeout(()=>{ const f=$('#spkSearch'); if(f&&spkIsOpen()) try{ f.focus({preventScroll:true}); }catch(_){ f.focus(); } },60);
+}
+function studyPickerFilter(q){
+  q=String(q||'').trim().toLowerCase(); let any=false;
+  document.querySelectorAll('.spk-list li').forEach(li=>{ const b=li.querySelector('.spk-row'); if(!b){ li.hidden=!!q; return; } const on=!q||b.dataset.q.includes(q); li.hidden=!on; if(on) any=true; });
+  const none=document.querySelector('.spk-none'); if(none) none.hidden=any;
+}
+function spkIsOpen(){ const b=$('#modalBack'); return !!(b&&b.classList.contains('show')&&$('#modalBox .spk')); }
+function studyPickerClose(){ $('#modalBack').classList.remove('show'); $('#modalBox').setAttribute('aria-label','Details'); }
+function studyPickScope(scope){ G.scope=scope||'all'; if(spkIsOpen()) studyPickerClose(); render(); }
+window.studyPickerOpen=studyPickerOpen; window.studyPickerClose=studyPickerClose; window.studyPickerFilter=studyPickerFilter; window.studyPickScope=studyPickScope;
 function matchUnit(id){ return state.units.find(u=>u.id===id); }
 
 /* ---------- Study session ---------- */
@@ -4968,6 +5052,7 @@ function selectPitchQuestionOption(i){
   const result=evaluateQuestionAnswer(q,i);
   q.selected=[i]; q.answered=true;
   if(result.isCorrect) session.correct++;
+  (session.results=session.results||[])[session.pos]=result.isCorrect?'good':'bad';
   render();
 }
 function togglePitchQuestionOption(i){
@@ -4983,29 +5068,32 @@ function submitPitchQuestionAnswer(){
   const result=evaluateQuestionAnswer(q,q.selected);
   q.answered=true;
   if(result.isCorrect) session.correct++;
+  (session.results=session.results||[])[session.pos]=result.isCorrect?'good':'bad';
   render();
 }
 function viewPitchStage(){
   const item=curPitchItem();
   if(!item){
     const total=session.queue.length, correct=session.correct;
-    return `<div class="study-stage"><div class="panel panel-pad center">
+    return `<div class="study-stage"><div class="panel panel-pad center pitch-done">
       <div class="ec">${svg(I.medal)}</div>
       <h2>Drill complete</h2>
-      <p class="muted">${correct} of ${total} correct</p>
-      <button class="btn btn-primary" onclick="exitPitchDrill()">${svg(I.check)} Done</button>
+      <p class="muted">${correct} of ${total} right</p>
+      <button class="btn btn-primary" onclick="exitPitchDrill()">Done</button>
     </div></div>`;
   }
   const lineLabel=FEATURE_LINE_LABELS[item.lineKey]||item.lineKey;
-  const trainingBadge=item.type==='question'?`<span class="tag" style="margin-left:8px">Official Training</span>`:'';
-  const chrome=body=>`<div class="study-stage">
-    <div class="study-bar"><button class="btn btn-sm btn-ghost" onclick="exitPitchDrill()">${svg(I.x)} Exit</button>
-      <span class="muted" style="font-size:12.5px">${esc(lineLabel)} · ${session.pos+1}/${session.queue.length}${trainingBadge}</span></div>
+  const trainingBadge=item.type==='question'?`<span class="tag">Official Training</span>`:'';
+  // Same shell as a floorplan session: close, progress, count; the line name sits above the question.
+  const res=session.results||[];
+  const segs=session.queue.map((_,i)=>`<i class="${i<res.length?res[i]:(i===session.pos?'cur':'')}"></i>`).join('');
+  const chrome=body=>`<div class="study-stage">${studyHeadHtml({onExit:'exitPitchDrill()',done:session.pos,total:session.queue.length,segs})}
+    <div class="pitch-line">${esc(lineLabel)}${trainingBadge}</div>
     <div class="panel panel-pad">${body}</div>
   </div>`;
   if(item.type==='question'){
     const q=curPreparedQuestion();
-    return chrome(`${renderQuestionCard(q)}${q.answered?`<button class="btn btn-primary" style="margin-top:14px;width:100%" onclick="nextPitchQuestion()">${svg(I.chevR)} Next</button>`:''}`);
+    return chrome(`${renderQuestionCard(q)}${q.answered?`<div class="st-actions"><button class="btn btn-primary" onclick="nextPitchQuestion()">Next ${svg(I.chevR)}</button></div>`:''}`);
   }
   if(!session.opts){
     session.opts = item.say ? shuffle([item.say,...pitchDistractors(item,3)]) : shuffle(['Construction','Interior']);
@@ -5020,7 +5108,7 @@ function viewPitchStage(){
   }).join('');
   return chrome(`${questionHtml}
       <div class="choices" style="margin-top:14px;display:flex;flex-direction:column;gap:9px">${optsHtml}</div>
-      ${session.answered?`<button class="btn btn-primary" style="margin-top:14px;width:100%" onclick="nextPitchQuestion()">${svg(I.chevR)} Next</button>`:''}`);
+      ${session.answered?`<div class="st-actions"><button class="btn btn-primary" onclick="nextPitchQuestion()">Next ${svg(I.chevR)}</button></div>`:''}`);
 }
 function answerPitch(i){
   if(session.answered) return;
@@ -5030,6 +5118,7 @@ function answerPitch(i){
   const wasCorrect=session.opts[i]===correctAnswer;
   session.picked=i; session.answered=true;
   if(wasCorrect) session.correct++;
+  (session.results=session.results||[])[session.pos]=wasCorrect?'good':'bad';
   recordFeatureAnswer(item.key,wasCorrect);
   render();
 }
@@ -9455,8 +9544,8 @@ function wireGlobal(){
   setTimeout(()=>{ loadBrochureManifest(); },2500);   // brochure page list, so the first brochure tap opens instantly
   appScroller().addEventListener('scroll',()=>{ if(centerCands.size) scheduleCenterPick(); },{passive:true});
   window.addEventListener('resize',()=>{ if(centerCands.size) scheduleCenterPick(); if(route==='browse'){ cancelAnimationFrame(duoSync._r); duoSync._r=requestAnimationFrame(()=>{ duoSync(); fitBrowseLogoRow(); }); } if(route==='study'&&studySplitShown!==null&&studySplit()!==studySplitShown){ cancelAnimationFrame(duoSync._s); duoSync._s=requestAnimationFrame(()=>render()); } },{passive:true});
-  $('#modalBack').addEventListener('click',e=>{ if(e.target.id==='modalBack'){ if(fbIsOpen()) fbClose(); else if(gdIsOpen()) gdClose(); else if(dealIsOpen()) dealTryClose(); else if(mvIsOpen()) mvClose(); else if(rqIsOpen()) reqClose(); else closeDetail(); } });
-  document.addEventListener('keydown',e=>{ if(zoomOpen){ zoomKey(e); return; } if(gdIsOpen()){ if(e.key==='Escape'){ gdClose(); return; } if(e.key==='ArrowRight'){ gdGo(gdStep+1); return; } if(e.key==='ArrowLeft'){ gdGo(gdStep-1); return; } } if(e.key==='Escape'){ if(fbIsOpen()){ fbClose(); return; } if(studyFocusActive()&&!$('#modalBack').classList.contains('show')&&!zoomOpen){ if(session.mode==='pitch') exitPitchDrill(); else endSession(); return; } if(dealIsOpen()){ dealTryClose(); return; } if(mvIsOpen()){ mvClose(); return; } if(rqIsOpen()){ reqClose(); return; } closeBrochure(); closeDetail(); } if(detailId&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||'')){ if(e.key==='ArrowLeft'){navigateToSibling(-1);} else if(e.key==='ArrowRight'){navigateToSibling(1);} }
+  $('#modalBack').addEventListener('click',e=>{ if(e.target.id==='modalBack'){ if(fbIsOpen()) fbClose(); else if(spkIsOpen()) studyPickerClose(); else if(gdIsOpen()) gdClose(); else if(dealIsOpen()) dealTryClose(); else if(mvIsOpen()) mvClose(); else if(rqIsOpen()) reqClose(); else closeDetail(); } });
+  document.addEventListener('keydown',e=>{ if(zoomOpen){ zoomKey(e); return; } if(gdIsOpen()){ if(e.key==='Escape'){ gdClose(); return; } if(e.key==='ArrowRight'){ gdGo(gdStep+1); return; } if(e.key==='ArrowLeft'){ gdGo(gdStep-1); return; } } if(e.key==='Escape'){ if(fbIsOpen()){ fbClose(); return; } if(spkIsOpen()){ studyPickerClose(); return; } if(studyFocusActive()&&!$('#modalBack').classList.contains('show')&&!zoomOpen){ if(session.mode==='pitch') exitPitchDrill(); else endSession(); return; } if(dealIsOpen()){ dealTryClose(); return; } if(mvIsOpen()){ mvClose(); return; } if(rqIsOpen()){ reqClose(); return; } closeBrochure(); closeDetail(); } if(detailId&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||'')){ if(e.key==='ArrowLeft'){navigateToSibling(-1);} else if(e.key==='ArrowRight'){navigateToSibling(1);} }
     if(session&&route==='study'){
       const step=session.mode==='adaptive'?curStep():null;
       const isFlashcard = session.mode==='flashcard' || (session.mode==='adaptive' && step && step.kind==='card' && step.presentation==='flashcard');
