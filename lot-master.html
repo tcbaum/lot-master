@@ -683,8 +683,6 @@ img[data-loading]{background:linear-gradient(90deg,var(--card-2) 25%,color-mix(i
 .study-duo .fc-fig img{width:auto;max-width:100%;max-height:calc(var(--vh-full,100vh) - var(--topbar-h,0px) - var(--bnav-h,0px) - 200px);margin:0 auto}
 .study-duo .flashcard{min-height:0}
 .study-duo .sd-panel{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
-.study-duo .sd-panel .study-detail-card{margin-top:0}
-.study-duo .sd-right>.study-detail-card{margin-top:12px}
 /* rating is the swipe on the floorplan card; the right side only shows the answer + details (mouse users still get
    the desktop pills via the hover/fine-pointer rule above) */
 @media (horizontal-viewport-segments: 2){
@@ -780,13 +778,18 @@ body.study-focus .view{padding-top:max(10px,env(safe-area-inset-top));padding-bo
 .flashcard.swipe-armed.is-dragging{cursor:grabbing;transition:none;
   border-color:color-mix(in srgb,var(--glow-color) calc(var(--glow-a) * 85%),var(--line));
   box-shadow:var(--shadow-lg),var(--glow-x) var(--glow-y) var(--glow-blur) var(--glow-spread) color-mix(in srgb,var(--glow-color) calc(var(--glow-a) * 60%),transparent)}
-.study-detail-card{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;touch-action:pan-y}
-.study-detail-card .sdc-kf{padding:0 20px}
-.study-detail-card .sdc-kf:first-child{padding-top:16px}
-.study-detail-card .lf-body{max-height:none;overflow:visible}
-.mc-summary{text-align:center;padding:14px 16px 2px}
-.mc-sum-head{font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:.02em}
-.mc-summary .fc-a-detail{margin-top:8px}
+.study-answer{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:14px 16px 12px}
+.study-duo .sd-right>.study-answer{margin-top:12px}
+.sa-head{font-size:13.5px;font-weight:600;color:var(--muted);margin-bottom:10px}
+.sa-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.sa-hl{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.35}
+.sa-ic{flex:none;width:30px;height:30px;border-radius:9px;background:var(--brand-soft,var(--chip));display:grid;place-items:center;color:var(--brand-ink)}
+.sa-ic svg{width:17px;height:17px}
+.sa-t{display:block;font-weight:650;color:var(--text)} .sa-d{display:block;font-size:13px;color:var(--muted)}
+.sa-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.sa-where{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);min-width:0}
+.sa-where svg{width:15px;height:15px;flex:none}
+.sa-more{min-height:44px;padding:0 14px;flex:none}
 
 .fc-q{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
 .fc-a-mfg{font-size:12.5px;color:var(--brand-deep);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-top:14px}
@@ -5088,32 +5091,12 @@ function answerBack(u){
   if(!im && u.weight) specs.push(`<span class="tag">${esc(typeof u.weight==='number'?u.weight.toLocaleString():u.weight)} lbs</span>`);
   if(u.sleeps) specs.push(`<span class="tag">Sleeps ${esc(u.sleeps)}</span>`);
   if(u.slides) specs.push(`<span class="tag">${esc(u.slides)} slide${u.slides==1?'':'s'}</span>`);
-  if(u.rvType) specs.push(`<span class="tag">${esc(u.rvType)}</span>`);
-  (u.tags||[]).slice(0,3).forEach(t=>specs.push(`<span class="tag">${CAT_LABEL[t]}</span>`));
   return `<div class="fc-prompt">
     ${u.manufacturer?`<div class="fc-a-mfg">${esc(u.manufacturer)}</div>`:''}
     <div class="fc-a-model">${esc(unitTitle(u))}</div>
     ${u.productLine?`<div class="fc-a-line">${esc(u.productLine)}${unitYear(u)?' · '+esc(unitYear(u)):''}</div>`:''}
     ${specs.length?`<div class="fc-a-detail">${specs.join('')}</div>`:''}
-    ${u.location?`<div class="fc-a-loc">${svg(I.pin)} ${esc(u.location)}${u.stock?' · Stock '+esc(u.stock):''}</div>`:(u.stock?`<div class="fc-a-detail"><span class="tag">Stock ${esc(u.stock)}</span></div>`:'')}
   </div>`;
-}
-// Compact answer line for multiple choice: the model name is already shown on the highlighted correct option,
-// so this only adds what the choice button doesn't -- maker, line, year, key tags, stock.
-function mcAnswerSummary(u){
-  const head=[u.manufacturer,u.productLine,unitYear(u)].filter(Boolean).map(esc).join(' · ');
-  const tags=[];
-  if(u.rvType) tags.push(esc(u.rvType));
-  (u.tags||[]).slice(0,3).forEach(t=>{ if(CAT_LABEL[t]) tags.push(CAT_LABEL[t]); });
-  if(u.stock) tags.push('Stock '+esc(u.stock));
-  return `<div class="mc-summary">${head?`<div class="mc-sum-head">${head}</div>`:''}${tags.length?`<div class="fc-a-detail">${tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>`:''}</div>`;
-}
-// Unit details live in their own card under the swipe card: it is NOT a swipe surface, so the page scrolls
-// normally here and Top Features can be expanded without triggering a rating.
-function studyDetailCard(u,lead){
-  const kf=keyFeaturesGrid(u,{specs:false}), fp=featuresPanel(u);
-  if(!lead&&!kf&&!fp) return '';
-  return `<div class="study-detail-card">${lead||''}${kf?`<div class="sdc-kf">${kf}</div>`:''}${fp}</div>`;
 }
 function dimsOverlay(u){
   const bits=[];
@@ -5185,7 +5168,7 @@ function stageFlashOrQuiz(u){
   }
   // Revealed: swipes still rate, but the three buttons are the plain way to do it.
   return studyCardHtml({cls:'flashcard swipe-armed',fig:figBlock(u),side:answerBack(u),
-    below:`${studyAnswerCard(u)}${rateBarHtml()}`});
+    below:`${studyAnswerCard(u,{line:false})}${rateBarHtml()}`});
 }
 // How well did you know it? Three equal buttons pinned to the bottom (right panel when split).
 function rateBarHtml(){
@@ -5242,8 +5225,20 @@ function stageChoice(u){
 // Multiple choice rates itself: right = Good, wrong = Again.
 function mcNext(){ const st=curStep(); if(!session||!session.answered||!st||st.kind!=='card') return; adaptiveRate(session._picked===st.id?'good':'again'); }
 window.mcNext=mcNext;
-// Filled in by the answer-card task; until then the old detail card.
-function studyAnswerCard(u){ return studyDetailCard(u,mcAnswerSummary(u)); }
+// What to remember after an answer: line + year, three highlights, where it is. Everything else is one tap away (More).
+function studyAnswerCard(u,o){
+  o=o||{};
+  const head=o.line===false?'':[u.manufacturer,u.productLine,unitYear(u)].filter(Boolean).map(esc).join(' · ');
+  const hl=((u&&u.keyFeatures)||[]).slice(0,3).map(x=>{ const h=parseHighlight(x);
+    return `<li class="sa-hl"><span class="sa-ic" aria-hidden="true">${svg(highlightIcon(h.title))}</span><span><span class="sa-t">${esc(h.title)}</span>${h.detail?`<span class="sa-d">${esc(h.detail)}</span>`:''}</span></li>`; }).join('');
+  const where=[u.location?esc(u.location):'',u.stock?'Stock '+esc(u.stock):''].filter(Boolean).join(' · ');
+  return `<section class="study-answer" aria-label="About this floorplan">
+    ${head?`<div class="sa-head">${head}</div>`:''}
+    ${hl?`<ul class="sa-list">${hl}</ul>`:''}
+    <div class="sa-foot">${where?`<span class="sa-where">${u.location?svg(I.pin):''}${where}</span>`:'<span></span>'}
+      <button class="btn sa-more" onclick="openDetail('${u.id}')">More ${svg(I.chevR)}</button></div>
+  </section>`;
+}
 
 /* ---- adaptive stage rendering ---- */
 // The slim session header: End, progress, "3 of 10".
