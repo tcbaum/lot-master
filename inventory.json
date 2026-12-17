@@ -119,7 +119,12 @@
         "fresh": 98,
         "gray": 106,
         "black": 53
-      }
+      },
+      "stock": "3693",
+      "webPrice": 100642,
+      "unlockPrice": "",
+      "availability": "on-order",
+      "liveYear": "2027"
     },
     {
       "id": "alliance-avenue-fifth-wheel-35rks",
@@ -383,7 +388,12 @@
         "fresh": 48,
         "gray": 106,
         "black": 53
-      }
+      },
+      "stock": "3691",
+      "webPrice": 80069,
+      "unlockPrice": "",
+      "availability": "on-order",
+      "liveYear": "2027"
     },
     {
       "id": "alliance-avenue-all-access-series-27rk",
@@ -412,7 +422,12 @@
         "fresh": 48,
         "gray": 106,
         "black": 53
-      }
+      },
+      "stock": "3694",
+      "webPrice": 80355,
+      "unlockPrice": "",
+      "availability": "on-order",
+      "liveYear": "2027"
     },
     {
       "id": "alliance-avenue-all-access-series-29rl",
@@ -852,7 +867,12 @@
         "fresh": 45,
         "gray": 82,
         "black": 45
-      }
+      },
+      "stock": "3690",
+      "webPrice": 52478,
+      "unlockPrice": "",
+      "availability": "on-order",
+      "liveYear": "2027"
     },
     {
       "id": "alliance-delta-ultra-lite-rk234",
@@ -945,7 +965,12 @@
         "fresh": 45,
         "gray": 82,
         "black": 45
-      }
+      },
+      "stock": "3692",
+      "webPrice": 53479,
+      "unlockPrice": "",
+      "availability": "on-order",
+      "liveYear": "2027"
     },
     {
       "id": "alliance-delta-ultra-lite-bh255",
@@ -1805,10 +1830,10 @@
         "Dual bedroom wardrobes",
         "Interior/exterior table"
       ],
-      "stock": "",
-      "webPrice": "",
+      "stock": "3685",
+      "webPrice": 33578,
       "unlockPrice": "",
-      "availability": "",
+      "availability": "on-order",
       "specs": {
         "sleeps": 3,
         "hitch": 392,
@@ -1825,7 +1850,8 @@
         "Dual Bedroom Wardrobe Cabinets to Accommodate Extended Stay",
         "Full Width Bathroom Spanning the Rear of the Coach",
         "Devoted Pantry Cabinet for All Desired Camping Goods"
-      ]
+      ],
+      "liveYear": "2027"
     },
     {
       "id": "grand-design-imagine-aim-16mla",
@@ -4731,7 +4757,12 @@
         "Washer/dryer prep",
         "Pet dish"
       ],
-      "brochure": null
+      "brochure": null,
+      "stock": "3686",
+      "webPrice": "",
+      "unlockPrice": "",
+      "availability": "on-order",
+      "liveYear": "2027"
     },
     {
       "id": "grand-design-solitude-394ro",
@@ -5247,8 +5278,8 @@
       "brochure": "brochures/transcend-one-161db.pdf",
       "lotArrivalDate": "2026-11-24",
       "stock": "3642",
-      "webPrice": 16895,
-      "unlockPrice": 15995,
+      "webPrice": 20895,
+      "unlockPrice": 19995,
       "availability": "active",
       "liveYear": "2027",
       "specs": {
@@ -6922,6 +6953,32 @@
       "availability": "active",
       "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2026-forest-river-viking-3674",
       "firstSeen": "2026-12-16T14:00:03.846Z"
+    },
+    {
+      "stock": "3672",
+      "year": "2025",
+      "make": "Forest River",
+      "model": "Surveyor",
+      "floorplan": "303BHLE",
+      "category": "travel-trailer",
+      "webPrice": 39995,
+      "unlockPrice": 39995,
+      "availability": "active",
+      "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2025-forest-river-surveyor-3672",
+      "firstSeen": "2026-12-17T14:00:03.258Z"
+    },
+    {
+      "stock": "3671",
+      "year": "2025",
+      "make": "Forest River",
+      "model": "Shasta",
+      "floorplan": "25RB",
+      "category": "travel-trailer",
+      "webPrice": 27995,
+      "unlockPrice": 27995,
+      "availability": "active",
+      "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2025-forest-river-shasta-3671",
+      "firstSeen": "2026-12-17T14:00:03.258Z"
     },
     {
       "stock": "3661",
