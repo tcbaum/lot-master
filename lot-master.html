@@ -1002,33 +1002,38 @@ body.study-focus .view{padding-top:max(10px,env(safe-area-inset-top));padding-bo
 .mslot:not(:disabled):hover{border-color:var(--brand);box-shadow:var(--shadow)}
 .mslot.active{border-color:var(--brand);border-style:dashed}
 .mslot.active:hover{transform:translateY(-2px)}
-.mslot-fig{aspect-ratio:4/3;background:var(--card-2);display:grid;place-items:center;overflow:hidden}
+.mslot-fig{position:relative;aspect-ratio:4/3;background:var(--card-2);display:grid;place-items:center;overflow:hidden}
+.mslot-num,.mtoken-num{display:grid;place-items:center;border-radius:50%;background:var(--brand-fill);color:#fff;font:700 13px/1 var(--display);flex:none}
+.mslot-num{position:absolute;top:8px;right:8px;width:26px;height:26px;box-shadow:var(--shadow)}
+.mtoken-num{width:24px;height:24px}
+.match-howto{margin:0 0 12px;font-size:14.5px;color:var(--muted)} .match-howto strong{color:var(--text)}
 .mslot-fig img{width:100%;height:100%;object-fit:contain}
 .mslot-fig svg{width:34px;height:34px;color:var(--faint)}
 .mslot-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;min-height:44px;border-top:1px solid var(--line)}
 .mslot-label{font-family:var(--display);font-weight:600;font-size:14px;color:var(--text);line-height:1.15}
-.mslot-empty{font-size:13px;color:var(--faint)}
+.mslot-empty{font-size:13px;color:var(--muted)}
 .mslot-mark{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff}
 .mslot-mark svg{width:14px;height:14px}
 .mslot-mark.ok{background:var(--mint)} .mslot-mark.no{background:var(--clay)}
 .mslot.correct{border-color:var(--mint)} .mslot.correct .mslot-foot{background:var(--mint-soft)}
 .mslot.wrong{border-color:var(--clay)} .mslot.wrong .mslot-foot{background:var(--clay-soft)}
-.mslot-answer{position:absolute;top:8px;left:8px;background:var(--mint);color:#fff;font-family:var(--display);font-weight:600;
+.mslot-answer{position:absolute;top:8px;left:8px;background:var(--mint-soft);color:var(--mint-ink);border:1px solid var(--mint-ink);font-family:var(--display);font-weight:600;
   font-size:12px;padding:3px 9px;border-radius:7px;box-shadow:var(--shadow)}
 .match-bank-wrap{background:var(--card-2);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:16px}
 .match-bank{display:flex;flex-wrap:wrap;gap:9px}
-.mtoken{display:inline-flex;flex-direction:column;align-items:flex-start;gap:1px;border:1.5px solid var(--line-2);background:var(--card);
+.mtoken{display:inline-flex;flex-direction:row;align-items:center;gap:8px;min-height:44px;text-align:left;border:1.5px solid var(--line-2);background:var(--card);
   color:var(--text);padding:9px 14px;border-radius:11px;font-family:var(--display);font-weight:600;font-size:14px;transition:.13s}
+.mtoken-t{display:flex;flex-direction:column;gap:1px;min-width:0;overflow-wrap:anywhere}
 .mtoken small{font-family:var(--sans);font-weight:500;font-size:11px;color:var(--muted)}
 .mtoken:not(:disabled):hover{border-color:var(--brand);transform:translateY(-2px)}
 .mtoken.sel{border-color:var(--brand-fill);background:var(--brand-fill);color:#fff;box-shadow:var(--glow)}
 .mtoken.sel small{color:rgba(255,255,255,.8)}
-.mtoken.used{opacity:.4;text-decoration:line-through}
-.mtoken.used small{text-decoration:none}
+.mtoken.used{background:var(--card-2);border-style:dashed;color:var(--muted)}
 .match-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .match-score{font-family:var(--display);font-weight:700;font-size:18px;color:var(--text)}
 .match-score.all{color:var(--mint-ink)}
 @media(max-width:520px){.match-imgs{gap:9px}.mslot-foot{padding:8px 10px}}
+@media(min-width:820px){.match-imgs{grid-template-columns:repeat(4,1fr)}}
 /* ---- progression dashboard ---- */
 .rank-card{padding:20px;margin-bottom:18px;background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:#fff;border:0}
 .rank-main{display:flex;align-items:center;gap:16px}
@@ -5265,53 +5270,60 @@ function viewAdaptiveStage(){
 /* ---- adaptive: 4-item speed-matching mini-round (self-contained, not the
    dedicated multi-round Matching mode — state lives on the step itself) ---- */
 function adaptiveMatchStepHtml(step){
-  if(!step._bank){ step._slots=shuffle(step.ids.slice()); step._bank=shuffle(step.ids.slice()); step._assign={}; step._selModel=null; step._checked=false; }
-  const placed=Object.values(step._assign).filter(Boolean).length;
-  const allPlaced=placed===step._slots.length;
+  if(!step._bank){ step._slots=shuffle(step.ids.slice()); step._bank=shuffle(step.ids.slice()); step._assign={}; step._selModel=null; step._selImg=null; step._checked=false; }
+  // Each slot is numbered; the model placed in it wears the same number, so pairs read at a glance.
+  const slotNo=imgId=>step._slots.indexOf(imgId)+1;
   const imgsHtml=step._slots.map(imgId=>{
     const u=matchUnit(imgId); const im=unitImg(u);
     const modelId=step._assign[imgId]; const m=modelId?matchUnit(modelId):null;
     let cls='', mark='';
     if(step._checked && modelId){ const right=modelId===imgId; cls=right?'correct':'wrong'; mark=`<span class="mslot-mark ${right?'ok':'no'}">${svg(right?I.check:I.x)}</span>`; }
     else if(step._checked && !modelId){ cls='wrong'; }
-    const label = m ? `<span class="mslot-label">${esc(unitTitle(m))}</span>` : `<span class="mslot-empty">${step._selModel?'Tap to place':'—'}</span>`;
+    const label = m ? `<span class="mslot-label">${esc(unitTitle(m))}</span>` : `<span class="mslot-empty">Tap to match</span>`;
     const reveal = step._checked && modelId!==imgId ? `<span class="mslot-answer">${esc(unitTitle(u))}</span>` : '';
-    return `<button class="mslot ${cls} ${(!step._checked&&step._selModel)?'active':''}" ${step._checked?'disabled':''} onclick="adaptiveMatchAssign('${imgId}')">
-      <span class="mslot-fig">${im?`${ghImg(im,'alt="Floorplan"')}`:svg(I.img)}</span>
+    const on=!step._checked&&(step._selImg===imgId||(!!step._selModel&&!modelId));
+    return `<button class="mslot ${cls} ${on?'active':''}" ${step._checked?'disabled':''} aria-pressed="${step._selImg===imgId}" aria-label="Floorplan ${slotNo(imgId)}${m?', matched to '+esc(unitTitle(m)):''}" onclick="adaptiveMatchAssign('${imgId}')">
+      <span class="mslot-fig">${im?`${ghImg(im,'alt="Floorplan"')}`:svg(I.img)}<span class="mslot-num" aria-hidden="true">${slotNo(imgId)}</span></span>
       <span class="mslot-foot">${label}${mark}</span>${reveal}
     </button>`;
   }).join('');
   const bankHtml=step._bank.map(mid=>{
-    const used=Object.values(step._assign).includes(mid); const m=matchUnit(mid);
-    return `<button class="mtoken ${step._selModel===mid?'sel':''} ${used?'used':''}" ${step._checked?'disabled':''} onclick="adaptiveMatchPick('${mid}')">
-      ${esc(unitTitle(m))}${m.productLine?`<small>${esc(m.productLine)}</small>`:''}</button>`;
+    const at=Object.keys(step._assign).find(k=>step._assign[k]===mid); const m=matchUnit(mid);
+    return `<button class="mtoken ${step._selModel===mid?'sel':''} ${at?'used':''}" ${step._checked?'disabled':''} aria-pressed="${step._selModel===mid}" onclick="adaptiveMatchPick('${mid}')">
+      ${at?`<span class="mtoken-num" aria-label="on floorplan ${slotNo(at)}">${slotNo(at)}</span>`:''}<span class="mtoken-t">${esc(unitTitle(m))}${m.productLine?`<small>${esc(m.productLine)}</small>`:''}</span></button>`;
   }).join('');
-  const body=`<div class="flex" style="justify-content:space-between;margin-bottom:12px">
-      <span class="muted" style="font-size:12.5px">These are your strongest floorplans — match them fast</span>
-    </div>
+  const body=`<p class="match-howto"><strong>Speed round.</strong> Tap a floorplan, then its model.</p>
     <div class="match-imgs">${imgsHtml}</div>
-    <div class="match-bank-wrap"><div class="eyebrow" style="margin-bottom:8px">Models</div><div class="match-bank">${bankHtml}</div></div>
+    ${step._checked?'':`<div class="match-bank-wrap"><div class="eyebrow" style="margin-bottom:8px">Models</div><div class="match-bank">${bankHtml}</div></div>`}
     <div class="match-actions">
       ${step._checked
-        ? `<div class="match-score ${step._correct===step._slots.length?'all':''}">${step._correct} / ${step._slots.length} correct</div>
-           <button class="btn btn-primary" onclick="adaptiveMatchNext()">Continue ${svg(I.play)}</button>`
-        : `<button class="btn" onclick="adaptiveMatchResetStep()">Reset</button>
-           <button class="btn btn-primary" ${allPlaced?'':'disabled style="opacity:.5;cursor:not-allowed"'} onclick="adaptiveMatchCheck()">${svg(I.check)} Check matches</button>`}
+        ? `<div class="match-score ${step._correct===step._slots.length?'all':''}" role="status">${step._correct} of ${step._slots.length} right</div>
+           <button class="btn btn-primary" onclick="adaptiveMatchNext()">Continue ${svg(I.chevR)}</button>`
+        : (Object.keys(step._assign).length?`<button class="btn" onclick="adaptiveMatchResetStep()">Start over</button>`:'')}
     </div>`;
   return adaptiveShell(body,step);
 }
+// Either order works: floorplan then model, or model then floorplan. The 4th pair checks the round.
+function adaptiveMatchPlace(step,imgId,mid){
+  for(const k in step._assign){ if(step._assign[k]===mid) delete step._assign[k]; }
+  step._assign[imgId]=mid; step._selModel=null; step._selImg=null;
+  if(Object.keys(step._assign).length===step._slots.length){ adaptiveMatchCheck(); return; }
+  render();
+}
 function adaptiveMatchPick(mid){
-  const step=curStep(); if(step._checked) return;
+  const step=curStep(); if(!step||step._checked) return;
+  if(step._selImg){ adaptiveMatchPlace(step,step._selImg,mid); return; }
   for(const k in step._assign){ if(step._assign[k]===mid) delete step._assign[k]; }
   step._selModel = step._selModel===mid?null:mid; render();
 }
 function adaptiveMatchAssign(imgId){
-  const step=curStep(); if(step._checked) return;
-  if(step._selModel){ for(const k in step._assign){ if(step._assign[k]===step._selModel) delete step._assign[k]; } step._assign[imgId]=step._selModel; step._selModel=null; }
-  else if(step._assign[imgId]) delete step._assign[imgId];
+  const step=curStep(); if(!step||step._checked) return;
+  if(step._selModel){ adaptiveMatchPlace(step,imgId,step._selModel); return; }
+  if(step._assign[imgId]){ delete step._assign[imgId]; step._selImg=null; }
+  else step._selImg = step._selImg===imgId?null:imgId;
   render();
 }
-function adaptiveMatchResetStep(){ const step=curStep(); step._assign={}; step._selModel=null; render(); }
+function adaptiveMatchResetStep(){ const step=curStep(); step._assign={}; step._selModel=null; step._selImg=null; render(); }
 function adaptiveMatchCheck(){
   const step=curStep(); let correct=0; const missed=[];
   step.ids.forEach(id=>{
@@ -5321,8 +5333,7 @@ function adaptiveMatchCheck(){
   step._checked=true; step._correct=correct;
   adaptiveTrackOutcome(correct===step.ids.length?'good':'again');
   missed.forEach(id=>session.steps.push({kind:'card',id,presentation:'flashcard'}));  // stragglers recycle in as flashcards
-  if(correct===step.ids.length) setTimeout(()=>toast('Perfect round!','ok'),140);
-  saveState(); render(); toTop();
+  saveState(); render();
 }
 function adaptiveMatchNext(){ session.done=(session.done||0)+1; session.pos++; prefetchStudyQueueImages(session.steps,session.pos); render(); toTop(); }
 /* ---------- Pitch check: Top 10 / Top Features asked in context ----------
