@@ -746,6 +746,18 @@ img[data-loading]{background:linear-gradient(90deg,var(--card-2) 25%,color-mix(i
 @media(max-width:640px){.carousel-arrow{display:none}}
 
 .study-stage{max-width:680px;margin:0 auto}
+body.study-focus .topbar,body.study-focus .bottom-nav,body.study-focus .sidebar{display:none!important}
+body.study-focus .view{padding-top:max(10px,env(safe-area-inset-top));padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.st-head{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:6px 0;background:var(--page)}
+.st-x{flex:none;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);cursor:pointer}
+.st-x svg{width:20px;height:20px}
+.st-x:focus-visible{outline:3px solid var(--brand-ink);outline-offset:2px}
+.mc-result{display:flex;align-items:center;gap:8px;margin:4px 18px 16px;font-size:15px;font-weight:700}
+.mc-result svg{width:20px;height:20px;flex:none}
+.mc-result.ok{color:var(--mint-ink)} .mc-result.no{color:var(--clay-ink)}
+.st-actions{position:sticky;bottom:0;z-index:4;display:flex;gap:10px;padding:12px 0 calc(4px + env(safe-area-inset-bottom));margin-top:12px;background:linear-gradient(to top,var(--page) 70%,transparent)}
+.st-actions .btn{flex:1;min-height:52px;font-size:16px}
+.st-count{flex:none;font-size:13.5px;font-weight:700;color:var(--muted);min-width:52px;text-align:right}
 .study-bar{display:flex;align-items:center;gap:14px;margin-bottom:18px}
 .study-prog{flex:1;height:7px;border-radius:20px;background:var(--card-2);border:1px solid var(--line);overflow:hidden}
 .study-prog i{display:block;height:100%;background:var(--brand);transition:width .3s}
@@ -4100,7 +4112,10 @@ async function forceSyncGithub(btn){
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const uid=()=>'u'+Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);
-function toast(msg,kind='',act){ const t=$('#toast'); t.className=kind+(act?' has-act':''); toast._act=act&&act.fn||null;
+// A study session owns the screen: quiet messages wait for the end screen; warnings still show.
+function studyFocusActive(){ return route==='study'&&!!session; }
+function studyHeldFlush(){ const h=toast._held||[]; toast._held=[]; return h; }
+function toast(msg,kind='',act){ if(studyFocusActive()&&kind!=='warn'&&!act){ (toast._held=toast._held||[]).push({msg,kind}); return; } const t=$('#toast'); t.className=kind+(act?' has-act':''); toast._act=act&&act.fn||null;
   t.innerHTML=(kind==='ok'?svg(I.check):kind==='warn'?svg(I.alert):'')+'<span>'+esc(msg)+'</span>'+(act?`<button type="button" class="toast-act" onclick="toastAct()">${esc(act.label)}</button>`:'');
   t.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>{ t.classList.remove('show'); toast._act=null; },act?5000:2600); }
 function toastAct(){ const f=toast._act; toast._act=null; clearTimeout(toast._t); $('#toast').classList.remove('show'); if(f) f(); }
@@ -4377,6 +4392,7 @@ function render(){
   // staggered card reveal when first arriving at the dashboard (skipped during a
   // cross-fade so the transition snapshot shows fully-rendered cards)
   v.classList.toggle('stagger', route==='dashboard' && lmRole()==='sales' && !inVT && !prefersReduced() && lastRendered!=='dashboard');
+  document.body.classList.toggle('study-focus',studyFocusActive());
   if(route==='study'&&session&&(session.mode==='adaptive'||session.mode==='flashcard'||session.mode==='mc')) wireFlashcardGestures();
   if(route==='browse') wireBrowse();
   document.documentElement.classList.toggle('map-locked',route==='map');
@@ -5229,36 +5245,31 @@ function stageChoice(u){
       side:`<div class="fc-prompt" style="padding-bottom:8px"><div class="fc-q">${q}</div></div>
     <div style="padding:4px 18px 16px">${optsHtml}</div>`});
   }
-  return studyCardHtml({cls:'flashcard mc-card swipe-armed',style:'min-height:auto',fig:figHtml,
+  // Answered: the app already knows right from wrong, so there's nothing to rate -- just the result and Next.
+  const right=session._picked===u.id;
+  return studyCardHtml({cls:'flashcard mc-card',style:'min-height:auto',fig:figHtml,
     side:`<div class="fc-prompt" style="padding-bottom:8px"><div class="fc-q">${q}</div></div>
-    <div style="padding:4px 18px 4px">${optsHtml}</div>`,hint:swipeHintHtml('Good'),
-    pills:`
-    <div class="desktop-rate-pills">
-      <button class="rate-pill again" onclick="rate('again')"><span class="kbd-hint">[1] </span>WRONG</button>
-      <button class="rate-pill hard" onclick="rate('hard')"><span class="kbd-hint">[2] </span>NEEDS WORK</button>
-      <button class="rate-pill easy" onclick="rate(mcRightRating())"><span class="kbd-hint">[3] </span>GOOD</button>
-    </div>`,below:`
-  ${studyDetailCard(u,mcAnswerSummary(u))}`});
+    <div style="padding:4px 18px 4px">${optsHtml}</div>
+    <p class="mc-result ${right?'ok':'no'}" role="status">${svg(right?I.check:I.x)}<span>${right?'Right':`It’s the ${esc(unitTitle(u))}`}</span></p>`,
+    below:`${studyAnswerCard(u)}<div class="st-actions"><button class="btn btn-primary st-next" onclick="mcNext()">Next ${svg(I.chevR)}</button></div>`});
 }
+// Multiple choice rates itself: right = Good, wrong = Again.
+function mcNext(){ const st=curStep(); if(!session||!session.answered||!st||st.kind!=='card') return; adaptiveRate(session._picked===st.id?'good':'again'); }
+window.mcNext=mcNext;
+// Filled in by the answer-card task; until then the old detail card.
+function studyAnswerCard(u){ return studyDetailCard(u,mcAnswerSummary(u)); }
 
 /* ---- adaptive stage rendering ---- */
+// The slim session header: End, progress, "3 of 10".
+function studyHeadHtml(o){
+  const n=Math.min(o.done+1,o.total);
+  return `<div class="st-head"><button class="st-x" onclick="${o.onExit}" aria-label="End session">${svg(I.x)}</button>
+    <div class="seg-track" aria-hidden="true">${o.segs}</div><span class="st-count">${n} of ${o.total}</span></div>`;
+}
 function adaptiveShell(body,step){
   const total=session.steps.length, done=session.done||0, outcomes=session.outcomes||[];
   const segHtml=session.steps.map((s,i)=>`<i class="${i<outcomes.length?outcomes[i]:(i===session.pos?'cur':'')}"></i>`).join('');
-  const combo=session.combo||0;
-  const kindLabel = step.kind==='match' ? 'Speed round' : step.kind==='pitch' ? 'Pitch check' : (step.presentation==='mc'?'Multiple choice':'Flashcard');
-  return `<div class="study-stage">
-    <div class="study-bar adaptive-bar">
-      <button class="btn btn-sm btn-ghost" onclick="endSession()">${svg(I.x)} End</button>
-      <div class="seg-track">${segHtml}</div>
-      ${combo>=2?`<div class="combo-pill">${svg(I.flame)} ${combo}</div>`:''}
-    </div>
-    <div class="flex" style="justify-content:space-between;margin-bottom:12px">
-      <span class="tag">${kindLabel}</span>
-      <span class="muted" style="font-size:12.5px">${done}/${total}</span>
-    </div>
-    ${body}
-  </div>`;
+  return `<div class="study-stage">${studyHeadHtml({onExit:'endSession()',done,total,segs:segHtml})}${body}</div>`;
 }
 function viewAdaptiveStage(){
   const step=curStep();
@@ -9430,7 +9441,7 @@ function wireGlobal(){
   appScroller().addEventListener('scroll',()=>{ if(centerCands.size) scheduleCenterPick(); },{passive:true});
   window.addEventListener('resize',()=>{ if(centerCands.size) scheduleCenterPick(); if(route==='browse'){ cancelAnimationFrame(duoSync._r); duoSync._r=requestAnimationFrame(()=>{ duoSync(); fitBrowseLogoRow(); }); } if(route==='study'&&studySplitShown!==null&&studySplit()!==studySplitShown){ cancelAnimationFrame(duoSync._s); duoSync._s=requestAnimationFrame(()=>render()); } },{passive:true});
   $('#modalBack').addEventListener('click',e=>{ if(e.target.id==='modalBack'){ if(fbIsOpen()) fbClose(); else if(gdIsOpen()) gdClose(); else if(dealIsOpen()) dealTryClose(); else if(mvIsOpen()) mvClose(); else if(rqIsOpen()) reqClose(); else closeDetail(); } });
-  document.addEventListener('keydown',e=>{ if(zoomOpen){ zoomKey(e); return; } if(gdIsOpen()){ if(e.key==='Escape'){ gdClose(); return; } if(e.key==='ArrowRight'){ gdGo(gdStep+1); return; } if(e.key==='ArrowLeft'){ gdGo(gdStep-1); return; } } if(e.key==='Escape'){ if(fbIsOpen()){ fbClose(); return; } if(dealIsOpen()){ dealTryClose(); return; } if(mvIsOpen()){ mvClose(); return; } if(rqIsOpen()){ reqClose(); return; } closeBrochure(); closeDetail(); } if(detailId&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||'')){ if(e.key==='ArrowLeft'){navigateToSibling(-1);} else if(e.key==='ArrowRight'){navigateToSibling(1);} }
+  document.addEventListener('keydown',e=>{ if(zoomOpen){ zoomKey(e); return; } if(gdIsOpen()){ if(e.key==='Escape'){ gdClose(); return; } if(e.key==='ArrowRight'){ gdGo(gdStep+1); return; } if(e.key==='ArrowLeft'){ gdGo(gdStep-1); return; } } if(e.key==='Escape'){ if(fbIsOpen()){ fbClose(); return; } if(studyFocusActive()&&!$('#modalBack').classList.contains('show')&&!zoomOpen){ if(session.mode==='pitch') exitPitchDrill(); else endSession(); return; } if(dealIsOpen()){ dealTryClose(); return; } if(mvIsOpen()){ mvClose(); return; } if(rqIsOpen()){ reqClose(); return; } closeBrochure(); closeDetail(); } if(detailId&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||'')){ if(e.key==='ArrowLeft'){navigateToSibling(-1);} else if(e.key==='ArrowRight'){navigateToSibling(1);} }
     if(session&&route==='study'){
       const step=session.mode==='adaptive'?curStep():null;
       const isFlashcard = session.mode==='flashcard' || (session.mode==='adaptive' && step && step.kind==='card' && step.presentation==='flashcard');
@@ -9440,8 +9451,9 @@ function wireGlobal(){
           if(['1','2','3'].includes(e.key)) rate(['again','hard','easy'][+e.key-1]);
           else if(e.key==='f'||e.key==='F'){ const card=$('#flashcardEl'); if(card) toggleFeaturesPanel(card); }
         }
-      } else if(session.answered&&['1','2','3'].includes(e.key)&&$('#flashcardEl.mc-card')){
-        rate(['again','hard',mcRightRating()][+e.key-1]);
+      } else if(session.mode==='adaptive'&&step&&step.kind==='card'&&step.presentation==='mc'&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||'')){
+        if(!session.answered&&['1','2','3','4'].includes(e.key)&&session._opts&&session._opts[+e.key-1]){ e.preventDefault(); pick(session._opts[+e.key-1].id); }
+        else if(session.answered&&(e.key==='Enter'||e.key===' '||e.key==='ArrowRight')){ e.preventDefault(); mcNext(); }
       }
     }
   });
