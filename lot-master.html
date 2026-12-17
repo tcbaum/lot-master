@@ -680,6 +680,7 @@ img[data-loading]{background:linear-gradient(90deg,var(--card-2) 25%,color-mix(i
 .study-stage:has(.study-duo){max-width:none}
 .study-duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:18px;align-items:start}
 .study-duo .sd-left{position:sticky;top:calc(var(--topbar-h,0px) + 10px)}
+body.study-focus .study-duo .sd-left{top:calc(env(safe-area-inset-top,0px) + 66px)}
 .study-duo .fc-fig img{width:auto;max-width:100%;max-height:calc(var(--vh-full,100vh) - var(--topbar-h,0px) - var(--bnav-h,0px) - 200px);margin:0 auto}
 .study-duo .flashcard{min-height:0}
 .study-duo .sd-panel{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
@@ -745,6 +746,9 @@ img[data-loading]{background:linear-gradient(90deg,var(--card-2) 25%,color-mix(i
 body.study-focus .topbar,body.study-focus .bottom-nav,body.study-focus .sidebar{display:none!important}
 body.study-focus .view{padding-top:max(10px,env(safe-area-inset-top));padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .st-head{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:6px 0;background:var(--page)}
+.study-focus .st-head{top:env(safe-area-inset-top,0px)}
+html:not([data-theme="dark"]) body.study-focus::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:#0F1720;z-index:60;pointer-events:none}
+html[data-theme="dark"] body.study-focus::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:var(--page);z-index:60;pointer-events:none}
 .st-x{flex:none;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);cursor:pointer}
 .st-x svg{width:20px;height:20px}
 .st-x:focus-visible{outline:3px solid var(--brand-ink);outline-offset:2px}
@@ -1030,7 +1034,7 @@ body.study-focus .view{padding-top:max(10px,env(safe-area-inset-top));padding-bo
 .mslot-mark.ok{background:var(--mint)} .mslot-mark.no{background:var(--clay)}
 .mslot.correct{border-color:var(--mint)} .mslot.correct .mslot-foot{background:var(--mint-soft)}
 .mslot.wrong{border-color:var(--clay)} .mslot.wrong .mslot-foot{background:var(--clay-soft)}
-.mslot-answer{position:absolute;top:8px;left:8px;background:var(--mint-soft);color:var(--mint-ink);border:1px solid var(--mint-ink);font-family:var(--display);font-weight:600;
+.mslot-answer{position:absolute;top:8px;left:8px;max-width:calc(100% - 52px);overflow-wrap:anywhere;line-height:1.2;background:var(--mint-soft);color:var(--mint-ink);border:1px solid var(--mint-ink);font-family:var(--display);font-weight:600;
   font-size:12px;padding:3px 9px;border-radius:7px;box-shadow:var(--shadow)}
 .match-bank-wrap{background:var(--card-2);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:16px}
 .match-bank{display:flex;flex-wrap:wrap;gap:9px}
@@ -4388,7 +4392,7 @@ function go(r){
   // Re-tapping the tab you're already on (or a programmatic refresh like "load sample lot") still re-renders and
   // returns to the top, but without a cross-fade between two copies of the same page.
   if(r===route&&r!=='study'){ render(); toTop(); return; }
-  viewSwap(()=>{ if(route!==r) fbPrevRoute=route; route=r; if(r!=='study') session=null; render(); toTop(); });
+  viewSwap(()=>{ if(route!==r){ fbPrevRoute=route; if(r==='study') studyTab='floorplans'; } route=r; if(r!=='study') session=null; render(); toTop(); });
 }
 /* Hero/Learning-path "Continue/Resume training": prefer due work, else the priority-focus line, else the study setup. */
 function renderNav(){
@@ -4435,7 +4439,7 @@ function render(){
   v.classList.toggle('stagger', route==='dashboard' && lmRole()==='sales' && !inVT && !prefersReduced() && lastRendered!=='dashboard');
   const wasFocus=document.body.classList.contains('study-focus');
   document.body.classList.toggle('study-focus',studyFocusActive());
-  if(wasFocus&&!studyFocusActive()){ const h=studyHeldFlush().filter(x=>x.kind==='ok'); if(h.length) toast(h[0].msg+(h.length>1?` · and ${h.length-1} more`:''),'ok'); }
+  if(wasFocus&&!studyFocusActive()){ const h=studyHeldFlush().filter(x=>x.kind!=='warn'); if(h.length) toast(h[0].msg+(h.length>1?` · and ${h.length-1} more`:''),'ok'); }
   if(route==='study'&&session&&(session.mode==='adaptive'||session.mode==='flashcard'||session.mode==='mc')) wireFlashcardGestures();
   if(route==='browse') wireBrowse();
   document.documentElement.classList.toggle('map-locked',route==='map');
@@ -4794,7 +4798,7 @@ function viewStudySetup(){
       <button class="btn st-pick" onclick="studyPickerOpen()">${svg(I.browse)} Practice something specific</button>
       ${G.scope!=='all'?`<button class="chip on st-scope" onclick="studyPickScope('all')" aria-label="Clear ${esc(label)}, study the whole lot">${esc(label)} ${svg(I.x)}</button>`:''}
     </div>
-    <details class="st-opts"><summary>Session options <span class="muted">${G.length} cards · ${esc(focus.label)}</span></summary>
+    <details class="st-opts" ${G.optsOpen?'open':''} ontoggle="G.optsOpen=this.open"><summary>Session options <span class="muted">${G.length} cards · ${esc(focus.label)}</span></summary>
       <div class="field"><label>Length</label>
         <div class="chips" style="margin:0">${[5,10,20].map(len=>`<button class="chip ${G.length===len?'on':''}" aria-pressed="${G.length===len}" onclick="setAdaptiveLength(${len})">${len} cards</button>`).join('')}</div></div>
       <div class="field" style="margin-bottom:0"><label>Question type</label>
@@ -4865,7 +4869,8 @@ function studyPickerFilter(q){
 }
 function spkIsOpen(){ const b=$('#modalBack'); return !!(b&&b.classList.contains('show')&&$('#modalBox .spk')); }
 function studyPickerClose(){ $('#modalBack').classList.remove('show'); $('#modalBox').setAttribute('aria-label','Details'); }
-function studyPickScope(scope){ G.scope=scope||'all'; if(spkIsOpen()) studyPickerClose(); render(); }
+function studyPickScope(scope){ G.scope=scope||'all'; if(spkIsOpen()) studyPickerClose(); render();
+  setTimeout(()=>{ const b=$('.st-pick'); const a=document.activeElement; if(b&&(!a||a===document.body||!a.isConnected||$('#modalBox').contains(a))) try{ b.focus({preventScroll:true}); }catch(_){} },60); }
 window.studyPickerOpen=studyPickerOpen; window.studyPickerClose=studyPickerClose; window.studyPickerFilter=studyPickerFilter; window.studyPickScope=studyPickScope;
 function matchUnit(id){ return state.units.find(u=>u.id===id); }
 
@@ -5383,7 +5388,7 @@ function adaptiveMatchStepHtml(step){
     const label = m ? `<span class="mslot-label">${esc(unitTitle(m))}</span>` : `<span class="mslot-empty">Tap to match</span>`;
     const reveal = step._checked && modelId!==imgId ? `<span class="mslot-answer">${esc(unitTitle(u))}</span>` : '';
     const on=!step._checked&&(step._selImg===imgId||(!!step._selModel&&!modelId));
-    return `<button class="mslot ${cls} ${on?'active':''}" ${step._checked?'disabled':''} aria-pressed="${step._selImg===imgId}" aria-label="Floorplan ${slotNo(imgId)}${m?', matched to '+esc(unitTitle(m)):''}" onclick="adaptiveMatchAssign('${imgId}')">
+    return `<button class="mslot ${cls} ${on?'active':''}" ${step._checked?'disabled':''} aria-pressed="${step._selImg===imgId}" aria-label="Floorplan ${slotNo(imgId)}${m?', matched to '+esc(unitTitle(m)):''}${step._checked?(modelId===imgId?', right':`, wrong, it's ${esc(unitTitle(u))}`):''}" onclick="adaptiveMatchAssign('${imgId}')">
       <span class="mslot-fig">${im?`${ghImg(im,'alt="Floorplan"')}`:svg(I.img)}<span class="mslot-num" aria-hidden="true">${slotNo(imgId)}</span></span>
       <span class="mslot-foot">${label}${mark}</span>${reveal}
     </button>`;
@@ -5581,7 +5586,7 @@ function sessionHeroHtml(stats,extra){
     ? `<div class="hero-block"><div class="hero-missed-label miss">${svg(I.alert)} Needs attention</div><div class="hero-pill-grid">${list(wrongUnits,8)}</div></div>`
     : (done?`<div class="hero-perfect">${svg(I.medal)} No misses this time</div>`:'');
   // Messages held back during the session (so they didn't cover answers), plus any line badges just earned.
-  const earned=[...(extra.held||[]).filter(h=>h.kind==='ok').map(h=>esc(h.msg)),...(extra.badges||[]).map(b=>'Earned · '+esc(b.label))];
+  const earned=[...(extra.held||[]).filter(h=>h.kind!=='warn').map(h=>esc(h.msg)),...(extra.badges||[]).map(b=>'Earned · '+esc(b.label))];
   const earnedHtml = earned.length ? `<ul class="hero-earned">${earned.map(t=>`<li>${svg(I.star)}<span>${t}</span></li>`).join('')}</ul>` : '';
   const primary = wrongUnits.length
     ? `<button class="btn btn-primary" onclick="startRedrillSession('${wrongUnits.join(',')}')">Re-drill ${wrongUnits.length} missed</button>`
@@ -6712,10 +6717,10 @@ function openDetail(id){ detailId=id; fbLastUnitId=id; activeBrowseTab='specs'; 
           <span>Next: <b style="color:var(--text)">${c.reviews?new Date(c.due).toLocaleDateString():'new'}</b></span>
         </div>
       </div>
-      <div class="flex wrap" style="gap:9px">
+      ${studyFocusActive()?'':`<div class="flex wrap" style="gap:9px">
         <button class="btn" onclick="studyUnitLine('${jsq(u.productLine||'')}')">${svg(I.study)} Study</button>
         ${u.seed?'':`<button class="btn btn-danger right" onclick="deleteUnit('${u.id}')">${svg(I.trash)} Remove</button>`}
-      </div>
+      </div>`}
     </div>`;
   if(inPane){ box.dataset.uid=id; duoSelId=id; duoMarkSelected(); box.scrollTop=0; }
   else $('#modalBack').classList.add('show');
@@ -9546,7 +9551,9 @@ function wireGlobal(){
   window.addEventListener('resize',()=>{ if(centerCands.size) scheduleCenterPick(); if(route==='browse'){ cancelAnimationFrame(duoSync._r); duoSync._r=requestAnimationFrame(()=>{ duoSync(); fitBrowseLogoRow(); }); } if(route==='study'&&studySplitShown!==null&&studySplit()!==studySplitShown){ cancelAnimationFrame(duoSync._s); duoSync._s=requestAnimationFrame(()=>render()); } },{passive:true});
   $('#modalBack').addEventListener('click',e=>{ if(e.target.id==='modalBack'){ if(fbIsOpen()) fbClose(); else if(spkIsOpen()) studyPickerClose(); else if(gdIsOpen()) gdClose(); else if(dealIsOpen()) dealTryClose(); else if(mvIsOpen()) mvClose(); else if(rqIsOpen()) reqClose(); else closeDetail(); } });
   document.addEventListener('keydown',e=>{ if(zoomOpen){ zoomKey(e); return; } if(gdIsOpen()){ if(e.key==='Escape'){ gdClose(); return; } if(e.key==='ArrowRight'){ gdGo(gdStep+1); return; } if(e.key==='ArrowLeft'){ gdGo(gdStep-1); return; } } if(e.key==='Escape'){ if(fbIsOpen()){ fbClose(); return; } if(spkIsOpen()){ studyPickerClose(); return; } if(studyFocusActive()&&!$('#modalBack').classList.contains('show')&&!zoomOpen){ if(session.mode==='pitch') exitPitchDrill(); else endSession(); return; } if(dealIsOpen()){ dealTryClose(); return; } if(mvIsOpen()){ mvClose(); return; } if(rqIsOpen()){ reqClose(); return; } closeBrochure(); closeDetail(); } if(detailId&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||'')){ if(e.key==='ArrowLeft'){navigateToSibling(-1);} else if(e.key==='ArrowRight'){navigateToSibling(1);} }
-    if(session&&route==='study'){
+    // Session keys never act behind a sheet, and Enter/Space/→ on a focused control belong to that control.
+    const onCtl=/^(BUTTON|A|SUMMARY|INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||'');
+    if(session&&route==='study'&&!$('#modalBack').classList.contains('show')&&!(onCtl&&(e.key==='Enter'||e.key===' '||e.key==='ArrowRight'))){
       const step=session.mode==='adaptive'?curStep():null;
       const isFlashcard = session.mode==='flashcard' || (session.mode==='adaptive' && step && step.kind==='card' && step.presentation==='flashcard');
       if(isFlashcard){
