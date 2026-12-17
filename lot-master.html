@@ -945,6 +945,9 @@ img[data-loading]{background:linear-gradient(90deg,var(--card-2) 25%,color-mix(i
 #toast{max-width:calc(100vw - 32px);line-height:1.35;bottom:calc(max(24px, var(--bnav-h,0px) + 12px))}
 #toast svg{width:20px;height:20px;flex:none}
 #toast.ok{background:var(--toast-ok)} #toast.warn{background:var(--toast-warn)}
+#toast.has-act{pointer-events:auto;padding:6px 8px 6px 18px} #toast.has-act>span{white-space:nowrap}
+.toast-act{flex:none;min-height:44px;min-width:64px;padding:0 14px;border-radius:9px;border:1.5px solid rgba(255,255,255,.6);background:transparent;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.toast-act:focus-visible{outline:3px solid #fff;outline-offset:2px}
 
 .banner{display:flex;align-items:center;gap:11px;background:var(--amber-soft);border:1px solid var(--line);border-left:4px solid var(--accent);color:var(--text);
   padding:12px 15px;border-radius:var(--radius);font-size:13.5px;margin-bottom:18px}
@@ -1620,6 +1623,12 @@ html.sbx .main{box-shadow:inset 0 3px 0 var(--amber,#f4b400)}
 .mv-move-t .muted{font-size:12.5px}
 .modal:has(.mv){max-width:560px}
 .mv .btn{min-height:44px}
+.mv-err{background:var(--clay-soft)} .mv-err svg{color:var(--clay-ink)} .mv-err-d{color:var(--muted);font-size:12.5px}
+.mv-cta.is-busy{cursor:progress}
+.mv-spin{width:17px;height:17px;flex:none;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:mvspin .8s linear infinite}
+@keyframes mvspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.mv-spin{animation:none;border-right-color:currentColor;opacity:.55}}
+.mv-move-chip{align-self:flex-start;margin-top:3px}
 .mv-q{font-size:17px;margin:16px 0 10px}
 .mv-picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .mv-pick{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;min-height:64px;padding:12px 12px 12px 13px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;text-align:left;cursor:pointer}
@@ -1976,7 +1985,7 @@ html[data-theme="dark"] .lm-road{fill:color-mix(in srgb,var(--page) 55%,#000)}
 </div>
 
 <!-- Toast -->
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
 <script>
 "use strict";
@@ -4007,7 +4016,11 @@ async function forceSyncGithub(btn){
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const uid=()=>'u'+Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);
-function toast(msg,kind=''){ const t=$('#toast'); t.className=kind; t.innerHTML=(kind==='ok'?svg(I.check):kind==='warn'?svg(I.alert):'')+'<span>'+esc(msg)+'</span>'; t.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('show'),2600); }
+function toast(msg,kind='',act){ const t=$('#toast'); t.className=kind+(act?' has-act':''); toast._act=act&&act.fn||null;
+  t.innerHTML=(kind==='ok'?svg(I.check):kind==='warn'?svg(I.alert):'')+'<span>'+esc(msg)+'</span>'+(act?`<button type="button" class="toast-act" onclick="toastAct()">${esc(act.label)}</button>`:'');
+  t.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>{ t.classList.remove('show'); toast._act=null; },act?5000:2600); }
+function toastAct(){ const f=toast._act; toast._act=null; clearTimeout(toast._t); $('#toast').classList.remove('show'); if(f) f(); }
+window.toastAct=toastAct;
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function unitTitle(u){ return u.model || u.productLine || 'Unit '+(u.stock||''); }
 function unitImg(u){ return images.get(u.id) || u.imageUrl || null; }
@@ -8014,7 +8027,7 @@ async function svChange(cid,status){
 const MOVES=[['lot','On Lot','back on its spot'],['service','Service Bay','into a service bay'],['wash','Wash Pad','onto the wash pad'],['bay','Walkthrough/Delivery','into the delivery bay'],['power','Power','onto power'],['staged','Staged','into Staged (set aside until its next move)']];   // [key, button title, where the Lot Map puts it]
 const MOVE_PHRASE={lot:'on lot',service:'pulled for service',wash:'pulled to wash pad',bay:'pulled for walkthrough/delivery',power:'pulled to power',staged:'staged'};
 const MOVE_STAGE={service:'service',wash:'wash',bay:'bay'};
-let mvQuery='', mvStock=null, mvMove=null, mvNote='', mvStep='pick', mvBusy=false, mvMoves=[], mvSentAt=0;
+let mvQuery='', mvStock=null, mvMove=null, mvNote='', mvStep='pick', mvBusy=false, mvMoves=[], mvSentAt=0, mvErr=null;
 function mvUnits(){
   const L=lotLayout(), out=new Map();
   for(const s of lotSpots()) if(s.belongs){ const st=lotSpotState(s);
@@ -8085,7 +8098,7 @@ function mvIsOpen(){ const b=$('#modalBack'); return !!(b&&b.classList.contains(
 function mvOpen(stock){
   const u=mvUnits().find(x=>x.stock===String(stock)); if(!u){ toast('That unit isn’t on the Lot Map','warn'); return; }
   const mb=$('#modalBack'); if(mb&&mb.classList.contains('show')&&!mvIsOpen()){ if(dealIsOpen()) dealClose(); detailId=null; }
-  mvStock=u.stock; mvMove=null; mvNote=''; mvStep='pick'; mvReqId=null;
+  mvStock=u.stock; mvMove=null; mvNote=''; mvStep='pick'; mvReqId=null; mvErr=null;
   $('#modalBox').setAttribute('aria-label','Move stock '+u.stock);
   $('#modalBox').innerHTML=mvSheetHtml(); $('#modalBack').classList.add('show'); hydrateImages($('#modalBox'));
   setTimeout(()=>{ const f=$('#modalBox .mv .mv-pick:not([disabled])'); if(f) f.focus({preventScroll:true}); },30);
@@ -8106,7 +8119,7 @@ function mvSheetHtml(){
     <h3 class="mv-q">Where is it going?</h3>${away?`<p class="mv-note">${svg(I.alert)} <span>${u.where==='dupotw'||u.where==='spotw'?'This unit is on its way. It can be moved once it arrives.':'This unit is off the property. It can be moved once it’s back.'}</span></p>`:''}
     <div class="mv-picks" role="radiogroup" aria-label="Move">${MOVES.map(([k,t,s])=>`<button type="button" role="radio" class="mv-pick${mvMove===k?' on':''}" aria-checked="${mvMove===k}" ${away||cur===k||(k==='lot'&&noSpot)?'disabled':''} onclick="mvMove='${k}';mvRefresh('.mv-pick[onclick*=&quot;${k}&quot;]')">${stIcon(k)}<span class="mv-pick-t"><b>${esc(t).replace('/','/<wbr>')}</b>${cur===k?'<span>Current Location</span>':k==='lot'&&noSpot?'<span>No spot on the Lot Map</span>':''}</span></button>`).join('')}</div>
     <div class="field" style="margin-top:14px"><label for="mvNoteIn">Note for the thread (optional)</label><input id="mvNoteIn" type="text" maxlength="120" value="${esc(mvNote)}" placeholder="e.g. slide seal leaking, tell service" oninput="mvNote=this.value"></div>
-    <button class="btn btn-primary mv-cta" ${mvMove?'':'disabled'} onclick="mvStep='confirm';mvRefresh('.mv-cta')">Review the message</button></div>`;
+    <button class="btn btn-primary mv-cta" ${mvMove?'':'disabled'} onclick="mvStep='confirm';mvErr=null;mvRefresh('.mv-cta')">Review the message</button></div>`;
   if(mvStep==='confirm'){
     const st=MOVE_STAGE[mvMove], dealLine=d?(st&&DEAL_ORDER[st]>DEAL_ORDER[d.stage]?`Its deal moves to ${DEAL_STAGE_LABEL[st]} when the sheet updates.`:'Its deal stays where it is.'):'Not sold, so no deal changes.';
     return `<div class="modal-body mv">${head}
@@ -8114,7 +8127,8 @@ function mvSheetHtml(){
     <div class="mv-bubble"><span class="mv-from">Lot Master</span><span>${esc(mvMsgText(u,mvMove,mvNote.trim()))}</span></div>
     <ul class="mv-updates"><li><b>Lot Map:</b> ${esc(mvMove==='lot'?(u.where==='toplace'?'placed in its spot.':'back on its spot.'):(u.where==='on'?'off its spot and ':'moves ')+MOVES.find(x=>x[0]===mvMove)[2]+'.')}</li><li><b>Deals:</b> ${esc(dealLine)}</li><li><b>Timing:</b> the sheet updates in seconds; Lot Master confirms on its next read.</li></ul>
     ${sb?'':`<p class="mv-note">${svg(I.alert)} <span>Posting to the live Inventory Control is off until launch. Turn on Sandbox in Settings to try it.</span></p>`}
-    <div class="flex wrap" style="gap:9px;margin-top:12px"><button class="btn btn-primary mv-cta" ${sb?'':'disabled'} onclick="mvPost(this)">${svg(I.speech)} Post to ${sb?'Sandbox ':''}Inventory Control</button><button class="btn" onclick="mvStep='pick';mvRefresh('.mv-pick.on')">Change the move</button></div></div>`;
+    ${mvErr?`<p class="mv-note mv-err" role="alert">${svg(I.alert)} <span><b>${mvErr.off?'You’re offline, so this didn’t post.':esc(mvErr.msg)}</b> ${mvErr.off?'Try again when you have signal, or copy the message and paste it in GroupMe.':mvErr.detail?`<span class="mv-err-d">(${esc(mvErr.detail)})</span>`:''}</span></p>`:''}
+    <div class="flex wrap" style="gap:9px;margin-top:12px"><button class="btn btn-primary mv-cta${mvBusy?' is-busy':''}" ${sb?'':'disabled'} ${mvBusy?'aria-disabled="true" aria-busy="true"':''} onclick="mvPost(this)">${mvBusy?'<span class="mv-spin" aria-hidden="true"></span> Posting…':`${svg(mvErr?I.refresh:I.speech)} ${mvErr?'Try again':`Post to ${sb?'Sandbox ':''}Inventory Control`}`}</button>${mvErr?`<button class="btn" onclick="mvCopyMsg()">Copy message</button>`:''}<button class="btn" ${mvBusy?'disabled':''} onclick="mvStep='pick';mvErr=null;mvRefresh('.mv-pick.on')">Change the move</button></div></div>`;
   }
   const ok=mvConfirmed(u.stock,mvMove), st=MOVE_STAGE[mvMove], dealOk=d&&st&&(DEAL_ORDER[d.stage]||0)>=DEAL_ORDER[st];
   const step=(state_,t,s)=>`<li class="mv-step ${state_}"><span class="mv-dot">${state_==='done'?svg(I.check):''}</span><span><b>${esc(t)}</b><span class="muted">${esc(s)}</span></span></li>`;
@@ -8127,8 +8141,8 @@ function mvSheetHtml(){
 }
 async function mvPost(btn){
   if(mvBusy) return; const u=mvUnits().find(x=>x.stock===mvStock); if(!u||!mvMove) return;
-  if(!navigator.onLine){ toast('You’re offline. Try again when you’re connected.','warn'); return; }
-  mvBusy=true; if(btn) btn.disabled=true;
+  if(!navigator.onLine){ mvErr={off:true}; mvRefresh('.mv-cta'); return; }
+  mvBusy=true; mvErr=null; mvRefresh('.mv-cta');
   try{
     const {data}=await supabaseClient.auth.getSession(); const tok=data&&data.session&&data.session.access_token; if(!tok) throw new Error('Sign in again to post moves.');
     const r=await fetch(`${SUPABASE_URL}/functions/v1/post-move`,{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+tok},
@@ -8139,8 +8153,15 @@ async function mvPost(btn){
     { const mid=j.move&&j.move.id, ids=new Set([mvReqId,...rqOpenFor(u.stock).filter(r=>r.kind===mvMove).map(r=>r.id)].filter(Boolean)); mvReqId=null;   // a matching request is now done
       for(const id of ids) reqDone(id,mid); }
     movesFetch(); setTimeout(()=>{ syncLotPresence(); },8000);
-  }catch(e){ toast('Couldn’t post: '+String(e&&e.message||e),'warn'); if(btn) btn.disabled=false; }
+  }catch(e){ const m=String(e&&e.message||e); mvBusy=false;
+    mvErr=!navigator.onLine?{off:true}:/^Sign in again/.test(m)?{msg:m}:{msg:'Didn’t post. Check your signal and try again.',detail:/fetch|network/i.test(m)?'':m};
+    if(mvIsOpen()&&mvStep==='confirm') mvRefresh('.mv-cta'); else toast('Couldn’t post: '+m,'warn'); }
   finally{ mvBusy=false; }
+}
+async function mvCopyMsg(){
+  const u=mvUnits().find(x=>x.stock===mvStock)||{stock:mvStock,model:''}; const txt=mvMsgText(u,mvMove,mvNote.trim());
+  try{ await navigator.clipboard.writeText(txt); toast('Message copied. Paste it in Inventory Control.','ok'); }
+  catch(_){ toast('Couldn’t copy. Long-press the message to copy it.','warn'); }
 }
 
 /* ---- Requests: Sales and Service ask the yard team (forklift, service) for a move ---- */
@@ -8230,8 +8251,9 @@ async function rqUpdate(id,patch){
 async function reqCancel(id){ if(await rqUpdate(id,{status:'cancelled'})){ toast('Request cancelled','ok'); renderNav(); if(rqIsOpen()) rqRefresh(); else opsRerender(); } }
 async function reqDone(id,moveId){
   const ok=await rqUpdate(id,{status:'done',done_by_id:dealMe(),done_by_name:dealMyName(),done_at:new Date().toISOString(),...(moveId?{move_id:moveId}:{})});
-  if(ok){ renderNav(); if(!moveId){ toast('Request done','ok'); opsRerender(); } }
+  if(ok){ renderNav(); if(!moveId){ toast('Request done','ok',{label:'Undo',fn:()=>reqUndo(id)}); opsRerender(); } }
 }
+async function reqUndo(id){ if(await rqUpdate(id,{status:'open',done_by_id:null,done_by_name:null,done_at:null})){ renderNav(); toast('Request reopened','ok'); if(rqIsOpen()) rqRefresh(); else opsRerender(); } }
 // "Move it": the move sheet with the request's move already picked; posting it closes the request
 function reqMoveIt(id){ const r=rqList.find(x=>x.id===id)||lotPlaceReqs().find(x=>x.id===id)||(String(id).startsWith('staged-')?{id,stock:String(id).slice(7),kind:'staged',derived:true}:null); if(!r) return; mvOpen(r.stock); if(!mvIsOpen()) return;
   if(r.derived){ mvReqId=null; if(r.kind==='place'){ mvMove='lot'; mvRefresh('.mv-pick.on'); } return; }   // placing a replacement: On Lot; a staged unit: pick its next move
@@ -8334,35 +8356,41 @@ function viewMove(){
   const toMove=active.filter(d=>['pulled','service','wash'].includes(d.stage));
   const waiting=mvMoves.filter(m=>m.by_id===dealMe()).slice(0,8).filter(m=>mvStatus(m)[0]==='amber'||mvStatus(m)[0]==='clay');
   const placeN=lotPlaceReqs().length;
-  const points=[{n:reqs.length,t:plural(reqs.length,'request is waiting.','requests are waiting.'),c:'amber'},{n:placeN,t:plural(placeN,'replacement is waiting to be placed.','replacements are waiting to be placed.'),c:'amber'},{n:lotStagedUnits().length,t:plural(lotStagedUnits().length,'unit is staged.','units are staged.'),c:'sky'},{n:todayN,t:plural(todayN,'pick-up today.','pick-ups today.'),c:'clay'},
+  const points=[{n:reqs.length,t:plural(reqs.length,'request is waiting.','requests are waiting.'),c:'amber'},{n:placeN,t:plural(placeN,'replacement is waiting to be placed.','replacements are waiting to be placed.'),c:'amber'},{n:lotStagedUnits().length,t:plural(lotStagedUnits().length,'unit is staged.','units are staged.'),c:'sky'},
     {n:toMove.length,t:plural(toMove.length,'sold unit to move.','sold units to move.'),c:'sky'},{n:waiting.length,t:plural(waiting.length,'move is waiting on the Lot Map.','moves are waiting on the Lot Map.'),c:'sky'}];
   const cta=reqs.length?`<button class="btn btn-primary btn-mission" onclick="svJump('mvReq')">${svg(I.clipboard)} See requests</button>`
     :placeN?`<button class="btn btn-primary btn-mission" onclick="svJump('mvPlace')">${svg(I.pin)} See replacements</button>`
     :`<button class="btn btn-primary btn-mission" onclick="opsFocusSearch()">${svg(I.move)} Move a unit</button>`;
   const tiles=[opsTile(todayN,todayN===1?'Pick-up today':'Pick-ups today','clay',"svJump('mvToMove')"),opsTile(active.length,'Active deals','',"svJump('mvToMove')"),opsTile(reqs.length,reqs.length===1?'Request':'Requests','amber',"svJump('mvReq')")];
-  const search=`<div class="search mv-search">${svg(I.browse)}<input id="mvq" type="search" placeholder="Stock # or model, like 3483 or 151BH" value="${esc(mvQuery)}" aria-label="Find a unit by stock number or model" oninput="mvQuery=this.value;mvRenderResults()" enterkeyhint="search" autocomplete="off"></div>`;
+  const search=`<div class="search mv-search">${svg(I.browse)}<input id="mvq" type="search" placeholder="Stock # or model, like 3483 or 151BH" value="${esc(mvQuery)}" aria-label="Find a unit by stock number or model" oninput="mvQuery=this.value;mvRenderResults();mvSearchSync()" enterkeyhint="search" autocomplete="off"></div>`;
   const hero=opsHeroHtml(points,cta,tiles,lotLayout()?opsBaysHtml():'');
   if(!lotLayout()) return hero+search+`<div class="panel panel-pad"><p style="margin:0">The lot map hasn’t loaded yet. Check your connection and try again in a minute.</p></div>`;
-  return hero+search+`<div id="mvResults">${mvResultsHtml(res)}</div><div id="mvRest">${mvQuery.trim()?'':mvRestHtml()}</div>`;
+  return `<div id="mvHero"${mvQuery.trim()?' hidden':''}>${hero}</div>`+search+`<div id="mvResults">${mvResultsHtml(res)}</div><div id="mvRest"${mvQuery.trim()?' hidden':''}>${mvQuery.trim()?'':mvRestHtml()}</div>`;
+}
+// While searching, the greeting card and lists step aside so results sit right under the search box (above the keyboard).
+function mvSearchSync(){
+  const q=!!mvQuery.trim(), h=$('#mvHero'), r=$('#mvRest'); if(!h) return;
+  if(h.hidden!==q){ h.hidden=q; const m=$('.main'); if(q&&m) m.scrollTop=0; }
+  if(r){ r.hidden=q; if(!q&&!r.innerHTML.trim()) r.innerHTML=mvRestHtml(); }
 }
 function mvRestHtml(){
   if(mvQuery.trim()) return '';
   const ds=dealsState(), reqs=rqOpen(), mine=mvMoves.filter(m=>m.by_id===dealMe()).slice(0,8);
   const waiting=mine.filter(m=>mvStatus(m)[0]==='amber'||mvStatus(m)[0]==='clay');
-  const rows=list=>list.map(m=>{ const [k,t]=mvStatus(m); return `<div class="mv-move"><span class="mv-move-i">${stIcon(m.move)}</span><span class="sv-tag">#${esc(m.stock)}</span><span class="mv-move-t"><b>${esc((m.model?m.model+' · ':'')+MOVES.find(x=>x[0]===m.move)[1])}</b><span class="muted">${esc(dealFmtWhen(m.at))} · ${esc(m.by_name||'')}</span></span><span class="dl-chip ${k}">${t}</span></div>`; }).join('');
+  const rows=list=>list.map(m=>{ const [k,t]=mvStatus(m); return `<div class="mv-move"><span class="mv-move-i">${stIcon(m.move)}</span><span class="sv-tag">#${esc(m.stock)}</span><span class="mv-move-t"><b>${esc((m.model?m.model+' · ':'')+MOVES.find(x=>x[0]===m.move)[1])}</b><span class="muted">${esc(dealFmtWhen(m.at))} · ${esc(m.by_name||'')}</span><span class="dl-chip ${k} mv-move-chip">${t}</span></span></div>`; }).join('');
   const groups=[['pulled','Pulled','Sold and off the retail lot: next stop, a service bay.'],['service','Service Bay','In inspection: next stop, the wash pad.'],['wash','Wash Pad','Being detailed: next stop, the delivery bay.']]
     .map(([k,t,sub])=>[k,t,sub,ds.list.filter(d=>dealActive(d)&&d.stage===k).sort(dealByPickup)]).filter(g=>g[3].length);
   const card=d=>dealCardHtml(d).replace(`onclick="openDeal('${d.id}')"`,`onclick="mvOpen('${esc(d.stock)}')"`).replace('aria-label="Deal for stock','aria-label="Move stock');
   const done=rqList.filter(r=>r.status!=='open').slice(0,10);
   const logN=mvMoves.slice(0,12).length+done.length;
   return `
-    <section class="panel sv-panel" id="mvReq"><h2>Requests <span class="dl-count">${reqs.length}</span></h2><p class="muted sv-sub">From Sales and Service: Power, Arrangement, Service Bay and Wash Pad. Oldest first.</p>
+    <section class="panel sv-panel" id="mvReq"><h2>Requests <span class="dl-count">${reqs.length}</span></h2><p class="muted sv-sub">From Sales and Service, oldest first.</p>
       ${reqs.length?reqs.map(rqRowHtml).join(''):`<p class="dl-empty muted">No requests waiting.</p>`}</section>
-    ${(()=>{ const pl=lotPlaceReqs(); return pl.length?`<section class="panel sv-panel" id="mvPlace"><h2>Replacements to place <span class="dl-count">${pl.length}</span></h2><p class="muted sv-sub">Duplicates assigned to a sold unit’s spot, from the Lot Map. Each one clears when the sheet shows it in its spot.</p>${pl.map(rqRowHtml).join('')}</section>`:''; })()}
+    ${(()=>{ const pl=lotPlaceReqs(); return pl.length?`<section class="panel sv-panel" id="mvPlace"><h2>Replacements to place <span class="dl-count">${pl.length}</span></h2><p class="muted sv-sub">Duplicates taking a sold unit’s spot.</p>${pl.map(rqRowHtml).join('')}</section>`:''; })()}
     ${(()=>{ const st=lotStagedUnits(); if(!st.length) return ''; const ds=dealsState().list;
       const rows=st.map(x=>{ const d=ds.find(dd=>String(dd.stock)===String(x.stock)&&dealActive(dd)); return {id:'staged-'+x.stock, stock:String(x.stock), kind:'staged', derived:true,
         note:d?'Sold · '+(DEAL_STAGE_LABEL[d.stage]||d.stage)+(dealFmtPickup(d)?' · pick-up '+dealFmtPickup(d):''):'Set aside until its next move'}; });
-      return `<section class="panel sv-panel" id="mvStaged"><h2>Staged <span class="dl-count">${st.length}</span></h2><p class="muted sv-sub">Units set aside off the sales lot until their next move: just arrived, not fit to show, or a deal waiting on its pick-up.</p>${rows.map(rqRowHtml).join('')}</section>`; })()}
+      return `<section class="panel sv-panel" id="mvStaged"><h2>Staged <span class="dl-count">${st.length}</span></h2><p class="muted sv-sub">Off the sales lot until their next move.</p>${rows.map(rqRowHtml).join('')}</section>`; })()}
     ${waiting.length?`<section class="panel sv-panel"><h2>Waiting on the Lot Map</h2>${rows(waiting)}</section>`:''}
     <section class="dl-sec mv-tomove" id="mvToMove"><h2 class="dl-sec-h">Sold units to move <span class="dl-count">${groups.reduce((n,g)=>n+g[3].length,0)}</span></h2><p class="dl-sec-sub muted">From Deals. Tap a unit to move it.</p>
       ${groups.length?groups.map(([k,t,sub,list])=>`<div class="mv-group"><h3 class="mv-group-h">${stIcon(k)}${esc(t)} <span class="dl-count">${list.length}</span></h3><p class="muted mv-group-sub">${esc(sub)}</p><div class="dl-grid">${list.map(card).join('')}</div></div>`).join('')
@@ -8399,8 +8427,8 @@ function lotYardTap(stock){
 }
 
 window.setSandbox=setSandbox; window.sandboxSyncNow=sandboxSyncNow; window.svSetCat=svSetCat; window.svJump=svJump; window.svChange=svChange;
-window.reqOpen=reqOpen; window.reqClose=reqClose; window.reqSend=reqSend; window.reqCancel=reqCancel; window.reqDone=reqDone; window.reqMoveIt=reqMoveIt; window.rqRefresh=rqRefresh; window.rqSyncBtn=rqSyncBtn; window.opsOpenYard=opsOpenYard; window.opsFocusSearch=opsFocusSearch;
-window.mvOpen=mvOpen; window.mvClose=mvClose; window.mvRefresh=mvRefresh; window.mvPost=mvPost; window.mvRenderResults=mvRenderResults;
+window.reqOpen=reqOpen; window.reqClose=reqClose; window.reqSend=reqSend; window.reqCancel=reqCancel; window.reqDone=reqDone; window.reqUndo=reqUndo; window.reqMoveIt=reqMoveIt; window.rqRefresh=rqRefresh; window.rqSyncBtn=rqSyncBtn; window.opsOpenYard=opsOpenYard; window.opsFocusSearch=opsFocusSearch;
+window.mvOpen=mvOpen; window.mvCopyMsg=mvCopyMsg; window.mvSearchSync=mvSearchSync; window.mvClose=mvClose; window.mvRefresh=mvRefresh; window.mvPost=mvPost; window.mvRenderResults=mvRenderResults;
 window.lotMapToggleYard=lotMapToggleYard; window.lotYardTap=lotYardTap;
 
 /* ---------- Send feedback ----------
