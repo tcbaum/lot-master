@@ -718,10 +718,20 @@ img[data-loading]{background:linear-gradient(90deg,var(--card-2) 25%,color-mix(i
 @media (prefers-reduced-motion:reduce){ .hero-stat.spring-pop{animation:none} }
 .hero-missed{text-align:left;background:var(--card-2);border-radius:14px;padding:14px;margin-top:4px}
 .hero-missed-label{display:flex;align-items:center;gap:7px;font-weight:700;font-size:13px;color:var(--text);margin-bottom:10px}
-.hero-missed-label svg{width:16px;height:16px;color:var(--clay-ink)}
+.hero-missed-label svg{width:16px;height:16px;color:var(--brand-ink)}
+.hero-missed-label.miss svg{color:var(--clay-ink)}
+.hero-block{text-align:left;background:var(--card-2);border-radius:14px;padding:14px;margin-top:10px}
+.hero-more{font-size:12.5px;color:var(--muted);align-self:center}
+.hero-earned{list-style:none;margin:12px 0 6px;padding:0;display:grid;gap:6px;text-align:left}
+.hero-earned li{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--text)}
+.hero-earned svg{width:16px;height:16px;color:var(--amber-ink);flex:none}
+.hero-stat-num svg{width:18px;height:18px;margin-right:5px;vertical-align:-2px;color:var(--brand-ink)}
+.hero-actions{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.hero-actions .btn{width:100%;min-height:50px;justify-content:center;font-size:15.5px}
+@media(min-width:620px){.hero-actions{flex-direction:row-reverse}.hero-actions .btn{flex:1}}
 .hero-pill-grid{display:flex;flex-wrap:wrap;gap:6px}
 .hero-pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:12px;color:var(--text)}
-.hero-perfect{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--mint-soft);color:var(--success,var(--mint));
+.hero-perfect{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--mint-soft);color:var(--mint-ink);
   border-radius:14px;padding:16px;font-weight:700;font-size:14px}
 .hero-perfect svg{width:20px;height:20px}
 .carousel-arrow{position:absolute;top:38%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;
@@ -2909,10 +2919,10 @@ function recordAnswer(u,correct,opts){
   }
   const delta = opts.delta!=null ? opts.delta : (correct?MASTERY_DELTA.correct:MASTERY_DELTA.incorrect);
   const res = applyMastery(u,delta);
-  if(res.firstMastered){ setTimeout(()=>toast(unitTitle(u)+' mastered!','ok'),120); }
+  if(res.firstMastered){ if(studyFocusActive()) toast(unitTitle(u)+' mastered!','ok'); else setTimeout(()=>toast(unitTitle(u)+' mastered!','ok'),120); }
   if(session && opts.test){ session._qTotal=(session._qTotal||0)+1; if(correct) session._qCorrect=(session._qCorrect||0)+1; }
   const newly=evaluateBadges();
-  newly.forEach((b,i)=>setTimeout(()=>toast('Badge unlocked · '+b.label,'ok'),300+i*250));
+  newly.forEach((b,i)=>{ if(studyFocusActive()) toast('Badge unlocked · '+b.label,'ok'); else setTimeout(()=>toast('Badge unlocked · '+b.label,'ok'),300+i*250); });
 }
 
 /* ---------- State + storage (IndexedDB) ---------- */
@@ -4392,7 +4402,9 @@ function render(){
   // staggered card reveal when first arriving at the dashboard (skipped during a
   // cross-fade so the transition snapshot shows fully-rendered cards)
   v.classList.toggle('stagger', route==='dashboard' && lmRole()==='sales' && !inVT && !prefersReduced() && lastRendered!=='dashboard');
+  const wasFocus=document.body.classList.contains('study-focus');
   document.body.classList.toggle('study-focus',studyFocusActive());
+  if(wasFocus&&!studyFocusActive()){ const h=studyHeldFlush().filter(x=>x.kind==='ok'); if(h.length) toast(h[0].msg+(h.length>1?` · and ${h.length-1} more`:''),'ok'); }
   if(route==='study'&&session&&(session.mode==='adaptive'||session.mode==='flashcard'||session.mode==='mc')) wireFlashcardGestures();
   if(route==='browse') wireBrowse();
   document.documentElement.classList.toggle('map-locked',route==='map');
@@ -5467,55 +5479,66 @@ function runHeroGaugeAnimation(gid,startPct,endPct){
   requestAnimationFrame(tick);
 }
 let heroGaugeSeq=0;
-function sessionHeroHtml(stats){
+function sessionHeroHtml(stats,extra){
+  extra=extra||{};
   const gid='hg'+(heroGaugeSeq++);
-  const {startMastery:sM,endMastery:eM,done,promoted,bestCombo,wrongIds}=stats;
-  const wrongUnits=wrongIds.map(id=>state.units.find(u=>u.id===id)).filter(Boolean);
+  const {startMastery:sM,endMastery:eM,done,promotedIds,bestCombo,wrongIds}=stats;
+  const title=id=>{ const u=state.units.find(x=>x.id===id); return u?esc(unitTitle(u)):''; };
+  const wrongUnits=wrongIds.filter(id=>state.units.some(u=>u.id===id));
   const comboPop=bestCombo>=5?' spring-pop':'';
-  const missedHtml = wrongUnits.length
-    ? `<div class="hero-missed">
-        <div class="hero-missed-label">${svg(I.bed)} Needs attention</div>
-        <div class="hero-pill-grid">${wrongUnits.map(u=>`<span class="hero-pill">${esc(unitTitle(u))}</span>`).join('')}</div>
-        <button class="btn btn-primary" style="width:100%;margin-top:10px" onclick="startRedrillSession('${wrongIds.join(',')}')">${svg(I.bolt)} Re-Drill Missed Units (${wrongUnits.length})</button>
-      </div>`
-    : `<div class="hero-perfect">${svg(I.medal)} 100% Accuracy — Perfect Run!</div>`;
+  const list=(ids,max)=>ids.slice(0,max).map(id=>`<span class="hero-pill">${title(id)}</span>`).join('')+(ids.length>max?`<span class="hero-more">and ${ids.length-max} more</span>`:'');
+  const moved = promotedIds.length ? `<div class="hero-block"><div class="hero-missed-label">${svg(I.trophy)} Moved up to mastered</div><div class="hero-pill-grid">${list(promotedIds,5)}</div></div>` : '';
+  const missed = wrongUnits.length
+    ? `<div class="hero-block"><div class="hero-missed-label miss">${svg(I.alert)} Needs attention</div><div class="hero-pill-grid">${list(wrongUnits,8)}</div></div>`
+    : (done?`<div class="hero-perfect">${svg(I.medal)} No misses this time</div>`:'');
+  // Messages held back during the session (so they didn't cover answers), plus any line badges just earned.
+  const earned=[...(extra.held||[]).filter(h=>h.kind==='ok').map(h=>esc(h.msg)),...(extra.badges||[]).map(b=>'Earned · '+esc(b.label))];
+  const earnedHtml = earned.length ? `<ul class="hero-earned">${earned.map(t=>`<li>${svg(I.star)}<span>${t}</span></li>`).join('')}</ul>` : '';
+  const primary = wrongUnits.length
+    ? `<button class="btn btn-primary" onclick="startRedrillSession('${wrongUnits.join(',')}')">Re-drill ${wrongUnits.length} missed</button>`
+    : `<button class="btn btn-primary" onclick="studyKeepGoing()">Keep going</button>`;
   setTimeout(()=>runHeroGaugeAnimation(gid,sM,eM),0);
   return `<div class="study-stage"><div class="session-hero-card">
     <div class="hero-gauge-zone">${masteryGaugeSvg(sM,eM,gid)}</div>
     <div class="hero-stats-row">
-      <div class="hero-stat"><div class="hero-stat-num">${done}</div><div class="hero-stat-lab">Reviewed</div></div>
-      <div class="hero-stat"><div class="hero-stat-num">🏆 ${promoted}</div><div class="hero-stat-lab">Promoted</div></div>
-      <div class="hero-stat${comboPop}"><div class="hero-stat-num">🔥 ${bestCombo}</div><div class="hero-stat-lab">Best combo</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">${svg(I.check)}${done}</div><div class="hero-stat-lab">Reviewed</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">${svg(I.trophy)}${promotedIds.length}</div><div class="hero-stat-lab">Moved up</div></div>
+      <div class="hero-stat${comboPop}"><div class="hero-stat-num">${svg(I.flame)}${bestCombo}</div><div class="hero-stat-lab">Best streak</div></div>
     </div>
-    ${missedHtml}
-    <div class="empty-actions" style="margin-top:16px">
-      <button class="btn btn-primary" onclick="go('study')">${svg(I.study)} New Full Session</button>
-      <button class="btn" onclick="go('dashboard')">Back to Dashboard</button>
-    </div>
+    ${earnedHtml}${moved}${missed}
+    <div class="hero-actions">${primary}<button class="btn" onclick="go('study')">Done</button></div>
   </div></div>`;
 }
+// Another session like the last one. After a re-drill that means the scope the rep had picked before it.
+function studyKeepGoing(){
+  if(String(G.scope||'').startsWith('ids:')){ G.scope=G._homeScope||'all'; G.length=G._homeLength||10; }
+  startAdaptiveSession();
+}
+window.studyKeepGoing=studyKeepGoing;
 // Reuses the entire existing adaptive pipeline (tier-based presentation, match-round
 // bundling) via the new "ids:" scope, rather than a separate targeted-session path.
 function startRedrillSession(idsCsv){
   const ids=(idsCsv||'').split(',').filter(Boolean);
   if(!ids.length){ toast('Nothing to re-drill.','warn'); return; }
+  if(!String(G.scope||'').startsWith('ids:')){ G._homeScope=G.scope; G._homeLength=G.length; }
   G.scope='ids:'+ids.join(','); G.length=ids.length;   // length matches the pool exactly, so the length cap never truncates it
   startAdaptiveSession();
 }
 function computeSessionStats(){
   const startM=session.startMastery||0, endM=overallMastery(), startScores=session.startScores||{};
-  let promoted=0;
-  for(const u of state.units){ const s0=startScores[u.id]; if(s0!=null && s0<80 && unitMastery(u).score>=80) promoted++; }
+  const promotedIds=[];
+  for(const u of state.units){ const s0=startScores[u.id]; if(s0!=null && s0<80 && unitMastery(u).score>=80) promotedIds.push(u.id); }
+  const promoted=promotedIds.length;
   const wrongIds=Array.from(session._wrong||[]).filter(id=>state.units.some(u=>u.id===id));
   return { startMastery:startM, endMastery:endM, delta:endM-startM,
-    done:session.done||0, again:session.again||0, promoted, bestCombo:session.bestCombo||0, wrongIds };
+    done:session.done||0, again:session.again||0, promoted, promotedIds, bestCombo:session.bestCombo||0, wrongIds };
 }
 function adaptiveSessionDone(){
   const stats=computeSessionStats();
   recordSessionDrills(session._correct||new Set(), session._wrong||new Set());
-  evalProficiency().forEach((b,i)=>setTimeout(()=>toast('Achievement unlocked · '+b.label,'ok'),300+i*260));
+  const badges=evalProficiency(), held=studyHeldFlush();
   session=null; saveState();
-  return sessionHeroHtml(stats);
+  return sessionHeroHtml(stats,{held,badges});
 }
 
 /* study interactions */
