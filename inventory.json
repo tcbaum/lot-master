@@ -3748,12 +3748,10 @@
         "Queen in a slide | King optional",
         "Washer/dryer prep"
       ],
-      "stock": "3569",
-      "webPrice": 88145,
-      "unlockPrice": 86995,
-      "availability": "pending",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-10-29",
+      "stock": "",
+      "webPrice": "",
+      "unlockPrice": "",
+      "availability": "",
       "specs": {
         "sleeps": 4,
         "hitch": 2700,
@@ -4156,12 +4154,10 @@
         "Dinette",
         "Washer/dryer prep"
       ],
-      "stock": "3242",
-      "webPrice": 50395,
-      "unlockPrice": 48995,
-      "availability": "pending",
-      "liveYear": "2026",
-      "lotArrivalDate": "2025-11-21",
+      "stock": "",
+      "webPrice": "",
+      "unlockPrice": "",
+      "availability": "",
       "specs": {
         "sleeps": 3,
         "hitch": 1288,
