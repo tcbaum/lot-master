@@ -1798,6 +1798,10 @@ html.sbx .main{box-shadow:inset 0 3px 0 var(--amber,#f4b400)}
 .mv-arrive{width:100%;justify-content:center;margin:8px 0 2px}
 .arv-next{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}
 .arv-next .btn{min-height:52px;justify-content:flex-start}
+.vck .btn,.vck .input{min-height:44px}
+.vck-why{display:grid;gap:8px}
+.vck-why .btn{justify-content:flex-start}
+.vck-why .btn.on{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-ink)}
 .arv-next .arv-later{justify-content:center}
 .mv-ask-h{font-size:12.5px;margin:6px 0 0;text-align:center}
 .mv-sent{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;margin:16px 0 6px}
@@ -8666,16 +8670,57 @@ function mvExpectedHtml(){
 }
 let arvStock=null, arvBusy=false;
 function arvIsOpen(){ const b=$('#modalBack'); return !!(b&&b.classList.contains('show')&&$('#modalBox .arv')); }
-async function mvArrive(stock){
+/* VIN check (18 Dec): before Mark arrived posts, the driver types the last 4 of the VIN off the unit. A mismatch or a unit with
+   no VIN on file can still post with a reason (plate hard to read, no VIN on file, other + note). No VIN digits are shown. */
+const VCK_WHY=[['hard_to_read','VIN plate hard to read'],['no_vin','No VIN on file'],['other','Other']];
+let vck={stock:null,err:null,why:null,note:'',bypass:false};
+function vinCheck(stock,input){ const v=lmVins.get(String(stock||'').replace(/\D/g,'')); if(!v) return 'novin';
+  const t=String(input||'').toUpperCase().replace(/[\s-]/g,''); return t.length===4&&v.endsWith(t)?'match':'nomatch'; }
+function vckIsOpen(){ const b=$('#modalBack'); return !!(b&&b.classList.contains('show')&&$('#modalBox .vck')); }
+function vckClose(){ vck={stock:null,err:null,why:null,note:'',bypass:false}; $('#modalBack').classList.remove('show'); $('#modalBox').setAttribute('aria-label','Details'); }
+function vckHtml(){
+  const u=mvUnits().find(x=>x.stock===vck.stock)||{stock:vck.stock}, why=vck.why, ready=why&&(why!=='other'||vck.note.trim());
+  return `<div class="modal-body vck"><div class="flex" style="justify-content:space-between;align-items:flex-start;gap:10px">
+      <div><div class="eyebrow">Mark arrived · #${esc(vck.stock)}</div><h2 style="font-size:20px;margin:0">Check the VIN</h2>
+        <p class="muted" style="margin:2px 0 0;font-size:13px">${esc(mvTitle(u))}</p></div>
+      <button class="lm-iconbtn" onclick="vckClose()" aria-label="Close">${svg(I.x)}</button></div>
+    ${vck.bypass?`<p style="margin:12px 0 6px;font-weight:600">Why can’t the VIN be matched?</p>
+      <div class="vck-why" role="group" aria-label="Reason">${VCK_WHY.map(([k,t])=>`<button class="btn${why===k?' on':''}" aria-pressed="${why===k}" onclick="vckReason('${k}')">${t}</button>`).join('')}</div>
+      ${why==='other'?`<label class="muted" for="vckNote" style="display:block;font-size:13px;margin:10px 0 4px">What’s the reason?</label><input id="vckNote" class="input" maxlength="60" value="${esc(vck.note)}" oninput="vck.note=this.value;const g=$('#vckGo');if(g)g.disabled=!this.value.trim()">`:''}
+      <div class="flex" style="gap:8px;margin-top:14px;flex-wrap:wrap"><button id="vckGo" class="btn btn-primary" onclick="vckPost()"${ready?'':' disabled'}>Post without a match</button>${lmVins.has(String(vck.stock))?`<button class="btn" onclick="vck.bypass=false;vck.why=null;vckRender()">Back to the VIN</button>`:''}</div>`
+    :`<label for="vckIn" style="display:block;margin:12px 0 6px;font-weight:600">Type the last 4 of the VIN from the unit</label>
+      <input id="vckIn" class="input" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="9" aria-describedby="vckErr" onkeydown="if(event.key==='Enter'){event.preventDefault();vckSubmit()}" style="font-size:20px;letter-spacing:.15em;text-transform:uppercase;max-width:200px">
+      <p id="vckErr" class="vck-err" role="alert" style="margin:8px 0 0;color:var(--clay-ink);font-size:14px">${vck.err?esc(vck.err):''}</p>
+      <div class="flex" style="gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn btn-primary" onclick="vckSubmit()">Check and mark arrived</button>${vck.err?`<button class="btn" onclick="vckBypass()">Post without a match</button>`:''}</div>`}
+  </div>`;
+}
+function vckRender(){ $('#modalBox').innerHTML=vckHtml(); setTimeout(()=>{ const f=$('#vckIn')||$('#vckNote')||$('#modalBox .vck-why button[aria-pressed=true]')||$('#modalBox .vck-why button'); if(f) f.focus({preventScroll:true}); },20); }
+function vckSubmit(){ const i=$('#vckIn'), r=vinCheck(vck.stock,i&&i.value);
+  if(r==='match'){ const st=vck.stock; vckClose(); mvArrivePost(st,'match',''); return; }
+  if(r==='novin'){ vckBypass(); vckReason('no_vin'); return; }
+  vck.err=`That doesn't match #${vck.stock}'s VIN. Check the plate, or post without a match.`; vckRender(); }
+function vckBypass(){ vck.bypass=true; vckRender(); }
+function vckReason(k){ vck.why=k; vckRender(); }
+function vckPost(){ if(!vck.why||(vck.why==='other'&&!vck.note.trim())) return; const st=vck.stock, w=vck.why, n=w==='other'?vck.note.trim().slice(0,60):''; vckClose(); mvArrivePost(st,w,n); }
+function mvArrive(stock){
   if(arvBusy) return; stock=String(stock);
   const u=mvUnits().find(x=>x.stock===stock); if(!u) return;
   if(!lmSandbox()){ toast('Posting to the live Inventory Control is off until launch. Turn on Sandbox to try it.','warn'); return; }
   if(!navigator.onLine){ toast('You’re offline. Mark it arrived when you have signal.','warn'); return; }
+  const mb=$('#modalBack'); if(mb&&mb.classList.contains('show')){ if(mvIsOpen()) mvStock=null; else if(dealIsOpen()) dealClose(); detailId=null; }
+  lotMapSelect&&$('#lmCard')&&lotMapSelect(null);
+  vck={stock,err:null,why:null,note:'',bypass:false};
+  if(!lmVins.has(stock)){ vck.bypass=true; vck.why='no_vin'; }
+  $('#modalBox').setAttribute('aria-label','Check the VIN of #'+stock); vckRender(); $('#modalBack').classList.add('show');
+}
+async function mvArrivePost(stock,vinCheck,note){
+  if(arvBusy) return; stock=String(stock);
+  const u=mvUnits().find(x=>x.stock===stock); if(!u) return;
   arvBusy=true;
   try{
     const {data}=await supabaseClient.auth.getSession(); const tok=data&&data.session&&data.session.access_token; if(!tok) throw new Error('Sign in again to post moves.');
     const r=await fetch(`${SUPABASE_URL}/functions/v1/post-move`,{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+tok},
-      body:JSON.stringify({move:'arrived',stock,model:u.model||'',name:dealMyName(),sandbox:lmSandbox()})});
+      body:JSON.stringify({move:'arrived',stock,model:u.model||'',name:dealMyName(),sandbox:lmSandbox(),vin_check:vinCheck,...(note?{note}:{})})});
     const j=await r.json().catch(()=>({}));
     if(!r.ok||!j.ok) throw new Error(j.error||('HTTP '+r.status));
     mvArrivedNow[stock]=Date.now(); arvStock=stock;
@@ -8701,7 +8746,8 @@ function mvArrivedGo(k){
   if(k==='service'){ mvPickMove('service'); return; }
   mvMove=k; mvStep='confirm'; mvRefresh(); mvPost(null);
 }
-window.mvArrive=mvArrive; window.mvArrivedGo=mvArrivedGo;
+window.mvArrive=mvArrive; window.mvArrivedGo=mvArrivedGo; window.mvArrivePost=mvArrivePost;
+Object.assign(window,{vckClose,vckSubmit,vckBypass,vckReason,vckPost,vckRender,vinCheck});
 
 /* ---- Stalls: Service and Forklift mark a stall taken by an outside customer's rig, and free it ---- */
 let stSet=null, stNo=null, stNote='', stBusy=false, stErr=null;
@@ -9005,7 +9051,7 @@ function mvRestHtml(){
   if(mvQuery.trim()) return '';
   const ds=dealsState(), reqs=rqOpen(), mine=mvMoves.filter(m=>m.by_id===dealMe()).slice(0,8);
   const waiting=mine.filter(m=>mvStatus(m)[0]==='amber'||mvStatus(m)[0]==='clay');
-  const rows=list=>list.map(m=>{ const [k,t]=mvStatus(m); return `<div class="mv-move"><span class="mv-move-i">${m.move==='occupy'||m.move==='free'?svg(I.customer):m.move==='arrived'?svg(I.check):stIcon(m.move)}</span>${m.stock?`<span class="sv-tag">#${esc(m.stock)}</span>`:''}<span class="mv-move-t"><b>${esc((m.model?m.model+' · ':'')+mvPostLabel(m))}</b><span class="muted">${esc(dealFmtWhen(m.at))} · ${esc(m.by_name||'')}</span><span class="dl-chip ${k} mv-move-chip">${t}</span></span></div>`; }).join('');
+  const rows=list=>list.map(m=>{ const [k,t]=mvStatus(m); return `<div class="mv-move"><span class="mv-move-i">${m.move==='occupy'||m.move==='free'?svg(I.customer):m.move==='arrived'?svg(I.check):stIcon(m.move)}</span>${m.stock?`<span class="sv-tag">#${esc(m.stock)}</span>`:''}<span class="mv-move-t"><b>${esc((m.model?m.model+' · ':'')+mvPostLabel(m))}</b><span class="muted">${esc(dealFmtWhen(m.at))} · ${esc(m.by_name||'')}${m.move==='arrived'&&m.vin_check&&m.vin_check!=='match'?' · VIN not checked':''}</span><span class="dl-chip ${k} mv-move-chip">${t}</span></span></div>`; }).join('');
   const groups=[['pulled','Pulled','Sold and off the retail lot: next stop, a service bay.'],['service','Service Bay','In inspection: next stop, the wash pad.'],['wash','Wash Pad','Being detailed: next stop, the delivery bay.']]
     .map(([k,t,sub])=>[k,t,sub,ds.list.filter(d=>dealActive(d)&&d.stage===k).sort(dealByPickup)]).filter(g=>g[3].length);
   const card=d=>dealCardHtml(d).replace(`onclick="openDeal('${d.id}')"`,`onclick="mvOpen('${esc(d.stock)}')"`).replace('aria-label="Deal for stock','aria-label="Move stock');
@@ -9884,8 +9930,8 @@ function wireGlobal(){
   setTimeout(()=>{ loadBrochureManifest(); },2500);   // brochure page list, so the first brochure tap opens instantly
   appScroller().addEventListener('scroll',()=>{ if(centerCands.size) scheduleCenterPick(); },{passive:true});
   window.addEventListener('resize',()=>{ if(centerCands.size) scheduleCenterPick(); if(route==='browse'){ cancelAnimationFrame(duoSync._r); duoSync._r=requestAnimationFrame(()=>{ duoSync(); fitBrowseLogoRow(); }); } if(route==='study'&&studySplitShown!==null&&studySplit()!==studySplitShown){ cancelAnimationFrame(duoSync._s); duoSync._s=requestAnimationFrame(()=>render()); } },{passive:true});
-  $('#modalBack').addEventListener('click',e=>{ if(e.target.id==='modalBack'){ if(fbIsOpen()) fbClose(); else if(spkIsOpen()) studyPickerClose(); else if(gdIsOpen()) gdClose(); else if(dealIsOpen()) dealTryClose(); else if(mvIsOpen()) mvClose(); else if(rqIsOpen()) reqClose(); else if(stallIsOpen()) stallClose(); else if(arvIsOpen()) mvArrivedGo('none'); else closeDetail(); } });
-  document.addEventListener('keydown',e=>{ if(zoomOpen){ zoomKey(e); return; } if(gdIsOpen()){ if(e.key==='Escape'){ gdClose(); return; } if(e.key==='ArrowRight'){ gdGo(gdStep+1); return; } if(e.key==='ArrowLeft'){ gdGo(gdStep-1); return; } } if(e.key==='Escape'){ if(fbIsOpen()){ fbClose(); return; } if(spkIsOpen()){ studyPickerClose(); return; } if(studyFocusActive()&&!$('#modalBack').classList.contains('show')&&!zoomOpen){ if(session.mode==='pitch') exitPitchDrill(); else endSession(); return; } if(dealIsOpen()){ dealTryClose(); return; } if(mvIsOpen()){ mvClose(); return; } if(stallIsOpen()){ stallClose(); return; } if(arvIsOpen()){ mvArrivedGo('none'); return; } if(rqIsOpen()){ reqClose(); return; } closeBrochure(); closeDetail(); } if(detailId&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||'')){ if(e.key==='ArrowLeft'){navigateToSibling(-1);} else if(e.key==='ArrowRight'){navigateToSibling(1);} }
+  $('#modalBack').addEventListener('click',e=>{ if(e.target.id==='modalBack'){ if(fbIsOpen()) fbClose(); else if(spkIsOpen()) studyPickerClose(); else if(gdIsOpen()) gdClose(); else if(dealIsOpen()) dealTryClose(); else if(mvIsOpen()) mvClose(); else if(rqIsOpen()) reqClose(); else if(stallIsOpen()) stallClose(); else if(arvIsOpen()) mvArrivedGo('none'); else if(vckIsOpen()) vckClose(); else closeDetail(); } });
+  document.addEventListener('keydown',e=>{ if(zoomOpen){ zoomKey(e); return; } if(gdIsOpen()){ if(e.key==='Escape'){ gdClose(); return; } if(e.key==='ArrowRight'){ gdGo(gdStep+1); return; } if(e.key==='ArrowLeft'){ gdGo(gdStep-1); return; } } if(e.key==='Escape'){ if(fbIsOpen()){ fbClose(); return; } if(spkIsOpen()){ studyPickerClose(); return; } if(studyFocusActive()&&!$('#modalBack').classList.contains('show')&&!zoomOpen){ if(session.mode==='pitch') exitPitchDrill(); else endSession(); return; } if(dealIsOpen()){ dealTryClose(); return; } if(mvIsOpen()){ mvClose(); return; } if(stallIsOpen()){ stallClose(); return; } if(arvIsOpen()){ mvArrivedGo('none'); return; } if(vckIsOpen()){ vckClose(); return; } if(rqIsOpen()){ reqClose(); return; } closeBrochure(); closeDetail(); } if(detailId&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||'')){ if(e.key==='ArrowLeft'){navigateToSibling(-1);} else if(e.key==='ArrowRight'){navigateToSibling(1);} }
     // Session keys never act behind a sheet, and Enter/Space/→ on a focused control belong to that control.
     const onCtl=/^(BUTTON|A|SUMMARY|INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||'');
     if(session&&route==='study'&&!$('#modalBack').classList.contains('show')&&!(onCtl&&(e.key==='Enter'||e.key===' '||e.key==='ArrowRight'))){
