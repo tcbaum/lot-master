@@ -1800,6 +1800,7 @@ html.sbx .main{box-shadow:inset 0 3px 0 var(--amber,#f4b400)}
 .arv-next .btn{min-height:52px;justify-content:flex-start}
 .vck .btn,.vck .input,.undo .btn,.nu-card .btn,#nuList .btn,#svNext .btn{min-height:44px}
 .nu-row .rq-main{min-width:0;flex:1 1 auto}.nu-row .rq-top{flex-wrap:wrap}.nu-row .rq-top b{overflow-wrap:anywhere;white-space:normal}.nu-row .rq-acts{flex:none}
+.dl-vin{display:block;font-size:13px}.lm-vin{margin:-2px 0 4px;font-size:13px;font-weight:600}
 .nu-top{display:flex;gap:10px;align-items:flex-start}.nu-main{min-width:0}.nu-why{font-size:14px;margin-top:2px}
 .nu-who{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:var(--amber-ink);background:color-mix(in srgb,var(--amber) 18%,var(--card));border-radius:7px;padding:2px 8px}
 .nu-who.mine{color:var(--mint-ink);background:color-mix(in srgb,var(--mint) 18%,var(--card))}.nu-all{margin-top:8px}
@@ -3885,7 +3886,7 @@ function lotSpotCardHtml(cell){
   return `<div class="lm-card" id="lmCard" role="region" aria-label="Spot details">
     <button class="lm-card-x" onclick="lotMapSelect(null)" aria-label="Close spot details">${svg(I.x)}</button>
     <div class="lm-card-where">${lotEsc(lotSpotWhere(cell))}</div>
-    <h3 class="lm-card-h" tabindex="-1">${s.belongs?'#'+lotEsc(s.belongs)+' · ':''}${title}</h3>
+    <h3 class="lm-card-h" tabindex="-1">${s.belongs?'#'+lotEsc(s.belongs)+' · ':''}${title}</h3>${vinOps()&&s.belongs&&vin4(s.belongs)?`<p class="lm-vin muted">${lotEsc(vin4(s.belongs))}</p>`:''}
     ${hit&&hit.kind==='new'&&hit.u.manufacturer?`<div class="muted lm-card-line">${esc(hit.u.manufacturer)}</div>`:''}
     <div class="lm-chips">${chips.join('')}</div>
     ${reqs.length?`<div class="lm-card-sec">Open requests</div><ul class="lm-todo lm-reqs">${reqs.map(r=>`<li>${stIcon(r.kind)}<span><b>${lotEsc(REQ_LABEL[r.kind]||r.kind)}</b>${r.by_name?' · '+lotEsc(r.by_name):''}${r.note?' · '+lotEsc(r.note):''}</span></li>`).join('')}</ul>`:''}
@@ -3905,7 +3906,8 @@ function lotTipHtml(cell){
   const st=lotSpotState(s), hit=lotUnitFor(s.belongs);
   const name=hit?(hit.kind==='new'?[unitYear(hit.u),hit.u.productLine,hit.u.model].filter(Boolean).join(' '):usedTitle(hit.u)):s.model;
   const todo=(s.todo||[]).filter(t=>t!=='MAP'&&t!=='P'&&t!=='R').map(t=>LOT_TODO[t]||t);
-  return `<b>${s.belongs?'#'+lotEsc(s.belongs)+' · ':''}${lotEsc(name)}</b><br>${lotEsc(LOT_STATE_LABEL[st])}${s.status?' · '+lotEsc(LOT_STATUS[s.status].short):''}`
+  const v=vinOps()&&s.belongs?vin4(s.belongs):'';
+  return `<b>${s.belongs?'#'+lotEsc(s.belongs)+' · ':''}${lotEsc(name)}</b>${v?' · '+lotEsc(v):''}<br>${lotEsc(LOT_STATE_LABEL[st])}${s.status?' · '+lotEsc(LOT_STATUS[s.status].short):''}`
     +(lotNeedsPhotos(s)||lotNeedsRepair(s)?`<br>Needs: ${[lotNeedsPhotos(s)&&'photos',lotNeedsRepair(s)&&'repair'].filter(Boolean).join(', ')}`:'')
     +(lotReqsOf(s).length?`<br>Open request: ${lotEsc(lotReqsOf(s).map(r=>REQ_LABEL[r.kind]||r.kind).join(', '))}`:'')
     +(todo.length?`<br>To do: ${lotEsc(todo.join(', '))}`:'')+(s.note?`<br><i>${lotEsc(s.note)}</i>`:'')
@@ -8587,6 +8589,12 @@ async function vinsFetch(){
 }
 // A VIN search is 6+ letters and digits (spaces and dashes ignored) matching the end of the VIN, or all of it.
 function vinMatch(q,stock){ const t=String(q||'').toUpperCase().replace(/[\s-]/g,''); if(t.length<6||!/^[A-Z0-9]+$/.test(t)) return false; const v=lmVins.get(String(stock||'').replace(/\D/g,'')); return !!v&&v.endsWith(t); }
+// The VIN's last 4 for Service and Forklift lists and the Map (18 Dec). An inbound unit not yet marked arrived shows no digits,
+// so Mark arrived's VIN check still has to be read off the plate.
+function vin4(stock){ const s=String(stock||'').replace(/\D/g,''), v=lmVins.get(s); if(!v) return '';
+  const u=mvUnits().find(x=>x.stock===s); return u&&(u.where==='spotw'||u.where==='dupotw')?'VIN after arrival':'VIN ••'+v.slice(-4); }
+const vinOps=()=>['service','forklift'].includes(lmRole());
+function unitIdLine(stock){ const t=rqUnitTitle(stock), v=vin4(stock); return [t&&t!=='#'+stock?t:'',v].filter(Boolean).join(' · '); }
 function vinTail(stock){ const v=lmVins.get(String(stock||'').replace(/\D/g,'')); return v?'VIN …'+v.slice(-8):''; }
 function mvSearch(q){
   const t=String(q||'').trim().toLowerCase(); if(!t) return [];
@@ -8991,7 +8999,7 @@ function nuCardHtml(){
   return `<section id="nuCard" class="panel sv-panel nu-card"><h2>Next up</h2>
     <div class="nu-top"><span class="mv-move-i">${stIcon(j.place?'lot':j.move)}</span><div class="nu-main">
       <div class="rq-top"><span class="sv-tag">#${esc(j.stock)}</span><b>${esc(nuLabel(j))}</b></div>
-      <div class="muted nu-why">${esc(j.why)}${j.model?' · '+esc(j.model):''}</div>
+      ${unitIdLine(j.stock)?`<div class="rq-title">${esc(unitIdLine(j.stock))}</div>`:''}<div class="muted nu-why">${esc(j.why)}</div>
       ${j.claim?`<div class="nu-who${mine?' mine':''}">${esc(nuWho(j))}</div>`:''}</div></div>
     ${nuErr?`<p class="vck-err" role="alert" style="margin:8px 0 0;color:var(--clay-ink);font-size:14px">${esc(nuErr)}</p>`:''}
     <div class="flex nu-acts" style="gap:8px;margin-top:12px;flex-wrap:wrap">${main}${claim}</div></section>`
@@ -9001,7 +9009,7 @@ function nuRowHtml(j){
   const k=esc(j.key), svc=lmRole()==='service';
   return `<div class="rq-row nu-row"><span class="mv-move-i">${stIcon(j.place?'lot':j.move)}</span>
     <span class="rq-main"><span class="rq-top"><span class="sv-tag">#${esc(j.stock)}</span><b>${esc(nuLabel(j))}</b></span>
-      <span class="muted rq-by">${esc(j.why)}${j.claim?' · '+esc(nuWho(j)):''}</span></span>
+      ${unitIdLine(j.stock)?`<span class="rq-title">${esc(unitIdLine(j.stock))}</span>`:''}<span class="muted rq-by">${esc(j.why)}${j.claim?' · '+esc(nuWho(j)):''}</span></span>
     <span class="rq-acts">${svc?(j.bump?`<button class="btn" onclick="nuUnbump('${k}')">Unbump</button>`:`<button class="btn" onclick="nuBump('${k}')">Bump to top</button>`):''}</span></div>`;
 }
 // Service dashboard: the yard's next five, with Bump to top / Unbump
@@ -9034,7 +9042,7 @@ function nuMoveIt(key){ const j=nuJobs().find(x=>x.key===key); if(!j) return;
   if(j.req) return reqMoveIt(j.req.id); if(j.place) return reqMoveIt(j.place.id);
   mvOpen(j.stock); if(mvIsOpen()) mvPickMove(j.move); }
 function nuDone(key){ const j=nuJobs().find(x=>x.key===key); if(j&&j.req) reqDone(j.req.id); }
-Object.assign(window,{nuJobs,nuNextMove,nuFetch,nuClaim,nuLetGo,nuBump,nuUnbump,nuMoveIt,nuDone,nuCardHtml});
+Object.assign(window,{vin4,unitIdLine,nuJobs,nuNextMove,nuFetch,nuClaim,nuLetGo,nuBump,nuUnbump,nuMoveIt,nuDone,nuCardHtml});
 function rqOpenFor(stock){ return rqOpen().filter(r=>r.stock===String(stock)); }
 function rqCanRequest(){ return ['sales','service'].includes(lmRole()); }
 async function reqFetch(){
@@ -9144,7 +9152,7 @@ function rqRowHtml(r){
   const canMove=r.kind!=='arrange'&&mvUnits().some(u=>u.stock===r.stock);
   return `<div class="rq-row"><span class="mv-move-i">${stIcon(r.kind)}</span>
     <span class="rq-main"><span class="rq-top"><span class="sv-tag">#${esc(r.stock)}</span><b>${esc(REQ_LABEL[r.kind])}</b></span>
-      <span class="rq-title">${esc(rqUnitTitle(r.stock))}</span>${r.derived?`<span class="muted rq-by">${esc(r.note)}</span>`:`${r.note?`<span class="rq-note">“${esc(r.note)}”</span>`:''}
+      <span class="rq-title">${esc(rqUnitTitle(r.stock))}${vin4(r.stock)?' · '+esc(vin4(r.stock)):''}</span>${r.derived?`<span class="muted rq-by">${esc(r.note)}</span>`:`${r.note?`<span class="rq-note">“${esc(r.note)}”</span>`:''}
       <span class="muted rq-by">${esc(r.by_name||'')}${r.by_role?' · '+esc(ROLE_LABEL[r.by_role]||r.by_role):''} · ${esc(dealFmtWhen(r.created_at))}</span>`}</span>
     <span class="rq-acts">${canMove?`<button class="btn" onclick="reqMoveIt('${r.id}')">${svg(I.move)} Move it</button>`:''}${r.derived?'':`<button class="btn" onclick="reqDone('${r.id}')">${svg(I.check)} Done</button>`}</span></div>`;
 }
@@ -9269,7 +9277,8 @@ function mvRestHtml(){
   const rows=list=>list.map(m=>{ const [k,t]=mvStatus(m); return `<div class="mv-move"><span class="mv-move-i">${m.move==='occupy'||m.move==='free'?svg(I.customer):m.move==='arrived'?svg(I.check):m.move==='undo'?svg(I.undo):stIcon(m.move)}</span>${m.stock?`<span class="sv-tag">#${esc(m.stock)}</span>`:''}<span class="mv-move-t"><b>${esc((m.model?m.model+' · ':'')+mvPostLabel(m))}</b><span class="muted">${esc(dealFmtWhen(m.at))} · ${esc(m.by_name||'')}${m.move==='arrived'&&m.vin_check&&m.vin_check!=='match'?' · VIN not checked':''}</span><span class="dl-chip ${k} mv-move-chip">${t}</span></span>${mvCanUndo(m,mvMoves,Date.now())?`<button class="btn mv-undo" onclick="mvUndoAsk('${esc(m.id)}')" aria-label="Undo ${esc(mvUndoWhat(m))}">Undo</button>`:''}</div>`; }).join('');
   const groups=[['pulled','Pulled','Sold and off the retail lot: next stop, a service bay.'],['service','Service Bay','In inspection: next stop, the wash pad.'],['wash','Wash Pad','Being detailed: next stop, the delivery bay.']]
     .map(([k,t,sub])=>[k,t,sub,ds.list.filter(d=>dealActive(d)&&d.stage===k).sort(dealByPickup)]).filter(g=>g[3].length);
-  const card=d=>dealCardHtml(d).replace(`onclick="openDeal('${d.id}')"`,`onclick="mvOpen('${esc(d.stock)}')"`).replace('aria-label="Deal for stock','aria-label="Move stock');
+  const card=d=>{ const v=vin4(d.stock); let h=dealCardHtml(d).replace(`onclick="openDeal('${d.id}')"`,`onclick="mvOpen('${esc(d.stock)}')"`).replace('aria-label="Deal for stock','aria-label="Move stock');
+    return v?h.replace('<span class="dl-who">',`<span class="dl-vin muted">${esc(v)}</span><span class="dl-who">`):h; };
   const done=rqList.filter(r=>r.status!=='open').slice(0,10);
   const logN=mvMoves.slice(0,12).length+done.length;
   return `
