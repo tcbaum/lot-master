@@ -8523,10 +8523,23 @@ function mvConfirmed(stock,move,area,stall){
   if((move==='service'||move==='bay')&&(u.where==='west'||u.where==='south')) return true;
   return move==='lot'?(u.where==='on'||u.where==='dups'):u.where===move;
 }
+// What a post was, in words: the six moves (with their stall), an arrival, or a stall taken or freed for a customer.
+function mvPostLabel(m){
+  const where=m.area&&m.stall?`${STALL_SHORT[m.area]||m.area} ${m.stall}`:'';
+  if(m.move==='arrived') return 'Arrived';
+  if(m.move==='occupy') return `Customer in ${where}`;
+  if(m.move==='free') return `${where} open`;
+  const mv=MOVES.find(x=>x[0]===m.move); return (mv?mv[1]:m.move)+(where?' · '+where:'');
+}
 function mvStatus(m){
   if(!m.posted) return ['clay','Didn’t post'];
-  if(mvConfirmed(m.stock,m.move,m.area,m.stall)) return ['mint','On the map'];
-  const later=mvMoves.find(x=>x.stock===m.stock&&x.at>m.at); if(later) return ['muted','Replaced by a later move'];
+  const stallPost=m.move==='occupy'||m.move==='free';
+  if(stallPost){ const t=stallGet(m.area,m.stall); if(t&&(m.move==='occupy')===(t.customer!=null)) return ['mint','On the map']; }
+  else if(m.move==='arrived'){ const u=mvUnits().find(x=>x.stock===String(m.stock)); if(u&&u.where!=='spotw'&&u.where!=='dupotw') return ['mint','On the map']; }
+  else if(mvConfirmed(m.stock,m.move,m.area,m.stall)) return ['mint','On the map'];
+  const i=mvMoves.indexOf(m), newer=i>0?mvMoves.slice(0,i):mvMoves.filter(x=>x.at>m.at);   // newest first
+  const later=newer.find(x=>stallPost?((x.move==='occupy'||x.move==='free')&&x.area===m.area&&x.stall===m.stall):(x.stock&&x.stock===m.stock));
+  if(later) return ['muted','Replaced by a later move'];
   return (Date.now()-Date.parse(m.at))>20*60000?['clay','Not on the map yet']:['amber','Waiting on the Lot Map'];
 }
 async function movesFetch(){
@@ -8982,7 +8995,7 @@ function mvRestHtml(){
   if(mvQuery.trim()) return '';
   const ds=dealsState(), reqs=rqOpen(), mine=mvMoves.filter(m=>m.by_id===dealMe()).slice(0,8);
   const waiting=mine.filter(m=>mvStatus(m)[0]==='amber'||mvStatus(m)[0]==='clay');
-  const rows=list=>list.map(m=>{ const [k,t]=mvStatus(m); return `<div class="mv-move"><span class="mv-move-i">${stIcon(m.move)}</span><span class="sv-tag">#${esc(m.stock)}</span><span class="mv-move-t"><b>${esc((m.model?m.model+' · ':'')+MOVES.find(x=>x[0]===m.move)[1])}</b><span class="muted">${esc(dealFmtWhen(m.at))} · ${esc(m.by_name||'')}</span><span class="dl-chip ${k} mv-move-chip">${t}</span></span></div>`; }).join('');
+  const rows=list=>list.map(m=>{ const [k,t]=mvStatus(m); return `<div class="mv-move"><span class="mv-move-i">${m.move==='occupy'||m.move==='free'?svg(I.customer):m.move==='arrived'?svg(I.check):stIcon(m.move)}</span>${m.stock?`<span class="sv-tag">#${esc(m.stock)}</span>`:''}<span class="mv-move-t"><b>${esc((m.model?m.model+' · ':'')+mvPostLabel(m))}</b><span class="muted">${esc(dealFmtWhen(m.at))} · ${esc(m.by_name||'')}</span><span class="dl-chip ${k} mv-move-chip">${t}</span></span></div>`; }).join('');
   const groups=[['pulled','Pulled','Sold and off the retail lot: next stop, a service bay.'],['service','Service Bay','In inspection: next stop, the wash pad.'],['wash','Wash Pad','Being detailed: next stop, the delivery bay.']]
     .map(([k,t,sub])=>[k,t,sub,ds.list.filter(d=>dealActive(d)&&d.stage===k).sort(dealByPickup)]).filter(g=>g[3].length);
   const card=d=>dealCardHtml(d).replace(`onclick="openDeal('${d.id}')"`,`onclick="mvOpen('${esc(d.stock)}')"`).replace('aria-label="Deal for stock','aria-label="Move stock');
