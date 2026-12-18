@@ -1924,6 +1924,7 @@ html[data-theme="dark"] .lm-road{fill:color-mix(in srgb,var(--page) 55%,#000)}
 .lm-park text,.lm-hint{fill:var(--muted);font:600 11px var(--display)}
 .lm-pad{fill:color-mix(in srgb,var(--brand-soft) 75%,transparent);stroke:color-mix(in srgb,var(--brand) 18%,transparent);stroke-width:1}
 .lm-yardicon{color:var(--brand-ink)}
+.lm-stallno{fill:var(--muted);font:700 11px var(--display)}
 .lm-pad.yard{fill:color-mix(in srgb,var(--sky-soft) 60%,transparent);stroke:color-mix(in srgb,var(--sky) 30%,transparent)}
 .lm-st.st-yard .bg{fill:var(--sky-soft);stroke:var(--sky)}
 .lm-st .stripe.sp-yard{fill:var(--sky)}
@@ -3541,10 +3542,13 @@ const YARD_NAMES={wash:'Wash Pad',bay:'Delivery Bays',service:'Service Bays',wes
 function lotYardSpots(){
   const out=[];
   for(const [k,a] of Object.entries((lotLayout()||{}).areas||{})) if(k!=='staged') for(const sp of a.spots||[]) if(sp.x!=null)   // Staged is a list, not drawn
-    out.push(Object.assign({cell:sp.cell,x:sp.x,y:sp.y,w:sp.w,h:sp.h,tall:sp.tall,belongs:sp.stock||null,onSpot:!!sp.stock,model:sp.model||'',empty:!sp.stock,yard:k,yardName:a.name||YARD_NAMES[k],todo:[],status:null},
-      a.bays&&sp.stall!=null?{stallSet:k,stall:sp.stall,customer:sp.customer==null?null:sp.customer}:{}));
+    out.push(Object.assign({cell:sp.cell,x:sp.x,y:sp.y,w:sp.w,h:sp.h,tall:!!sp.tall&&sp.h>sp.w,belongs:sp.stock||null,onSpot:!!sp.stock,model:sp.model||'',empty:!sp.stock,yard:k,yardName:a.name||YARD_NAMES[k],todo:[],status:null},
+      a.bays&&sp.stall!=null?{stallSet:k,stall:sp.stall,customer:sp.customer==null?null:sp.customer,noBeside:!!lotSideLabel(a)}:{}));
   return out;
 }
+// A side label: the area's name runs down a tall, narrow box beside its stalls (West Bays, sheet column G), with the stall
+// numbers in their own column between it and the stalls (column H)
+function lotSideLabel(a){ const b=a&&a.box; return b&&b.h>b.w*1.5?b:null; }
 function lotYardBottom(){ const L=lotLayout()||{}; let b=0; for(const [k,a] of Object.entries(L.areas||{})){ if(k==='staged') continue; for(const sp of a.spots||[]) if(sp.x!=null) b=Math.max(b,sp.y+sp.h); }
   for(const x of L.blocks||[]) b=Math.max(b,x.y+x.h); return b; }   // drives and parking can run past the lot rows
 function lotStagedUnits(){ const a=((lotLayout()||{}).areas||{}).staged; return a?(a.units||[]).filter(u=>u.stock):[]; }
@@ -3706,7 +3710,7 @@ function lotStallSvg(s){
   const cls=`lm-st st-${st}${status?' ss-'+status:''}${dim?' dim':''}${lotMapSel===s.cell?' sel':''}${lotFiltering()&&!dim&&!s.empty?' hit':''}`;
   const top=s.belongs||'';
   const right={yard:lotModelCode(s),here:lotModelCode(s),away:lotModelCode(s),arrived:'Arrived',incoming:'Inbound',replace:'To place',reserved:'Reserved',open:status==='out'?'Not in stock':'Open',empty:''}[st];
-  const left=top||(s.empty?(s.yard?(s.customer!=null?(s.tall&&s.h<90?'Cust.':'Customer'):s.stall!=null?STALL_SHORT[s.stallSet]+' '+s.stall:'Open'):''):lotModelCode(s));
+  const left=top||(s.empty?(s.yard?(s.customer!=null?(s.tall&&s.h<90?'Cust.':'Customer'):s.stall!=null&&!s.noBeside?STALL_SHORT[s.stallSet]+' '+s.stall:'Open'):''):lotModelCode(s));
   const name=s.empty?(s.yard?`${s.yardName} ${s.cell}, open`:'Open space'):s.yard?`Stock ${top}, ${lotModelCode(s)}, ${s.yardName} ${s.cell}`:`${top?'Stock '+top+', ':''}${lotModelCode(s)}, ${LOT_STATE_LABEL[st]}${status?', '+LOT_STATUS[status].short:''}`+`${marks.includes('P')&&status!=='photos'?', needs photos':''}${marks.includes('R')&&status!=='repair'&&status!=='parts'?', needs repair':''}${req?', open request':''}`;
   const stripe=status&&status!=='out'?status:st;
   const showStripe=!s.empty&&!['open','reserved','empty'].includes(stripe);
@@ -3757,7 +3761,13 @@ function lotPlanSvg(){
   // the service yard: a pad and a name per area, then its spots
   for(const [k,a] of Object.entries(l.areas||{})){ if(k==='staged') continue; const sp=(a.spots||[]).filter(x=>x.x!=null); if(!sp.length) continue;
     const bx=a.box||sp[0], x0=Math.min(bx.x,...sp.map(x=>x.x)), x1=Math.max(...sp.map(x=>x.x+x.w)), y0=bx.y, y1=Math.max(...sp.map(x=>x.y+x.h));
-    out.push(`<rect class="lm-pad yard" x="${LOT_OX+x0-6}" y="${LOT_OY+y0+1}" width="${x1-x0+12}" height="${y1-y0+1}" rx="9"/><svg class="lm-yardicon" x="${LOT_OX+x0+3}" y="${LOT_OY+y0+(bx.h||20)/2-6}" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${I[STAGE_ICON[k]]||''}</svg><text class="lm-rowcap" x="${LOT_OX+x0+19}" y="${LOT_OY+y0+(bx.h||20)/2}" dominant-baseline="central">${lotEsc(YARD_NAMES[k]||a.name)}</text>`); }
+    const side=lotSideLabel(a), name=lotEsc(YARD_NAMES[k]||a.name), icon=I[STAGE_ICON[k]]||'';
+    const ico=(ix,iy)=>`<svg class="lm-yardicon" x="${ix}" y="${iy}" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${icon}</svg>`;
+    out.push(`<rect class="lm-pad yard" x="${LOT_OX+x0-6}" y="${LOT_OY+y0+1}" width="${x1-x0+12}" height="${y1-y0+1}" rx="9"/>`);
+    if(side){ const cx=LOT_OX+side.x+side.w/2, cy=LOT_OY+side.y+side.h/2+8, nx=side.x+side.w;
+      out.push(ico(cx-6,cy-side.h/2+4)+`<text class="lm-rowcap" data-area="${k}" x="${cx}" y="${cy}" transform="rotate(-90 ${cx} ${cy})" text-anchor="middle" dominant-baseline="central">${name}</text>`);
+      for(const p of sp) if(p.stall!=null&&p.x-nx>=16) out.push(`<text class="lm-stallno" data-area="${k}" x="${LOT_OX+(nx+p.x)/2}" y="${LOT_OY+p.y+p.h/2}" text-anchor="middle" dominant-baseline="central">${+p.stall}</text>`); }
+    else out.push(ico(LOT_OX+x0+3,LOT_OY+y0+(bx.h||20)/2-6)+`<text class="lm-rowcap" data-area="${k}" x="${LOT_OX+x0+19}" y="${LOT_OY+y0+(bx.h||20)/2}" dominant-baseline="central">${name}</text>`); }
   for(const s of lotYardSpots()) out.push(lotStallSvg(s));
   out.push(marks.join(''));
   out.push(`<g id="lmBeacons" aria-hidden="true">${lotBeaconsSvg()}</g>`);
