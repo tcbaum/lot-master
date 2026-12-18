@@ -1777,6 +1777,19 @@ html.sbx .main{box-shadow:inset 0 3px 0 var(--amber,#f4b400)}
 .mv-pick.on{background:var(--brand-fill);border-color:var(--brand-fill);color:#fff}
 .mv-pick.on span{color:#fff}
 .mv-pick[disabled]{background:var(--card-2);border-style:dashed;cursor:default}
+/* West and South Bays: which set, then which stall */
+.mv-stallq{font-size:15px;margin:16px 0 8px}
+.mv-sets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mv-set{min-height:52px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.mv-set b{font-size:15px}.mv-set span{font-size:12.5px;color:var(--muted)}
+.mv-set.on{background:var(--brand-fill);border-color:var(--brand-fill);color:#fff}.mv-set.on span{color:#fff}
+.mv-stalls{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.mv-stall{min-height:64px;padding:8px 9px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-width:0}
+.mv-stall b{font-size:20px;line-height:1.1}.mv-stall span{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mv-stall.on{background:var(--brand-fill);border-color:var(--brand-fill);color:#fff}.mv-stall.on span{color:#fff}
+.mv-stall[disabled]{background:var(--card-2);border-style:dashed;cursor:default}
+.mv-stall .mv-cur{color:var(--brand-ink);font-weight:600}
+.mv-set:focus-visible,.mv-stall:focus-visible{outline:3px solid var(--brand-ink);outline-offset:2px}
 .mv-cta{margin-top:14px;width:100%;justify-content:center;min-height:52px!important}
 .mv-bubble{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:16px 16px 16px 4px;background:var(--card);border:1px solid var(--line);font-size:15px;font-weight:500;line-height:1.45}
 .mv-from{font-size:12px;font-weight:700;color:var(--muted)}
@@ -3515,7 +3528,7 @@ function lotSpots(){ return lotAllSpots().filter(s=>!s.empty); }
 function lotSpotByCell(){ const m={}; for(const s of lotAllSpots()) m[s.cell]=s; for(const s of lotYardSpots()) m[s.cell]=s; return m; }
 // The service yard below the lot (sheet rows 47+): each area's spots, drawn where the sheet puts them. Kept out of
 // lotAllSpots() so the lot's rows, filters, counts and reports stay about the sales lot.
-const YARD_NAMES={wash:'Wash Pad',bay:'Delivery Bays',service:'Service Bays',power:'Power',staged:'Staged'};
+const YARD_NAMES={wash:'Wash Pad',bay:'Delivery Bays',service:'Service Bays',west:'West Bays',south:'South Bays',power:'Power',staged:'Staged'};
 function lotYardSpots(){
   const out=[];
   for(const [k,a] of Object.entries((lotLayout()||{}).areas||{})) if(k!=='staged') for(const sp of a.spots||[]) if(sp.x!=null)   // Staged is a list, not drawn
@@ -8399,13 +8412,42 @@ async function svChange(cid,status){
 const MOVES=[['lot','On Lot','back on its spot'],['service','Service Bay','into a service bay'],['wash','Wash Pad','onto the wash pad'],['bay','Walkthrough/Delivery','into the delivery bay'],['power','Power','onto power'],['staged','Staged','into Staged (set aside until its next move)']];   // [key, button title, where the Lot Map puts it]
 const MOVE_PHRASE={lot:'on lot',service:'pulled for service',wash:'pulled to wash pad',bay:'pulled for walkthrough/delivery',power:'pulled to power',staged:'staged'};
 const MOVE_STAGE={service:'service',wash:'wash',bay:'bay'};
-let mvQuery='', mvStock=null, mvMove=null, mvNote='', mvStep='pick', mvBusy=false, mvMoves=[], mvSentAt=0, mvErr=null;
+let mvQuery='', mvStock=null, mvMove=null, mvNote='', mvStep='pick', mvBusy=false, mvMoves=[], mvSentAt=0, mvErr=null, mvSet=null, mvStall=null;
+/* West and South Bays (18 Dec): numbered stalls, each used for service or delivery. What a unit in a stall is there for comes
+   from its latest Lot Master move (14 days), else its deal: before Wash Pad = service, Wash Pad or later = delivery. */
+const STALL_SHORT={west:'West',south:'South'};
+function lotStallSets(){
+  const a=(lotLayout()||{}).areas||{};
+  return ['west','south'].filter(k=>a[k]&&a[k].bays).map(k=>({key:k,name:a[k].name||YARD_NAMES[k],
+    stalls:(a[k].spots||[]).filter(sp=>sp.stall!=null).slice().sort((x,y)=>x.stall-y.stall).map(sp=>({stall:sp.stall,cell:sp.cell,stock:sp.stock||null,model:sp.model||'',customer:sp.customer==null?null:sp.customer}))}));
+}
+function lotStallOf(stock){ for(const g of lotStallSets()) for(const t of g.stalls) if(t.stock===String(stock)) return {set:g.key,stall:t.stall}; return null; }
+function stallTaken(t){ return !!(t.stock||t.customer!=null); }
+function stallPurpose(stock){
+  const m=mvMoves.find(x=>x.stock===String(stock)&&x.posted&&(x.move==='service'||x.move==='bay')&&Date.now()-Date.parse(x.at)<14*864e5);
+  if(m) return m.move;
+  const d=dealForStock(stock); return d&&(DEAL_ORDER[d.stage]||0)>=DEAL_ORDER.wash?'bay':'service';
+}
+function mvStallMove(){ return (mvMove==='service'||mvMove==='bay')&&lotStallSets().length>0; }
+function mvPickMove(k){ mvMove=k; if(!(k==='service'||k==='bay')){ mvSet=null; mvStall=null; } mvRefresh(`.mv-pick[data-k="${k}"]`); }
+function mvPickSet(k){ if(mvSet!==k) mvStall=null; mvSet=k; mvRefresh(`.mv-set[data-k="${k}"]`); }
+function mvPickStall(n){ mvStall=n; mvRefresh(`.mv-stall[data-n="${n}"]`); }
+function mvStallsHtml(u){
+  const sets=lotStallSets(), here=lotStallOf(u.stock);
+  const set=sets.find(g=>g.key===mvSet);
+  return `<h3 class="mv-stallq">Which bays?</h3><div class="mv-sets" id="mvSets" role="radiogroup" aria-label="Which bays">${sets.map(g=>{ const open=g.stalls.filter(t=>!stallTaken(t)).length;
+      return `<button type="button" role="radio" class="mv-set${mvSet===g.key?' on':''}" data-k="${g.key}" aria-checked="${mvSet===g.key}" onclick="mvPickSet('${g.key}')"><b>${esc(g.name)}</b><span>${open} open</span></button>`; }).join('')}</div>
+    ${set?`<h3 class="mv-stallq">Which stall in ${esc(set.name)}?</h3>${set.stalls.some(t=>!stallTaken(t))||(here&&here.set===set.key)?'':`<p class="mv-note">${svg(I.alert)} <span>No open stalls in ${esc(set.name)}.</span></p>`}
+      <div class="mv-stalls" id="mvStalls" role="radiogroup" aria-label="Stall in ${esc(set.name)}">${set.stalls.map(t=>{ const mine=here&&here.set===set.key&&here.stall===t.stall, dis=stallTaken(t)&&!mine;
+        const sub=mine?'<span class="mv-cur">Current Location</span>':t.stock?`<span>#${esc(t.stock)}</span>`:t.customer!=null?'<span>Customer</span>':'<span>Open</span>';
+        return `<button type="button" role="radio" class="mv-stall${mvStall===t.stall?' on':''}" data-n="${t.stall}" aria-checked="${mvStall===t.stall}" ${dis?'disabled':''} aria-label="${esc(STALL_SHORT[set.key])} ${t.stall}${mine?', current location':t.stock?', taken by #'+esc(t.stock):t.customer!=null?', taken by a customer':', open'}" onclick="mvPickStall(${t.stall})"><b>${t.stall}</b>${sub}</button>`; }).join('')}</div>`:''}`;
+}
 function mvUnits(){
   const L=lotLayout(), out=new Map();
   for(const s of lotSpots()) if(s.belongs){ const st=lotSpotState(s);
     out.set(String(s.belongs),{stock:String(s.belongs),model:s.model||'',where:s.onSpot?'on':st==='incoming'?'spotw':st==='arrived'||st==='replace'?'toplace':'off',cell:s.cell,replace:st==='replace'}); }
   for(const [k,a] of Object.entries((L&&L.areas)||{})){
-    for(const sp of a.spots||[]) if(sp.stock){ const u=out.get(sp.stock)||{stock:sp.stock,model:sp.model||''}; u.where=k; u.areaCell=sp.cell; if(!u.model) u.model=sp.model||''; out.set(sp.stock,u); }
+    for(const sp of a.spots||[]) if(sp.stock){ const u=out.get(sp.stock)||{stock:sp.stock,model:sp.model||''}; u.where=k; u.areaCell=sp.cell; if(!u.model) u.model=sp.model||''; if(a.bays){ u.stall=sp.stall; u.purpose=stallPurpose(sp.stock); } out.set(sp.stock,u); }
     for(const x of a.units||[]) if(!(a.spots||[]).length&&x.stock){ const u=out.get(x.stock)||{stock:x.stock,model:x.model||''}; u.where=k; out.set(x.stock,u); }
   }
   // Duplicates and Off Property (no spot): findable, so the yard can move a duplicate; OTW and off-property can't move yet.
@@ -8425,7 +8467,9 @@ function mvWhereText(u){
   if(u.where==='listed') return 'On the Sold list';
   if(u.where==='staged') return 'Staged · set aside until its next move';
   if(u.side) return lotSideWhere(u.side);
-  const a=((lotLayout()||{}).areas||{})[u.where]; return (a?a.name:u.where)+(u.areaCell?' · '+u.areaCell:'');
+  const a=((lotLayout()||{}).areas||{})[u.where];
+  if(a&&a.bays) return `${a.name||YARD_NAMES[u.where]}${u.stall!=null?' · stall '+u.stall:''} · ${u.purpose==='bay'?'Delivery':'Service'}`;
+  return (a?a.name:u.where)+(u.areaCell?' · '+u.areaCell:'');
 }
 function mvTitle(u){ const inv=mvInv(u.stock); return inv?`${unitYear(inv)} ${inv.model||unitTitle(inv)}`.trim():(u.model||'Unit'); }
 function mvSearch(q){
@@ -8441,14 +8485,16 @@ function mvSearch(q){
   }
   return units.filter(byModel).slice(0,30);
 }
-function mvMsgText(u,move,note){ return `#${u.stock}${u.model?' '+u.model:''} ${MOVE_PHRASE[move]} (${dealMyName()}, via Lot Master${note?': '+note:''})`; }
-function mvConfirmed(stock,move){
+function mvMsgText(u,move,note,set,stall){ return `#${u.stock}${u.model?' '+u.model:''} ${MOVE_PHRASE[move]}${set&&stall?' to '+STALL_SHORT[set]+' '+stall:''} (${dealMyName()}, via Lot Master${note?': '+note:''})`; }
+function mvConfirmed(stock,move,area,stall){
+  if(area&&stall){ const at=lotStallOf(stock); return !!(at&&at.set===area&&at.stall===stall); }
   const u=mvUnits().find(x=>x.stock===String(stock)); if(!u) return false;
+  if((move==='service'||move==='bay')&&(u.where==='west'||u.where==='south')) return true;
   return move==='lot'?(u.where==='on'||u.where==='dups'):u.where===move;
 }
 function mvStatus(m){
   if(!m.posted) return ['clay','Didn’t post'];
-  if(mvConfirmed(m.stock,m.move)) return ['mint','On the map'];
+  if(mvConfirmed(m.stock,m.move,m.area,m.stall)) return ['mint','On the map'];
   const later=mvMoves.find(x=>x.stock===m.stock&&x.at>m.at); if(later) return ['muted','Replaced by a later move'];
   return (Date.now()-Date.parse(m.at))>20*60000?['clay','Not on the map yet']:['amber','Waiting on the Lot Map'];
 }
@@ -8470,7 +8516,7 @@ function mvIsOpen(){ const b=$('#modalBack'); return !!(b&&b.classList.contains(
 function mvOpen(stock){
   const u=mvUnits().find(x=>x.stock===String(stock)); if(!u){ toast('That unit isn’t on the Lot Map','warn'); return; }
   const mb=$('#modalBack'); if(mb&&mb.classList.contains('show')&&!mvIsOpen()){ if(dealIsOpen()) dealClose(); detailId=null; }
-  mvStock=u.stock; mvMove=null; mvNote=''; mvStep='pick'; mvReqId=null; mvErr=null;
+  mvStock=u.stock; mvMove=null; mvNote=''; mvStep='pick'; mvReqId=null; mvErr=null; mvSet=null; mvStall=null;
   $('#modalBox').setAttribute('aria-label','Move stock '+u.stock);
   $('#modalBox').innerHTML=mvSheetHtml(); $('#modalBack').classList.add('show'); hydrateImages($('#modalBox'));
   setTimeout(()=>{ const f=$('#modalBox .mv .mv-pick:not([disabled])'); if(f) f.focus({preventScroll:true}); },30);
@@ -8489,9 +8535,10 @@ function mvSheetHtml(){
   const away=u.where==='dupotw'||u.where==='spotw'||u.where==='offprop';   // not on the property: nothing to move yet
   if(mvStep==='pick') return `<div class="modal-body mv">${head}
     <h3 class="mv-q">Where is it going?</h3>${away?`<p class="mv-note">${svg(I.alert)} <span>${u.where==='dupotw'||u.where==='spotw'?'This unit is on its way. It can be moved once it arrives.':'This unit is off the property. It can be moved once it’s back.'}</span></p>`:''}
-    <div class="mv-picks" role="radiogroup" aria-label="Move">${MOVES.map(([k,t,s])=>`<button type="button" role="radio" class="mv-pick${mvMove===k?' on':''}" aria-checked="${mvMove===k}" ${away||cur===k||(k==='lot'&&noSpot)?'disabled':''} onclick="mvMove='${k}';mvRefresh('.mv-pick[onclick*=&quot;${k}&quot;]')">${stIcon(k)}<span class="mv-pick-t"><b>${esc(t).replace('/','/<wbr>')}</b>${cur===k?'<span>Current Location</span>':k==='lot'&&noSpot?'<span>No spot on the Lot Map</span>':''}</span></button>`).join('')}</div>
+    <div class="mv-picks" role="radiogroup" aria-label="Move">${MOVES.map(([k,t,s])=>`<button type="button" role="radio" class="mv-pick${mvMove===k?' on':''}" data-k="${k}" aria-checked="${mvMove===k}" ${away||cur===k||(k==='lot'&&noSpot)?'disabled':''} onclick="mvPickMove('${k}')">${stIcon(k)}<span class="mv-pick-t"><b>${esc(t).replace('/','/<wbr>')}</b>${cur===k?'<span>Current Location</span>':k==='lot'&&noSpot?'<span>No spot on the Lot Map</span>':''}</span></button>`).join('')}</div>
+    ${mvStallMove()?mvStallsHtml(u):''}
     <div class="field" style="margin-top:14px"><label for="mvNoteIn">Note for the thread (optional)</label><input id="mvNoteIn" type="text" maxlength="120" value="${esc(mvNote)}" placeholder="e.g. slide seal leaking, tell service" oninput="mvNote=this.value"></div>
-    <button class="btn btn-primary mv-cta" ${mvMove?'':'disabled'} onclick="mvStep='confirm';mvErr=null;mvRefresh('.mv-cta')">Review the message</button>
+    <button class="btn btn-primary mv-cta" ${mvMove&&(!mvStallMove()||(mvSet&&mvStall))?'':'disabled'} onclick="mvStep='confirm';mvErr=null;mvRefresh('.mv-cta')">${mvStallMove()&&!(mvSet&&mvStall)?'Pick a stall to continue':'Review the message'}</button>
     ${lmRole()==='service'?(()=>{ const asked=mvMove&&rqOpenFor(u.stock).some(r=>r.kind===mvMove);
       return `<button class="btn mv-ask" id="mvAsk" ${mvMove&&!asked?'':'disabled'} onclick="mvAsk(this)">${svg(I.speech)} ${asked?'Already asked a driver':'Ask a driver to do it'}</button>
       <p class="muted mv-ask-h">Sends it to the Move tab as a request. A driver moves it or checks it off.</p>`; })():''}</div>`;
@@ -8499,16 +8546,16 @@ function mvSheetHtml(){
     const st=MOVE_STAGE[mvMove], dealLine=d?(st&&DEAL_ORDER[st]>DEAL_ORDER[d.stage]?`Its deal moves to ${DEAL_STAGE_LABEL[st]} when the sheet updates.`:'Its deal stays where it is.'):'Not sold, so no deal changes.';
     return `<div class="modal-body mv">${head}
     <p class="muted" style="font-size:13.5px;margin:14px 0 10px">Lot Master posts this in <b>${sb?'Sandbox Inventory Control':'Inventory Control'}</b>. ${sb?'Lotso':'Grok'} updates the Lot Map from it, the same as a typed message.</p>
-    <div class="mv-bubble"><span class="mv-from">Lot Master</span><span>${esc(mvMsgText(u,mvMove,mvNote.trim()))}</span></div>
-    <ul class="mv-updates"><li><b>Lot Map:</b> ${esc(mvMove==='lot'?(u.where==='toplace'?'placed in its spot.':'back on its spot.'):(u.where==='on'?'off its spot and ':'moves ')+MOVES.find(x=>x[0]===mvMove)[2]+'.')}</li><li><b>Deals:</b> ${esc(dealLine)}</li><li><b>Timing:</b> the sheet updates in seconds; Lot Master confirms on its next read.</li></ul>
+    <div class="mv-bubble"><span class="mv-from">Lot Master</span><span>${esc(mvMsgText(u,mvMove,mvNote.trim(),mvStallMove()?mvSet:null,mvStallMove()?mvStall:null))}</span></div>
+    <ul class="mv-updates"><li><b>Lot Map:</b> ${esc(mvMove==='lot'?(u.where==='toplace'?'placed in its spot.':'back on its spot.'):(u.where==='on'?'off its spot and ':'moves ')+(mvStallMove()&&mvSet&&mvStall?'into '+STALL_SHORT[mvSet]+' '+mvStall:MOVES.find(x=>x[0]===mvMove)[2])+'.')}</li><li><b>Deals:</b> ${esc(dealLine)}</li><li><b>Timing:</b> the sheet updates in seconds; Lot Master confirms on its next read.</li></ul>
     ${sb?'':`<p class="mv-note">${svg(I.alert)} <span>Posting to the live Inventory Control is off until launch. Turn on Sandbox in Settings to try it.</span></p>`}
     ${mvErr?`<p class="mv-note mv-err" role="alert">${svg(I.alert)} <span><b>${mvErr.off?'You’re offline, so this didn’t post.':esc(mvErr.msg)}</b> ${mvErr.off?'Try again when you have signal, or copy the message and paste it in GroupMe.':mvErr.detail?`<span class="mv-err-d">(${esc(mvErr.detail)})</span>`:''}</span></p>`:''}
     <div class="flex wrap" style="gap:9px;margin-top:12px"><button class="btn btn-primary mv-cta${mvBusy?' is-busy':''}" ${sb?'':'disabled'} ${mvBusy?'aria-disabled="true" aria-busy="true"':''} onclick="mvPost(this)">${mvBusy?'<span class="mv-spin" aria-hidden="true"></span> Posting…':`${svg(mvErr?I.refresh:I.speech)} ${mvErr?'Try again':`Post to ${sb?'Sandbox ':''}Inventory Control`}`}</button>${mvErr?`<button class="btn" onclick="mvCopyMsg()">Copy message</button>`:''}<button class="btn" ${mvBusy?'disabled':''} onclick="mvStep='pick';mvErr=null;mvRefresh('.mv-pick.on')">Change the move</button></div></div>`;
   }
-  const ok=mvConfirmed(u.stock,mvMove), st=MOVE_STAGE[mvMove], dealOk=d&&st&&(DEAL_ORDER[d.stage]||0)>=DEAL_ORDER[st];
+  const ok=mvConfirmed(u.stock,mvMove,mvStallMove()?mvSet:null,mvStallMove()?mvStall:null), st=MOVE_STAGE[mvMove], dealOk=d&&st&&(DEAL_ORDER[d.stage]||0)>=DEAL_ORDER[st];
   const step=(state_,t,s)=>`<li class="mv-step ${state_}"><span class="mv-dot">${state_==='done'?svg(I.check):''}</span><span><b>${esc(t)}</b><span class="muted">${esc(s)}</span></span></li>`;
   return `<div class="modal-body mv">${head}
-    <div class="mv-sent">${svg(I.check)}<h3>Posted</h3><p class="muted">${esc(mvMsgText(u,mvMove,mvNote.trim()))}</p></div>
+    <div class="mv-sent">${svg(I.check)}<h3>Posted</h3><p class="muted">${esc(mvMsgText(u,mvMove,mvNote.trim(),mvStallMove()?mvSet:null,mvStallMove()?mvStall:null))}</p></div>
     <ol class="mv-steps">${step('done','Posted in the thread',new Date(mvSentAt).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}))}
       ${step(ok?'done':'cur','Lot Map updated',ok?'The sheet shows the move':'Waiting for '+(sb?'Lotso':'Grok')+' to write the sheet')}
       ${d&&st?step(dealOk?'done':'todo','Deal moved to '+DEAL_STAGE_LABEL[st],dealOk?'Updated in Deals':'Right after the sheet updates'):''}</ol>
@@ -8521,7 +8568,7 @@ async function mvPost(btn){
   try{
     const {data}=await supabaseClient.auth.getSession(); const tok=data&&data.session&&data.session.access_token; if(!tok) throw new Error('Sign in again to post moves.');
     const r=await fetch(`${SUPABASE_URL}/functions/v1/post-move`,{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+tok},
-      body:JSON.stringify({stock:u.stock,model:u.model,move:mvMove,note:mvNote.trim(),name:dealMyName(),sandbox:lmSandbox()})});
+      body:JSON.stringify(Object.assign({stock:u.stock,model:u.model,move:mvMove,note:mvNote.trim(),name:dealMyName(),sandbox:lmSandbox()},mvStallMove()&&mvSet&&mvStall?{area:mvSet,stall:mvStall}:{}))});
     const j=await r.json().catch(()=>({}));
     if(!r.ok||!j.ok) throw new Error(j.error||('HTTP '+r.status));
     mvSentAt=Date.now(); mvStep='sent'; mvRefresh('.mv-sent'); toast('Posted to '+(lmSandbox()?'Sandbox ':'')+'Inventory Control','ok');
@@ -8534,7 +8581,7 @@ async function mvPost(btn){
   finally{ mvBusy=false; }
 }
 async function mvCopyMsg(){
-  const u=mvUnits().find(x=>x.stock===mvStock)||{stock:mvStock,model:''}; const txt=mvMsgText(u,mvMove,mvNote.trim());
+  const u=mvUnits().find(x=>x.stock===mvStock)||{stock:mvStock,model:''}; const txt=mvMsgText(u,mvMove,mvNote.trim(),mvStallMove()?mvSet:null,mvStallMove()?mvStall:null);
   try{ await navigator.clipboard.writeText(txt); toast('Message copied. Paste it in Inventory Control.','ok'); }
   catch(_){ toast('Couldn’t copy. Long-press the message to copy it.','warn'); }
 }
@@ -8546,9 +8593,10 @@ const REQ_KINDS_SERVICE=REQ_KINDS.concat([['bay','Walkthrough/Delivery'],['lot',
 const REQ_LABEL=Object.assign(Object.fromEntries(REQ_KINDS_SERVICE),{place:'Place on lot'});
 function rqKinds(){ return lmRole()==='service'?REQ_KINDS_SERVICE:REQ_KINDS; }
 // Where the unit already is, as a request or move key (so that one is greyed out); null if it's elsewhere.
-function rqCurKind(u){ return !u?null:(u.where==='on'||u.where==='dups')?'lot':['service','wash','bay','power','staged'].includes(u.where)?u.where:null; }
+function rqCurKind(u){ return !u?null:(u.where==='on'||u.where==='dups')?'lot':(u.where==='west'||u.where==='south')?(u.purpose||'service'):['service','wash','bay','power','staged'].includes(u.where)?u.where:null; }
 STAGE_ICON.place='stLot';
 STAGE_ICON.arrange='stArrange';
+STAGE_ICON.west='stService'; STAGE_ICON.south='stService';
 let rqList=[], rqStock=null, rqKind=null, rqNote='', rqBusy=false, rqFrom=null, mvReqId=null;
 function rqOpen(){ return rqList.filter(r=>r.status==='open').slice().sort((a,b)=>a.created_at<b.created_at?-1:1); }   // oldest first
 function rqOpenFor(stock){ return rqOpen().filter(r=>r.stock===String(stock)); }
@@ -8671,13 +8719,14 @@ function opsGreeting(){ const h=new Date().getHours(), n=((state.settings&&state
 const plural=(n,one,many)=>`${n} ${n===1?one:many}`;
 function opsTile(n,label,cls,onclick){ return `<button class="ops-tile" onclick="${onclick}"><b class="${n&&cls?cls:''}">${n}</b><span>${esc(label)}</span></button>`; }
 function opsBaysHtml(){
-  const areas=(lotLayout()||{}).areas||{}, keys=['service','wash','bay','power'].filter(k=>areas[k]&&(areas[k].spots||[]).length);
+  const areas=(lotLayout()||{}).areas||{}, keys=['west','south','service','wash','bay','power'].filter(k=>areas[k]&&(areas[k].spots||[]).length);
   if(!keys.length) return '';
-  const short={service:'Service',wash:'Wash Pad',bay:'Delivery',power:'Power'};
-  const say=keys.map(k=>{ const s=areas[k].spots; return `${short[k]} ${s.filter(x=>x.stock).length} of ${s.length}`; }).join(', ');
+  const short={west:'West',south:'South',service:'Service',wash:'Wash Pad',bay:'Delivery',power:'Power'};
+  const spotsOf=k=>areas[k].bays?areas[k].spots.filter(x=>x.stall!=null):areas[k].spots, used=x=>!!(x.stock||x.customer!=null);
+  const say=keys.map(k=>{ const s=spotsOf(k); return `${short[k]} ${s.filter(used).length} of ${s.length}`; }).join(', ');
   return `<button class="ops-bays" onclick="opsOpenYard()" aria-label="Bays in use: ${say}. Open the service yard">
-    <span class="ops-bays-h">Bays</span><span class="ops-bays-g">${keys.map(k=>{ const s=areas[k].spots, n=s.filter(x=>x.stock).length;
-      return `<span class="ops-bay">${stIcon(k)}<b>${n}<i>/${s.length}</i></b><span>${short[k]}</span></span>`; }).join('')}</span></button>`;
+    <span class="ops-bays-h">Bays</span><span class="ops-bays-g">${keys.map(k=>{ const s=spotsOf(k), n=s.filter(used).length;
+      return `<span class="ops-bay">${stIcon(areas[k].bays?'service':k)}<b>${n}<i>/${s.length}</i></b><span>${short[k]}</span></span>`; }).join('')}</span></button>`;
 }
 function opsHeroHtml(points,cta,tiles,extra){
   const [first,...rest]=points.filter(p=>p.n);
