@@ -1798,7 +1798,8 @@ html.sbx .main{box-shadow:inset 0 3px 0 var(--amber,#f4b400)}
 .mv-arrive{width:100%;justify-content:center;margin:8px 0 2px}
 .arv-next{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}
 .arv-next .btn{min-height:52px;justify-content:flex-start}
-.vck .btn,.vck .input{min-height:44px}
+.vck .btn,.vck .input,.undo .btn{min-height:44px}
+.mv-undo{min-height:44px;flex:none;align-self:center;margin-left:auto}
 .vck-why{display:grid;gap:8px}
 .vck-why .btn{justify-content:flex-start}
 .vck-why .btn.on{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-ink)}
@@ -2248,6 +2249,7 @@ const I = {
   stArrange:'<path d="M7 3.5 3 7.5l4 4"/><path d="M3 7.5h13"/><path d="m17 12.5 4 4-4 4"/><path d="M21 16.5H8"/>',
   stHold:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',
   customer:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',
   speech:'<path d="M21 11.5a8 8 0 0 1-8.5 8 9 9 0 0 1-3.8-.8L3 21l1.9-5.7A8 8 0 0 1 4 11.5 8 8 0 0 1 12.5 4 8 8 0 0 1 21 11.5z"/>',
 };
 const svg = (p,sw=2) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
@@ -7411,7 +7413,7 @@ const GUIDES=[
     {t:'Messages', b:'Talk with service right on the deal. The latest messages show here, and Reply sends yours.', alt:'The messages ringed'},
     {t:'Delivered', b:'Once the unit is delivered, tap Mark delivered, or Delivered, holding for pick-up. Tapped it by mistake? Use Undo in the message, or Reopen the deal from Completed.', alt:'The delivered buttons ringed'},
   ]},
-  {id:'move', tab:'move', roles:['service','forklift'], title:'Move', blurb:'Post moves and work requests', icon:'move', v:2, whatsNew:'Bays now go by stall, and you can mark arrivals.', steps:[
+  {id:'move', tab:'move', roles:['service','forklift'], title:'Move', blurb:'Post moves and work requests', icon:'move', v:3, whatsNew:'Undo a move from the change log, and check the VIN when marking arrived.', steps:[
     {t:'Start here', b:'The top card says what’s waiting: requests, replacements to place and staged units, with the Bays board below. Tap Bays to open the service yard on the Map.', alt:'The Move tab’s top card ringed'},
     {t:'Find a unit', b:'Type a stock # or a model like 151BH. Each result says where the unit is right now. Tap it to move it.', alt:'The search box and a result ringed'},
     {t:'Pick where it’s going', b:'For Service Bay or Walkthrough/Delivery, pick West or South Bays, then an open stall; taken stalls are greyed. On its way? Tap Mark arrived first. Service can tap Ask a driver to do it instead.', alt:'The West and South Bays choice and the stall numbers ringed'},
@@ -8540,13 +8542,60 @@ function mvConfirmed(stock,move,area,stall){
 // What a post was, in words: the six moves (with their stall), an arrival, or a stall taken or freed for a customer.
 function mvPostLabel(m){
   const where=m.area&&m.stall?`${STALL_SHORT[m.area]||m.area} ${m.stall}`:'';
+  if(m.move==='undo'){ const o=mvMoves.find(x=>x.id===m.undo_of); return 'Undo · '+(o?mvPostLabel(o):'a move'); }
   if(m.move==='arrived') return 'Arrived';
   if(m.move==='occupy') return `Customer in ${where}`;
   if(m.move==='free') return `${where} open`;
   const mv=MOVES.find(x=>x[0]===m.move); return (mv?mv[1]:m.move)+(where?' · '+where:'');
 }
+/* Undo (18 Dec): the latest Lot Master post for a unit (or a stall) can be undone for 24 h in the Sandbox; Lotso puts the sheet back. */
+const mvUndoKey=m=>m.stock?'s'+m.stock:(m.area&&m.stall?'t'+m.area+m.stall:null);
+function mvCanUndo(m,moves,now){
+  if(!['service','forklift'].includes(lmRole())||!lmSandbox()) return false;
+  if(!m||!m.posted||!m.sandbox||m.move==='undo'||!mvUndoKey(m)) return false;
+  if(moves.some(x=>x.undo_of===m.id&&x.posted)) return false;
+  if(now-Date.parse(m.at)>24*3600e3) return false;
+  const latest=moves.filter(x=>x.posted&&x.move!=='undo'&&mvUndoKey(x)===mvUndoKey(m)).sort((a,b)=>b.at.localeCompare(a.at))[0];
+  return !!latest&&latest.id===m.id;
+}
+let undoId=null, undoBusy=false, undoErr=null;
+const mvUndoWhat=m=>String(m.text||'').replace(/\s*\([^()]*via Lot Master[^()]*\)\s*$/,'').trim();
+function undoIsOpen(){ const b=$('#modalBack'); return !!(b&&b.classList.contains('show')&&$('#modalBox .undo')); }
+function undoClose(){ undoId=null; undoErr=null; $('#modalBack').classList.remove('show'); $('#modalBox').setAttribute('aria-label','Details'); }
+function undoRender(){
+  const m=mvMoves.find(x=>x.id===undoId); if(!m) return undoClose();
+  $('#modalBox').innerHTML=`<div class="modal-body undo"><div class="eyebrow">Change log</div><h2 style="font-size:20px;margin:0 0 6px">Undo this move?</h2>
+    <p style="margin:0">Undo ‘${esc(mvUndoWhat(m))}’? Lotso puts the sheet back the way it was.</p>
+    <p class="muted" style="margin:6px 0 0;font-size:13px">If someone has changed those cells since, Lotso leaves the sheet alone and says so in its log.</p>
+    ${undoErr?`<p class="vck-err" role="alert" style="margin:10px 0 0;color:var(--clay-ink);font-size:14px">${esc(undoErr)}</p>`:''}
+    <div class="flex undo-acts" style="gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn" onclick="mvUndoGo()"${undoBusy?' disabled':''}>${undoBusy?'Posting…':undoErr?'Try again':'Undo'}</button><button class="btn btn-primary" onclick="undoClose()">Keep it</button></div></div>`;
+}
+function mvUndoAsk(id){
+  const m=mvMoves.find(x=>x.id===id); if(!m) return;
+  const mb=$('#modalBack'); if(mb&&mb.classList.contains('show')&&mvIsOpen()) mvStock=null;
+  undoId=id; undoErr=null; $('#modalBox').setAttribute('aria-label','Undo this move'); undoRender(); $('#modalBack').classList.add('show');
+  setTimeout(()=>{ const k=$('#modalBox .undo-acts .btn-primary'); if(k) k.focus({preventScroll:true}); },20);
+}
+async function mvUndoGo(){
+  const m=mvMoves.find(x=>x.id===undoId); if(!m||undoBusy) return;
+  if(!navigator.onLine){ undoErr='You’re offline. Try again when you have signal.'; undoRender(); return; }
+  undoBusy=true; undoErr=null; undoRender();
+  try{
+    const {data}=await supabaseClient.auth.getSession(); const tok=data&&data.session&&data.session.access_token; if(!tok) throw new Error('Sign in again to post moves.');
+    const r=await fetch(`${SUPABASE_URL}/functions/v1/post-move`,{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+tok},
+      body:JSON.stringify({move:'undo',undo_of:m.id,name:dealMyName(),sandbox:lmSandbox()})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||!j.ok) throw new Error(j.error||('HTTP '+r.status));
+    undoBusy=false; undoClose();
+    mvMoves.unshift(Object.assign({id:'local-'+Date.now(),at:new Date().toISOString(),by_id:dealMe(),by_name:dealMyName(),stock:m.stock,model:m.model,area:m.area,stall:m.stall,posted:true,sandbox:true,move:'undo',undo_of:m.id,text:j.text||''},j.move||{}));
+    toast('Posted: undo '+mvUndoWhat(m),'ok'); opsRerender(); movesFetch(); setTimeout(()=>{ syncLotPresence(); },8000);
+  }catch(e){ undoBusy=false; undoErr=String(e&&e.message||e); undoRender(); }
+}
+Object.assign(window,{mvCanUndo,mvUndoAsk,mvUndoGo,undoClose});
 function mvStatus(m){
   if(!m.posted) return ['clay','Didn’t post'];
+  if(m.move==='undo') return ['mint','Sent to Lotso'];
+  if(mvMoves.some(x=>x.undo_of===m.id&&x.posted)) return ['muted','Undone'];
   const stallPost=m.move==='occupy'||m.move==='free';
   if(stallPost){ const t=stallGet(m.area,m.stall); if(t&&(m.move==='occupy')===(t.customer!=null)) return ['mint','On the map']; }
   else if(m.move==='arrived'){ const u=mvUnits().find(x=>x.stock===String(m.stock)); if(u&&u.where!=='spotw'&&u.where!=='dupotw') return ['mint','On the map']; }
@@ -9051,7 +9100,7 @@ function mvRestHtml(){
   if(mvQuery.trim()) return '';
   const ds=dealsState(), reqs=rqOpen(), mine=mvMoves.filter(m=>m.by_id===dealMe()).slice(0,8);
   const waiting=mine.filter(m=>mvStatus(m)[0]==='amber'||mvStatus(m)[0]==='clay');
-  const rows=list=>list.map(m=>{ const [k,t]=mvStatus(m); return `<div class="mv-move"><span class="mv-move-i">${m.move==='occupy'||m.move==='free'?svg(I.customer):m.move==='arrived'?svg(I.check):stIcon(m.move)}</span>${m.stock?`<span class="sv-tag">#${esc(m.stock)}</span>`:''}<span class="mv-move-t"><b>${esc((m.model?m.model+' · ':'')+mvPostLabel(m))}</b><span class="muted">${esc(dealFmtWhen(m.at))} · ${esc(m.by_name||'')}${m.move==='arrived'&&m.vin_check&&m.vin_check!=='match'?' · VIN not checked':''}</span><span class="dl-chip ${k} mv-move-chip">${t}</span></span></div>`; }).join('');
+  const rows=list=>list.map(m=>{ const [k,t]=mvStatus(m); return `<div class="mv-move"><span class="mv-move-i">${m.move==='occupy'||m.move==='free'?svg(I.customer):m.move==='arrived'?svg(I.check):m.move==='undo'?svg(I.undo):stIcon(m.move)}</span>${m.stock?`<span class="sv-tag">#${esc(m.stock)}</span>`:''}<span class="mv-move-t"><b>${esc((m.model?m.model+' · ':'')+mvPostLabel(m))}</b><span class="muted">${esc(dealFmtWhen(m.at))} · ${esc(m.by_name||'')}${m.move==='arrived'&&m.vin_check&&m.vin_check!=='match'?' · VIN not checked':''}</span><span class="dl-chip ${k} mv-move-chip">${t}</span></span>${mvCanUndo(m,mvMoves,Date.now())?`<button class="btn mv-undo" onclick="mvUndoAsk('${esc(m.id)}')" aria-label="Undo ${esc(mvUndoWhat(m))}">Undo</button>`:''}</div>`; }).join('');
   const groups=[['pulled','Pulled','Sold and off the retail lot: next stop, a service bay.'],['service','Service Bay','In inspection: next stop, the wash pad.'],['wash','Wash Pad','Being detailed: next stop, the delivery bay.']]
     .map(([k,t,sub])=>[k,t,sub,ds.list.filter(d=>dealActive(d)&&d.stage===k).sort(dealByPickup)]).filter(g=>g[3].length);
   const card=d=>dealCardHtml(d).replace(`onclick="openDeal('${d.id}')"`,`onclick="mvOpen('${esc(d.stock)}')"`).replace('aria-label="Deal for stock','aria-label="Move stock');
@@ -9930,8 +9979,8 @@ function wireGlobal(){
   setTimeout(()=>{ loadBrochureManifest(); },2500);   // brochure page list, so the first brochure tap opens instantly
   appScroller().addEventListener('scroll',()=>{ if(centerCands.size) scheduleCenterPick(); },{passive:true});
   window.addEventListener('resize',()=>{ if(centerCands.size) scheduleCenterPick(); if(route==='browse'){ cancelAnimationFrame(duoSync._r); duoSync._r=requestAnimationFrame(()=>{ duoSync(); fitBrowseLogoRow(); }); } if(route==='study'&&studySplitShown!==null&&studySplit()!==studySplitShown){ cancelAnimationFrame(duoSync._s); duoSync._s=requestAnimationFrame(()=>render()); } },{passive:true});
-  $('#modalBack').addEventListener('click',e=>{ if(e.target.id==='modalBack'){ if(fbIsOpen()) fbClose(); else if(spkIsOpen()) studyPickerClose(); else if(gdIsOpen()) gdClose(); else if(dealIsOpen()) dealTryClose(); else if(mvIsOpen()) mvClose(); else if(rqIsOpen()) reqClose(); else if(stallIsOpen()) stallClose(); else if(arvIsOpen()) mvArrivedGo('none'); else if(vckIsOpen()) vckClose(); else closeDetail(); } });
-  document.addEventListener('keydown',e=>{ if(zoomOpen){ zoomKey(e); return; } if(gdIsOpen()){ if(e.key==='Escape'){ gdClose(); return; } if(e.key==='ArrowRight'){ gdGo(gdStep+1); return; } if(e.key==='ArrowLeft'){ gdGo(gdStep-1); return; } } if(e.key==='Escape'){ if(fbIsOpen()){ fbClose(); return; } if(spkIsOpen()){ studyPickerClose(); return; } if(studyFocusActive()&&!$('#modalBack').classList.contains('show')&&!zoomOpen){ if(session.mode==='pitch') exitPitchDrill(); else endSession(); return; } if(dealIsOpen()){ dealTryClose(); return; } if(mvIsOpen()){ mvClose(); return; } if(stallIsOpen()){ stallClose(); return; } if(arvIsOpen()){ mvArrivedGo('none'); return; } if(vckIsOpen()){ vckClose(); return; } if(rqIsOpen()){ reqClose(); return; } closeBrochure(); closeDetail(); } if(detailId&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||'')){ if(e.key==='ArrowLeft'){navigateToSibling(-1);} else if(e.key==='ArrowRight'){navigateToSibling(1);} }
+  $('#modalBack').addEventListener('click',e=>{ if(e.target.id==='modalBack'){ if(fbIsOpen()) fbClose(); else if(spkIsOpen()) studyPickerClose(); else if(gdIsOpen()) gdClose(); else if(dealIsOpen()) dealTryClose(); else if(mvIsOpen()) mvClose(); else if(rqIsOpen()) reqClose(); else if(stallIsOpen()) stallClose(); else if(arvIsOpen()) mvArrivedGo('none'); else if(vckIsOpen()) vckClose(); else if(undoIsOpen()) undoClose(); else closeDetail(); } });
+  document.addEventListener('keydown',e=>{ if(zoomOpen){ zoomKey(e); return; } if(gdIsOpen()){ if(e.key==='Escape'){ gdClose(); return; } if(e.key==='ArrowRight'){ gdGo(gdStep+1); return; } if(e.key==='ArrowLeft'){ gdGo(gdStep-1); return; } } if(e.key==='Escape'){ if(fbIsOpen()){ fbClose(); return; } if(spkIsOpen()){ studyPickerClose(); return; } if(studyFocusActive()&&!$('#modalBack').classList.contains('show')&&!zoomOpen){ if(session.mode==='pitch') exitPitchDrill(); else endSession(); return; } if(dealIsOpen()){ dealTryClose(); return; } if(mvIsOpen()){ mvClose(); return; } if(stallIsOpen()){ stallClose(); return; } if(arvIsOpen()){ mvArrivedGo('none'); return; } if(vckIsOpen()){ vckClose(); return; } if(undoIsOpen()){ undoClose(); return; } if(rqIsOpen()){ reqClose(); return; } closeBrochure(); closeDetail(); } if(detailId&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||'')){ if(e.key==='ArrowLeft'){navigateToSibling(-1);} else if(e.key==='ArrowRight'){navigateToSibling(1);} }
     // Session keys never act behind a sheet, and Enter/Space/→ on a focused control belong to that control.
     const onCtl=/^(BUTTON|A|SUMMARY|INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||'');
     if(session&&route==='study'&&!$('#modalBack').classList.contains('show')&&!(onCtl&&(e.key==='Enter'||e.key===' '||e.key==='ArrowRight'))){
