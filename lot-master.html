@@ -1960,6 +1960,10 @@ html[data-theme="dark"] .lm-road{fill:color-mix(in srgb,var(--page) 55%,#000)}
 .lm-st .stripe.sp-sold{fill:var(--clay)}
 .lm-st .stripe.sp-repair,.lm-st .stripe.sp-move{fill:var(--amber)}
 .lm-st .stripe.sp-photos{fill:var(--brand-fill)}
+.lm-st.pend-in .bg,.lm-st.pend-out .bg{stroke:var(--amber-ink);stroke-width:1.6;stroke-dasharray:4 3}
+.lm-st.pend-in .bg{fill:color-mix(in srgb,var(--amber) 16%,var(--card))}
+.lm-chip.c-pend{background:color-mix(in srgb,var(--amber) 22%,var(--card));color:var(--amber-ink)}
+@media (prefers-reduced-motion:no-preference){.lm-st.pend-in .bg{animation:lmPend 1.6s ease-in-out infinite}@keyframes lmPend{50%{stroke-opacity:.35}}}
 .lm-st.st-away .bg{fill:color-mix(in srgb,var(--card) 55%,transparent);stroke:var(--muted);stroke-dasharray:5 4}
 .lm-st.st-incoming .bg{fill:color-mix(in srgb,var(--sky-soft) 70%,transparent);stroke:var(--sky);stroke-dasharray:5 4}
 .lm-st.st-arrived .bg{fill:var(--sky-soft);stroke:var(--sky)}
@@ -3538,7 +3542,67 @@ function lotAreaDashHtml(){
     </div></div>`;
 }
 function lotAreaMarkSeen(rep){ const r=lotAreaReport(rep); if(!r) return; state.areaSeen=state.areaSeen||{}; state.areaSeen[rep.id]={keys:r.keys,at:Date.now()}; saveState(); }
-function lotLayout(){ const l=state.lotLayout&&state.lotLayout.layout; return l&&Array.isArray(l.spots)?l:null; }
+function lotLayoutRaw(){ const l=state.lotLayout&&state.lotLayout.layout; return l&&Array.isArray(l.spots)?l:null; }
+/* Pending moves (18 Dec): a move this phone posted shows on its Map at once ("Moving…", dashed) until the sheet confirms it,
+   5 minutes at most. Only on screen: nothing is written, and the checks that confirm a move (mvStatus, mvConfirmed) read
+   the sheet's own layout (lotRaw). Undo posts aren't drawn ahead; they wait for the sheet. */
+let lmPend=[], lmPendV=0, lmRawDepth=0, lmPendMemo=null;
+const LM_PEND_MS=5*60000;
+function lotRaw(fn){ lmRawDepth++; try{ return fn(); } finally{ lmRawDepth--; } }
+function lmPendAdd(p){ if(!p||!['lot','service','wash','bay','power','staged','arrived','occupy','free'].includes(p.move)) return;
+  lmPend=lmPend.filter(x=>!(p.stock?x.stock===String(p.stock):(x.area===p.area&&x.stall===p.stall&&!x.stock)));
+  lmPend.push({stock:p.stock?String(p.stock):null,model:p.model||'',move:p.move,area:p.area||null,stall:p.stall||null,note:p.note||'',at:Date.now(),sandbox:!!lmSandbox()});
+  lmPendV++; setTimeout(()=>{ lmPendV++; try{ render(); }catch(_){ } },LM_PEND_MS+500); }
+function lmPendDrop(p){ const n=lmPend.length; lmPend=lmPend.filter(x=>!(p.stock?x.stock===String(p.stock):(x.area===p.area&&x.stall===p.stall))); if(lmPend.length!==n) lmPendV++; }
+function lmPendDone(p){   // has the sheet caught up with this pending move?
+  return lotRaw(()=>{
+    if(p.move==='occupy'||p.move==='free'){ const t=stallGet(p.area,p.stall); return !!t&&(p.move==='occupy')===(t.customer!=null); }
+    if(p.move==='arrived'){ const u=mvUnits().find(x=>x.stock===p.stock); return !u||(u.where!=='spotw'&&u.where!=='dupotw'); }
+    return mvConfirmed(p.stock,p.move,p.area,p.stall);
+  });
+}
+function lmPendLive(){
+  const now=Date.now(), sb=!!lmSandbox(), n=lmPend.length;
+  lmPend=lmPend.filter(p=>now-p.at<LM_PEND_MS&&!(p.sandbox===sb&&lmPendDone(p)));
+  if(lmPend.length!==n) lmPendV++;
+  return lmPend.filter(p=>p.sandbox===sb);
+}
+function lotLayout(){
+  const raw=lotLayoutRaw(); if(!raw||lmRawDepth||!lmPend.length) return raw;
+  const now=Date.now();
+  if(lmPendMemo&&lmPendMemo.raw===raw&&lmPendMemo.v===lmPendV&&now-lmPendMemo.t<2000) return lmPendMemo.out;
+  const live=lmPendLive(); let out=raw;
+  if(live.length){ try{ out=lmPendApply(raw,live); }catch(_){ out=raw; } }
+  lmPendMemo={raw,v:lmPendV,t:now,out}; return out;
+}
+function lmPendApply(raw,list){
+  const L=JSON.parse(JSON.stringify(raw)), A=L.areas||(L.areas={});
+  const day=(()=>{ const d=new Date(); return `${d.getMonth()+1}/${d.getDate()}/${String(d.getFullYear()).slice(2)}`; })();
+  const leave=stk=>{   // take the unit off wherever the sheet has it now; the old place reads "Leaving"
+    for(const sp of L.spots) if(sp.onSpot&&String(sp.stock||sp.belongs)===stk){ sp.onSpot=false; sp.stock=null; sp.pend='out'; }
+    for(const a of Object.values(A)){ for(const sp of a.spots||[]) if(String(sp.stock||'')===stk){ sp.pendFrom=stk; sp.stock=null; sp.pend='out'; }
+      if(a.units) a.units=a.units.filter(u=>String(u.stock)!==stk); }
+  };
+  for(const p of list){
+    if(p.move==='occupy'||p.move==='free'){ const sp=((A[p.area]||{}).spots||[]).find(x=>x.stall===p.stall); if(sp){ sp.customer=p.move==='occupy'?(p.note||''):null; sp.pend='in'; } continue; }
+    const stk=p.stock; if(!stk) continue;
+    if(p.move==='arrived'){
+      const fix=t=>String(t||'').replace(/\bOTW\b\s*(\d{1,2}\/\d{1,2}(\/\d{2,4})?)?/i,'Arrived '+day).replace(/\s{2,}/g,' ');
+      for(const sp of L.spots) if(String(sp.belongs||'')===stk&&/\bOTW\b/i.test(sp.note||'')){ sp.note=fix(sp.note); sp.pend='in'; }
+      for(const g of L.dups||[]) for(const u of g.units||[]) if(String(u.stock)===stk&&u.otw){ u.otw=false; u.arrived=true; u.note=fix(u.note); }
+      continue;
+    }
+    if(p.move==='lot'){ const home=L.spots.find(x=>String(x.belongs||'')===stk&&!x.onSpot); if(!home) continue; leave(stk); home.onSpot=true; home.stock=stk; home.pend='in'; continue; }
+    const k=p.area||p.move, a=A[k]; if(!a) continue;
+    const dest=p.area?(a.spots||[]).find(x=>x.stall===p.stall):(a.spots||[]).find(x=>!x.stock&&x.customer==null&&!x.pendFrom);
+    if(!dest&&!(k==='staged'&&a.units)) continue;
+    leave(stk);
+    if(dest){ dest.stock=stk; dest.model=dest.model||p.model||''; dest.pend='in'; delete dest.pendFrom; }
+    if(a.units&&!a.units.some(u=>String(u.stock)===stk)) a.units.push({stock:stk,model:p.model||''});
+  }
+  return L;
+}
+Object.assign(window,{lmPendAdd,lmPendDrop,lmPendLive,lotRaw});
 function lotAllSpots(){ const l=lotLayout(); return l?l.spots:[]; }
 function lotSpots(){ return lotAllSpots().filter(s=>!s.empty); }
 function lotSpotByCell(){ const m={}; for(const s of lotAllSpots()) m[s.cell]=s; for(const s of lotYardSpots()) m[s.cell]=s; return m; }
@@ -3548,7 +3612,7 @@ const YARD_NAMES={wash:'Wash Pad',bay:'Delivery Bays',service:'Service Bays',wes
 function lotYardSpots(){
   const out=[];
   for(const [k,a] of Object.entries((lotLayout()||{}).areas||{})) if(k!=='staged') for(const sp of a.spots||[]) if(sp.x!=null)   // Staged is a list, not drawn
-    out.push(Object.assign({cell:sp.cell,x:sp.x,y:sp.y,w:sp.w,h:sp.h,tall:!!sp.tall&&sp.h>sp.w,belongs:sp.stock||null,onSpot:!!sp.stock,model:sp.model||'',empty:!sp.stock,yard:k,yardName:a.name||YARD_NAMES[k],todo:[],status:null},
+    out.push(Object.assign({cell:sp.cell,x:sp.x,y:sp.y,w:sp.w,h:sp.h,tall:!!sp.tall&&sp.h>sp.w,belongs:sp.stock||sp.pendFrom||null,onSpot:!!sp.stock,model:sp.model||'',empty:!sp.stock&&!sp.pendFrom,pend:sp.pend||null,yard:k,yardName:a.name||YARD_NAMES[k],todo:[],status:null},
       a.bays&&sp.stall!=null?{stallSet:k,stall:sp.stall,customer:sp.customer==null?null:sp.customer,noBeside:!!lotSideLabel(a)}:{}));
   return out;
 }
@@ -3713,9 +3777,9 @@ function lotStallSvg(s){
   const status=s.status, marks=s.empty?[]:[st==='away'&&'off',lotNeedsPhotos(s)&&'P',lotNeedsRepair(s)&&'R'].filter(Boolean), req=lotReqsOf(s).length>0;
   const MK=11, MG=2, mkW=marks.length?marks.length*(MK+MG):0;
   const dim=lotFiltering()&&!lotSpotMatches(s);
-  const cls=`lm-st st-${st}${status?' ss-'+status:''}${dim?' dim':''}${lotMapSel===s.cell?' sel':''}${lotFiltering()&&!dim&&!s.empty?' hit':''}`;
+  const cls=`lm-st st-${st}${s.pend?' pend-'+s.pend:''}${status?' ss-'+status:''}${dim?' dim':''}${lotMapSel===s.cell?' sel':''}${lotFiltering()&&!dim&&!s.empty?' hit':''}`;
   const top=s.belongs||'';
-  const right={yard:lotModelCode(s),here:lotModelCode(s),away:lotModelCode(s),arrived:'Arrived',incoming:'Inbound',replace:'To place',reserved:'Reserved',open:status==='out'?'Not in stock':'Open',empty:''}[st];
+  const right=s.pend==='out'?'Leaving':{yard:lotModelCode(s),here:lotModelCode(s),away:lotModelCode(s),arrived:'Arrived',incoming:'Inbound',replace:'To place',reserved:'Reserved',open:status==='out'?'Not in stock':'Open',empty:''}[st];
   const left=top||(s.empty?(s.yard?(s.customer!=null?(s.tall&&s.h<90?'Cust.':'Customer'):s.stall!=null&&!s.noBeside?STALL_SHORT[s.stallSet]+' '+s.stall:'Open'):''):lotModelCode(s));
   const name=s.empty?(s.yard?`${s.yardName} ${s.cell}, open`:'Open space'):s.yard?`Stock ${top}, ${lotModelCode(s)}, ${s.yardName} ${s.cell}`:`${top?'Stock '+top+', ':''}${lotModelCode(s)}, ${LOT_STATE_LABEL[st]}${status?', '+LOT_STATUS[status].short:''}`+`${marks.includes('P')&&status!=='photos'?', needs photos':''}${marks.includes('R')&&status!=='repair'&&status!=='parts'?', needs repair':''}${req?', open request':''}`;
   const stripe=status&&status!=='out'?status:st;
@@ -3807,6 +3871,7 @@ function lotSpotCardHtml(cell){
     :`<span class="lm-chip c-${st}">${s.yard?stIcon(s.yard):st==='here'?stIcon('lot'):st==='away'?stIcon('off'):''}${s.yard?lotEsc(s.yardName):LOT_STATE_LABEL[st]}</span>`];
   if(inYard) chips.push(`<button class="lm-chip c-yard" onclick="lotMapSelect('${inYard.cell}',{focus:true})">${stIcon(inYard.yard)}In ${lotEsc(inYard.yardName)} · ${inYard.cell}</button>`);
   else if(s.belongs&&!s.onSpot&&lotIsStaged(s.belongs)) chips.push(`<span class="lm-chip c-yard">${stIcon('staged')}Staged</span>`);
+  if(s.pend) chips.unshift(`<span class="lm-chip c-pend">${s.pend==='out'?'Leaving':'Moving…'} · waiting on the Lot Map</span>`);
   if(s.status) chips.push(`<span class="lm-chip c-${s.status}">${s.status==='sold'?stIcon('sold'):''}${LOT_STATUS[s.status].label}</span>`);
   if(lotNeedsPhotos(s)&&s.status!=='photos') chips.push(`<span class="lm-chip c-photos"><b class="lm-mk-i mk-P" aria-hidden="true">P</b>Needs photos</span>`);
   if(lotNeedsRepair(s)&&!['repair','parts'].includes(s.status)) chips.push(`<span class="lm-chip c-needr"><b class="lm-mk-i mk-R" aria-hidden="true">R</b>Needs repair</span>`);
@@ -8533,7 +8598,8 @@ function mvSearch(q){
   return units.filter(u=>byModel(u)||vinMatch(t,u.stock)).slice(0,30);
 }
 function mvMsgText(u,move,note,set,stall){ return `#${u.stock}${u.model?' '+u.model:''} ${MOVE_PHRASE[move]}${set&&stall?' to '+STALL_SHORT[set]+' '+stall:''} (${dealMyName()}, via Lot Master${note?': '+note:''})`; }
-function mvConfirmed(stock,move,area,stall){
+function mvConfirmed(stock,move,area,stall){ return lotRaw(()=>mvConfirmedSheet(stock,move,area,stall)); }
+function mvConfirmedSheet(stock,move,area,stall){
   if(area&&stall){ const at=lotStallOf(stock); return !!(at&&at.set===area&&at.stall===stall); }
   const u=mvUnits().find(x=>x.stock===String(stock)); if(!u) return false;
   if((move==='service'||move==='bay')&&(u.where==='west'||u.where==='south')) return true;
@@ -8552,7 +8618,7 @@ function mvPostLabel(m){
 const mvUndoKey=m=>m.stock?'s'+m.stock:(m.area&&m.stall?'t'+m.area+m.stall:null);
 function mvCanUndo(m,moves,now){
   if(!['service','forklift'].includes(lmRole())||!lmSandbox()) return false;
-  if(!m||!m.posted||!m.sandbox||m.move==='undo'||!mvUndoKey(m)) return false;
+  if(!m||!m.id||!m.posted||!m.sandbox||m.move==='undo'||!mvUndoKey(m)) return false;
   if(moves.some(x=>x.undo_of===m.id&&x.posted)) return false;
   if(now-Date.parse(m.at)>24*3600e3) return false;
   const latest=moves.filter(x=>x.posted&&x.move!=='undo'&&mvUndoKey(x)===mvUndoKey(m)).sort((a,b)=>b.at.localeCompare(a.at))[0];
@@ -8586,16 +8652,17 @@ async function mvUndoGo(){
       body:JSON.stringify({move:'undo',undo_of:m.id,name:dealMyName(),sandbox:lmSandbox()})});
     const j=await r.json().catch(()=>({}));
     if(!r.ok||!j.ok) throw new Error(j.error||('HTTP '+r.status));
-    undoBusy=false; undoClose();
+    undoBusy=false; undoClose(); lmPendDrop(m.stock?{stock:m.stock}:{area:m.area,stall:m.stall});
     mvMoves.unshift(Object.assign({id:'local-'+Date.now(),at:new Date().toISOString(),by_id:dealMe(),by_name:dealMyName(),stock:m.stock,model:m.model,area:m.area,stall:m.stall,posted:true,sandbox:true,move:'undo',undo_of:m.id,text:j.text||''},j.move||{}));
     toast('Posted: undo '+mvUndoWhat(m),'ok'); opsRerender(); movesFetch(); setTimeout(()=>{ syncLotPresence(); },8000);
   }catch(e){ undoBusy=false; undoErr=String(e&&e.message||e); undoRender(); }
 }
 Object.assign(window,{mvCanUndo,mvUndoAsk,mvUndoGo,undoClose});
-function mvStatus(m){
+function mvStatus(m){ return lotRaw(()=>mvStatusSheet(m)); }
+function mvStatusSheet(m){
   if(!m.posted) return ['clay','Didn’t post'];
   if(m.move==='undo') return ['mint','Sent to Lotso'];
-  if(mvMoves.some(x=>x.undo_of===m.id&&x.posted)) return ['muted','Undone'];
+  if(m.id&&mvMoves.some(x=>x.undo_of===m.id&&x.posted)) return ['muted','Undone'];
   const stallPost=m.move==='occupy'||m.move==='free';
   if(stallPost){ const t=stallGet(m.area,m.stall); if(t&&(m.move==='occupy')===(t.customer!=null)) return ['mint','On the map']; }
   else if(m.move==='arrived'){ const u=mvUnits().find(x=>x.stock===String(m.stock)); if(u&&u.where!=='spotw'&&u.where!=='dupotw') return ['mint','On the map']; }
@@ -8678,6 +8745,7 @@ async function mvPost(btn){
       body:JSON.stringify(Object.assign({stock:u.stock,model:u.model,move:mvMove,note:mvNote.trim(),name:dealMyName(),sandbox:lmSandbox()},mvStallMove()&&mvSet&&mvStall?{area:mvSet,stall:mvStall}:{}))});
     const j=await r.json().catch(()=>({}));
     if(!r.ok||!j.ok) throw new Error(j.error||('HTTP '+r.status));
+    lmPendAdd(Object.assign({stock:u.stock,model:u.model,move:mvMove},mvStallMove()&&mvSet&&mvStall?{area:mvSet,stall:mvStall}:{}));
     mvSentAt=Date.now(); mvStep='sent'; mvRefresh('.mv-sent'); toast('Posted to '+(lmSandbox()?'Sandbox ':'')+'Inventory Control','ok');
     { const mid=j.move&&j.move.id, ids=new Set([mvReqId,...rqOpenFor(u.stock).filter(r=>r.kind===mvMove).map(r=>r.id)].filter(Boolean)); mvReqId=null;   // a matching request is now done
       for(const id of ids) reqDone(id,mid); }
@@ -8772,7 +8840,7 @@ async function mvArrivePost(stock,vinCheck,note){
       body:JSON.stringify({move:'arrived',stock,model:u.model||'',name:dealMyName(),sandbox:lmSandbox(),vin_check:vinCheck,...(note?{note}:{})})});
     const j=await r.json().catch(()=>({}));
     if(!r.ok||!j.ok) throw new Error(j.error||('HTTP '+r.status));
-    mvArrivedNow[stock]=Date.now(); arvStock=stock;
+    mvArrivedNow[stock]=Date.now(); arvStock=stock; lmPendAdd({stock,model:u.model||'',move:'arrived'});
     const mb=$('#modalBack'); if(mb&&mb.classList.contains('show')){ if(mvIsOpen()) mvStock=null; else if(dealIsOpen()) dealClose(); detailId=null; }
     lotMapSelect&&$('#lmCard')&&lotMapSelect(null);
     $('#modalBox').setAttribute('aria-label','#'+stock+' arrived');
@@ -8850,6 +8918,7 @@ async function stallPost(btn){
       body:JSON.stringify(Object.assign({move:cust?'free':'occupy',area:stSet,stall:stNo,name:dealMyName(),sandbox:lmSandbox()},cust?{}:{note}))});
     const j=await r.json().catch(()=>({}));
     if(!r.ok||!j.ok) throw new Error(j.error||('HTTP '+r.status));
+    lmPendAdd({move:cust?'free':'occupy',area:stSet,stall:stNo,note:cust?'':note});
     const where=`${STALL_SHORT[stSet]} ${stNo}`; stBusy=false; stallClose(); lotMapSelect(null);
     toast(cust?`Posted: ${where} open`:`Posted: ${where} taken by a customer`,'ok');
     movesFetch(); setTimeout(()=>{ syncLotPresence(); },8000);
