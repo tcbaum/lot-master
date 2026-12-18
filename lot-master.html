@@ -3612,6 +3612,7 @@ function lotSpotMatches(s){
   if(!lotInFilter(s,lotMapFilter)) return false;
   const q=lotMapQuery.trim().toLowerCase(); if(!q) return true;
   if(!s||s.empty) return false;
+  if(vinMatch(q,s.belongs)) return true;
   const hit=lotUnitFor(s.belongs);
   const hay=[s.belongs,s.stock,s.model,s.note,hit&&hit.u.model,hit&&(hit.u.productLine||hit.u.brand),lotLineOf(s.model)].filter(Boolean).join(' ').toLowerCase();
   return q.split(/\s+/).every(w=>hay.includes(w.replace(/^#/,'')));
@@ -6593,6 +6594,7 @@ function openUsedDetail(stock){
         ${u.webPrice?`<dt>Web Price</dt><dd class="used-price-web">${esc(formatPrice(u.webPrice))}</dd>`:''}
         ${u.unlockPrice&&u.unlockPrice!==u.webPrice?`<dt>Unlock Price</dt><dd class="used-price">${esc(formatPrice(u.unlockPrice))}</dd>`:''}
         <dt>Stock #</dt><dd>${esc(u.stock)}</dd>
+        ${vinTail(u.stock)?`<dt>VIN</dt><dd>${esc(lmVins.get(String(u.stock).replace(/\D/g,'')))}</dd>`:''}
         ${lotPresenceRowHtml(u)}
         ${dealRowHtml(u)}
         <dt>Status</dt><dd>${esc(status)}</dd>
@@ -6658,6 +6660,7 @@ function parseSearch(q){
   return {checks, phrases, words:words.map(w=>w.length>3&&/s$/.test(w)&&!/ss$/.test(w)?w.slice(0,-1):w)};
 }
 function unitMatchesQuery(u,q){
+  if(vinMatch(q,u.stock)) return true;
   const p=parseSearch(q); if(!p.checks.every(f=>f(u))) return false;
   if(!p.words.length&&!p.phrases.length) return true;
   const hay=' '+unitSearchHay(u)+' ';
@@ -6733,6 +6736,7 @@ function openDetail(id){ detailId=id; fbLastUnitId=id; activeBrowseTab='specs'; 
           ${u.webPrice?`<dt>Web Price</dt><dd style="color:var(--brand-ink);font-weight:700">${esc(formatPrice(u.webPrice))}</dd>`:''}
           ${u.unlockPrice?`<dt>Unlock Price</dt><dd style="color:var(--mint-ink);font-weight:700">${esc(formatPrice(u.unlockPrice))}</dd>`:''}
           ${u.stock?`<dt>Stock #</dt><dd>${esc(u.stock)}</dd>`:''}
+          ${vinTail(u.stock)?`<dt>VIN</dt><dd>${esc(lmVins.get(String(u.stock).replace(/\D/g,'')))}</dd>`:''}
           ${lotPresenceRowHtml(u)}
           ${dealRowHtml(u)}
           ${unitDaysOnLot(u)!=null?(()=>{ const d=unitDaysOnLot(u), t=unitAgeTier(d); return `<dt>Lot Age</dt><dd><span class="age-val"><span class="unit-age-pill ${t.cls}">${d} day${d!==1?'s':''}</span><span class="muted">${t.label} · since ${esc(fmtArrival(u))}</span></span></dd>`; })():''}
@@ -7612,7 +7616,7 @@ function dealPickupSoon(d){ if(!d.pickup_at||!dealActive(d)) return false; const
 /* ---- loading and live updates ---- */
 function dealsStart(){
   if(!supabaseClient||!authUser) return;
-  dealsFetch(); movesFetch(); reqFetch();
+  dealsFetch(); movesFetch(); reqFetch(); vinsFetch();
   clearInterval(dealsTimer);
   dealsTimer=setInterval(()=>{ if(document.visibilityState==='visible') dealsFetch(); },120000);   // backup for a dropped live connection
   if(!dealsStart._vis){ dealsStart._vis=true; document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&authUser&&Date.now()-(dealsState().fetchedAt||0)>30000) dealsFetch(); }); }
@@ -8488,6 +8492,16 @@ function mvWhereText(u){
   return (a?a.name:u.where)+(u.areaCell?' · '+u.areaCell:'');
 }
 function mvTitle(u){ const inv=mvInv(u.stock); return inv?`${unitYear(inv)} ${inv.model||unitTitle(inv)}`.trim():(u.model||'Unit'); }
+/* ---- VINs (18 Dec): from the IDS report via the unit_vins table; kept in memory only, never in state or on the device ---- */
+let lmVins=new Map();
+async function vinsFetch(){
+  if(!supabaseClient||!authUser) return;
+  try{ const {data,error}=await supabaseClient.from('unit_vins').select('stock,vin').limit(5000); if(error) throw error; lmVins=new Map((data||[]).map(r=>[String(r.stock),String(r.vin)])); }
+  catch(_){ }
+}
+// A VIN search is 6+ letters and digits (spaces and dashes ignored) matching the end of the VIN, or all of it.
+function vinMatch(q,stock){ const t=String(q||'').toUpperCase().replace(/[\s-]/g,''); if(t.length<6||!/^[A-Z0-9]+$/.test(t)) return false; const v=lmVins.get(String(stock||'').replace(/\D/g,'')); return !!v&&v.endsWith(t); }
+function vinTail(stock){ const v=lmVins.get(String(stock||'').replace(/\D/g,'')); return v?'VIN …'+v.slice(-8):''; }
 function mvSearch(q){
   const t=String(q||'').trim().toLowerCase(); if(!t) return [];
   const digits=t.replace(/\D/g,''), words=t.split(/\s+/).filter(Boolean);
@@ -8497,9 +8511,10 @@ function mvSearch(q){
   const units=mvUnits();
   if(num){   // digits: stock # first, then model numbers (151 → 151BH); "#151" means stock only
     const st=units.filter(u=>u.stock.startsWith(digits));
-    return (t[0]==='#'?st:st.concat(units.filter(u=>!u.stock.startsWith(digits)&&byModel(u)))).slice(0,30);
+    const vin=t[0]==='#'?[]:units.filter(u=>!u.stock.startsWith(digits)&&vinMatch(t,u.stock));
+    return (t[0]==='#'?st:st.concat(vin,units.filter(u=>!u.stock.startsWith(digits)&&!vin.includes(u)&&byModel(u)))).slice(0,30);
   }
-  return units.filter(byModel).slice(0,30);
+  return units.filter(u=>byModel(u)||vinMatch(t,u.stock)).slice(0,30);
 }
 function mvMsgText(u,move,note,set,stall){ return `#${u.stock}${u.model?' '+u.model:''} ${MOVE_PHRASE[move]}${set&&stall?' to '+STALL_SHORT[set]+' '+stall:''} (${dealMyName()}, via Lot Master${note?': '+note:''})`; }
 function mvConfirmed(stock,move,area,stall){
@@ -8525,7 +8540,7 @@ function mvResultsHtml(res){
   return `${res.length>1?`<p class="mv-note" role="status">${svg(I.alert)} <span><b>${res.length} units match.</b> Check the stock # on the tongue jack or entry door and pick that one.</span></p>`:''}
     <div class="mv-results">${res.map(u=>{ const inv=mvInv(u.stock), im=inv&&unitImg(inv), tag=u.where==='on'?['mint','On its spot']:u.where==='off'?['clay','Off its spot']:u.where==='listed'?['amber','Pulled']:u.where==='dups'?['sky','Duplicate']:u.where==='dupotw'||u.where==='spotw'?['amber','On its way']:u.where==='toplace'?['amber','To place']:u.where==='offprop'?['clay','Off property']:u.where==='staged'?['amber','Staged']:[u.where==='power'?'sky':'amber',(((lotLayout()||{}).areas||{})[u.where]||{}).name||u.where];
       return `<button class="mv-card" onclick="mvOpen('${esc(u.stock)}')"><span class="dl-fig">${im?ghImg(im,'loading="lazy"'):svg(I.deal)}</span>
-        <span class="dl-main"><span class="dl-top"><b>#${esc(u.stock)}</b><span class="dl-chip ${tag[0]}">${stIcon({dups:'lot',dupotw:'hold',spotw:'hold',toplace:'lot',offprop:'off'}[u.where]||u.where)}${esc(tag[1])}</span></span><span class="dl-title">${esc(mvTitle(u))}</span><span class="dl-who">${esc(mvWhereText(u))}</span></span></button>`; }).join('')}</div>`;
+        <span class="dl-main"><span class="dl-top"><b>#${esc(u.stock)}</b><span class="dl-chip ${tag[0]}">${stIcon({dups:'lot',dupotw:'hold',spotw:'hold',toplace:'lot',offprop:'off'}[u.where]||u.where)}${esc(tag[1])}</span></span><span class="dl-title">${esc(mvTitle(u))}</span><span class="dl-who">${esc(mvWhereText(u))}${vinTail(u.stock)?' · '+esc(vinTail(u.stock)):''}</span></span></button>`; }).join('')}</div>`;
 }
 function mvRenderResults(){ const el=$('#mvResults'); if(el){ el.innerHTML=mvResultsHtml(mvSearch(mvQuery)); hydrateImages(el); } else render(); }
 function mvIsOpen(){ const b=$('#modalBack'); return !!(b&&b.classList.contains('show')&&$('#modalBox .mv')); }
@@ -8544,7 +8559,7 @@ function mvSheetHtml(){
   const inv=mvInv(u.stock), im=inv&&unitImg(inv), d=dealForStock(u.stock), sb=lmSandbox();
   const head=`<div class="flex" style="justify-content:space-between;align-items:flex-start;gap:10px">
     <div class="dl-sheet-h">${im?`<span class="dl-sheet-fig">${ghImg(im,'')}</span>`:''}<div><div class="eyebrow">Move · #${esc(u.stock)}</div>
-      <h2 style="font-size:20px;margin:0">${esc(mvTitle(u))}</h2><p class="muted" style="margin:2px 0 0;font-size:13px">${esc(mvWhereText(u))}${d?' · Sold, '+esc(DEAL_STAGE_LABEL[d.stage]||d.stage):''}</p></div></div>
+      <h2 style="font-size:20px;margin:0">${esc(mvTitle(u))}</h2><p class="muted" style="margin:2px 0 0;font-size:13px">${esc(mvWhereText(u))}${d?' · Sold, '+esc(DEAL_STAGE_LABEL[d.stage]||d.stage):''}${vinTail(u.stock)?' · '+esc(vinTail(u.stock)):''}</p></div></div>
     <button class="lm-iconbtn" onclick="mvClose()" aria-label="Close">${svg(I.x)}</button></div>`;
   const cur=u.where==='on'||u.where==='dups'?'lot':['service','wash','bay','power','staged'].includes(u.where)?u.where:null;
   const noSpot=u.where==='listed';   // only on the Sold list: Grok has no spot to put it back on
