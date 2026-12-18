@@ -712,7 +712,8 @@
         "fresh": 45,
         "gray": 90,
         "black": 45
-      }
+      },
+      "lotArrivalDate": "2026-12-11"
     },
     {
       "id": "alliance-delta-291bh",
@@ -2913,7 +2914,8 @@
         "Overhead bed | Above the garage",
         "Washer/dryer prep",
         "60\"×80\" queen | King optional"
-      ]
+      ],
+      "lotArrivalDate": "2026-12-15"
     },
     {
       "id": "grand-design-momentum-g-class-394g",
@@ -5899,7 +5901,7 @@
         "60\" Roll-Over Sofa",
         "Ample Countertop Space and Storage"
       ],
-      "lotArrivalDate": "2026-12-16T14:00:03.846Z",
+      "lotArrivalDate": "2026-12-14",
       "liveYear": "2027"
     },
     {
@@ -6935,7 +6937,8 @@
       "unlockPrice": 26995,
       "availability": "active",
       "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2025-keystone-coleman-lantern-3675",
-      "firstSeen": "2026-12-16T14:00:03.846Z"
+      "firstSeen": "2026-12-16T14:00:03.846Z",
+      "lotArrivalDate": "2026-12-15"
     },
     {
       "stock": "3674",
@@ -6948,7 +6951,8 @@
       "unlockPrice": 18995,
       "availability": "active",
       "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2026-forest-river-viking-3674",
-      "firstSeen": "2026-12-16T14:00:03.846Z"
+      "firstSeen": "2026-12-16T14:00:03.846Z",
+      "lotArrivalDate": "2026-12-14"
     },
     {
       "stock": "3672",
@@ -6961,7 +6965,8 @@
       "unlockPrice": 39995,
       "availability": "active",
       "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2025-forest-river-surveyor-3672",
-      "firstSeen": "2026-12-17T14:00:03.258Z"
+      "firstSeen": "2026-12-17T14:00:03.258Z",
+      "lotArrivalDate": "2026-12-15"
     },
     {
       "stock": "3671",
@@ -6974,7 +6979,8 @@
       "unlockPrice": 27995,
       "availability": "active",
       "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2025-forest-river-shasta-3671",
-      "firstSeen": "2026-12-17T14:00:03.258Z"
+      "firstSeen": "2026-12-17T14:00:03.258Z",
+      "lotArrivalDate": "2026-12-16"
     },
     {
       "stock": "3661",
@@ -7085,7 +7091,8 @@
       "unlockPrice": 94995,
       "availability": "active",
       "url": "https://www.clearcreekrvs.com/inventory/used/fifth-wheel-2026-alliance-rv-paradigm-3629",
-      "firstSeen": "2026-12-07T19:17:50.597Z"
+      "firstSeen": "2026-12-07T19:17:50.597Z",
+      "lotArrivalDate": "2026-12-14"
     },
     {
       "stock": "3624",
