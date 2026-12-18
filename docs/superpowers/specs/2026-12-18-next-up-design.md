@@ -18,6 +18,8 @@ Built in the app from what Lot Master already knows; same sheet (live or Sandbox
 3. **Requests** (from Sales and Service), oldest first.
 4. **Deals with a pick-up in the next 3 days**: their next move, by pick-up time.
 5. **Replacements to place**, oldest first.
+6. **Sold units still to move with no pick-up date**: their next move, oldest deal first. *(Claude's call: otherwise these
+   would vanish from the list entirely.)*
 Not jobs: inbound units (arrival isn't a driver's move), routine units in the yard with no deal or request.
 A unit appears once (its highest tier). A job leaves the list when its move is posted from Lot Master (it shows the
 pending "Moving…" until the sheet confirms, and stays off the list meanwhile), when the request closes, or when the
@@ -29,6 +31,8 @@ Each job shows why it's there: "Pick-up today 2:00 PM", "Requested by Zach · 2 
   everyone else; the claimer sees it at the top as "You have it" with **Let it go**.
 - A claim ends when the job leaves the list, on Let it go, or after 2 hours.
 - Service and Forklift can claim. Anyone can see who has what.
+
+*(Claude's call)* An **Arrangement** request (straighten or swap, no sheet move) shows **Done** in place of Move it.
 
 ## Bump (Service only)
 - **Bump to top** on any job in the list; **Unbump** on a bumped one. Several can be bumped; newest first.
