@@ -8939,6 +8939,35 @@ STAGE_ICON.arrange='stArrange';
 STAGE_ICON.west='stService'; STAGE_ICON.south='stService';
 let rqList=[], rqStock=null, rqKind=null, rqNote='', rqBusy=false, rqFrom=null, mvReqId=null;
 function rqOpen(){ return rqList.filter(r=>r.status==='open').slice().sort((a,b)=>a.created_at<b.created_at?-1:1); }   // oldest first
+/* Next up (18 Dec): one ordered job list for Service and Forklift, computed from deals, requests and replacements.
+   Claims and bumps live in move_marks (nuMarks). Nothing on the sheet changes. */
+let nuMarks=[];
+const NU_CLAIM_MS=2*3600e3, NU_RECENT_MS=20*60000;
+function nuNextMove(d){ return !d||!dealActive(d)?null:({sold:'service',pulled:'service',service:'wash',wash:'bay'})[d.stage]||null; }
+function nuTime(t){ return new Date(t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}); }
+function nuAgo(t,now){ const m=Math.max(0,Math.round((now-Date.parse(t))/60000)); return m<60?`${m||1} min ago`:m<1440?`${Math.round(m/60)} h ago`:`${Math.round(m/1440)} d ago`; }
+function nuJobs(now=Date.now()){
+  const jobs=[], day0=new Date(now); day0.setHours(0,0,0,0); const d0=day0.getTime(), d1=d0+864e5, d3=d0+4*864e5;
+  const busy=new Set();   // units with a Lot Master post in the last 20 min, or a pending move
+  for(const m of mvMoves) if(m.posted&&m.stock&&now-Date.parse(m.at)<NU_RECENT_MS) busy.add(String(m.stock));
+  try{ for(const p of lmPendLive()) if(p.stock) busy.add(p.stock); }catch(_){ }
+  for(const d of dealsState().list||[]){ const mv=nuNextMove(d); if(!mv) continue;
+    const p=d.pickup_at?Date.parse(d.pickup_at):NaN, base={key:`deal:${d.id}:${mv}`,stock:String(d.stock),model:d.model||'',move:mv,deal:d,at:d.created_at};
+    if(!isNaN(p)&&p>=d0&&p<d1) jobs.push({...base,tier:2,sort:p,why:'Pick-up today '+nuTime(p)});
+    else if(!isNaN(p)&&p>=d1&&p<d3) jobs.push({...base,tier:4,sort:p,why:`Pick-up ${new Date(p).toLocaleDateString('en-US',{weekday:'short'})} ${nuTime(p)}`});
+    else jobs.push({...base,tier:6,sort:Date.parse(d.created_at)||0,why:isNaN(p)?'Sold, no pick-up date':`Pick-up ${new Date(p).toLocaleDateString('en-US',{month:'short',day:'numeric'})}`}); }
+  for(const r of rqOpen()) jobs.push({key:'req:'+r.id,stock:String(r.stock),model:'',move:r.kind,req:r,tier:3,sort:Date.parse(r.created_at)||0,at:r.created_at,why:`Requested by ${r.by_name||'someone'} · ${nuAgo(r.created_at,now)}`});
+  for(const r of lotPlaceReqs()) jobs.push({key:'place:'+r.stock,stock:String(r.stock),model:'',move:'lot',place:r,tier:5,sort:0,at:null,why:'Replaces a sold unit'});
+  const bumps=new Map(), claims=new Map();
+  for(const m of nuMarks){ if(m.kind==='bump') bumps.set(m.key,m); else if(m.kind==='claim'&&now-Date.parse(m.at)<NU_CLAIM_MS) claims.set(m.key,m); }
+  for(const j of jobs){ const b=bumps.get(j.key); if(b){ j.bump=b; j.tier=1; j.sort=-Date.parse(b.at); j.why='Bumped · '+j.why; } const c=claims.get(j.key); if(c) j.claim=c; }
+  jobs.sort((a,b)=>a.tier-b.tier||a.sort-b.sort);
+  const seen=new Set(), out=[];
+  for(const j of jobs){ if(busy.has(j.stock)||seen.has(j.stock)) continue; seen.add(j.stock); out.push(j); }
+  const me=dealMe(), mine=j=>j.claim&&j.claim.by_id===me, theirs=j=>j.claim&&j.claim.by_id!==me;
+  return [...out.filter(mine),...out.filter(j=>!j.claim),...out.filter(theirs)];
+}
+Object.assign(window,{nuJobs,nuNextMove});
 function rqOpenFor(stock){ return rqOpen().filter(r=>r.stock===String(stock)); }
 function rqCanRequest(){ return ['sales','service'].includes(lmRole()); }
 async function reqFetch(){
