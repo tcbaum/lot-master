@@ -1798,7 +1798,8 @@ html.sbx .main{box-shadow:inset 0 3px 0 var(--amber,#f4b400)}
 .mv-arrive{width:100%;justify-content:center;margin:8px 0 2px}
 .arv-next{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}
 .arv-next .btn{min-height:52px;justify-content:flex-start}
-.vck .btn,.vck .input,.undo .btn,.nu-card .btn,#nuList .btn{min-height:44px}
+.vck .btn,.vck .input,.undo .btn,.nu-card .btn,#nuList .btn,#svNext .btn{min-height:44px}
+.nu-row .rq-main{min-width:0;flex:1 1 auto}.nu-row .rq-top{flex-wrap:wrap}.nu-row .rq-top b{overflow-wrap:anywhere;white-space:normal}.nu-row .rq-acts{flex:none}
 .nu-top{display:flex;gap:10px;align-items:flex-start}.nu-main{min-width:0}.nu-why{font-size:14px;margin-top:2px}
 .nu-who{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:var(--amber-ink);background:color-mix(in srgb,var(--amber) 18%,var(--card));border-radius:7px;padding:2px 8px}
 .nu-who.mine{color:var(--mint-ink);background:color-mix(in srgb,var(--mint) 18%,var(--card))}.nu-all{margin-top:8px}
@@ -7481,7 +7482,7 @@ const GUIDES=[
     {t:'Messages', b:'Talk with service right on the deal. The latest messages show here, and Reply sends yours.', alt:'The messages ringed'},
     {t:'Delivered', b:'Once the unit is delivered, tap Mark delivered, or Delivered, holding for pick-up. Tapped it by mistake? Use Undo in the message, or Reopen the deal from Completed.', alt:'The delivered buttons ringed'},
   ]},
-  {id:'move', tab:'move', roles:['service','forklift'], title:'Move', blurb:'Post moves and work requests', icon:'move', v:3, whatsNew:'Undo a move from the change log, and check the VIN when marking arrived.', steps:[
+  {id:'move', tab:'move', roles:['service','forklift'], title:'Move', blurb:'Post moves and work requests', icon:'move', v:4, whatsNew:'Next up: the jobs in order. Claim one so nobody doubles up.', steps:[
     {t:'Start here', b:'The top card says what’s waiting: requests, replacements to place and staged units, with the Bays board below. Tap Bays to open the service yard on the Map.', alt:'The Move tab’s top card ringed'},
     {t:'Find a unit', b:'Type a stock # or a model like 151BH. Each result says where the unit is right now. Tap it to move it.', alt:'The search box and a result ringed'},
     {t:'Pick where it’s going', b:'For Service Bay or Walkthrough/Delivery, pick West or South Bays, then an open stall; taken stalls are greyed. On its way? Tap Mark arrived first. Service can tap Ask a driver to do it instead.', alt:'The West and South Bays choice and the stall numbers ringed'},
@@ -9003,6 +9004,12 @@ function nuRowHtml(j){
       <span class="muted rq-by">${esc(j.why)}${j.claim?' · '+esc(nuWho(j)):''}</span></span>
     <span class="rq-acts">${svc?(j.bump?`<button class="btn" onclick="nuUnbump('${k}')">Unbump</button>`:`<button class="btn" onclick="nuBump('${k}')">Bump to top</button>`):''}</span></div>`;
 }
+// Service dashboard: the yard's next five, with Bump to top / Unbump
+function svNextHtml(){ if(lmRole()!=='service') return ''; const jobs=nuJobs();
+  return `<section class="panel sv-panel" id="svNext"><h2>Next up for the yard</h2><p class="muted sv-sub">In order. Bump one to put it first for the drivers.</p>
+    ${nuErr?`<p class="vck-err" role="alert" style="margin:0 0 8px;color:var(--clay-ink);font-size:14px">${esc(nuErr)}</p>`:''}
+    ${jobs.length?jobs.slice(0,5).map(nuRowHtml).join(''):`<p class="dl-empty muted">Nothing waiting. Nice.</p>`}
+    ${jobs.length>5?`<button class="btn nu-all" onclick="go('move')">See all ${jobs.length} in Move</button>`:''}</section>`; }
 function nuListHtml(rest){
   if(!rest.length) return '';
   const shown=nuAll?rest:rest.slice(0,5);
@@ -9190,8 +9197,8 @@ function viewServiceDash(){
     :todayN?`<button class="btn btn-primary btn-mission" onclick="svJump('svWeek')">${svg(I.clock)} See today’s pick-ups</button>`
     :`<button class="btn btn-primary btn-mission" onclick="go('deals')">${svg(I.deal)} Open Deals</button>`;
   const tiles=[opsTile(todayN,todayN===1?'Pick-up today':'Pick-ups today','clay',"svJump('svWeek')"),opsTile(newCh,newCh===1?'Change request':'Change requests','amber',"svJump('svChanges')"),opsTile(active.length,'Active deals','',"go('deals')")];
-  if(!active.length) return opsHeroHtml(points,cta,tiles)+dealFeedHtml();   // nothing active: the greeting says so; no empty panels
-  return opsHeroHtml(points,cta,tiles)+`
+  if(!active.length) return opsHeroHtml(points,cta,tiles)+svNextHtml()+dealFeedHtml();   // nothing active: the greeting says so; no empty panels
+  return opsHeroHtml(points,cta,tiles)+svNextHtml()+`
   <div class="sv-cols"><div class="sv-col">
     <section class="panel sv-panel"><h2>Top priority</h2><p class="muted sv-sub">Ranked by pick-up time and what’s still left to do.</p>
       ${top.length?top.map(({d},i)=>{ const w=svWhen(d), oc=dealOpenChanges(d).some(c=>c.status==='open');
