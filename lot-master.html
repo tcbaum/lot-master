@@ -1816,6 +1816,10 @@ html.sbx .main{box-shadow:inset 0 3px 0 var(--amber,#f4b400)}
 .yd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .yd-spot{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;min-height:44px;padding:4px 10px;border-radius:10px;border:1px dashed var(--line);background:transparent;color:var(--muted);font:inherit;font-size:12px;text-align:left;box-sizing:border-box}
 .yd-spot.on{border-style:solid;background:var(--card);color:var(--text);cursor:pointer}
+.yd-spot.yd-open{cursor:pointer}
+.yd-spot.yd-cust b{color:var(--amber-ink)}
+.stl-cust{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:12px;background:var(--card-2);margin:12px 0}
+.stl-cust>svg{width:22px;height:22px;flex:none;color:var(--amber-ink)}
 .yd-spot b{font-size:12.5px;font-variant-numeric:tabular-nums}
 .yd-spot span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 @media (max-width:520px){ .sv-tiles{gap:8px} .sv-tile{padding:10px 12px;min-height:78px} .sv-tile b{font-size:24px} }
@@ -2234,6 +2238,7 @@ const I = {
   stOff:'<path d="M18 9.5c0 4.5-6 9.5-6 9.5s-6-5-6-9.5a6 6 0 0 1 12 0z"/><path d="M3 3l18 18"/>',
   stArrange:'<path d="M7 3.5 3 7.5l4 4"/><path d="M3 7.5h13"/><path d="m17 12.5 4 4-4 4"/><path d="M21 16.5H8"/>',
   stHold:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',
+  customer:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
   speech:'<path d="M21 11.5a8 8 0 0 1-8.5 8 9 9 0 0 1-3.8-.8L3 21l1.9-5.7A8 8 0 0 1 4 11.5 8 8 0 0 1 12.5 4 8 8 0 0 1 21 11.5z"/>',
 };
 const svg = (p,sw=2) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
@@ -3532,7 +3537,8 @@ const YARD_NAMES={wash:'Wash Pad',bay:'Delivery Bays',service:'Service Bays',wes
 function lotYardSpots(){
   const out=[];
   for(const [k,a] of Object.entries((lotLayout()||{}).areas||{})) if(k!=='staged') for(const sp of a.spots||[]) if(sp.x!=null)   // Staged is a list, not drawn
-    out.push({cell:sp.cell,x:sp.x,y:sp.y,w:sp.w,h:sp.h,tall:sp.tall,belongs:sp.stock||null,onSpot:!!sp.stock,model:sp.model||'',empty:!sp.stock,yard:k,yardName:a.name||YARD_NAMES[k],todo:[],status:null});
+    out.push(Object.assign({cell:sp.cell,x:sp.x,y:sp.y,w:sp.w,h:sp.h,tall:sp.tall,belongs:sp.stock||null,onSpot:!!sp.stock,model:sp.model||'',empty:!sp.stock,yard:k,yardName:a.name||YARD_NAMES[k],todo:[],status:null},
+      a.bays&&sp.stall!=null?{stallSet:k,stall:sp.stall,customer:sp.customer==null?null:sp.customer}:{}));
   return out;
 }
 function lotYardBottom(){ const L=lotLayout()||{}; let b=0; for(const [k,a] of Object.entries(L.areas||{})){ if(k==='staged') continue; for(const sp of a.spots||[]) if(sp.x!=null) b=Math.max(b,sp.y+sp.h); }
@@ -3695,7 +3701,7 @@ function lotStallSvg(s){
   const cls=`lm-st st-${st}${status?' ss-'+status:''}${dim?' dim':''}${lotMapSel===s.cell?' sel':''}${lotFiltering()&&!dim&&!s.empty?' hit':''}`;
   const top=s.belongs||'';
   const right={yard:lotModelCode(s),here:lotModelCode(s),away:lotModelCode(s),arrived:'Arrived',incoming:'Inbound',replace:'To place',reserved:'Reserved',open:status==='out'?'Not in stock':'Open',empty:''}[st];
-  const left=top||(s.empty?(s.yard?'Open':''):lotModelCode(s));
+  const left=top||(s.empty?(s.yard?(s.customer!=null?(s.tall&&s.h<90?'Cust.':'Customer'):s.stall!=null?STALL_SHORT[s.stallSet]+' '+s.stall:'Open'):''):lotModelCode(s));
   const name=s.empty?(s.yard?`${s.yardName} ${s.cell}, open`:'Open space'):s.yard?`Stock ${top}, ${lotModelCode(s)}, ${s.yardName} ${s.cell}`:`${top?'Stock '+top+', ':''}${lotModelCode(s)}, ${LOT_STATE_LABEL[st]}${status?', '+LOT_STATUS[status].short:''}`+`${marks.includes('P')&&status!=='photos'?', needs photos':''}${marks.includes('R')&&status!=='repair'&&status!=='parts'?', needs repair':''}${req?', open request':''}`;
   const stripe=status&&status!=='out'?status:st;
   const showStripe=!s.empty&&!['open','reserved','empty'].includes(stripe);
@@ -3704,7 +3710,8 @@ function lotStallSvg(s){
   else if(left){
     text=`<text class="lm-t1${top?'':' soft'}" x="${x+7}" y="${y+h/2}" dominant-baseline="central">${lotEsc(left)}</text>`+(right&&w>70+mkW?`<text class="lm-t2" x="${x+w-6-mkW}" y="${y+h/2}" text-anchor="end" dominant-baseline="central">${lotEsc(right)}</text>`:'');
   }
-  return `<g class="${cls}${s.yard?' yd':''}" data-cell="${s.cell}" tabindex="${s.empty?-1:0}" role="${s.empty?'img':'button'}" aria-label="${lotEsc(name)}">
+  const tap=!s.empty||s.stallSet;   // an open or customer stall opens its card too
+  return `<g class="${cls}${s.yard?' yd':''}" data-cell="${s.cell}" tabindex="${tap?0:-1}" role="${tap?'button':'img'}" aria-label="${lotEsc(s.stallSet&&s.empty?`${s.yardName} stall ${s.stall}, ${s.customer!=null?'customer':'open'}`:name)}">
     <rect class="bg" x="${x}" y="${y}" width="${w}" height="${h}" rx="3.5"/>
     ${showStripe?(tall?`<rect class="stripe sp-${stripe}" x="${x}" y="${y}" width="${w}" height="3.5" rx="1.5"/>`:`<rect class="stripe sp-${stripe}" x="${x}" y="${y}" width="3.5" height="${h}" rx="1.5"/>`):''}
     ${text}
@@ -3760,7 +3767,7 @@ function lotBldgText(b){
   return `<text x="${cx}" y="${cy}" text-anchor="middle" dominant-baseline="central">${lines.map((t,i)=>`<tspan x="${cx}" dy="${i?17:0}">${lotEsc(t)}</tspan>`).join('')}</text>`;
 }
 function lotSpotWhere(cell){
-  { const y=lotYardSpots().find(s=>s.cell===cell); if(y) return `${YARD_NAMES[y.yard]||y.yardName} \u00b7 ${cell}`; }
+  { const y=lotYardSpots().find(s=>s.cell===cell); if(y) return y.stallSet?`${y.yardName} \u00b7 stall ${y.stall}`:`${YARD_NAMES[y.yard]||y.yardName} \u00b7 ${cell}`; }
   for(const g of lotGroups()){ const i=g.spots.findIndex(s=>s.cell===cell); if(i>=0){ const o=lotRowRep(g.n); return `Row ${g.n}, spot ${i+1}${o?' \u00b7 '+lotPossessive(o.short)+' lanes':''}`; } }
   const l=lotLayout(), s=lotSpotByCell()[cell], b=l&&(l.blocks||[]).find(x=>x.kind==='office');
   if(s&&s.r<=5) return 'Front, by the road';
@@ -3768,11 +3775,15 @@ function lotSpotWhere(cell){
   return 'On the sheet at '+cell;
 }
 function lotSpotCardHtml(cell){
-  const s=lotSpotByCell()[cell]; if(!s||s.empty) return '';
+  const s=lotSpotByCell()[cell]; if(!s) return '';
+  if(s.empty&&s.stallSet) return stallCardHtml(s);
+  if(s.empty) return '';
   const st=lotSpotState(s), hit=lotUnitFor(s.belongs);
   const title=hit?(hit.kind==='new'?[unitYear(hit.u),hit.u.productLine,hit.u.model].filter(Boolean).map(esc).join(' '):esc(usedTitle(hit.u))):lotEsc(s.model);
   const inYard=!s.yard&&s.belongs?lotYardSpots().find(y=>y.belongs===s.belongs):null;
-  const chips=[`<span class="lm-chip c-${st}">${s.yard?stIcon(s.yard):st==='here'?stIcon('lot'):st==='away'?stIcon('off'):''}${s.yard?lotEsc(s.yardName):LOT_STATE_LABEL[st]}</span>`];
+  const pur=s.stallSet&&s.belongs?stallPurpose(s.belongs):null;
+  const chips=[pur?`<span class="lm-chip c-${st}">${stIcon(pur)}${pur==='bay'?'Delivery':'Service'} · ${STALL_SHORT[s.stallSet]} ${s.stall}</span>`
+    :`<span class="lm-chip c-${st}">${s.yard?stIcon(s.yard):st==='here'?stIcon('lot'):st==='away'?stIcon('off'):''}${s.yard?lotEsc(s.yardName):LOT_STATE_LABEL[st]}</span>`];
   if(inYard) chips.push(`<button class="lm-chip c-yard" onclick="lotMapSelect('${inYard.cell}',{focus:true})">${stIcon(inYard.yard)}In ${lotEsc(inYard.yardName)} · ${inYard.cell}</button>`);
   else if(s.belongs&&!s.onSpot&&lotIsStaged(s.belongs)) chips.push(`<span class="lm-chip c-yard">${stIcon('staged')}Staged</span>`);
   if(s.status) chips.push(`<span class="lm-chip c-${s.status}">${s.status==='sold'?stIcon('sold'):''}${LOT_STATUS[s.status].label}</span>`);
@@ -3993,7 +4004,7 @@ function wireMap(){
     if(was&&!moved&&start&&pts.size===0){
       const now=Date.now(), g=start.target.closest&&start.target.closest('.lm-st'), rm=start.target.closest&&start.target.closest('.lm-rowmark');
       if(now-lastTap<300&&!g){ const p=lotSvgPoint(e.clientX,e.clientY); lotZoomAt(1.8,p.x,p.y); }   // double-tap open ground: zoom in
-      else if(g&&g.dataset.cell&&!(lotSpotByCell()[g.dataset.cell]||{}).empty) lotMapSelect(g.dataset.cell);
+      else if(g&&g.dataset.cell){ const sp=lotSpotByCell()[g.dataset.cell]||{}; if(!sp.empty||sp.stallSet) lotMapSelect(g.dataset.cell); }
       else if(rm){ const grp=lotGroups().find(x=>x.n===+rm.dataset.group); if(grp&&grp.spots.length) lotFocusCell(grp.spots[Math.floor(grp.spots.length/3)].cell,360); }
       lastTap=now;
     }
@@ -8586,6 +8597,65 @@ async function mvCopyMsg(){
   catch(_){ toast('Couldn’t copy. Long-press the message to copy it.','warn'); }
 }
 
+/* ---- Stalls: Service and Forklift mark a stall taken by an outside customer's rig, and free it ---- */
+let stSet=null, stNo=null, stNote='', stBusy=false, stErr=null;
+function stallCanEdit(){ return ['service','forklift'].includes(lmRole()); }
+function stallGet(set,n){ const g=lotStallSets().find(x=>x.key===set); return g&&g.stalls.find(t=>t.stall===n)||null; }
+function stallIsOpen(){ const b=$('#modalBack'); return !!(b&&b.classList.contains('show')&&$('#modalBox .stl')); }
+function stallCardHtml(s){
+  const cust=s.customer!=null, edit=stallCanEdit();
+  return `<div class="lm-card" id="lmCard" role="region" aria-label="Stall details">
+    <button class="lm-card-x" onclick="lotMapSelect(null)" aria-label="Close stall details">${svg(I.x)}</button>
+    <div class="lm-card-where">${lotEsc(s.yardName)} · stall ${s.stall}</div>
+    <h3 class="lm-card-h" tabindex="-1">${cust?'Customer rig':'Open'}</h3>
+    <div class="lm-chips"><span class="lm-chip c-yard">${cust?svg(I.customer)+'Customer':stIcon('service')+'Open stall'}</span></div>
+    ${cust&&s.customer?`<div class="lm-card-sec">Note</div><p class="lm-note">${lotEsc(s.customer)}</p>`:''}
+    ${edit?`<div class="lm-card-actions"><button class="btn lm-open" onclick="stallOpen('${s.stallSet}',${s.stall})">${cust?svg(I.check)+' Free this stall':svg(I.customer)+' Occupy for a customer'}</button></div>`:''}
+  </div>`;
+}
+function stallOpen(set,n){
+  if(!stallCanEdit()) return;
+  const t=stallGet(set,n); if(!t){ toast('That stall isn’t on the Lot Map','warn'); return; }
+  if(t.stock){ mvOpen(t.stock); return; }
+  stSet=set; stNo=n; stNote=''; stErr=null; stBusy=false;
+  $('#modalBox').setAttribute('aria-label',`${STALL_SHORT[set]} ${n}`);
+  $('#modalBox').innerHTML=stallSheetHtml(); $('#modalBack').classList.add('show');
+  setTimeout(()=>{ const f=$('#stNoteIn')||$('#stGo'); if(f) f.focus({preventScroll:true}); },30);
+}
+function stallClose(){ $('#modalBack').classList.remove('show'); $('#modalBox').setAttribute('aria-label','Details'); stSet=null; stNo=null; if(route==='move') opsRerender(); }
+function stallRefresh(sel){ const box=$('#modalBox'); if(!box||!stallIsOpen()) return; box.innerHTML=stallSheetHtml(); const f=sel&&box.querySelector(sel); if(f) f.focus({preventScroll:true}); }
+function stallSheetHtml(){
+  const t=stallGet(stSet,stNo)||{stall:stNo,customer:null}, cust=t.customer!=null, sb=lmSandbox(), where=`${STALL_SHORT[stSet]} ${stNo}`;
+  return `<div class="modal-body mv stl"><div class="flex" style="justify-content:space-between;align-items:flex-start;gap:10px">
+      <div><div class="eyebrow">Stall · ${esc((lotStallSets().find(g=>g.key===stSet)||{}).name||'')}</div><h2 style="font-size:20px;margin:0">${esc(where)}</h2>
+        <p class="muted" style="margin:2px 0 0;font-size:13px">${cust?'Taken by a customer’s rig':'Open'}</p></div>
+      <button class="lm-iconbtn" onclick="stallClose()" aria-label="Close">${svg(I.x)}</button></div>
+    ${cust?`<div class="stl-cust">${svg(I.customer)}<span><b>Customer rig</b><br><span class="muted">${esc(t.customer||'No note')}</span></span></div>
+      <p class="muted" style="font-size:13.5px">When the rig leaves, free the stall so the Bays board shows it open.</p>`
+    :`<p class="muted" style="font-size:13.5px;margin:14px 0 4px">Mark this stall taken by an outside customer’s rig. Lot Master posts it in the thread, and the sheet and Bays board show it taken.</p>
+      <div class="field" style="margin-top:10px"><label for="stNoteIn">What’s in it?</label><input id="stNoteIn" type="text" maxlength="60" value="${esc(stNote)}" placeholder="e.g. 5th wheel, brakes" oninput="stNote=this.value;const b=$('#stGo');if(b)b.disabled=!this.value.trim()||stBusy||!lmSandbox()"></div>`}
+    ${sb?'':`<p class="mv-note">${svg(I.alert)} <span>Posting to the live Inventory Control is off until launch. Turn on Sandbox in Settings to try it.</span></p>`}
+    ${stErr?`<p class="mv-note mv-err" role="alert">${svg(I.alert)} <span><b>${esc(stErr)}</b></span></p>`:''}
+    <button id="stGo" class="btn btn-primary mv-cta${stBusy?' is-busy':''}" ${!sb||stBusy||(!cust&&!stNote.trim())?'disabled':''} onclick="stallPost(this)">${stBusy?'<span class="mv-spin" aria-hidden="true"></span> Posting…':cust?svg(I.check)+' Free this stall':svg(I.customer)+' Occupy for a customer'}</button></div>`;
+}
+async function stallPost(btn){
+  if(stBusy||!stSet) return; const t=stallGet(stSet,stNo); if(!t) return;
+  const cust=t.customer!=null, note=stNote.trim(); if(!cust&&!note) return;
+  if(!navigator.onLine){ stErr='You’re offline. Try again when you have signal.'; stallRefresh('#stGo'); return; }
+  stBusy=true; stErr=null; stallRefresh('#stGo');
+  try{
+    const {data}=await supabaseClient.auth.getSession(); const tok=data&&data.session&&data.session.access_token; if(!tok) throw new Error('Sign in again to post moves.');
+    const r=await fetch(`${SUPABASE_URL}/functions/v1/post-move`,{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+tok},
+      body:JSON.stringify(Object.assign({move:cust?'free':'occupy',area:stSet,stall:stNo,name:dealMyName(),sandbox:lmSandbox()},cust?{}:{note}))});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||!j.ok) throw new Error(j.error||('HTTP '+r.status));
+    const where=`${STALL_SHORT[stSet]} ${stNo}`; stBusy=false; stallClose(); lotMapSelect(null);
+    toast(cust?`Posted: ${where} open`:`Posted: ${where} taken by a customer`,'ok');
+    movesFetch(); setTimeout(()=>{ syncLotPresence(); },8000);
+  }catch(e){ stBusy=false; const m=String(e&&e.message||e); stErr=/^Sign in again/.test(m)?m:'Didn’t post. Check your signal and try again.'; stallRefresh('#stGo'); }
+}
+window.stallOpen=stallOpen; window.stallClose=stallClose; window.stallPost=stallPost;
+
 /* ---- Requests: Sales and Service ask the yard team (forklift, service) for a move ---- */
 const REQ_KINDS=[['power','Power'],['arrange','Arrangement'],['service','Service Bay'],['wash','Wash Pad']];
 // Service managers can ask the drivers for any of the six moves (Ask a driver in the Move sheet, or Request on the Map).
@@ -8855,8 +8925,14 @@ function mvRestHtml(){
 /* ---- Map: the service yard ---- */
 let lotYardOpen=false;
 function lotYardHtml(){
-  const areas=(lotLayout()||{}).areas||{}, keys=['service','wash','bay','power'].filter(k=>areas[k]);
-  const body=keys.length?keys.map(k=>{ const a=areas[k], spots=a.spots||[];
+  const areas=(lotLayout()||{}).areas||{}, keys=['west','south','service','wash','bay','power'].filter(k=>areas[k]);
+  const body=keys.length?keys.map(k=>{ const a=areas[k];
+    if(a.bays){ const st=(a.spots||[]).filter(x=>x.stall!=null).slice().sort((x,y)=>x.stall-y.stall), edit=stallCanEdit();
+      const cells=st.map(t=>t.stock?`<button class="yd-spot on" onclick="lotYardTap('${esc(t.stock)}')"><b>${t.stall} · #${esc(t.stock)}</b><span>${stallPurpose(t.stock)==='bay'?'Delivery':'Service'}${t.model?' · '+esc(t.model):''}</span></button>`
+        :t.customer!=null?`<button class="yd-spot on yd-cust" onclick="stallOpen('${k}',${t.stall})"><b>${t.stall} · Customer</b><span>${esc(t.customer||'Outside rig')}</span></button>`
+        :edit?`<button class="yd-spot yd-open" onclick="stallOpen('${k}',${t.stall})" aria-label="${esc(STALL_SHORT[k])} ${t.stall}, open"><b>${t.stall}</b><span>Open</span></button>`:`<span class="yd-spot"><b>${t.stall}</b><span>Open</span></span>`).join('');
+      return `<div class="yd-area"><div class="yd-h"><b>${stIcon('service')}${esc(a.name||YARD_NAMES[k])}</b><span class="muted">${st.filter(stallTaken).length} of ${st.length}</span></div><div class="yd-grid">${cells}</div></div>`; }
+    const spots=a.spots||[];
     const cells=spots.length?spots.map(s=>s.stock?`<button class="yd-spot on" onclick="lotYardTap('${esc(s.stock)}')"><b>#${esc(s.stock)}</b><span>${esc(s.model||'')}</span></button>`:`<span class="yd-spot">Open</span>`).join('')
       :(a.units||[]).map(x=>`<button class="yd-spot on" onclick="lotYardTap('${esc(x.stock)}')"><b>#${esc(x.stock)}</b><span>${esc(x.model||'')}</span></button>`).join('')||'<span class="muted" style="font-size:13px">Empty</span>';
     const n=spots.length?spots.filter(s=>s.stock).length+' of '+spots.length:(a.units||[]).length;
@@ -9701,8 +9777,8 @@ function wireGlobal(){
   setTimeout(()=>{ loadBrochureManifest(); },2500);   // brochure page list, so the first brochure tap opens instantly
   appScroller().addEventListener('scroll',()=>{ if(centerCands.size) scheduleCenterPick(); },{passive:true});
   window.addEventListener('resize',()=>{ if(centerCands.size) scheduleCenterPick(); if(route==='browse'){ cancelAnimationFrame(duoSync._r); duoSync._r=requestAnimationFrame(()=>{ duoSync(); fitBrowseLogoRow(); }); } if(route==='study'&&studySplitShown!==null&&studySplit()!==studySplitShown){ cancelAnimationFrame(duoSync._s); duoSync._s=requestAnimationFrame(()=>render()); } },{passive:true});
-  $('#modalBack').addEventListener('click',e=>{ if(e.target.id==='modalBack'){ if(fbIsOpen()) fbClose(); else if(spkIsOpen()) studyPickerClose(); else if(gdIsOpen()) gdClose(); else if(dealIsOpen()) dealTryClose(); else if(mvIsOpen()) mvClose(); else if(rqIsOpen()) reqClose(); else closeDetail(); } });
-  document.addEventListener('keydown',e=>{ if(zoomOpen){ zoomKey(e); return; } if(gdIsOpen()){ if(e.key==='Escape'){ gdClose(); return; } if(e.key==='ArrowRight'){ gdGo(gdStep+1); return; } if(e.key==='ArrowLeft'){ gdGo(gdStep-1); return; } } if(e.key==='Escape'){ if(fbIsOpen()){ fbClose(); return; } if(spkIsOpen()){ studyPickerClose(); return; } if(studyFocusActive()&&!$('#modalBack').classList.contains('show')&&!zoomOpen){ if(session.mode==='pitch') exitPitchDrill(); else endSession(); return; } if(dealIsOpen()){ dealTryClose(); return; } if(mvIsOpen()){ mvClose(); return; } if(rqIsOpen()){ reqClose(); return; } closeBrochure(); closeDetail(); } if(detailId&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||'')){ if(e.key==='ArrowLeft'){navigateToSibling(-1);} else if(e.key==='ArrowRight'){navigateToSibling(1);} }
+  $('#modalBack').addEventListener('click',e=>{ if(e.target.id==='modalBack'){ if(fbIsOpen()) fbClose(); else if(spkIsOpen()) studyPickerClose(); else if(gdIsOpen()) gdClose(); else if(dealIsOpen()) dealTryClose(); else if(mvIsOpen()) mvClose(); else if(rqIsOpen()) reqClose(); else if(stallIsOpen()) stallClose(); else closeDetail(); } });
+  document.addEventListener('keydown',e=>{ if(zoomOpen){ zoomKey(e); return; } if(gdIsOpen()){ if(e.key==='Escape'){ gdClose(); return; } if(e.key==='ArrowRight'){ gdGo(gdStep+1); return; } if(e.key==='ArrowLeft'){ gdGo(gdStep-1); return; } } if(e.key==='Escape'){ if(fbIsOpen()){ fbClose(); return; } if(spkIsOpen()){ studyPickerClose(); return; } if(studyFocusActive()&&!$('#modalBack').classList.contains('show')&&!zoomOpen){ if(session.mode==='pitch') exitPitchDrill(); else endSession(); return; } if(dealIsOpen()){ dealTryClose(); return; } if(mvIsOpen()){ mvClose(); return; } if(stallIsOpen()){ stallClose(); return; } if(rqIsOpen()){ reqClose(); return; } closeBrochure(); closeDetail(); } if(detailId&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||'')){ if(e.key==='ArrowLeft'){navigateToSibling(-1);} else if(e.key==='ArrowRight'){navigateToSibling(1);} }
     // Session keys never act behind a sheet, and Enter/Space/→ on a focused control belong to that control.
     const onCtl=/^(BUTTON|A|SUMMARY|INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||'');
     if(session&&route==='study'&&!$('#modalBack').classList.contains('show')&&!(onCtl&&(e.key==='Enter'||e.key===' '||e.key==='ArrowRight'))){
