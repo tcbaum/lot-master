@@ -7703,10 +7703,10 @@ function dealPickupSoon(d){ if(!d.pickup_at||!dealActive(d)) return false; const
 /* ---- loading and live updates ---- */
 function dealsStart(){
   if(!supabaseClient||!authUser) return;
-  dealsFetch(); movesFetch(); reqFetch(); vinsFetch(); nuFetch();
+  lmSandboxSave(); dealsFetch(); movesFetch(); reqFetch(); vinsFetch(); nuFetch(); lmRefreshAt=Date.now();
   clearInterval(dealsTimer);
-  dealsTimer=setInterval(()=>{ if(document.visibilityState==='visible') dealsFetch(); },120000);   // backup for a dropped live connection
-  if(!dealsStart._vis){ dealsStart._vis=true; document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&authUser&&Date.now()-(dealsState().fetchedAt||0)>30000) dealsFetch(); }); }
+  dealsTimer=setInterval(()=>{ if(document.visibilityState==='visible') lmRefreshAll(); },LM_REFRESH_MS);   // safety net for a dropped live connection
+  if(!dealsStart._vis){ dealsStart._vis=true; document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&authUser&&Date.now()-lmRefreshAt>5000) lmRefreshAll(); }); }
   if(!dealsChannel&&supabaseClient.channel){
     try{
       const kick=()=>{ clearTimeout(dealsStart._t); dealsStart._t=setTimeout(()=>dealsFetch(true),400); };
@@ -7722,6 +7722,9 @@ function dealsStart(){
     }catch(_){ dealsChannel=null; }
   }
 }
+const LM_REFRESH_MS=30000; let lmRefreshAt=0;
+function lmRefreshAll(){ lmRefreshAt=Date.now(); dealsFetch(); movesFetch(); reqFetch(); nuFetch(); }
+Object.assign(window,{lmRefreshAll,lmSandboxSave});
 function dealsStop(){
   clearInterval(dealsTimer); dealsTimer=null;
   if(dealsChannel&&supabaseClient){ try{ supabaseClient.removeChannel(dealsChannel); }catch(_){ } }
@@ -8438,17 +8441,27 @@ function modeChipHtml(){
   const sb=lmSandbox(), r=lmRole();
   return `<button class="mode-chip${sb?' sbx':''}" onclick="go('settings')" aria-label="Viewing as ${ROLE_LABEL[r]}${sb?', sandbox on':''}. Change in Settings">${esc(ROLE_LABEL[r])}${sb?' · Sandbox':''}</button>`;
 }
+/* Live updates (19 Dec): Realtime carries no request headers, so the database's Sandbox rule also reads the switch saved
+   on the person's account (profiles.sandbox). Saved first on every toggle, and once per session at start. */
+let lmSandboxSaved=null;
+async function lmSandboxSave(){
+  if(!supabaseClient||!authUser) return true; const on=lmSandbox(); if(lmSandboxSaved===on) return true;
+  try{ const {error}=await supabaseClient.from('profiles').update({sandbox:on}).eq('id',authUser.id); if(error) throw error; lmSandboxSaved=on; return true; }
+  catch(_){ return false; }
+}
 async function setSandbox(on){
   on=!!on; if(on===lmSandbox()) return;
   const cur={lotLayout:state.lotLayout||null, lotPresence:state.lotPresence||null};   // each sheet keeps its own copy
   if(on){ state.lotLive=cur; state.lotLayout=(state.lotSbx||{}).lotLayout||null; state.lotPresence=(state.lotSbx||{}).lotPresence||{map:{}}; }
   else { state.lotSbx=cur; state.lotLayout=(state.lotLive||{}).lotLayout||null; state.lotPresence=(state.lotLive||{}).lotPresence||{map:{}}; }
   state.settings.sandbox=on;
+  const saved=lmSandboxSave();
   state.deals={list:[],events:[],changes:[],fetchedAt:0,seenAt:null};
-  mvMoves=[]; rqList=[]; lotMapSel=null;
+  mvMoves=[]; rqList=[]; nuMarks=[]; lotMapSel=null;
   saveState(); render();
   toast(on?'Sandbox on: practice data from the Sandbox 2026 Lot Map':'Sandbox off: back to the live lot','ok');
   syncLotPresence(); dealsFetch(); movesFetch(); reqFetch(); nuFetch();
+  if(!(await saved)) setTimeout(()=>toast('Live updates may lag until your Sandbox switch can save to your account.','warn'),1200);
 }
 async function sandboxSyncNow(btn){
   if(btn) btn.disabled=true;
