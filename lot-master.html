@@ -1800,7 +1800,8 @@ html.sbx .main{box-shadow:inset 0 3px 0 var(--amber,#f4b400)}
 .arv-next .btn{min-height:52px;justify-content:flex-start}
 .vck .btn,.vck .input,.undo .btn,.nu-card .btn,#nuList .btn,#svNext .btn{min-height:44px}
 .nu-row .rq-main{min-width:0;flex:1 1 auto}.nu-row .rq-top{flex-wrap:wrap}.nu-row .rq-top b{overflow-wrap:anywhere;white-space:normal}.nu-row .rq-acts{flex:none}
-.dl-vin{display:block;font-size:13px}.lm-vin{margin:-2px 0 4px;font-size:13px;font-weight:600}
+.dl-vin{display:block;font-size:13px}
+.lotso-note{display:flex;gap:8px;align-items:center;margin:0 0 10px;padding:8px 12px;border-radius:10px;font-size:14px;color:var(--amber-ink);background:color-mix(in srgb,var(--amber) 16%,var(--card))}.lotso-note svg{width:18px;height:18px;flex:none}.lm-vin{margin:-2px 0 4px;font-size:13px;font-weight:600}
 .nu-top{display:flex;gap:10px;align-items:flex-start}.nu-main{min-width:0}.nu-why{font-size:14px;margin-top:2px}
 .nu-who{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:var(--amber-ink);background:color-mix(in srgb,var(--amber) 18%,var(--card));border-radius:7px;padding:2px 8px}
 .nu-who.mine{color:var(--mint-ink);background:color-mix(in srgb,var(--mint) 18%,var(--card))}.nu-all{margin-top:8px}
@@ -3568,7 +3569,8 @@ function lmPendDone(p){   // has the sheet caught up with this pending move?
 }
 function lmPendLive(){
   const now=Date.now(), sb=!!lmSandbox(), n=lmPend.length;
-  lmPend=lmPend.filter(p=>now-p.at<LM_PEND_MS&&!(p.sandbox===sb&&lmPendDone(p)));
+  const refused=p=>mvMoves.some(m=>m.lotso_ok===false&&Date.parse(m.at)>=p.at-120000&&(p.stock?String(m.stock||'')===p.stock:(m.area===p.area&&m.stall===p.stall)));
+  lmPend=lmPend.filter(p=>now-p.at<LM_PEND_MS&&!(p.sandbox===sb&&(lmPendDone(p)||refused(p))));
   if(lmPend.length!==n) lmPendV++;
   return lmPend.filter(p=>p.sandbox===sb);
 }
@@ -3923,7 +3925,7 @@ function viewMap(){
   const filters=(lmRole()==='sales'?['all','arrived','photos','incoming','off','repair','requests','todo']:['all','arrived','incoming','repair','requests','off','todo','photos']).map(k=>[k,FL[k]]);
   const cnt=k=>spots.filter(s=>lotInFilter(s,k)).length;
   const open=lotMapSearchOpen||!!lotMapQuery;
-  return `<div class="lotmap" id="lotmap">
+  return `<div class="lotmap" id="lotmap">${lotsoNoteHtml()}
     <div class="lm-bar${open?' searching':''}">
       ${open?`<div class="search lm-search">${svg(I.browse)}<input id="lmq" type="search" placeholder="Stock # or model" value="${esc(lotMapQuery)}" aria-label="Find a unit on the lot" enterkeyhint="search"><button class="lm-iconbtn lm-search-x" onclick="lotMapSearch(false)" aria-label="Close search">${svg(I.x)}</button></div>`
         :`<h1>Lot map</h1><button class="lm-iconbtn" onclick="lotMapSearch(true)" aria-label="Find a unit on the lot">${svg(I.browse)}</button>`}
@@ -7718,12 +7720,13 @@ function dealsStart(){
         .on('postgres_changes',{event:'*',schema:'public',table:'lot_moves'},()=>{ clearTimeout(dealsStart._m); dealsStart._m=setTimeout(movesFetch,300); })
         .on('postgres_changes',{event:'*',schema:'public',table:'move_requests'},()=>{ clearTimeout(dealsStart._q); dealsStart._q=setTimeout(reqFetch,300); })
         .on('postgres_changes',{event:'*',schema:'public',table:'move_marks'},()=>{ clearTimeout(dealsStart._k); dealsStart._k=setTimeout(nuFetch,300); })
+        .on('postgres_changes',{event:'*',schema:'public',table:'lotso_health'},()=>{ clearTimeout(dealsStart._h); dealsStart._h=setTimeout(lotsoHealthFetch,300); })
         .subscribe();
     }catch(_){ dealsChannel=null; }
   }
 }
 const LM_REFRESH_MS=30000; let lmRefreshAt=0;
-function lmRefreshAll(){ lmRefreshAt=Date.now(); dealsFetch(); movesFetch(); reqFetch(); nuFetch(); }
+function lmRefreshAll(){ lmRefreshAt=Date.now(); dealsFetch(); movesFetch(); reqFetch(); nuFetch(); lotsoHealthFetch(); }
 Object.assign(window,{lmRefreshAll,lmSandboxSave});
 function dealsStop(){
   clearInterval(dealsTimer); dealsTimer=null;
@@ -8644,7 +8647,7 @@ function mvPostLabel(m){
 const mvUndoKey=m=>m.stock?'s'+m.stock:(m.area&&m.stall?'t'+m.area+m.stall:null);
 function mvCanUndo(m,moves,now){
   if(!['service','forklift'].includes(lmRole())||!lmSandbox()) return false;
-  if(!m||!m.id||!m.posted||!m.sandbox||m.move==='undo'||!mvUndoKey(m)) return false;
+  if(!m||!m.id||!m.posted||!m.sandbox||m.move==='undo'||m.lotso_ok===false||!mvUndoKey(m)) return false;
   if(moves.some(x=>x.undo_of===m.id&&x.posted)) return false;
   if(now-Date.parse(m.at)>24*3600e3) return false;
   const latest=moves.filter(x=>x.posted&&x.move!=='undo'&&mvUndoKey(x)===mvUndoKey(m)).sort((a,b)=>b.at.localeCompare(a.at))[0];
@@ -8685,9 +8688,12 @@ async function mvUndoGo(){
 }
 Object.assign(window,{mvCanUndo,mvUndoAsk,mvUndoGo,undoClose});
 function mvStatus(m){ return lotRaw(()=>mvStatusSheet(m)); }
+/* Lotso reports back (19 Dec): lotso-report stamps each Lot Master move with what Lotso did (lotso_ok, lotso_result). */
+const lotsoWhy=r=>String(r||'').replace(/^(skipped|can't undo|can't)\s*:\s*/i,'').replace(/^./,c=>c.toUpperCase()).replace(/^#/,'#');
 function mvStatusSheet(m){
   if(!m.posted) return ['clay','Didn’t post'];
-  if(m.move==='undo') return ['mint','Sent to Lotso'];
+  if(m.lotso_ok===false) return ['clay','Lotso couldn’t: '+lotsoWhy(m.lotso_result)];
+  if(m.move==='undo') return m.lotso_ok===true?['mint','Undone on the sheet']:['amber','Waiting on Lotso'];
   if(m.id&&mvMoves.some(x=>x.undo_of===m.id&&x.posted)) return ['muted','Undone'];
   const stallPost=m.move==='occupy'||m.move==='free';
   if(stallPost){ const t=stallGet(m.area,m.stall); if(t&&(m.move==='occupy')===(t.customer!=null)) return ['mint','On the map']; }
@@ -8696,7 +8702,22 @@ function mvStatusSheet(m){
   const i=mvMoves.indexOf(m), newer=i>0?mvMoves.slice(0,i):mvMoves.filter(x=>x.at>m.at);   // newest first
   const later=newer.find(x=>stallPost?((x.move==='occupy'||x.move==='free')&&x.area===m.area&&x.stall===m.stall):(x.stock&&x.stock===m.stock));
   if(later) return ['muted','Replaced by a later move'];
+  if(m.lotso_ok===true) return ['mint','Written to the sheet'];
   return (Date.now()-Date.parse(m.at))>20*60000?['clay','Not on the map yet']:['amber','Waiting on the Lot Map'];
+}
+let lotsoHealth=null;
+async function lotsoHealthFetch(){
+  if(!supabaseClient||!authUser||!lmSandbox()) return;
+  try{ const {data,error}=await supabaseClient.from('lotso_health').select('queued,oldest_at,seen_at').eq('id',1).maybeSingle(); if(error) throw error; lotsoHealth=data||null; if(route==='move'||route==='map') render(); }catch(_){ }
+}
+function lotsoNoteHtml(){
+  const h=lotsoHealth; if(!h||!lmSandbox()) return '';
+  const now=Date.now(), mins=t=>Math.max(1,Math.round((now-Date.parse(t))/60000));
+  let t='';
+  if(h.queued>=2&&h.oldest_at&&now-Date.parse(h.oldest_at)>60000) t=`The Lot Map is running behind: ${h.queued} moves waiting on Google Sheets.`;
+  else if(h.seen_at&&now-Date.parse(h.seen_at)>3*60000&&mvMoves.some(m=>m.by_id===dealMe()&&now-Date.parse(m.at)<30*60000&&mvStatus(m)[0]==='amber'))
+    t=`Lotso hasn’t checked in for ${mins(h.seen_at)} min. Moves will land when it’s back.`;
+  return t?`<p class="lotso-note" role="status">${svg(I.alert)} ${esc(t)}</p>`:'';
 }
 async function movesFetch(){
   if(!supabaseClient||!authUser) return;
@@ -9273,7 +9294,7 @@ function viewMove(){
   const nuN=nuJobs().length;
   const tiles=[opsTile(todayN,todayN===1?'Pick-up today':'Pick-ups today','clay',"svJump('mvToMove')"),opsTile(active.length,'Active deals','',"svJump('mvToMove')"),opsTile(nuN,'Next up','amber',"svJump('nuCard')")];
   const search=`<div class="search mv-search">${svg(I.browse)}<input id="mvq" type="search" placeholder="Stock # or model, like 3483 or 151BH" value="${esc(mvQuery)}" aria-label="Find a unit by stock number or model" oninput="mvQuery=this.value;mvRenderResults();mvSearchSync()" enterkeyhint="search" autocomplete="off"></div>`;
-  const hero=opsHeroHtml(points,nuN?cta.replace('btn btn-primary btn-mission','btn btn-mission'):cta,tiles,lotLayout()?opsBaysHtml():'')+nuCardHtml();
+  const hero=lotsoNoteHtml()+opsHeroHtml(points,nuN?cta.replace('btn btn-primary btn-mission','btn btn-mission'):cta,tiles,lotLayout()?opsBaysHtml():'')+nuCardHtml();
   if(!lotLayout()) return hero+search+`<div class="panel panel-pad"><p style="margin:0">The lot map hasn’t loaded yet. Check your connection and try again in a minute.</p></div>`;
   return `<div id="mvHero"${mvQuery.trim()?' hidden':''}>${hero}</div>`+search+`<div id="mvResults">${mvResultsHtml(res)}</div><div id="mvRest"${mvQuery.trim()?' hidden':''}>${mvQuery.trim()?'':mvRestHtml()}</div>`;
 }
