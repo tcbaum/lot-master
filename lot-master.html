@@ -7677,7 +7677,16 @@ function dealRole(){ return (state.settings&&state.settings.dealRole)==='service
 function dealMe(){ return authUser&&authUser.id||null; }
 function dealMyName(){ const r=lotMyRep(); return currentRepName()||(r&&r.name)||String((authUser&&authUser.email)||'').split('@')[0]||'Someone'; }
 function dealUnit(d){ const s=String(d&&d.stock||''); return s?state.units.find(u=>String(u.stock||'').replace(/\D/g,'')===s)||null:null; }
-function dealTitle(d){ const u=dealUnit(d); if(u){ const y=unitYear(u); return (y?y+' ':'')+(u.model||unitTitle(u)); } return d.model||'Unit'; }
+// A sold unit leaves the price list, so the inventory can lose its stock #: fall back to the model the Lot Map shows for it (19 Dec)
+function lotModelOf(stock){
+  const s=String(stock||'').replace(/\D/g,''), L=lotLayoutRaw(); if(!s||!L) return '';
+  for(const sp of L.spots||[]) if(String(sp.belongs||sp.stock||'')===s&&sp.model) return sp.model;
+  for(const a of Object.values(L.areas||{})){ for(const sp of a.spots||[]) if(String(sp.stock||'')===s&&sp.model) return sp.model; for(const u of a.units||[]) if(String(u.stock)===s&&u.model) return u.model; }
+  for(const g of L.dups||[]) for(const u of g.units||[]) if(String(u.stock)===s&&u.model) return u.model;
+  for(const u of L.offProperty||[]) if(String(u.stock)===s&&u.model) return u.model;
+  const m=(typeof mvMoves!=='undefined'?mvMoves:[]).find(x=>String(x.stock||'')===s&&x.model); return m?m.model:'';
+}
+function dealTitle(d){ const u=dealUnit(d); if(u){ const y=unitYear(u); return (y?y+' ':'')+(u.model||unitTitle(u)); } return d.model||lotModelOf(d.stock)||'Unit'; }
 function dealSub(d){ const u=dealUnit(d); return u?[u.manufacturer,u.productLine].filter(Boolean).join(' · '):''; }
 function dealActive(d){ return d.stage!=='cancelled'&&!d.completed_at; }
 function dealMyEmail(){ return String((authUser&&authUser.email)||storedAuthEmail()||'').toLowerCase(); }
@@ -8404,7 +8413,7 @@ async function dealStart(btn){
   let newId=null;
   if(btn) btn.disabled=true;
   const ok=await dealWrite(async()=>{
-    const {data,error}=await sbx(supabaseClient.from('deals').insert({sandbox:lmSandbox(),stock:s,model:u?(u.model||unitTitle(u)):null,stage:'sold',stage_at:{sold:new Date().toISOString()},rep_id:dealMe(),rep_name:dealMyName(),rep_email:dealMyEmail()||null,source:'app'})).select();
+    const {data,error}=await sbx(supabaseClient.from('deals').insert({sandbox:lmSandbox(),stock:s,model:u?(u.model||unitTitle(u)):(lotModelOf(s)||null),stage:'sold',stage_at:{sold:new Date().toISOString()},rep_id:dealMe(),rep_name:dealMyName(),rep_email:dealMyEmail()||null,source:'app'})).select();
     if(error) throw /duplicate|unique/i.test(error.message||'')?new Error(`stock #${s} already has an active deal`):error;
     newId=data&&data[0]&&data[0].id; if(newId) await dealLog(newId,'created',{stage:'sold'});
   },'Deal started');
@@ -8423,7 +8432,7 @@ function dealRowHtml(u){
 window.openDeal=openDeal; window.dealClose=dealClose; window.setDealsTab=setDealsTab; window.dealClaim=dealClaim; window.dealEdit=dealEdit;
 window.dealSaveDetails=dealSaveDetails; window.dealFillFromPaste=dealFillFromPaste; window.dealDraftSet=dealDraftSet; window.dealToggleItem=dealToggleItem;
 window.dealChangeStatus=dealChangeStatus; window.dealSendNote=dealSendNote; window.dealSetStage=dealSetStage; window.dealDeliver=dealDeliver;
-window.dealPickedUp=dealPickedUp; window.dealCancel=dealCancel; window.dealReopen=dealReopen; window.dealDismissFlag=dealDismissFlag;
+window.lotModelOf=lotModelOf; window.dealPickedUp=dealPickedUp; window.dealCancel=dealCancel; window.dealReopen=dealReopen; window.dealDismissFlag=dealDismissFlag;
 window.openDealStart=openDealStart; window.dealStart=dealStart; window.dealStartPeek=dealStartPeek;
 window.dealRefreshSheet=dealRefreshSheet;
 
