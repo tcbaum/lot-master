@@ -8497,12 +8497,29 @@ async function lmRoleFetch(){
   finally{ lmRoleBusy=false; }
 }
 let lmRoleErr=false;
+// Request access: an access note to Taylor through the feedback channel (emailed to feedback@lotmaster.pro)
+let lmAccessErr='';
+async function lmRequestAccess(btn){
+  if(!supabaseClient||!authUser) return; if(btn) btn.disabled=true; lmAccessErr='';
+  try{
+    const {data}=await supabaseClient.auth.getSession(); const tok=data&&data.session&&data.session.access_token; if(!tok) throw new Error('Sign in again, then request access.');
+    const em=String(authUser.email||'').toLowerCase(), nm=currentRepName()||(authUser.user_metadata&&(authUser.user_metadata.display_name||authUser.user_metadata.full_name))||em;
+    const r=await fetch(`${SUPABASE_URL}/functions/v1/send-feedback`,{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+tok},
+      body:JSON.stringify({kind:'missing',message:`Access request: ${nm} (${em}) signed in but isn’t on the team list. Add them in Settings → Team with their role.`,context:fbContext()})});
+    const out=await r.json().catch(()=>({})); if(!r.ok||!out.ok) throw new Error(out.error||`Couldn’t send (error ${r.status}). Try again.`);
+    state.settings.accessAskedFor=em; saveState(); toast('Request sent to Taylor','ok');
+  }catch(e){ lmAccessErr=(e&&e.message)||'Couldn’t send. Try again.'; }
+  finally{ render(); }
+}
+window.lmRequestAccess=lmRequestAccess;
 function roleGateHtml(g){
-  const none=g==='none';
+  const none=g==='none', asked=!!(authUser&&state.settings.accessAskedFor===String(authUser.email||'').toLowerCase());
   return `<section class="panel role-gate" role="status"><div class="panel-pad">
     <h2>${none?'Your role isn’t set up yet':'Checking your role…'}</h2>
-    <p class="muted">${none?'Ask Taylor to add you to the team list. Once he does, Lot Master opens to your tabs.':(lmRoleErr?'Lot Master needs a connection the first time to find your role. Check your signal, then try again.':'One moment while Lot Master finds your role.')}</p>
-    <div class="role-gate-acts"><button class="btn btn-primary" onclick="lmRoleErr=false;lmRoleFetch();render()">Check again</button>
+    <p class="muted">${none?(asked?'Request sent. Lot Master opens to your tabs as soon as Taylor adds you.':'Request access, and Taylor adds you to the team list. Then Lot Master opens to your tabs.'):(lmRoleErr?'Lot Master needs a connection the first time to find your role. Check your signal, then try again.':'One moment while Lot Master finds your role.')}</p>
+    ${none&&lmAccessErr?`<p class="tm-err" role="alert">${esc(lmAccessErr)}</p>`:''}
+    <div class="role-gate-acts">${none&&!asked?`<button class="btn btn-primary" onclick="lmRequestAccess(this)">Request access</button><button class="btn" onclick="lmRoleFetch()">Check again</button>`
+      :`<button class="btn btn-primary" onclick="lmRoleErr=false;lmRoleFetch();render()">Check again</button>`}
     <button class="btn" onclick="authSignOut()">Sign out</button></div>
   </div></section>`;
 }
