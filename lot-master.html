@@ -7775,7 +7775,10 @@ async function dealsFetch(live){
       events=ev.data||[]; changes=ch.data||[];
     }
     const ds=dealsState(), before=new Set(ds.events.map(e=>e.id)), hadAny=ds.fetchedAt>0;
-    ds.list=keep; ds.events=events; ds.changes=changes; ds.fetchedAt=Date.now();
+    const same=hadAny&&!lmChanged('deals',[keep,events,changes]);
+    ds.fetchedAt=Date.now();
+    if(same){ dealsLoadErr=null; return; }   // nothing new: leave the screen alone
+    ds.list=keep; ds.events=events; ds.changes=changes;
     if(ds.seenAt==null) ds.seenAt=new Date().toISOString();   // first load on this device: nothing counts as new
     saveState();
     if(hadAny&&live){ const fresh=events.filter(e=>!before.has(e.id)&&dealEventRelevant(e)); if(fresh.length) dealToast(fresh); }
@@ -8715,9 +8718,14 @@ function mvStatusSheet(m){
   return (Date.now()-Date.parse(m.at))>20*60000?['clay','Not on the map yet']:['amber','Waiting on the Lot Map'];
 }
 let lotsoHealth=null;
+// Live refreshes (Realtime and the 30 s safety net) redraw only when the data really changed: an unchanged redraw
+// rebuilds the screen and reloads its pictures, which reads as a blink every few seconds.
+const lmLast={};
+function lmChanged(k,v){ let j; try{ j=JSON.stringify(v); }catch(_){ return true; } if(lmLast[k]===j) return false; lmLast[k]=j; return true; }
+window.lmChanged=lmChanged;
 async function lotsoHealthFetch(){
   if(!supabaseClient||!authUser||!lmSandbox()) return;
-  try{ const {data,error}=await supabaseClient.from('lotso_health').select('queued,oldest_at,seen_at').eq('id',1).maybeSingle(); if(error) throw error; lotsoHealth=data||null; if(route==='move'||route==='map') render(); }catch(_){ }
+  try{ const {data,error}=await supabaseClient.from('lotso_health').select('queued,oldest_at,seen_at').eq('id',1).maybeSingle(); if(error) throw error; lotsoHealth=data||null; if((route==='move'||route==='map')&&lmChanged('lotsoNote',lotsoNoteHtml())) render(); }catch(_){ }
 }
 function lotsoNoteHtml(){
   const h=lotsoHealth; if(!h||!lmSandbox()) return '';
@@ -8730,7 +8738,7 @@ function lotsoNoteHtml(){
 }
 async function movesFetch(){
   if(!supabaseClient||!authUser) return;
-  try{ const {data,error}=await sbx(supabaseClient.from('lot_moves').select('*')).order('at',{ascending:false}).limit(40); if(error) throw error; mvMoves=data||[]; if(mvIsOpen()&&mvStep==='sent') mvRefresh(); else opsRerender(); }
+  try{ const {data,error}=await sbx(supabaseClient.from('lot_moves').select('*')).order('at',{ascending:false}).limit(40); if(error) throw error; mvMoves=data||[]; if(!lmChanged('moves',mvMoves)) return; if(mvIsOpen()&&mvStep==='sent') mvRefresh(); else opsRerender(); }
   catch(_){ }
 }
 function mvResultsHtml(res){
@@ -9027,7 +9035,7 @@ let nuErr=null, nuAll=false, nuBusy=false;
 const nuCanUse=()=>['service','forklift'].includes(lmRole());
 async function nuFetch(){
   if(!supabaseClient||!authUser) return;
-  try{ const {data,error}=await sbx(supabaseClient.from('move_marks').select('*')).order('at',{ascending:false}).limit(300); if(error) throw error; nuMarks=data||[]; if(route==='move'||route==='dashboard') opsRerender(); }
+  try{ const {data,error}=await sbx(supabaseClient.from('move_marks').select('*')).order('at',{ascending:false}).limit(300); if(error) throw error; nuMarks=data||[]; if(lmChanged('marks',nuMarks)&&(route==='move'||route==='dashboard')) opsRerender(); }
   catch(_){ }
 }
 const nuLabel=j=>j.place?'Place on lot':j.req&&REQ_LABEL[j.move]?REQ_LABEL[j.move]:((MOVES.find(m=>m[0]===j.move)||[])[1]||j.move);
@@ -9096,6 +9104,7 @@ async function reqFetch(){
     if(error) throw error;
     const before=new Map(rqList.map(r=>[r.id,r.status]));
     rqList=data||[];
+    if(!lmChanged('reqs',rqList)) return;
     // the person who asked hears when it's done
     for(const r of rqList) if(r.by_id===dealMe()&&before.get(r.id)==='open'&&r.status==='done'&&r.done_by_id!==dealMe())
       toast(`#${r.stock} ${REQ_LABEL[r.kind]}: done${r.done_by_name?' by '+r.done_by_name:''}`,'ok');
