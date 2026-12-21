@@ -1613,6 +1613,24 @@ body:has(#modalBack.show) .gd-nudge,body:has(#pdfBack.show) .gd-nudge,body:has(#
 .dl-paste summary svg{width:18px;height:18px;color:var(--brand-ink)}
 .dl-2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 .dl-lab{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:5px}
+/* Role lock (21 Dec): the "role isn't set up" screen, your role, and the Admin team list */
+.role-gate{max-width:520px;margin:12vh auto 0}
+.role-gate h2{margin:0 0 8px;font-size:20px}
+.role-gate-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.role-gate-acts .btn{min-height:44px}
+.role-mine{margin:4px 0 8px;font-weight:700;font-size:16px;color:var(--text)}
+.tm-list{list-style:none;margin:0 0 6px;padding:0}
+.tm-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tm-row:last-child{border-bottom:0}
+.tm-who{display:flex;flex-direction:column;min-width:0}
+.tm-who .muted{font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tm-sel{min-height:44px;width:auto;min-width:118px;flex:0 0 auto}
+.tm-you{font-size:13px;color:var(--muted);white-space:nowrap}
+.tm-add-h{margin:16px 0 8px;font-size:14px}
+.tm-add{display:grid;grid-template-columns:1fr;gap:8px}
+.tm-add .input,.tm-add .btn{min-height:44px}
+@media (min-width:600px){ .tm-add{grid-template-columns:1fr 1.4fr auto auto;align-items:center} }
+.tm-err{color:var(--clay-ink);font-size:13px;margin:8px 0 0}
 .dl-seg{display:inline-flex;gap:4px;padding:4px;border-radius:12px;border:1px solid var(--line);background:var(--card);flex-wrap:wrap}
 .dl-seg-b{min-height:40px;padding:0 14px;border-radius:9px;border:0;background:none;color:var(--text);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .dl-seg-b.on{background:var(--brand-fill);color:#fff}
@@ -3920,7 +3938,7 @@ function viewMap(){
   if(!l) return `<div class="view-head"><div><h1>Lot map</h1></div></div>
     <div class="panel"><div class="empty"><div class="ec">${svg(I.map)}</div><h3>No lot map yet</h3><p>The map appears once the lot map sync has run. Check your connection and try again in a minute.</p><button class="btn" onclick="syncLotPresence()">${svg(I.refresh)} Try again</button></div></div>`;
   const spots=lotSpots().filter(s=>!s.empty);
-  // Chip order per role (Taylor, 16 Dec): sales reach for Photos early; service and forklift for Inbound and Repair.
+  // Chip order per role (Taylor, 16 Dec): sales reach for Photos early; service and porters for Inbound and Repair.
   const FL={all:'All',off:'Off lot',incoming:'Inbound',arrived:'Arrived',photos:'Photos',repair:'Repair',requests:'Requests',todo:'Notes & to-dos'};
   const filters=(lmRole()==='sales'?['all','arrived','photos','incoming','off','repair','requests','todo']:['all','arrived','incoming','repair','requests','off','todo','photos']).map(k=>[k,FL[k]]);
   const cnt=k=>spots.filter(s=>lotInFilter(s,k)).length;
@@ -4539,7 +4557,7 @@ function renderNav(){
       ${svg(n.icon)}<span>${n.label.split(' ')[0]}</span>
     </button>`).join('');
   $('#tbDue').textContent=dc.total+' due';
-  $('#tbDue').hidden=lmRole()!=='sales';
+  $('#tbDue').hidden=lmRole()!=='sales'||!!lmRoleGate();
   const tm=$('#tbMode'), sm=$('#sideMode'); if(tm) tm.innerHTML=modeChipHtml(); if(sm) sm.innerHTML=modeChipHtml();
   document.documentElement.classList.toggle('sbx',lmSandbox());
 }
@@ -4549,6 +4567,8 @@ function renderNav(){
    ============================================================ */
 function render(){
   if(updateGate()){ const gv=$('#view'); if(gv) gv.innerHTML=''; lastRendered=null; gdNudgeHide(); return; }
+  const rg=lmRoleGate();
+  if(rg){ renderNav(); const gv=$('#view'); if(gv) gv.innerHTML=roleGateHtml(rg); lastRendered=null; document.documentElement.classList.remove('map-locked'); return; }
   roleRouteOk();
   renderNav();
   const v=$('#view');
@@ -7433,7 +7453,7 @@ function resetProgress(){ if(!confirm('Are you sure? This will wipe all your fla
    gold (guides/<id>-<n>.webp, captured automatically), a title and two or three lines. Each tab nudges once, the first
    time a rep opens it; bump a guide's v (and set whatsNew) after a major change to that tab and its nudge returns once
    as "What's new". Seen/nudged state lives in state.guides on this device. roles says who sees a guide (list and nudge):
-   Service and Forklift get their own Dashboard and Move guides, and never the sales-only ones. */
+   Service and Porter get their own Dashboard and Move guides, and never the sales-only ones. */
 const GUIDES=[
   {id:'dashboard', tab:'dashboard', roles:['sales'], title:'Dashboard', blurb:'Your day at a glance', icon:'dash', v:2, whatsNew:'One Start button, and your training queue now shows the same count as the top bar.', steps:[
     {t:'Start here every day', b:'The top card tells you what to work on next. Pick a length (1 minute, 3 minutes or everything due), then tap Start Session. Before your first session it says Start Training instead.', alt:'The Dashboard’s top card ringed'},
@@ -7469,7 +7489,7 @@ const GUIDES=[
     {t:'Where it’s parked', b:'The Lot Map line uses the same words as the Map: On lot, Inbound, Arrived, To place, Staged or a service area. Show on map takes you to its spot, and Request a move asks the yard team. A sold unit shows its deal here too.', alt:'The Lot Map and Deal lines ringed'},
     {t:'Pitch scripts and brochure', b:'Switch to Pitch Scripts for the top features and what to say, or open the brochure from the Specs tab.', alt:'The Specs and Pitch Scripts tabs ringed'},
   ]},
-  {id:'map', tab:'map', roles:['sales','service','forklift'], title:'Map', blurb:'Find units and work your lanes', icon:'map', v:1, whatsNew:'', steps:[
+  {id:'map', tab:'map', roles:['sales','service','porter'], title:'Map', blurb:'Find units and work your lanes', icon:'map', v:1, whatsNew:'', steps:[
     {t:'The whole lot', b:'The sales lot, drawn from the lot sheet. Each row shows who looks after it, and your rows are gold.', alt:'A row label ringed on the lot map'},
     {t:'Zoom and move', b:'Pinch or double-tap to zoom, and drag to move around. On a computer, scroll to zoom.', alt:'The lot map ringed'},
     {t:'Filter the map', b:'Tap a filter for units that are off lot, inbound (OTW), arrived, need photos (P) or repair (R), have an open request (yellow dot), or have notes and to-dos, then step through them one by one. Search finds a stock # or model.', alt:'The map filters ringed'},
@@ -7486,16 +7506,16 @@ const GUIDES=[
     {t:'Messages', b:'Talk with service right on the deal. The latest messages show here, and Reply sends yours.', alt:'The messages ringed'},
     {t:'Delivered', b:'Once the unit is delivered, tap Mark delivered, or Delivered, holding for pick-up. Tapped it by mistake? Use Undo in the message, or Reopen the deal from Completed.', alt:'The delivered buttons ringed'},
   ]},
-  {id:'move', tab:'move', roles:['service','forklift'], title:'Move', blurb:'Post moves and work requests', icon:'move', v:4, whatsNew:'Next up: the jobs in order. Claim one so nobody doubles up.', steps:[
+  {id:'move', tab:'move', roles:['service','porter'], title:'Move', blurb:'Post moves and work requests', icon:'move', v:4, whatsNew:'Next up: the jobs in order. Claim one so nobody doubles up.', steps:[
     {t:'Start here', b:'The top card says what’s waiting: requests, replacements to place and staged units, with the Bays board below. Tap Bays to open the service yard on the Map.', alt:'The Move tab’s top card ringed'},
     {t:'Find a unit', b:'Type a stock # or a model like 151BH. Each result says where the unit is right now. Tap it to move it.', alt:'The search box and a result ringed'},
-    {t:'Pick where it’s going', b:'For Service Bay or Walkthrough/Delivery, pick West or South Bays, then an open stall; taken stalls are greyed. On its way? Tap Mark arrived first. Service can tap Ask a driver to do it instead.', alt:'The West and South Bays choice and the stall numbers ringed'},
+    {t:'Pick where it’s going', b:'For Service Bay or Walkthrough/Delivery, pick West or South Bays, then an open stall; taken stalls are greyed. On its way? Tap Mark arrived first. Service can tap Ask a porter to do it instead.', alt:'The West and South Bays choice and the stall numbers ringed'},
     {t:'Review and post', b:'See the exact message and what changes on the Lot Map and the deal, then tap Post. In Sandbox it goes to Sandbox Inventory Control; the live thread opens at launch.', alt:'The message preview and Post button ringed'},
     {t:'Watch it land', b:'The bot writes the move into the lot sheet, usually within seconds. Your move goes from Waiting on the Lot Map to On the map. If it didn’t post, Try again or Copy message.', alt:'The posted confirmation ringed'},
     {t:'Requests', b:'Sales and Service ask here, oldest first. Move it opens the move with the spot already picked, and posting it closes the request. Done is for work that isn’t a move, with Undo for a few seconds.', alt:'A request with Move it and Done ringed'},
     {t:'Staged and sold units', b:'Staged units wait for their next move, and sold units are grouped by their next stop. Tap Move it or a unit to move it on.', alt:'The Staged list ringed'},
   ]},
-  {id:'settings', tab:'settings', roles:['sales','service','forklift'], title:'Settings', blurb:'Preferences, feedback and sync', icon:'settings', v:2, whatsNew:'Force Sync is now Refresh inventory, and Sync my progress is under Account.', steps:[
+  {id:'settings', tab:'settings', roles:['sales','service','porter'], title:'Settings', blurb:'Preferences, feedback and sync', icon:'settings', v:2, whatsNew:'Force Sync is now Refresh inventory, and Sync my progress is under Account.', steps:[
     {t:'Your preferences', b:'Set your name, how many new floorplans and reviews you take on each day, what a flashcard shows first, and light or dark mode.', alt:'Personal preferences ringed'},
     {t:'Guides', b:'Every tab has a short guide like this one. Open them here anytime.', alt:'The Guides list ringed'},
     {t:'Send feedback', b:'Something wrong, missing or slow, or an idea? Send it here, with a screenshot if it helps. It goes straight to the team.', alt:'The Feedback panel ringed'},
@@ -7673,7 +7693,7 @@ const DEAL_FIELDS=[   // what a change request compares, in the order the summar
 let dealOpenId=null, dealMode='view', dealDraft=null, dealBusy=false, dealsTimer=null, dealsChannel=null, dealsFetching=false, dealsRefetch=false;
 let dealsListTab='active', dealConfirmCancel=false, dealConfirmDiscard=false, dealErr=null, dealFieldErr=null, dealFilled=new Set();
 function dealsState(){ if(!state.deals||typeof state.deals!=='object') state.deals={list:[],events:[],changes:[],fetchedAt:0,seenAt:null}; return state.deals; }
-function dealRole(){ return (state.settings&&state.settings.dealRole)==='service'?'service':'sales'; }
+function dealRole(){ return lmRole()==='service'?'service':'sales'; }
 function dealMe(){ return authUser&&authUser.id||null; }
 function dealMyName(){ const r=lotMyRep(); return currentRepName()||(r&&r.name)||String((authUser&&authUser.email)||'').split('@')[0]||'Someone'; }
 function dealUnit(d){ const s=String(d&&d.stock||''); return s?state.units.find(u=>String(u.stock||'').replace(/\D/g,'')===s)||null:null; }
@@ -7714,7 +7734,7 @@ function dealPickupSoon(d){ if(!d.pickup_at||!dealActive(d)) return false; const
 /* ---- loading and live updates ---- */
 function dealsStart(){
   if(!supabaseClient||!authUser) return;
-  lmSandboxSave(); dealsFetch(); movesFetch(); reqFetch(); vinsFetch(); nuFetch(); lmRefreshAt=Date.now();
+  lmRoleFetch(); lmSandboxSave(); dealsFetch(); movesFetch(); reqFetch(); vinsFetch(); nuFetch(); lmRefreshAt=Date.now();
   clearInterval(dealsTimer);
   dealsTimer=setInterval(()=>{ if(document.visibilityState==='visible') lmRefreshAll(); },LM_REFRESH_MS);   // safety net for a dropped live connection
   if(!dealsStart._vis){ dealsStart._vis=true; document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&authUser&&Date.now()-lmRefreshAt>5000) lmRefreshAll(); }); }
@@ -7735,7 +7755,7 @@ function dealsStart(){
   }
 }
 const LM_REFRESH_MS=30000; let lmRefreshAt=0;
-function lmRefreshAll(){ lmRefreshAt=Date.now(); dealsFetch(); movesFetch(); reqFetch(); nuFetch(); lotsoHealthFetch(); }
+function lmRefreshAll(){ lmRefreshAt=Date.now(); lmRoleFetch(); if(lmIsAdmin()&&route==='settings') lmTeamFetch(); dealsFetch(); movesFetch(); reqFetch(); nuFetch(); lotsoHealthFetch(); }
 Object.assign(window,{lmRefreshAll,lmSandboxSave});
 function dealsStop(){
   clearInterval(dealsTimer); dealsTimer=null;
@@ -8440,21 +8460,59 @@ window.openDealStart=openDealStart; window.dealStart=dealStart; window.dealStart
 window.dealRefreshSheet=dealRefreshSheet;
 
 /* ---------- Roles, sandbox, Service dashboard, Move tab ----------
-   Roles: Sales, Service and Forklift each see only their tabs. For demos anyone can switch in Settings (View as);
-   locking roles to people comes later. Sandbox: a switch that points Lot Master at the Sandbox 2026 Lot Map and its
+   Roles (locked 21 Dec): each account's role comes only from the employee list (public.employees, by work email):
+   Sales, Service, Porter or Admin. Nobody picks a role. Admin (Taylor) views the app as any role (View as) and sets
+   everyone's role in Settings; an account not on the list sees "Your role isn't set up yet" and no tabs. Sandbox: a switch that points Lot Master at the Sandbox 2026 Lot Map and its
    practice deals and moves (the database shows sandbox rows only to requests carrying x-lm-sandbox: 1). The Move tab
    posts a unit move to Inventory Control through the post-move Edge Function (sandbox only until launch); the sheet's
    writer (Grok, or Lotso in sandbox) updates the Lot Map and the next sync confirms it here. */
-const ROLE_TABS={sales:['dashboard','study','browse','map','deals','settings'], service:['dashboard','deals','move','map','settings'], forklift:['move','map','settings']};
-const ROLE_LABEL={sales:'Sales',service:'Service',forklift:'Forklift'};
-function lmRole(){ const r=state.settings&&state.settings.dealRole; return r==='service'||r==='forklift'?r:'sales'; }
-function navItems(){ return ROLE_TABS[lmRole()].map(id=>NAV.find(n=>n.id===id)).filter(Boolean); }
+const ROLE_TABS={sales:['dashboard','study','browse','map','deals','settings'], service:['dashboard','deals','move','map','settings'], porter:['move','map','settings']};
+const ROLE_LABEL={sales:'Sales',service:'Service',porter:'Porter',admin:'Admin'};
+const ROLE_KEYS=['sales','service','porter'];
+// The signed-in person's role from the employee list: sales|service|porter|admin, 'none' (not on the list), or
+// undefined until the first check. Remembered on the device so the app opens offline.
+function lmMyRole(){
+  const st=state.settings||{}, me=String((authUser&&authUser.email)||'').toLowerCase();
+  if(st.myRoleFor&&me&&st.myRoleFor!==me) return undefined;   // remembered for another account on this device
+  const r=st.myRole; return r==='forklift'?'porter':r;
+}
+function lmIsAdmin(){ return lmMyRole()==='admin'; }
+function lmRoleGate(){ if(!authUser) return null; const r=lmMyRole(); if(r==='admin'||ROLE_KEYS.includes(r)) return null; return r==='none'?'none':'loading'; }
+// The role the app acts as: the person's own role, or for Admin the role picked under View as (Sales by default).
+function lmRole(){
+  const m=lmMyRole(); if(ROLE_KEYS.includes(m)) return m;
+  if(m==='admin'){ let v=state.settings&&state.settings.dealRole; if(v==='forklift') v='porter'; return ROLE_KEYS.includes(v)?v:'sales'; }
+  return 'sales';
+}
+function navItems(){ return lmRoleGate()?[]:ROLE_TABS[lmRole()].map(id=>NAV.find(n=>n.id===id)).filter(Boolean); }
+let lmRoleBusy=false;
+async function lmRoleFetch(){
+  if(!supabaseClient||!authUser||lmRoleBusy) return; lmRoleBusy=true;
+  try{
+    const em=String(authUser.email||'').trim().toLowerCase();
+    const {data,error}=await supabaseClient.from('employees').select('role').eq('email',em).maybeSingle(); if(error) throw error;
+    const r=(data&&data.role)||'none';
+    if(r!==state.settings.myRole||state.settings.myRoleFor!==em){ state.settings.myRole=r; state.settings.myRoleFor=em; saveState(); render(); if(r==='admin') lmTeamFetch(); }
+  }catch(_){ if(lmRoleGate()==='loading'){ lmRoleErr=true; render(); } }
+  finally{ lmRoleBusy=false; }
+}
+let lmRoleErr=false;
+function roleGateHtml(g){
+  const none=g==='none';
+  return `<section class="panel role-gate" role="status"><div class="panel-pad">
+    <h2>${none?'Your role isn’t set up yet':'Checking your role…'}</h2>
+    <p class="muted">${none?'Ask Taylor to add you to the team list. Once he does, Lot Master opens to your tabs.':(lmRoleErr?'Lot Master needs a connection the first time to find your role. Check your signal, then try again.':'One moment while Lot Master finds your role.')}</p>
+    <div class="role-gate-acts"><button class="btn btn-primary" onclick="lmRoleErr=false;lmRoleFetch();render()">Check again</button>
+    <button class="btn" onclick="authSignOut()">Sign out</button></div>
+  </div></section>`;
+}
 function lmSandbox(){ return !!(state.settings&&state.settings.sandbox); }
 function sbx(q){ return lmSandbox()&&q&&typeof q.setHeader==='function'?q.setHeader('x-lm-sandbox','1'):q; }
-function roleRouteOk(){ const t=ROLE_TABS[lmRole()]; if(!t.includes(route)){ route=t[0]; session=null; } }
+function roleRouteOk(){ if(lmRoleGate()) return; const t=ROLE_TABS[lmRole()]; if(!t.includes(route)){ route=t[0]; session=null; } }
 function modeChipHtml(){
-  const sb=lmSandbox(), r=lmRole();
-  return `<button class="mode-chip${sb?' sbx':''}" onclick="go('settings')" aria-label="Viewing as ${ROLE_LABEL[r]}${sb?', sandbox on':''}. Change in Settings">${esc(ROLE_LABEL[r])}${sb?' · Sandbox':''}</button>`;
+  if(lmRoleGate()) return '';
+  const sb=lmSandbox(), r=lmRole(), a=lmIsAdmin(), t=a?`Admin · ${ROLE_LABEL[r]}`:ROLE_LABEL[r];
+  return `<button class="mode-chip${sb?' sbx':''}" onclick="go('settings')" aria-label="${a?'Admin, viewing as '+ROLE_LABEL[r]:'Your role: '+ROLE_LABEL[r]}${sb?', sandbox on':''}. Open Settings">${esc(t)}${sb?' · Sandbox':''}</button>`;
 }
 /* Live updates (19 Dec): Realtime carries no request headers, so the database's Sandbox rule also reads the switch saved
    on the person's account (profiles.sandbox). Saved first on every toggle, and once per session at start. */
@@ -8485,7 +8543,8 @@ async function sandboxSyncNow(btn){
   finally{ if(btn) btn.disabled=false; syncLotPresence(); dealsFetch(); }
 }
 function setDealRole(r){
-  state.settings.dealRole=r==='service'||r==='forklift'?r:'sales'; saveState();
+  if(!lmIsAdmin()) return;   // View as is Admin-only
+  state.settings.dealRole=ROLE_KEYS.includes(r)?r:'sales'; saveState();
   roleRouteOk(); render();
   const b=$(`.dl-seg-b[onclick*="setDealRole('${state.settings.dealRole}')"]`); if(b) b.focus({preventScroll:true});
 }
@@ -8494,18 +8553,69 @@ function dealsSettingsHtml(){
   const opt=(k,t)=>`<button type="button" role="radio" aria-checked="${r===k}" class="dl-seg-b${r===k?' on':''}" onclick="setDealRole('${k}')">${t}</button>`;
   const what={sales:'Dashboard, Study, Browse, Map and Deals: learn the floorplans, look up units, claim deals and request changes.',
     service:'A service dashboard, Deals, Move and Map: watch every deal, check off service items, handle change requests and report moves.',
-    forklift:'Move and Map: find a unit and report its move in a few taps.'}[r];
+    porter:'Move and Map: find a unit and report its move in a few taps.'}[r];
   return `<div class="panel" style="margin:0 0 18px">
-    <div class="panel-head"><h3>Role and sandbox</h3><span class="sub">For demos: switch roles freely. Roles get assigned to people at launch.</span></div>
+    <div class="panel-head"><h3>Role and sandbox</h3><span class="sub">${lmIsAdmin()?'You’re Admin: view the app as any role and set everyone’s role below.':'Your role comes from the team list. Ask Taylor to change it.'}</span></div>
     <div class="panel-pad">
-      <span class="dl-lab" id="dlRoleLab">View as</span>
-      <div class="dl-seg" role="radiogroup" aria-labelledby="dlRoleLab">${opt('sales','Sales')}${opt('service','Service')}${opt('forklift','Forklift')}</div>
+      ${lmIsAdmin()?`<span class="dl-lab" id="dlRoleLab">View as</span>
+      <div class="dl-seg" role="radiogroup" aria-labelledby="dlRoleLab">${opt('sales','Sales')}${opt('service','Service')}${opt('porter','Porter')}</div>`
+      :`<span class="dl-lab">Your role</span><p class="role-mine">${esc(ROLE_LABEL[r])}</p>`}
       <p class="muted" style="font-size:12.5px;margin:8px 0 16px">${what}</p>
       <div class="sbx-row">
         <div><b>Sandbox</b><p class="muted" style="font-size:12.5px;margin:2px 0 0">${sb?'On: the Map, Deals and Move use the Sandbox 2026 Lot Map and Sandbox Inventory Control. Real deals and the live thread aren’t touched.':'Practice with the Sandbox 2026 Lot Map and Sandbox Inventory Control, kept apart from real deals.'}</p></div>
         <button class="sw${sb?' on':''}" role="switch" aria-checked="${sb}" aria-label="Sandbox" onclick="setSandbox(${!sb})"><span></span></button>
       </div>
       ${sb?`<button class="btn" style="margin-top:12px" onclick="sandboxSyncNow(this)">${svg(I.refresh)} Read the sandbox sheet now</button>`:''}
+    </div></div>${lmIsAdmin()?teamHtml():''}`;
+}
+window.setDealRole=setDealRole; window.lmRoleFetch=lmRoleFetch; window.lmTeamSet=lmTeamSet; window.lmTeamAdd=lmTeamAdd; window.authSignOut=window.authSignOut||authSignOut;
+/* ---- Team (Admin only): the employee list. A role change reaches that person's app on its next check (within 30 s). ---- */
+let lmTeam=null, lmTeamErr='';
+async function lmTeamFetch(){
+  if(!supabaseClient||!lmIsAdmin()) return;
+  try{ const {data,error}=await supabaseClient.from('employees').select('email,name,role').order('name'); if(error) throw error;
+    if(lmChanged('team',data||[])){ lmTeam=data||[]; lmTeamErr=''; if(route==='settings') render(); } }
+  catch(e){ lmTeamErr='Couldn’t load the team list. Check your connection and try again.'; if(route==='settings') render(); }
+}
+async function lmTeamSet(email,role,el){
+  if(!lmIsAdmin()||!['sales','service','porter','admin'].includes(role)) return;
+  if(el) el.disabled=true;
+  try{ const {error}=await supabaseClient.from('employees').update({role,updated_at:new Date().toISOString()}).eq('email',email); if(error) throw error;
+    const p=(lmTeam||[]).find(x=>x.email===email); if(p) p.role=role; lmLast.team=null; toast(`${p?p.name:email} is now ${ROLE_LABEL[role]}`,'ok'); }
+  catch(_){ toast('Couldn’t change the role. Try again.','warn'); }
+  finally{ lmTeamFetch(); if(el) el.disabled=false; }
+}
+async function lmTeamAdd(btn){
+  const name=($('#tmName')||{}).value||'', email=String(($('#tmEmail')||{}).value||'').trim().toLowerCase(), role=($('#tmRole')||{}).value||'sales';
+  const err=$('#tmErr'); const say=t=>{ if(err){ err.textContent=t; err.hidden=!t; } };
+  if(!name.trim()) return say('Add their name.');
+  if(!/^[^@\s]+@clearcreekrvs\.com$/.test(email)) return say('Use their @clearcreekrvs.com email.');
+  if((lmTeam||[]).some(x=>x.email===email)) return say('They’re already on the list.');
+  say(''); if(btn) btn.disabled=true;
+  try{ const {error}=await supabaseClient.from('employees').insert({email,name:name.trim(),role}); if(error) throw error;
+    toast(`Added ${name.trim()} as ${ROLE_LABEL[role]}`,'ok'); lmLast.team=null; await lmTeamFetch(); }
+  catch(_){ say('Couldn’t add them. Try again.'); }
+  finally{ if(btn) btn.disabled=false; }
+}
+function teamHtml(){
+  if(lmTeam==null&&!lmTeamErr) lmTeamFetch();
+  const me=String((authUser&&authUser.email)||'').toLowerCase();
+  const sel=(id,cur,attrs)=>`<select class="input tm-sel" ${id?`id="${id}"`:''} ${attrs}>${['sales','service','porter','admin'].map(k=>`<option value="${k}"${k===cur?' selected':''}>${ROLE_LABEL[k]}</option>`).join('')}</select>`;
+  const rows=(lmTeam||[]).map(p=>`<li class="tm-row"><div class="tm-who"><b>${esc(p.name)}</b><span class="muted">${esc(p.email)}</span></div>
+    ${p.email===me?`<span class="tm-you">${ROLE_LABEL[p.role]||p.role} · you</span>`:sel('',p.role,`aria-label="Role for ${esc(p.name)}" onchange="lmTeamSet('${esc(p.email)}',this.value,this)"`)}</li>`).join('');
+  return `<div class="panel" style="margin:0 0 18px">
+    <div class="panel-head"><h3>Team</h3><span class="sub">Everyone’s role. Add someone before they sign up, and they open to their tabs.</span></div>
+    <div class="panel-pad">
+      ${lmTeamErr?`<p class="tm-err" role="alert">${esc(lmTeamErr)}</p>`:''}
+      ${lmTeam==null&&!lmTeamErr?'<p class="muted">Loading the team…</p>':`<ul class="tm-list">${rows}</ul>`}
+      <h4 class="tm-add-h">Add someone</h4>
+      <div class="tm-add">
+        <label class="sr-only" for="tmName">Name</label><input class="input" id="tmName" placeholder="Name" autocomplete="off">
+        <label class="sr-only" for="tmEmail">Work email</label><input class="input" id="tmEmail" type="email" inputmode="email" autocapitalize="off" autocomplete="off" placeholder="name@clearcreekrvs.com">
+        <label class="sr-only" for="tmRole">Role</label>${sel('tmRole','sales','')}
+        <button class="btn" onclick="lmTeamAdd(this)">Add</button>
+      </div>
+      <p class="tm-err" id="tmErr" role="alert" hidden></p>
     </div></div>`;
 }
 
@@ -8617,11 +8727,11 @@ async function vinsFetch(){
 }
 // A VIN search is 6+ letters and digits (spaces and dashes ignored) matching the end of the VIN, or all of it.
 function vinMatch(q,stock){ const t=String(q||'').toUpperCase().replace(/[\s-]/g,''); if(t.length<6||!/^[A-Z0-9]+$/.test(t)) return false; const v=lmVins.get(String(stock||'').replace(/\D/g,'')); return !!v&&v.endsWith(t); }
-// The VIN's last 4 for Service and Forklift lists and the Map (18 Dec). An inbound unit not yet marked arrived shows no digits,
+// The VIN's last 4 for Service and Porter lists and the Map (18 Dec). An inbound unit not yet marked arrived shows no digits,
 // so Mark arrived's VIN check still has to be read off the plate.
 function vin4(stock){ const s=String(stock||'').replace(/\D/g,''), v=lmVins.get(s); if(!v) return '';
   const u=mvUnits().find(x=>x.stock===s); return u&&(u.where==='spotw'||u.where==='dupotw')?'VIN after arrival':'VIN ••'+v.slice(-4); }
-const vinOps=()=>['service','forklift'].includes(lmRole());
+const vinOps=()=>['service','porter'].includes(lmRole());
 function unitIdLine(stock){ const t=rqUnitTitle(stock), v=vin4(stock); return [t&&t!=='#'+stock?t:'',v].filter(Boolean).join(' · '); }
 function vinTail(stock){ const v=lmVins.get(String(stock||'').replace(/\D/g,'')); return v?'VIN …'+v.slice(-8):''; }
 function mvSearch(q){
@@ -8658,7 +8768,7 @@ function mvPostLabel(m){
 /* Undo (18 Dec): the latest Lot Master post for a unit (or a stall) can be undone for 24 h in the Sandbox; Lotso puts the sheet back. */
 const mvUndoKey=m=>m.stock?'s'+m.stock:(m.area&&m.stall?'t'+m.area+m.stall:null);
 function mvCanUndo(m,moves,now){
-  if(!['service','forklift'].includes(lmRole())||!lmSandbox()) return false;
+  if(!['service','porter'].includes(lmRole())||!lmSandbox()) return false;
   if(!m||!m.id||!m.posted||!m.sandbox||m.move==='undo'||m.lotso_ok===false||!mvUndoKey(m)) return false;
   if(moves.some(x=>x.undo_of===m.id&&x.posted)) return false;
   if(now-Date.parse(m.at)>24*3600e3) return false;
@@ -8778,8 +8888,8 @@ function mvSheetHtml(){
     <div class="field" style="margin-top:14px"><label for="mvNoteIn">Note for the thread (optional)</label><input id="mvNoteIn" type="text" maxlength="120" value="${esc(mvNote)}" placeholder="e.g. slide seal leaking, tell service" oninput="mvNote=this.value"></div>
     <button class="btn btn-primary mv-cta" ${mvMove&&(!mvStallMove()||(mvSet&&mvStall))?'':'disabled'} onclick="mvStep='confirm';mvErr=null;mvRefresh('.mv-cta')">${mvStallMove()&&!(mvSet&&mvStall)?'Pick a stall to continue':'Review the message'}</button>
     ${lmRole()==='service'?(()=>{ const asked=mvMove&&rqOpenFor(u.stock).some(r=>r.kind===mvMove);
-      return `<button class="btn mv-ask" id="mvAsk" ${mvMove&&!asked?'':'disabled'} onclick="mvAsk(this)">${svg(I.speech)} ${asked?'Already asked a driver':'Ask a driver to do it'}</button>
-      <p class="muted mv-ask-h">Sends it to the Move tab as a request. A driver moves it or checks it off.</p>`; })():''}</div>`;
+      return `<button class="btn mv-ask" id="mvAsk" ${mvMove&&!asked?'':'disabled'} onclick="mvAsk(this)">${svg(I.speech)} ${asked?'Already asked a porter':'Ask a porter to do it'}</button>
+      <p class="muted mv-ask-h">Sends it to the Move tab as a request. A porter moves it or checks it off.</p>`; })():''}</div>`;
   if(mvStep==='confirm'){
     const st=MOVE_STAGE[mvMove], dealLine=d?(st&&DEAL_ORDER[st]>DEAL_ORDER[d.stage]?`Its deal moves to ${DEAL_STAGE_LABEL[st]} when the sheet updates.`:'Its deal stays where it is.'):'Not sold, so no deal changes.';
     return `<div class="modal-body mv">${head}
@@ -8825,7 +8935,7 @@ async function mvCopyMsg(){
   catch(_){ toast('Couldn’t copy. Long-press the message to copy it.','warn'); }
 }
 
-/* ---- Mark arrived: Service and Forklift mark an inbound (OTW) unit arrived the moment it rolls in ---- */
+/* ---- Mark arrived: Service and porters mark an inbound (OTW) unit arrived the moment it rolls in ---- */
 const mvArrivedNow={};   // stock -> when it was marked here, so it can be moved before the sheet catches up
 function mvOtwOf(u){
   const note=u.where==='spotw'?((lotSpotByCell()[u.cell]||{}).note||''):(u.side&&(u.side.note||''))||'';
@@ -8851,7 +8961,7 @@ function mvExpectedHtml(){
 }
 let arvStock=null, arvBusy=false;
 function arvIsOpen(){ const b=$('#modalBack'); return !!(b&&b.classList.contains('show')&&$('#modalBox .arv')); }
-/* VIN check (18 Dec): before Mark arrived posts, the driver types the last 4 of the VIN off the unit. A mismatch or a unit with
+/* VIN check (18 Dec): before Mark arrived posts, the porter types the last 4 of the VIN off the unit. A mismatch or a unit with
    no VIN on file can still post with a reason (plate hard to read, no VIN on file, other + note). No VIN digits are shown. */
 const VCK_WHY=[['hard_to_read','VIN plate hard to read'],['no_vin','No VIN on file'],['other','Other']];
 let vck={stock:null,err:null,why:null,note:'',bypass:false};
@@ -8930,9 +9040,9 @@ function mvArrivedGo(k){
 window.mvArrive=mvArrive; window.mvArrivedGo=mvArrivedGo; window.mvArrivePost=mvArrivePost;
 Object.assign(window,{vckClose,vckSubmit,vckBypass,vckReason,vckPost,vckRender,vinCheck});
 
-/* ---- Stalls: Service and Forklift mark a stall taken by an outside customer's rig, and free it ---- */
+/* ---- Stalls: Service and porters mark a stall taken by an outside customer's rig, and free it ---- */
 let stSet=null, stNo=null, stNote='', stBusy=false, stErr=null;
-function stallCanEdit(){ return ['service','forklift'].includes(lmRole()); }
+function stallCanEdit(){ return ['service','porter'].includes(lmRole()); }
 function stallGet(set,n){ const g=lotStallSets().find(x=>x.key===set); return g&&g.stalls.find(t=>t.stall===n)||null; }
 function stallIsOpen(){ const b=$('#modalBack'); return !!(b&&b.classList.contains('show')&&$('#modalBox .stl')); }
 function stallCardHtml(s){
@@ -8990,9 +9100,9 @@ async function stallPost(btn){
 }
 window.stallOpen=stallOpen; window.stallClose=stallClose; window.stallPost=stallPost;
 
-/* ---- Requests: Sales and Service ask the yard team (forklift, service) for a move ---- */
+/* ---- Requests: Sales and Service ask the yard team (porters, service) for a move ---- */
 const REQ_KINDS=[['power','Power'],['arrange','Arrangement'],['service','Service Bay'],['wash','Wash Pad']];
-// Service managers can ask the drivers for any of the six moves (Ask a driver in the Move sheet, or Request on the Map).
+// Service managers can ask the porters for any of the six moves (Ask a porter in the Move sheet, or Request on the Map).
 const REQ_KINDS_SERVICE=REQ_KINDS.concat([['bay','Walkthrough/Delivery'],['lot','On Lot'],['staged','Staged']]);
 const REQ_LABEL=Object.assign(Object.fromEntries(REQ_KINDS_SERVICE),{place:'Place on lot'});
 function rqKinds(){ return lmRole()==='service'?REQ_KINDS_SERVICE:REQ_KINDS; }
@@ -9003,7 +9113,7 @@ STAGE_ICON.arrange='stArrange';
 STAGE_ICON.west='stService'; STAGE_ICON.south='stService';
 let rqList=[], rqStock=null, rqKind=null, rqNote='', rqBusy=false, rqFrom=null, mvReqId=null;
 function rqOpen(){ return rqList.filter(r=>r.status==='open').slice().sort((a,b)=>a.created_at<b.created_at?-1:1); }   // oldest first
-/* Next up (18 Dec): one ordered job list for Service and Forklift, computed from deals, requests and replacements.
+/* Next up (18 Dec): one ordered job list for Service and Porter, computed from deals, requests and replacements.
    Claims and bumps live in move_marks (nuMarks). Nothing on the sheet changes. */
 let nuMarks=[];
 const NU_CLAIM_MS=2*3600e3, NU_RECENT_MS=20*60000;
@@ -9032,7 +9142,7 @@ function nuJobs(now=Date.now()){
   return [...out.filter(mine),...out.filter(j=>!j.claim),...out.filter(theirs)];
 }
 let nuErr=null, nuAll=false, nuBusy=false;
-const nuCanUse=()=>['service','forklift'].includes(lmRole());
+const nuCanUse=()=>['service','porter'].includes(lmRole());
 async function nuFetch(){
   if(!supabaseClient||!authUser) return;
   try{ const {data,error}=await sbx(supabaseClient.from('move_marks').select('*')).order('at',{ascending:false}).limit(300); if(error) throw error; nuMarks=data||[]; if(lmChanged('marks',nuMarks)&&(route==='move'||route==='dashboard')) opsRerender(); }
@@ -9065,7 +9175,7 @@ function nuRowHtml(j){
 }
 // Service dashboard: the yard's next five, with Bump to top / Unbump
 function svNextHtml(){ if(lmRole()!=='service') return ''; const jobs=nuJobs();
-  return `<section class="panel sv-panel" id="svNext"><h2>Next up for the yard</h2><p class="muted sv-sub">In order. Bump one to put it first for the drivers.</p>
+  return `<section class="panel sv-panel" id="svNext"><h2>Next up for the yard</h2><p class="muted sv-sub">In order. Bump one to put it first for the porters.</p>
     ${nuErr?`<p class="vck-err" role="alert" style="margin:0 0 8px;color:var(--clay-ink);font-size:14px">${esc(nuErr)}</p>`:''}
     ${jobs.length?jobs.slice(0,5).map(nuRowHtml).join(''):`<p class="dl-empty muted">Nothing waiting. Nice.</p>`}
     ${jobs.length>5?`<button class="btn nu-all" onclick="go('move')">See all ${jobs.length} in Move</button>`:''}</section>`; }
@@ -9150,7 +9260,7 @@ function rqSheetHtml(){
       return `<button type="button" role="radio" class="mv-pick${rqKind===k?' on':''}" aria-checked="${rqKind===k}" ${dis?'disabled':''} onclick="rqKind='${k}';rqRefresh('.mv-pick[onclick*=&quot;${k}&quot;]')">${stIcon(k)}<span class="mv-pick-t"><b>${esc(t).replace('/','/<wbr>')}</b>${taken.has(k)?'<span>Already requested</span>':cur===k?'<span>Current Location</span>':''}</span></button>`; }).join('')}</div>
     <div class="field" style="margin-top:14px"><label for="rqNoteIn">${need?'What should change?':'Note for the yard team (optional)'}</label><input id="rqNoteIn" type="text" maxlength="160" value="${esc(rqNote)}" placeholder="${need?'e.g. straighten it, or swap with #3501':'e.g. customer here at 2 PM'}" oninput="rqNote=this.value;rqSyncBtn()"></div>
     <div class="flex wrap" style="gap:9px;margin-top:12px"><button class="btn btn-primary mv-cta" id="rqSend" onclick="reqSend(this)" ${ok?'':'disabled'}>${svg(I.speech)} Send request</button></div>
-    <p class="muted" style="font-size:12.5px;margin:10px 0 0">It shows in the Move tab for forklift and service${lmSandbox()?' (sandbox)':''}. You’ll get a note when it’s done.</p>
+    <p class="muted" style="font-size:12.5px;margin:10px 0 0">It shows in the Move tab for porters and service${lmSandbox()?' (sandbox)':''}. You’ll get a note when it’s done.</p>
   </div>`;
 }
 async function reqSend(btn){
@@ -9170,7 +9280,7 @@ async function rqInsert(stock,kind,note){
     const {data,error}=await sbx(supabaseClient.from('move_requests').insert(row).select()); if(error) throw error;
     if(data&&data[0]) rqList.unshift(data[0]);
 }
-// Service: "Ask a driver" in the Move sheet sends the picked move (and note) to the drivers as a request.
+// Service: "Ask a porter" in the Move sheet sends the picked move (and note) to the porters as a request.
 async function mvAsk(btn){
   if(rqBusy||!mvMove||!mvStock) return;
   if(!authUser){ toast('Sign in to send requests','warn'); return; }
@@ -9180,7 +9290,7 @@ async function mvAsk(btn){
   try{
     await rqInsert(stock,kind,mvNote);
     mvClose(); renderNav(); opsRerender();
-    toast(`Asked the drivers: #${stock} ${REQ_LABEL[kind]}`,'ok');
+    toast(`Asked the porters: #${stock} ${REQ_LABEL[kind]}`,'ok');
   }catch(e){ toast('Couldn’t send the request: '+String(e&&e.message||e),'warn'); if(btn) btn.disabled=false; }
   finally{ rqBusy=false; }
 }
@@ -9208,7 +9318,7 @@ function rqRowHtml(r){
       <span class="muted rq-by">${esc(r.by_name||'')}${r.by_role?' · '+esc(ROLE_LABEL[r.by_role]||r.by_role):''} · ${esc(dealFmtWhen(r.created_at))}</span>`}</span>
     <span class="rq-acts">${canMove?`<button class="btn" onclick="reqMoveIt('${r.id}')">${svg(I.move)} Move it</button>`:''}${r.derived?'':`<button class="btn" onclick="reqDone('${r.id}')">${svg(I.check)} Done</button>`}</span></div>`;
 }
-function rqBadgeCount(){ return ['forklift','service'].includes(lmRole())?rqOpen().length+lotPlaceReqs().length:0; }
+function rqBadgeCount(){ return ['porter','service'].includes(lmRole())?rqOpen().length+lotPlaceReqs().length:0; }
 
 /* ---- The greeting card for Service and Move: a headline, to-do points and a board of counts ---- */
 function opsGreeting(){ const h=new Date().getHours(), n=((state.settings&&state.settings.userName)||'').trim().split(/\s+/)[0]; return (h<12?'Good morning':h<17?'Good afternoon':'Good evening')+(n?', '+n:''); }
@@ -9297,7 +9407,7 @@ function viewServiceDash(){
   </div></div>`;
 }
 
-/* ---- Move tab (forklift and service) ---- */
+/* ---- Move tab (porters and service) ---- */
 function viewMove(){
   const res=mvSearch(mvQuery), ds=dealsState(), active=ds.list.filter(dealActive);
   const todayN=active.filter(d=>/^(Today|Past due)/.test(svWhen(d))).length, reqs=rqOpen();
@@ -9838,7 +9948,7 @@ function syncStatusLines(){
 }
 async function authSignOut(){
   if(!supabaseClient) return;
-  try{ await supabaseClient.auth.signOut(); authUser=null; gateMode='signin'; render(); toast('Signed out'); }
+  try{ await supabaseClient.auth.signOut(); authUser=null; delete state.settings.myRole; delete state.settings.dealRole; lmTeam=null; lmRoleErr=false; saveState(); gateMode='signin'; render(); toast('Signed out'); }
   catch(err){ toast('Sign-out failed: '+(err.message||'unknown error'),'warn'); }
 }
 // One name for the rep: state.settings.userName is the source of truth on the device (dashboard greeting);
