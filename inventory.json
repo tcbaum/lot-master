@@ -45,11 +45,6 @@
       "imagePath": "alliance-aurum/aurum-38fb.png",
       "status": "A",
       "brochure": "brochures/alliance-aurum.pdf",
-      "stock": "3601",
-      "webPrice": 269847,
-      "unlockPrice": 268897,
-      "availability": "on-order",
-      "liveYear": "2027",
       "keyFeatures": [
         "Front bath | 37\"×37\" shower, washer and dryer",
         "King bed | Queen optional, 32\" TV",
@@ -80,12 +75,6 @@
         "Fireplace | 50\" TV with hidden storage",
         "Washer/dryer prep | Queen, king optional"
       ],
-      "stock": "3503",
-      "webPrice": 80095,
-      "unlockPrice": 78995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-08-11",
       "specs": {
         "hitch": 2000,
         "gvwr": 13995,
@@ -119,12 +108,7 @@
         "fresh": 98,
         "gray": 106,
         "black": 53
-      },
-      "stock": "3693",
-      "webPrice": 100642,
-      "unlockPrice": "",
-      "availability": "on-order",
-      "liveYear": "2027"
+      }
     },
     {
       "id": "alliance-avenue-fifth-wheel-35rks",
@@ -314,12 +298,6 @@
         "Washer/dryer prep | In the wardrobe",
         "Olympic queen | 66\"×80\""
       ],
-      "stock": "3647",
-      "webPrice": 64195,
-      "unlockPrice": 63495,
-      "availability": "active",
-      "lotArrivalDate": "2026-11-10",
-      "liveYear": "2027",
       "specs": {
         "hitch": 1200,
         "gvwr": 10995,
@@ -349,10 +327,6 @@
         "Floating dinette",
         "Olympic queen | 66\"×80\", W/D prep"
       ],
-      "stock": "",
-      "webPrice": "",
-      "unlockPrice": "",
-      "availability": "",
       "specs": {
         "hitch": 1350,
         "gvwr": 10995,
@@ -388,12 +362,7 @@
         "fresh": 48,
         "gray": 106,
         "black": 53
-      },
-      "stock": "3691",
-      "webPrice": 80069,
-      "unlockPrice": "",
-      "availability": "on-order",
-      "liveYear": "2027"
+      }
     },
     {
       "id": "alliance-avenue-all-access-series-27rk",
@@ -422,12 +391,7 @@
         "fresh": 48,
         "gray": 106,
         "black": 53
-      },
-      "stock": "3694",
-      "webPrice": 80355,
-      "unlockPrice": "",
-      "availability": "on-order",
-      "liveYear": "2027"
+      }
     },
     {
       "id": "alliance-avenue-all-access-series-29rl",
@@ -508,12 +472,6 @@
         "Pantry with drawers",
         "Olympic queen | 66\"×80\", W/D prep"
       ],
-      "stock": "3452",
-      "webPrice": 73295,
-      "unlockPrice": 72495,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-06-29",
       "specs": {
         "hitch": 1600,
         "gvwr": 11995,
@@ -543,12 +501,6 @@
         "Outdoor griddle | 6' folding table",
         "62 cu ft drop-frame storage"
       ],
-      "stock": "3492",
-      "webPrice": 57714,
-      "unlockPrice": 56614,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-07-30",
       "specs": {
         "hitch": 687,
         "gvwr": 8450,
@@ -604,12 +556,6 @@
         "Outdoor griddle",
         "62 cu ft drop-frame storage"
       ],
-      "stock": "3491",
-      "webPrice": 55852,
-      "unlockPrice": 54902,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-08-03",
       "specs": {
         "hitch": 673,
         "gvwr": 8250,
@@ -639,10 +585,6 @@
         "Pull-out pantry and hutch",
         "Outdoor griddle"
       ],
-      "stock": "",
-      "webPrice": "",
-      "unlockPrice": "",
-      "availability": "",
       "specs": {
         "hitch": 870,
         "gvwr": 9250,
@@ -701,19 +643,13 @@
         "Pull-out pantry trays",
         "62 cu ft drop-frame storage"
       ],
-      "stock": "3639",
-      "webPrice": 56595,
-      "unlockPrice": 55995,
-      "availability": "active",
-      "liveYear": "2027",
       "specs": {
         "hitch": 870,
         "gvwr": 9450,
         "fresh": 45,
         "gray": 90,
         "black": 45
-      },
-      "lotArrivalDate": "2026-12-11"
+      }
     },
     {
       "id": "alliance-delta-291bh",
@@ -794,12 +730,6 @@
         "Pull-out pantry",
         "62 cu ft drop-frame storage"
       ],
-      "stock": "3607",
-      "webPrice": 61595,
-      "unlockPrice": 60995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-10-23",
       "specs": {
         "hitch": 872,
         "gvwr": 10450,
@@ -829,12 +759,6 @@
         "60\"×80\" queen",
         "Closet and pantry"
       ],
-      "stock": "3609",
-      "webPrice": 41845,
-      "unlockPrice": 40995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-11-04",
       "specs": {
         "hitch": 589,
         "gvwr": 7450,
@@ -868,12 +792,7 @@
         "fresh": 45,
         "gray": 82,
         "black": 45
-      },
-      "stock": "3690",
-      "webPrice": 52478,
-      "unlockPrice": "",
-      "availability": "on-order",
-      "liveYear": "2027"
+      }
     },
     {
       "id": "alliance-delta-ultra-lite-rk234",
@@ -925,12 +844,6 @@
         "60\"×80\" queen",
         "Linen and wardrobe"
       ],
-      "stock": "3432",
-      "webPrice": 47684,
-      "unlockPrice": 46684,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-06-17",
       "specs": {
         "hitch": 675,
         "gvwr": 8450,
@@ -966,12 +879,7 @@
         "fresh": 45,
         "gray": 82,
         "black": 45
-      },
-      "stock": "3692",
-      "webPrice": 52230,
-      "unlockPrice": "",
-      "availability": "active",
-      "liveYear": "2027"
+      }
     },
     {
       "id": "alliance-delta-ultra-lite-bh255",
@@ -994,12 +902,6 @@
         "Dinette | 40\" TV",
         "Flip-up counter extension"
       ],
-      "stock": "3608",
-      "webPrice": 45645,
-      "unlockPrice": 44495,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-10-28",
       "specs": {
         "hitch": 670,
         "gvwr": 8450,
@@ -1022,11 +924,7 @@
       "status": "D",
       "keyFeatures": [
         "Bunk House"
-      ],
-      "stock": "",
-      "webPrice": "",
-      "unlockPrice": "",
-      "availability": ""
+      ]
     },
     {
       "id": "alliance-paradigm-310rl",
@@ -1049,12 +947,6 @@
         "48\"×30\" shower",
         "King bed | Large closet with W/D prep"
       ],
-      "stock": "3589",
-      "webPrice": 109245,
-      "unlockPrice": 108495,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-10-19",
       "specs": {
         "hitch": 2674,
         "gvwr": 16000,
@@ -1084,12 +976,6 @@
         "19 cu ft residential fridge",
         "King option | Large closet with W/D prep"
       ],
-      "stock": "3248",
-      "webPrice": 90295,
-      "unlockPrice": 88895,
-      "availability": "active",
-      "liveYear": "2026",
-      "lotArrivalDate": "2025-11-25",
       "specs": {
         "hitch": 2772,
         "gvwr": 16000,
@@ -1148,12 +1034,6 @@
         "Kitchen island | Dishwasher prep",
         "Turntable dinette | Dual recliner"
       ],
-      "stock": "3611",
-      "webPrice": 122995,
-      "unlockPrice": 121995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-11-25",
       "specs": {
         "gvwr": 18000,
         "fresh": 98,
@@ -1269,10 +1149,6 @@
         "Turntable dinette | Hidden pantry",
         "King option | Large closet with W/D prep"
       ],
-      "stock": "",
-      "webPrice": "",
-      "unlockPrice": "",
-      "availability": "",
       "specs": {
         "hitch": 3112,
         "gvwr": 19000,
@@ -1302,12 +1178,6 @@
         "Trash chute",
         "King option | Large closet with W/D prep"
       ],
-      "stock": "3590",
-      "webPrice": 127195,
-      "unlockPrice": 125995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-10-21",
       "specs": {
         "hitch": 3179,
         "gvwr": 18000,
@@ -1329,12 +1199,6 @@
       "imagePath": "alliance-valor/valor-44v14.png",
       "status": "A",
       "brochure": "brochures/alliance-valor.pdf",
-      "stock": "3450",
-      "webPrice": 155095,
-      "unlockPrice": 153745,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-06-24",
       "specs": {
         "hitch": 3253,
         "gvwr": 21000,
@@ -1363,12 +1227,6 @@
       "length": null,
       "imagePath": "grand-design-foundation/foundation-42gd.png",
       "status": "A",
-      "stock": "3302",
-      "webPrice": 95345,
-      "unlockPrice": 94995,
-      "availability": "active",
-      "liveYear": "2026",
-      "lotArrivalDate": "2026-03-05",
       "keyFeatures": [
         "Lofted deck | Off the back, sliding door",
         "70\"×80\" king | Front bedroom",
@@ -1399,12 +1257,6 @@
         "Exterior trash access | 20\"×20\" baggage door",
         "Shortest Imagine | 26' 6\", 6,218 lb dry"
       ],
-      "stock": "3517",
-      "webPrice": 42695,
-      "unlockPrice": 41995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-08-21",
       "specs": {
         "sleeps": 4,
         "hitch": 672,
@@ -1443,12 +1295,6 @@
         "Outdoor griddle | Plus a 1.6 cu ft outdoor fridge",
         "Private queen suite | 60\"×80\" queen up front"
       ],
-      "stock": "3488",
-      "webPrice": 48195,
-      "unlockPrice": 46995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-07-28",
       "specs": {
         "sleeps": 6,
         "hitch": 749,
@@ -1486,12 +1332,6 @@
         "U-shaped dinette | Removable ottoman on the slide",
         "Private queen suite | 60\"×80\" queen up front"
       ],
-      "lotArrivalDate": "2026-11-10",
-      "stock": "3616",
-      "webPrice": 48895,
-      "unlockPrice": 47995,
-      "availability": "active",
-      "liveYear": "2027",
       "specs": {
         "sleeps": 6,
         "hitch": 748,
@@ -1530,12 +1370,6 @@
         "U-shaped dinette | Removable ottoman",
         "Outdoor griddle"
       ],
-      "stock": "3558",
-      "webPrice": 46695,
-      "unlockPrice": 45995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-10-05",
       "specs": {
         "sleeps": 6,
         "hitch": 754,
@@ -1613,12 +1447,6 @@
         "Booth dinette and tri-fold sofa | Theater seating optional",
         "His and her wardrobes | With drawers, front queen suite"
       ],
-      "stock": "3667",
-      "webPrice": 50595,
-      "unlockPrice": 49995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-12-03",
       "specs": {
         "sleeps": 6,
         "hitch": 785,
@@ -1657,12 +1485,6 @@
         "Theater seating | Tri-fold sofa optional",
         "Flip-up dinette | Hidden 40\" telescoping TV"
       ],
-      "stock": "3594",
-      "webPrice": 51845,
-      "unlockPrice": 50995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-11-06",
       "specs": {
         "sleeps": 2,
         "hitch": 760,
@@ -1741,12 +1563,6 @@
         "Entry hutch seat | Shoe storage",
         "Exterior pull-out trash"
       ],
-      "stock": "3551",
-      "webPrice": 55645,
-      "unlockPrice": 54995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-09-12",
       "specs": {
         "sleeps": 5,
         "hitch": 771,
@@ -1787,10 +1603,6 @@
         "Dual awnings | 10' and 11'",
         "50-amp, 2nd A/C ready | Wired and framed"
       ],
-      "stock": "3682",
-      "webPrice": 71671,
-      "unlockPrice": "",
-      "availability": "on-order",
       "specs": {
         "sleeps": 6,
         "hitch": 830,
@@ -1807,8 +1619,7 @@
         "Kitchen Hutch Creating Additional High and Low Storage",
         "Private Master Suite Featuring His and Her Wardrobe with Pull Out Drawers",
         "Extended Entertaining Capabilities with Dual Exterior Awnings"
-      ],
-      "liveYear": "2027"
+      ]
     },
     {
       "id": "grand-design-imagine-aim-15rba",
@@ -1831,10 +1642,6 @@
         "Dual bedroom wardrobes",
         "Interior/exterior table"
       ],
-      "stock": "3685",
-      "webPrice": 33578,
-      "unlockPrice": "",
-      "availability": "on-order",
       "specs": {
         "sleeps": 3,
         "hitch": 392,
@@ -1851,8 +1658,7 @@
         "Dual Bedroom Wardrobe Cabinets to Accommodate Extended Stay",
         "Full Width Bathroom Spanning the Rear of the Coach",
         "Devoted Pantry Cabinet for All Desired Camping Goods"
-      ],
-      "liveYear": "2027"
+      ]
     },
     {
       "id": "grand-design-imagine-aim-16mla",
@@ -1875,12 +1681,6 @@
         "Shoe storage | By the door",
         "Interior/exterior table"
       ],
-      "stock": "3596",
-      "webPrice": 28845,
-      "unlockPrice": 27995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-10-27",
       "specs": {
         "sleeps": 3,
         "hitch": 432,
@@ -1918,12 +1718,6 @@
         "Rear bath | Linen cabinet",
         "Interior/exterior table"
       ],
-      "stock": "3636",
-      "webPrice": 30645,
-      "unlockPrice": 29995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-11-23",
       "specs": {
         "gvwr": 6395,
         "awning": "14'",
@@ -1960,10 +1754,6 @@
         "Shoe cubby | By the door",
         "No slide | 22', 4,361 lb dry"
       ],
-      "stock": "",
-      "webPrice": "",
-      "unlockPrice": "",
-      "availability": "",
       "specs": {
         "sleeps": 2,
         "hitch": 478,
@@ -2002,12 +1792,6 @@
         "Shoe cubby | By the door",
         "No slide | Sleeps 5, 4,538 lb dry"
       ],
-      "stock": "3509",
-      "webPrice": 30195,
-      "unlockPrice": 28995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-09-12",
       "specs": {
         "sleeps": 5,
         "hitch": 468,
@@ -2047,12 +1831,6 @@
         "Walk-in shower | All-in-one bath",
         "Dedicated pantry"
       ],
-      "stock": "3584",
-      "webPrice": 33945,
-      "unlockPrice": 32995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-10-16",
       "specs": {
         "gvwr": 6395,
         "awning": "18'",
@@ -2129,12 +1907,6 @@
         "Oversized pantry | Pull-out drawers",
         "Wall-mounted LED TV"
       ],
-      "stock": "3427",
-      "webPrice": 36645,
-      "unlockPrice": 35995,
-      "availability": "active",
-      "liveYear": "2026",
-      "lotArrivalDate": "2026-06-11",
       "specs": {
         "sleeps": 4,
         "hitch": 664,
@@ -2174,12 +1946,6 @@
         "LED TV on a telescoping arm",
         "Interior/exterior table"
       ],
-      "stock": "3444",
-      "webPrice": 39045,
-      "unlockPrice": 37995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-08-10",
       "specs": {
         "sleeps": 4,
         "hitch": 618,
@@ -2218,12 +1984,6 @@
         "Rear kitchen",
         "60\"×80\" queen | Front bedroom"
       ],
-      "stock": "3451",
-      "webPrice": 39045,
-      "unlockPrice": 37995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-07-20",
       "specs": {
         "sleeps": 4,
         "hitch": 650,
@@ -2301,12 +2061,6 @@
         "Wardrobe charging center | USB-C and 110V outlets",
         "Dimmable LED lighting | Plus motion floor night lights"
       ],
-      "stock": "3235",
-      "webPrice": 35995,
-      "unlockPrice": 34895,
-      "availability": "active",
-      "liveYear": "2026",
-      "lotArrivalDate": "2025-11-19",
       "specs": {
         "sleeps": 3,
         "hitch": 595,
@@ -2385,12 +2139,6 @@
         "Sunken shower | Extra headroom",
         "Washer/dryer prep | Front closet"
       ],
-      "stock": "3612",
-      "webPrice": 90995,
-      "unlockPrice": 89995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-10-27",
       "specs": {
         "sleeps": 4,
         "hitch": 2500,
@@ -2508,12 +2256,6 @@
         "Big bedroom | Built-in nightstands, W/D prep",
         "Large pantry | Oversized bath vanity"
       ],
-      "stock": "3613",
-      "webPrice": 108795,
-      "unlockPrice": 107995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-11-12",
       "specs": {
         "sleeps": 4,
         "gvwr": 18000,
@@ -2557,10 +2299,6 @@
         "Sunken shower | Extra headroom",
         "Washer/dryer prep | In the rear bedroom"
       ],
-      "stock": "",
-      "webPrice": "",
-      "unlockPrice": "",
-      "availability": "",
       "specs": {
         "sleeps": 7,
         "hitch": 3000,
@@ -2600,12 +2338,6 @@
         "L-shaped sofa | Pull-out pop-up ottoman",
         "Entertainment wall | Hidden smart storage"
       ],
-      "stock": "3465",
-      "webPrice": 111295,
-      "unlockPrice": 109995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-07-07",
       "specs": {
         "sleeps": 9,
         "hitch": 2700,
@@ -2638,11 +2370,6 @@
       "imagePath": "lineage-series-e/lineage-30dc.png",
       "status": "A",
       "brochure": "brochures/lineage-series-e-30dc.pdf",
-      "stock": "3598",
-      "webPrice": 151695,
-      "unlockPrice": 149995,
-      "availability": "on-order",
-      "liveYear": "2027",
       "keyFeatures": [
         "70\"×80\" king | Rear bedroom",
         "Power theater seating",
@@ -2664,11 +2391,6 @@
       "length": "33' 9\"",
       "imagePath": "lineage-series-f/lineage-series-f-31zw.png",
       "status": "A",
-      "stock": "3663",
-      "webPrice": 326286,
-      "unlockPrice": 324586,
-      "availability": "on-order",
-      "liveYear": "2027",
       "keyFeatures": [
         "70\"×80\" king | Rear bedroom",
         "Power theater seating",
@@ -2703,12 +2425,6 @@
       "imagePath": "lineage-series-m/lineage-25fw.png",
       "status": "A",
       "brochure": "brochures/lineage-series-m-25fw.pdf",
-      "stock": "3331",
-      "webPrice": 181349,
-      "unlockPrice": 179999,
-      "availability": "active",
-      "liveYear": "2026",
-      "lotArrivalDate": "2026-04-09",
       "keyFeatures": [
         "70\"×80\" king | In a slide",
         "Power theater seating",
@@ -2730,12 +2446,6 @@
       "length": "15' 8\"",
       "imagePath": "lineage-series-m/lineage-25tk.png",
       "status": "A",
-      "stock": "3252",
-      "webPrice": 159999,
-      "unlockPrice": 144999,
-      "availability": "active",
-      "liveYear": "2026",
-      "lotArrivalDate": "2025-12-08",
       "keyFeatures": [
         "Twin-to-king beds | Tilt-a-beds in the rear",
         "Power theater seating | In the slide",
@@ -2767,11 +2477,7 @@
       "price": null,
       "weight": null,
       "length": "20' 11\"",
-      "status": "A",
-      "stock": "",
-      "webPrice": "",
-      "unlockPrice": "",
-      "availability": ""
+      "status": "A"
     },
     {
       "id": "grand-design-lineage-series-vp-lvp1",
@@ -2784,12 +2490,6 @@
       "weight": null,
       "length": "20' 11\"",
       "status": "A",
-      "stock": "3665",
-      "webPrice": 151045,
-      "unlockPrice": 149995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-12-05",
       "imagePath": "lineage-series-vp/lineage-series-vp-lvp1.png",
       "keyFeatures": [
         "LiftSuite bed | Extends at the rear",
@@ -2875,12 +2575,6 @@
       "length": "39' 9\"",
       "imagePath": "grand-design-momentum-g-class-5th-wheel/momentum-g-class-350g.png",
       "status": "A",
-      "stock": "3402",
-      "webPrice": 90895,
-      "unlockPrice": 89995,
-      "availability": "active",
-      "liveYear": "2026",
-      "lotArrivalDate": "2026-04-30",
       "keyFeatures": [
         "14' 6\" garage | Ramp door patio",
         "Overhead bed | Above the garage",
@@ -2902,11 +2596,6 @@
       "length": "41' 7\"",
       "imagePath": "grand-design-momentum-g-class-5th-wheel/momentum-g-class-363g.png",
       "status": "A",
-      "stock": "3664",
-      "webPrice": 109245,
-      "unlockPrice": 107995,
-      "availability": "active",
-      "liveYear": "2027",
       "keyFeatures": [
         "13' garage | Happi-Jac rollover sofas optional",
         "Tri-fold sofa and theater seating",
@@ -2914,8 +2603,7 @@
         "Overhead bed | Above the garage",
         "Washer/dryer prep",
         "60\"×80\" queen | King optional"
-      ],
-      "lotArrivalDate": "2026-12-15"
+      ]
     },
     {
       "id": "grand-design-momentum-g-class-394g",
@@ -3130,12 +2818,6 @@
       "length": "33' 11\"",
       "imagePath": "grand-design-momentum-mav/mav-28mav.png",
       "brochure": "brochures/momentum-mav-28mav.pdf",
-      "stock": "3585",
-      "webPrice": 45845,
-      "unlockPrice": 44995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-10-21",
       "status": "A",
       "keyFeatures": [
         "Electric Happijac bunks | In the garage",
@@ -3275,12 +2957,6 @@
       "imagePath": "grand-design-momentum-luxury-2of2/momentum-luxury-395mt.png",
       "status": "A",
       "brochure": "brochures/momentum-luxury-395mt.pdf",
-      "stock": "3464",
-      "webPrice": 156195,
-      "unlockPrice": 154995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-07-01",
       "keyFeatures": [
         "14' garage | LiftSuite optional",
         "All-recline sofa | 50\" TV, hideaway entertainment wall",
@@ -3370,12 +3046,6 @@
         "Washer/dryer prep | In the bedroom",
         "Hidden pantry | Behind the 40\" TV"
       ],
-      "stock": "3439",
-      "webPrice": 70695,
-      "unlockPrice": 69995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-06-15",
       "specs": {
         "sleeps": 4,
         "hitch": 1145,
@@ -3414,12 +3084,6 @@
         "Two pantries | Lots of counter space",
         "Theater seating | U-shaped dinette optional"
       ],
-      "stock": "3657",
-      "webPrice": 68545,
-      "unlockPrice": 67995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-11-28",
       "specs": {
         "sleeps": 3,
         "hitch": 1195,
@@ -3502,12 +3166,6 @@
         "Theater seating and dinette",
         "Upgraded kitchen appliances"
       ],
-      "stock": "3567",
-      "webPrice": 75945,
-      "unlockPrice": 74995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-10-14",
       "specs": {
         "sleeps": 6,
         "hitch": 1415,
@@ -3546,12 +3204,6 @@
         "Wardrobe slide | More bedroom storage",
         "Over 23' of LED awnings"
       ],
-      "stock": "3529",
-      "webPrice": 71145,
-      "unlockPrice": 69995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-08-25",
       "specs": {
         "sleeps": 4,
         "hitch": 1985,
@@ -3668,12 +3320,6 @@
         "7 living-room windows",
         "Over 26' of awning"
       ],
-      "stock": "3445",
-      "webPrice": 79695,
-      "unlockPrice": 78995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-06-15",
       "specs": {
         "sleeps": 4,
         "hitch": 2475,
@@ -3750,10 +3396,6 @@
         "Queen in a slide | King optional",
         "Washer/dryer prep"
       ],
-      "stock": "",
-      "webPrice": "",
-      "unlockPrice": "",
-      "availability": "",
       "specs": {
         "sleeps": 4,
         "hitch": 2700,
@@ -3947,12 +3589,6 @@
         "Washer/dryer prep",
         "60\"×80\" queen"
       ],
-      "stock": "3213",
-      "webPrice": 40995,
-      "unlockPrice": 39995,
-      "availability": "active",
-      "liveYear": "2026",
-      "lotArrivalDate": "2025-10-11",
       "specs": {
         "sleeps": 4,
         "hitch": 1206,
@@ -3990,12 +3626,6 @@
         "Large rear outside storage",
         "Washer/dryer prep"
       ],
-      "stock": "3355",
-      "webPrice": 50395,
-      "unlockPrice": 48995,
-      "availability": "active",
-      "liveYear": "2026",
-      "lotArrivalDate": "2026-03-30",
       "specs": {
         "sleeps": 10,
         "hitch": 1331,
@@ -4073,12 +3703,6 @@
         "Lend-A-Hand entry grab handle",
         "Unobstructed pass-through storage"
       ],
-      "stock": "3638",
-      "webPrice": 57445,
-      "unlockPrice": 55995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-12-08",
       "specs": {
         "sleeps": 4,
         "hitch": 1410,
@@ -4156,10 +3780,6 @@
         "Dinette",
         "Washer/dryer prep"
       ],
-      "stock": "",
-      "webPrice": "",
-      "unlockPrice": "",
-      "availability": "",
       "specs": {
         "sleeps": 3,
         "hitch": 1288,
@@ -4204,12 +3824,6 @@
         "Trash and silverware storage",
         "Washer/dryer prep"
       ],
-      "stock": "3265",
-      "webPrice": 55395,
-      "unlockPrice": 53995,
-      "availability": "active",
-      "liveYear": "2026",
-      "lotArrivalDate": "2026-01-19",
       "specs": {
         "sleeps": 4,
         "hitch": 1319,
@@ -4286,10 +3900,6 @@
         "16 cu ft fridge opens with the slide in",
         "21' awning | No door-side slide in the way"
       ],
-      "stock": "",
-      "webPrice": "",
-      "unlockPrice": "",
-      "availability": "",
       "specs": {
         "sleeps": 8,
         "hitch": 1527,
@@ -4328,13 +3938,7 @@
         "Rear kitchen | Dinette and pantry",
         "Coat and shoe storage | At the entry"
       ],
-      "stock": "3620",
-      "webPrice": 67795,
-      "unlockPrice": 66995,
-      "availability": "active",
-      "liveYear": "2027",
       "status": "A",
-      "lotArrivalDate": "2026-11-24",
       "specs": {
         "sleeps": 6,
         "gvwr": 10995,
@@ -4518,10 +4122,6 @@
       "imagePath": "grand-design-solitude/solitude-380fl.png",
       "status": "A",
       "brochure": "brochures/solitude-380fl.pdf",
-      "stock": "",
-      "webPrice": "",
-      "unlockPrice": "",
-      "availability": "",
       "keyFeatures": [
         "Front living | Two tri-folds, theater seating, panoramic window",
         "Bath and a half",
@@ -4656,12 +4256,6 @@
       "imagePath": "grand-design-solitude/solitude-414ljmj.png",
       "status": "A",
       "brochure": "brochures/solitude-414ljmj.pdf",
-      "stock": "3547",
-      "webPrice": 209263,
-      "unlockPrice": "",
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-10-17",
       "keyFeatures": [
         "Side patio | Outdoor kitchen, griddle, 50\" TV",
         "Bunk room | Top bunk, booth dinette, its own full bath",
@@ -4701,12 +4295,6 @@
       "imagePath": "grand-design-solitude/solitude-417kb.png",
       "status": "A",
       "brochure": "brochures/solitude-417kb.pdf",
-      "stock": "3614",
-      "webPrice": 115895,
-      "unlockPrice": 114995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-11-02",
       "keyFeatures": [
         "Massive master suite | Front bath, W/D prep, seat",
         "Rear kitchen | Lots of counter and pantry",
@@ -4755,12 +4343,7 @@
         "Washer/dryer prep",
         "Pet dish"
       ],
-      "brochure": null,
-      "stock": "3686",
-      "webPrice": "",
-      "unlockPrice": "",
-      "availability": "on-order",
-      "liveYear": "2027"
+      "brochure": null
     },
     {
       "id": "grand-design-solitude-394ro",
@@ -4805,12 +4388,6 @@
         "Class-leading 17' power awning",
         "Laundry chute | In the front bedroom"
       ],
-      "stock": "3508",
-      "webPrice": 40495,
-      "unlockPrice": 39995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-08-11",
       "specs": {
         "sleeps": 6,
         "hitch": 668,
@@ -4849,12 +4426,6 @@
         "Two entry doors",
         "Utility center | Battery disconnect in the pass-through"
       ],
-      "stock": "3631",
-      "webPrice": 40795,
-      "unlockPrice": 39995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-11-19",
       "specs": {
         "sleeps": 8,
         "hitch": 658,
@@ -4895,12 +4466,6 @@
         "Washer/dryer prep | In the rear bath",
         "Desk | Across from the bed"
       ],
-      "stock": "3538",
-      "webPrice": 49545,
-      "unlockPrice": 48995,
-      "availability": "active",
-      "lotArrivalDate": "2026-09-09",
-      "liveYear": "2027",
       "specs": {
         "gvwr": 8995,
         "awning": "20'",
@@ -4940,12 +4505,6 @@
         "TV faces the seating",
         "Class-leading 17' power awning"
       ],
-      "stock": "3510",
-      "webPrice": 40795,
-      "unlockPrice": 39995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-08-20",
       "specs": {
         "sleeps": 2,
         "hitch": 720,
@@ -4986,10 +4545,6 @@
         "Outdoor griddle | Plus a 1.7 cu ft outdoor fridge",
         "Pantry and pull-out trash"
       ],
-      "stock": "3680",
-      "webPrice": 56452,
-      "unlockPrice": "",
-      "availability": "on-order",
       "specs": {
         "sleeps": 10,
         "hitch": 803,
@@ -5004,8 +4559,7 @@
         "Two Residential-Sized Beds",
         "Outside Kitchen with 20' Awning",
         "Large Campsite Window"
-      ],
-      "liveYear": "2027"
+      ]
     },
     {
       "id": "grand-design-transcend-315rkt",
@@ -5028,12 +4582,6 @@
         "Washer/dryer prep | Front wardrobe wall",
         "117 gal of gray tanks | Two 58.5 gal tanks"
       ],
-      "stock": "3633",
-      "webPrice": 50995,
-      "unlockPrice": 49995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-12-01",
       "specs": {
         "sleeps": 4,
         "hitch": 1070,
@@ -5075,12 +4623,6 @@
         "Outdoor griddle | Plus a 1.7 cu ft outdoor fridge",
         "Air fryer microwave | 3-burner stove"
       ],
-      "stock": "3634",
-      "webPrice": 49145,
-      "unlockPrice": 47995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-11-30",
       "specs": {
         "sleeps": 10,
         "hitch": 1086,
@@ -5120,12 +4662,6 @@
         "Queen in a slide | Plus a front cap closet",
         "117 gal of gray tanks"
       ],
-      "stock": "3561",
-      "webPrice": 49695,
-      "unlockPrice": 48995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-09-28",
       "specs": {
         "sleeps": 12,
         "hitch": 1056,
@@ -5165,12 +4701,6 @@
         "Washer/dryer prep",
         "U-shaped dinette and 60\" sleeper sofa | Theater seating optional"
       ],
-      "stock": "3656",
-      "webPrice": 55545,
-      "unlockPrice": 54995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-12-02",
       "specs": {
         "sleeps": 6,
         "hitch": 1300,
@@ -5205,12 +4735,6 @@
       "length": "15' 10\"",
       "imagePath": "grand-design-transcend-lite/transcend-lite-121rbl.png",
       "status": "A",
-      "stock": "3448",
-      "webPrice": 15495,
-      "unlockPrice": 14995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-07-29",
       "keyFeatures": [
         "Under 2,900 lb dry | 15' 10\" long, no slide",
         "54\"×80\" bed | Storage underneath",
@@ -5244,12 +4768,6 @@
         "1.25\" receiver hitch"
       ],
       "brochure": null,
-      "lotArrivalDate": "2026-11-21",
-      "stock": "3641",
-      "webPrice": 16995,
-      "unlockPrice": 15995,
-      "availability": "active",
-      "liveYear": "2027",
       "specs": {
         "slides": 0
       }
@@ -5274,12 +4792,6 @@
         "Solar and inverter prep | 600W solar, 2000W inverter"
       ],
       "brochure": "brochures/transcend-one-161db.pdf",
-      "lotArrivalDate": "2026-11-24",
-      "stock": "3642",
-      "webPrice": 20895,
-      "unlockPrice": 19995,
-      "availability": "active",
-      "liveYear": "2027",
       "specs": {
         "slides": 1
       }
@@ -5305,12 +4817,6 @@
         "EZ-Antifreeze"
       ],
       "brochure": null,
-      "lotArrivalDate": "2026-11-24",
-      "stock": "3643",
-      "webPrice": 23795,
-      "unlockPrice": 22995,
-      "availability": "active",
-      "liveYear": "2027",
       "specs": {
         "slides": 0
       }
@@ -5352,12 +4858,6 @@
         "Solar and inverter prep | 600W solar, 2000W inverter",
         "No slide | 19' 8\", 3,492 lb dry"
       ],
-      "stock": "3483",
-      "webPrice": 16795,
-      "unlockPrice": 15995,
-      "availability": "active",
-      "lotArrivalDate": "2026-08-08",
-      "liveYear": "2027",
       "specs": {
         "sleeps": 5,
         "hitch": 442,
@@ -5397,12 +4897,6 @@
         "Interior/exterior table | 24\"×48\"",
         "Solar and inverter prep | 600W solar, 2000W inverter"
       ],
-      "stock": "3481",
-      "webPrice": 19995,
-      "unlockPrice": 18995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-08-12",
       "specs": {
         "sleeps": 4,
         "hitch": 490,
@@ -5442,12 +4936,6 @@
         "Pass-through storage | Plus an exterior storage port",
         "Pot and pan drawer"
       ],
-      "stock": "3563",
-      "webPrice": 25685,
-      "unlockPrice": 24985,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-09-16",
       "specs": {
         "sleeps": 6,
         "hitch": 524,
@@ -5487,12 +4975,6 @@
         "Sleeps 5 to 7",
         "Solar and inverter prep | 600W solar, 2000W inverter"
       ],
-      "stock": "3334",
-      "webPrice": 20695,
-      "unlockPrice": 19995,
-      "availability": "active",
-      "liveYear": "2026",
-      "lotArrivalDate": "2026-03-02",
       "specs": {
         "sleeps": 7,
         "hitch": 454,
@@ -5531,12 +5013,6 @@
         "Rear bath",
         "EZ-Antifreeze"
       ],
-      "stock": "3591",
-      "webPrice": 29995,
-      "unlockPrice": 28995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-10-27",
       "specs": {
         "gvwr": 6995,
         "awning": "16'",
@@ -5573,10 +5049,6 @@
         "Starlink prep",
         "EZ-Antifreeze"
       ],
-      "stock": "",
-      "webPrice": "",
-      "unlockPrice": "",
-      "availability": "",
       "specs": {
         "sleeps": 7,
         "hitch": 782,
@@ -5618,12 +5090,6 @@
         "Utility center | In the pass-through",
         "Pull-out trash and pet dish"
       ],
-      "stock": "3600",
-      "webPrice": 30895,
-      "unlockPrice": 29995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-10-24",
       "specs": {
         "sleeps": 4,
         "hitch": 490,
@@ -5663,10 +5129,6 @@
         "60\"×80\" queen | Shoe storage",
         "No slide"
       ],
-      "stock": "",
-      "webPrice": "",
-      "unlockPrice": "",
-      "availability": "",
       "specs": {
         "sleeps": 3,
         "hitch": 700,
@@ -5706,12 +5168,6 @@
         "Class-leading 17' power awning",
         "Pull-out trash and pet dish"
       ],
-      "stock": "3437",
-      "webPrice": 30545,
-      "unlockPrice": 29995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-07-08",
       "specs": {
         "sleeps": 4,
         "hitch": 480,
@@ -5791,12 +5247,6 @@
         "Booth dinette",
         "Utility center | In the pass-through"
       ],
-      "stock": "3359",
-      "webPrice": 26545,
-      "unlockPrice": 25995,
-      "availability": "pending",
-      "liveYear": "2026",
-      "lotArrivalDate": "2026-05-04",
       "specs": {
         "sleeps": 8,
         "hitch": 583,
@@ -5836,12 +5286,6 @@
         "Shoe storage | 2-tier, 8 cubbies",
         "Pantry and coat closet | By the door"
       ],
-      "stock": "3376",
-      "webPrice": 33695,
-      "unlockPrice": 32995,
-      "availability": "active",
-      "liveYear": "2026",
-      "lotArrivalDate": "2026-06-08",
       "specs": {
         "sleeps": 6,
         "hitch": 630,
@@ -5881,10 +5325,6 @@
         "Front kitchen counter | Lots of storage",
         "Pull-out trash and pet dish"
       ],
-      "stock": "3676",
-      "webPrice": 42217,
-      "unlockPrice": "",
-      "availability": "active",
       "specs": {
         "sleeps": 8,
         "hitch": 635,
@@ -5900,9 +5340,7 @@
         "Outside Kitchen with 17' Awning for Entertaining Purposes",
         "60\" Roll-Over Sofa",
         "Ample Countertop Space and Storage"
-      ],
-      "lotArrivalDate": "2026-12-14",
-      "liveYear": "2027"
+      ]
     },
     {
       "id": "grand-design-transcend-xplor-26rbx",
@@ -5916,12 +5354,6 @@
       "length": "31' 6\"",
       "imagePath": "grand-design-transcend-xplor/transcend-xplor-26rbx.png",
       "status": "D",
-      "stock": "3332",
-      "webPrice": 35695,
-      "unlockPrice": 34995,
-      "availability": "active",
-      "liveYear": "2026",
-      "lotArrivalDate": "2026-03-16",
       "keyFeatures": [
         "Rear bath | Corner shower and linen",
         "Kitchen in the slide",
@@ -5955,12 +5387,6 @@
         "Outdoor griddle | Plus a 1.7 cu ft outdoor fridge",
         "Pantry and pull-out trash"
       ],
-      "stock": "3610",
-      "webPrice": 38895,
-      "unlockPrice": 37995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-11-16",
       "specs": {
         "sleeps": 6,
         "hitch": 752,
@@ -5999,12 +5425,6 @@
         "Big tanks for its size | 49 fresh, 40 gray, 40 black",
         "No slide | 21' 2\", 3,770 lb dry"
       ],
-      "stock": "3572",
-      "webPrice": 20845,
-      "unlockPrice": 19995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-09-29",
       "brochure": "brochures/access-single-axle-brochure.pdf",
       "specs": {
         "slides": 0,
@@ -6033,13 +5453,7 @@
         "Baggage doors | Both sides",
         "No slide | 21' 2\", 3,770 lb dry"
       ],
-      "stock": "3571",
-      "webPrice": 22095,
-      "unlockPrice": 20995,
-      "availability": "active",
-      "liveYear": "2027",
       "brochure": "brochures/access-single-axle-brochure.pdf",
-      "lotArrivalDate": "2026-11-21",
       "specs": {
         "slides": 0,
         "fresh": 49,
@@ -6067,10 +5481,6 @@
         "Pass-through storage",
         "Big tanks for its size | 49 fresh, 40 gray, 40 black"
       ],
-      "stock": "",
-      "webPrice": "",
-      "unlockPrice": "",
-      "availability": "",
       "brochure": "brochures/access-single-axle-brochure.pdf",
       "specs": {
         "slides": 0,
@@ -6099,12 +5509,6 @@
         "Rear bath | 30\"×36\" shower",
         "Big tanks for its size | 49 fresh, 40 gray, 40 black"
       ],
-      "stock": "3605",
-      "webPrice": 28195,
-      "unlockPrice": 26995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-10-23",
       "brochure": "brochures/access-single-axle-brochure.pdf",
       "specs": {
         "slides": 0,
@@ -6134,12 +5538,6 @@
         "Dinette | In the slide"
       ],
       "brochure": "brochures/access-tandem-axle-brochure.pdf",
-      "stock": "3659",
-      "webPrice": 36645,
-      "unlockPrice": 35995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-12-01",
       "specs": {
         "slides": 1
       }
@@ -6189,12 +5587,6 @@
         "Flip-up counter extension",
         "Front Olympic queen | 66\"×80\", sliding door"
       ],
-      "stock": "3565",
-      "webPrice": 35795,
-      "unlockPrice": 34995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-09-28",
       "brochure": "brochures/access-tandem-axle-brochure.pdf",
       "specs": {
         "slides": 1
@@ -6270,12 +5662,6 @@
         "72\" tri-fold sofa | Theater seating optional",
         "Front Olympic queen | 66\"×80\""
       ],
-      "stock": "3566",
-      "webPrice": 40545,
-      "unlockPrice": 39995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-09-28",
       "brochure": "brochures/access-tandem-axle-brochure.pdf",
       "specs": {
         "slides": 1
@@ -6302,12 +5688,6 @@
         "Mid bath"
       ],
       "brochure": "brochures/access-tandem-axle-brochure.pdf",
-      "stock": "3660",
-      "webPrice": 39995,
-      "unlockPrice": 38995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-11-28",
       "specs": {
         "slides": 1
       }
@@ -6349,12 +5729,6 @@
       "length": "21' 11\"",
       "imagePath": "winnebago-micro-minnie/winnebago-micro-minnie-1800bh.png",
       "status": "A",
-      "stock": "3574",
-      "webPrice": 31673,
-      "unlockPrice": 31123,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-10-02",
       "brochure": "brochures/minnie-brochure.pdf",
       "keyFeatures": [
         "Rear bunks | 28\"×72\", Pack-N-Play door",
@@ -6436,12 +5810,6 @@
       "length": "22'4\"",
       "imagePath": "winnebago-micro-minnie/winnebago-micro-minnie-2000mrb.png",
       "status": "A",
-      "stock": "3576",
-      "webPrice": 33723,
-      "unlockPrice": 32823,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-10-21",
       "brochure": "brochures/minnie-brochure.pdf",
       "keyFeatures": [
         "Murphy bed | 57\"×74\", folds up to a sofa",
@@ -6482,12 +5850,6 @@
       "length": "22'5\"",
       "imagePath": "winnebago-micro-minnie/winnebago-micro-minnie-2108tb.png",
       "status": "A",
-      "stock": "3573",
-      "webPrice": 35895,
-      "unlockPrice": 34995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-10-02",
       "brochure": "brochures/minnie-brochure.pdf",
       "keyFeatures": [
         "Front twins | Convert to a 74\"×82\" king",
@@ -6515,12 +5877,6 @@
       "length": "22'5\"",
       "imagePath": "winnebago-micro-minnie/winnebago-micro-minnie-2108fbs.png",
       "status": "A",
-      "stock": "3258",
-      "webPrice": 29045,
-      "unlockPrice": 27995,
-      "availability": "active",
-      "liveYear": "2026",
-      "lotArrivalDate": "2025-12-08",
       "brochure": "brochures/minnie-brochure.pdf",
       "keyFeatures": [
         "54\"×74\" front bed | Nightstands and wardrobes",
@@ -6602,12 +5958,6 @@
       "length": "23'11\"",
       "imagePath": "winnebago-micro-minnie/winnebago-micro-minnie-2200fbh.png",
       "status": "A",
-      "stock": "3575",
-      "webPrice": 37995,
-      "unlockPrice": 36995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-10-21",
       "brochure": "brochures/minnie-brochure.pdf",
       "keyFeatures": [
         "Rear bunks | 26\"×72\", Pack-N-Play door",
@@ -6662,12 +6012,6 @@
       "length": "22' 11\"",
       "imagePath": "winnebago-thrive/winnebago-thrive-18fbs.png",
       "status": "A",
-      "stock": "3313",
-      "webPrice": 29795,
-      "unlockPrice": 28995,
-      "availability": "active",
-      "liveYear": "2026",
-      "lotArrivalDate": "2026-02-09",
       "brochure": "brochures/thrive-brochure.pdf",
       "keyFeatures": [
         "Front Olympic queen | 66\"×80\", big front window",
@@ -6722,12 +6066,6 @@
       "length": "26' 11\"",
       "imagePath": "winnebago-thrive/winnebago-thrive-22mls.png",
       "status": "A",
-      "stock": "3533",
-      "webPrice": 45595,
-      "unlockPrice": 44995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-09-08",
       "brochure": "brochures/thrive-brochure.pdf",
       "keyFeatures": [
         "Theater seating | In the slide, tri-fold sofa optional",
@@ -6755,12 +6093,6 @@
       "length": "26' 7\"",
       "imagePath": "winnebago-thrive/winnebago-thrive-22rbs.png",
       "status": "A",
-      "stock": "3532",
-      "webPrice": 45195,
-      "unlockPrice": 43995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-09-08",
       "brochure": "brochures/thrive-brochure.pdf",
       "keyFeatures": [
         "Full-width rear bath | Linen closet, pocket door",
@@ -6788,12 +6120,6 @@
       "length": "29' 4\"",
       "imagePath": "winnebago-thrive/winnebago-thrive-24rks.png",
       "status": "A",
-      "stock": "3383",
-      "webPrice": 44095,
-      "unlockPrice": 42995,
-      "availability": "active",
-      "liveYear": "2026",
-      "lotArrivalDate": "2026-05-18",
       "brochure": "brochures/thrive-brochure.pdf",
       "keyFeatures": [
         "Rear kitchen | Pantry, pull-out trash and recycling",
@@ -6848,12 +6174,6 @@
       "length": "30' 11\"",
       "imagePath": "winnebago-thrive/winnebago-thrive-26fkd.png",
       "status": "A",
-      "stock": "3622",
-      "webPrice": 56045,
-      "unlockPrice": 54995,
-      "availability": "active",
-      "liveYear": "2027",
-      "lotArrivalDate": "2026-11-09",
       "brochure": "brochures/thrive-brochure.pdf",
       "keyFeatures": [
         "Front kitchen | Large front viewing window",
@@ -6925,370 +6245,5 @@
     }
   ],
   "arrivalTrackingSince": "2026-10-18T01:07:49.068Z",
-  "usedUnits": [
-    {
-      "stock": "3675",
-      "year": "2025",
-      "make": "Keystone",
-      "model": "Coleman Lantern",
-      "floorplan": "25REX",
-      "category": "travel-trailer",
-      "webPrice": 26995,
-      "unlockPrice": 26995,
-      "availability": "pending",
-      "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2025-keystone-coleman-lantern-3675",
-      "firstSeen": "2026-12-16T14:00:03.846Z",
-      "lotArrivalDate": "2026-12-15"
-    },
-    {
-      "stock": "3674",
-      "year": "2026",
-      "make": "Forest River",
-      "model": "Viking",
-      "floorplan": "26BH",
-      "category": "travel-trailer",
-      "webPrice": 18995,
-      "unlockPrice": 18995,
-      "availability": "pending",
-      "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2026-forest-river-viking-3674",
-      "firstSeen": "2026-12-16T14:00:03.846Z",
-      "lotArrivalDate": "2026-12-14"
-    },
-    {
-      "stock": "3672",
-      "year": "2025",
-      "make": "Forest River",
-      "model": "Surveyor",
-      "floorplan": "303BHLE",
-      "category": "travel-trailer",
-      "webPrice": 39995,
-      "unlockPrice": 39995,
-      "availability": "active",
-      "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2025-forest-river-surveyor-3672",
-      "firstSeen": "2026-12-17T14:00:03.258Z",
-      "lotArrivalDate": "2026-12-15"
-    },
-    {
-      "stock": "3671",
-      "year": "2025",
-      "make": "Forest River",
-      "model": "Shasta",
-      "floorplan": "25RB",
-      "category": "travel-trailer",
-      "webPrice": 27995,
-      "unlockPrice": 27995,
-      "availability": "active",
-      "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2025-forest-river-shasta-3671",
-      "firstSeen": "2026-12-17T14:00:03.258Z",
-      "lotArrivalDate": "2026-12-16"
-    },
-    {
-      "stock": "3661",
-      "year": "2025",
-      "make": "Forest River",
-      "model": "Rockwood Mini Lite",
-      "floorplan": "2109S",
-      "category": "travel-trailer",
-      "webPrice": 29995,
-      "unlockPrice": 29995,
-      "availability": "active",
-      "url": "https://www.clearcreekrvs.com/inventory/used/2025-forest-river-rockwood-travel-trailer-2109s",
-      "firstSeen": "2026-12-07T19:17:50.597Z",
-      "lotArrivalDate": "2026-11-20"
-    },
-    {
-      "stock": "3655",
-      "year": "2023",
-      "make": "K-Z",
-      "model": "Connect SE",
-      "floorplan": "C221RBSE",
-      "category": "travel-trailer",
-      "webPrice": 25995,
-      "unlockPrice": 25995,
-      "availability": "active",
-      "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2023-k-z-connect-se-3655",
-      "firstSeen": "2026-12-07T19:17:50.597Z",
-      "lotArrivalDate": "2026-11-16"
-    },
-    {
-      "stock": "3651",
-      "year": "2024",
-      "make": "Forest River",
-      "model": "Cherokee Grey Wolf",
-      "floorplan": "20RDSE",
-      "category": "travel-trailer",
-      "webPrice": 21995,
-      "unlockPrice": 21995,
-      "availability": "active",
-      "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2024-forest-river-cherokee-grey-wolf-3651",
-      "firstSeen": "2026-12-07T19:17:50.597Z",
-      "lotArrivalDate": "2026-11-13"
-    },
-    {
-      "stock": "3650",
-      "year": "2025",
-      "make": "Forest River",
-      "model": "Wildwood",
-      "floorplan": "29VBUD",
-      "category": "travel-trailer",
-      "webPrice": 34995,
-      "unlockPrice": 34995,
-      "availability": "active",
-      "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2025-forest-river-wildwood-3650",
-      "firstSeen": "2026-12-07T19:17:50.597Z",
-      "lotArrivalDate": "2026-11-13"
-    },
-    {
-      "stock": "3649",
-      "year": "2025",
-      "make": "Forest River",
-      "model": "Shasta",
-      "floorplan": "526RBS",
-      "category": "travel-trailer",
-      "webPrice": 25995,
-      "unlockPrice": 25995,
-      "availability": "active",
-      "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2025-forest-river-shasta-3649",
-      "firstSeen": "2026-12-07T19:17:50.597Z",
-      "lotArrivalDate": "2026-11-13"
-    },
-    {
-      "stock": "3648",
-      "year": "2021",
-      "make": "Grand Design",
-      "model": "Reflection",
-      "floorplan": "311BHS",
-      "category": "fifth-wheel",
-      "webPrice": 34995,
-      "unlockPrice": 34995,
-      "availability": "active",
-      "url": "https://www.clearcreekrvs.com/inventory/used/fifth-wheel-2021-grand-design-reflection-3648",
-      "firstSeen": "2026-12-07T19:17:50.597Z",
-      "lotArrivalDate": "2026-11-13"
-    },
-    {
-      "stock": "3645",
-      "year": "2023",
-      "make": "Forest River",
-      "model": "Sierra Luxury",
-      "floorplan": "388BHRD",
-      "category": "fifth-wheel",
-      "webPrice": 59995,
-      "unlockPrice": 59995,
-      "availability": "active",
-      "url": "https://www.clearcreekrvs.com/inventory/used/fifth-wheel-2023-forest-river-sierra-luxury-3645",
-      "firstSeen": "2026-12-07T19:17:50.597Z",
-      "lotArrivalDate": "2026-11-06"
-    },
-    {
-      "stock": "3629",
-      "year": "2026",
-      "make": "Alliance",
-      "model": "Paradigm",
-      "floorplan": "382RK",
-      "category": "fifth-wheel",
-      "webPrice": 94995,
-      "unlockPrice": 94995,
-      "availability": "pending",
-      "url": "https://www.clearcreekrvs.com/inventory/used/fifth-wheel-2026-alliance-rv-paradigm-3629",
-      "firstSeen": "2026-12-07T19:17:50.597Z",
-      "lotArrivalDate": "2026-12-14"
-    },
-    {
-      "stock": "3624",
-      "year": "2025",
-      "make": "Grand Design",
-      "model": "Transcend Xplor",
-      "floorplan": "20MKX",
-      "category": "travel-trailer",
-      "webPrice": 27995,
-      "unlockPrice": 27995,
-      "availability": "active",
-      "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2025-grand-design-transcend-xplor-3624",
-      "firstSeen": "2026-12-07T19:17:50.597Z",
-      "lotArrivalDate": "2026-12-08"
-    },
-    {
-      "stock": "3623",
-      "year": "2025",
-      "make": "Grand Design",
-      "model": "Transcend Xplor",
-      "floorplan": "25MLX",
-      "category": "travel-trailer",
-      "webPrice": 29995,
-      "unlockPrice": 29995,
-      "availability": "active",
-      "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2025-grand-design-transcend-xplor-3623",
-      "firstSeen": "2026-12-07T19:17:50.597Z",
-      "lotArrivalDate": "2026-12-08"
-    },
-    {
-      "stock": "3579",
-      "year": "2024",
-      "make": "Dutchmen",
-      "model": "Coleman",
-      "floorplan": "202RD",
-      "category": "travel-trailer",
-      "webPrice": 20995,
-      "unlockPrice": 20995,
-      "availability": "active",
-      "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2024-dutchmen-coleman-3579",
-      "firstSeen": "2026-12-07T19:17:50.597Z",
-      "lotArrivalDate": "2026-09-25"
-    },
-    {
-      "stock": "3554",
-      "year": "2024",
-      "make": "Heartland",
-      "model": "Eddie Bauer",
-      "floorplan": "223RK",
-      "category": "travel-trailer",
-      "webPrice": 26900,
-      "unlockPrice": 26900,
-      "availability": "active",
-      "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2024-heartland-eddie-bauer-3554",
-      "firstSeen": "2026-12-07T19:17:50.597Z",
-      "lotArrivalDate": "2026-09-14"
-    },
-    {
-      "stock": "3548",
-      "year": "2023",
-      "make": "K-Z",
-      "model": "Sportsmen SE",
-      "floorplan": "231BHKSE",
-      "category": "travel-trailer",
-      "webPrice": 22995,
-      "unlockPrice": 22995,
-      "availability": "active",
-      "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2022-k-z-connect-se-3548",
-      "firstSeen": "2026-12-07T19:17:50.597Z",
-      "lotArrivalDate": "2026-09-10"
-    },
-    {
-      "stock": "3542",
-      "year": "2026",
-      "make": "Forest River",
-      "model": "No Boundaries",
-      "floorplan": "NB20.3",
-      "category": "travel-trailer",
-      "webPrice": 38995,
-      "unlockPrice": 38995,
-      "availability": "active",
-      "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2026-forest-river-no-boundaries-3542",
-      "firstSeen": "2026-12-07T19:17:50.597Z",
-      "lotArrivalDate": "2026-09-04"
-    },
-    {
-      "stock": "3506",
-      "year": "2023",
-      "make": "Keystone",
-      "model": "Cruiser Aire",
-      "floorplan": "22MRK",
-      "category": "travel-trailer",
-      "webPrice": 32995,
-      "unlockPrice": 32995,
-      "availability": "active",
-      "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2023-keystone-cruiser-aire-3506",
-      "firstSeen": "2026-12-07T19:17:50.597Z",
-      "lotArrivalDate": "2026-08-10"
-    },
-    {
-      "stock": "3500",
-      "year": "2023",
-      "make": "Forest River",
-      "model": "Rockwood",
-      "floorplan": "2109S",
-      "category": "travel-trailer",
-      "webPrice": 28995,
-      "unlockPrice": 28995,
-      "availability": "active",
-      "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2023-rockwood-rockwood-3500",
-      "firstSeen": "2026-12-07T19:17:50.597Z",
-      "lotArrivalDate": "2026-08-05"
-    },
-    {
-      "stock": "3499",
-      "year": "2025",
-      "make": "Brinkley",
-      "model": "Model Z",
-      "floorplan": "3610",
-      "category": "fifth-wheel",
-      "webPrice": 83995,
-      "unlockPrice": 83995,
-      "availability": "active",
-      "url": "https://www.clearcreekrvs.com/inventory/used/fifth-wheel-2025-brinkley-model-z-3499",
-      "firstSeen": "2026-12-07T19:17:50.597Z",
-      "lotArrivalDate": "2026-08-04"
-    },
-    {
-      "stock": "3474",
-      "year": "2024",
-      "make": "Prime Time",
-      "model": "Tracer LE Series",
-      "floorplan": "190RBSLE",
-      "category": "travel-trailer",
-      "webPrice": 25995,
-      "unlockPrice": 25995,
-      "availability": "active",
-      "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2024-forest-river-tracer-3474",
-      "firstSeen": "2026-12-07T19:17:50.597Z",
-      "lotArrivalDate": "2026-06-26"
-    },
-    {
-      "stock": "3468",
-      "year": "2022",
-      "make": "Keystone",
-      "model": "Bullet Premier Ultra Light",
-      "floorplan": "26RBPR",
-      "category": "travel-trailer",
-      "webPrice": 33995,
-      "unlockPrice": 33995,
-      "availability": "active",
-      "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2021-keystone-bullet-premier-ultra-lite-series-3468",
-      "firstSeen": "2026-12-07T19:17:50.597Z",
-      "lotArrivalDate": "2026-06-26"
-    },
-    {
-      "stock": "3428",
-      "year": "2022",
-      "make": "Viking",
-      "model": "Ultra Lite 162RBU",
-      "floorplan": "162RBU",
-      "category": "travel-trailer",
-      "webPrice": 11995,
-      "unlockPrice": 11995,
-      "availability": "active",
-      "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2022-viking-viking-3428",
-      "firstSeen": "2026-12-07T19:17:50.597Z",
-      "lotArrivalDate": "2026-05-20"
-    },
-    {
-      "stock": "3298",
-      "year": "2024",
-      "make": "Palomino",
-      "model": "Puma XLE Lite",
-      "floorplan": "22FKC",
-      "category": "travel-trailer",
-      "webPrice": 22995,
-      "unlockPrice": 22995,
-      "availability": "pending",
-      "url": "https://www.clearcreekrvs.com/inventory/used/2024-palomino-puma-travel-trailer-22fkc",
-      "firstSeen": "2026-12-07T19:17:50.597Z",
-      "lotArrivalDate": "2026-01-14"
-    },
-    {
-      "stock": "3161",
-      "year": "2024",
-      "make": "Forest River",
-      "model": "Sunseeker",
-      "floorplan": "2550DSLE",
-      "category": "class-c",
-      "webPrice": 49995,
-      "unlockPrice": 49995,
-      "availability": "active",
-      "url": "https://www.clearcreekrvs.com/inventory/used/2024-forest-river-sunseeker-le-class-c-2550dsle",
-      "firstSeen": "2026-12-07T19:17:50.597Z",
-      "lotArrivalDate": "2025-09-08"
-    }
-  ]
+  "liveElsewhere": true
 }
