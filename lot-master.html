@@ -2145,7 +2145,7 @@ html[data-theme="dark"] .lm-road{fill:color-mix(in srgb,var(--page) 55%,#000)}
 .lm-card-x svg{width:20px;height:20px}
 .lm-card-where{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-ink)}
 .lm-card-h{font-size:17px;margin:3px 44px 2px 0;outline:none}
-.lm-card-line{font-size:13px}
+.lm-card-line{font-size:13px} .lm-facts{margin:8px 0 0}
 .lm-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
 .lm-chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:4px 9px;border-radius:999px;background:var(--card-2);color:var(--text);border:1px solid var(--line)}
 .lm-chip.c-here{background:var(--mint-soft);color:var(--mint-ink);border-color:transparent}
@@ -3576,7 +3576,7 @@ const LOT_REPORT_CATS=[
   {k:'photos',  label:'Needs photos',         pri:true, test:s=>lotNeedsPhotos(s)},
   {k:'repair',  label:'Repair or parts hold', pri:true, test:s=>lotNeedsRepair(s)},
   {k:'away',    label:'Off lot',              pri:true, test:(s,st)=>st==='away'},
-  {k:'notes',   label:'Notes',                pri:true, test:s=>!!s.note},
+  {k:'notes',   label:'Notes',                pri:true, test:s=>!!lotNoteParts(s.note).text},
   {k:'move',    label:'Needs moving',         test:s=>s.status==='move'},
   {k:'sold',    label:'Sold, still on lot',   test:s=>s.status==='sold'},
   {k:'todo',    label:'Other to-dos',         test:s=>(s.todo||[]).some(t=>!['P','R','MAP'].includes(t))},
@@ -3590,7 +3590,7 @@ function lotAreaReport(rep){
     if(s.empty) return; spots++;
     const st=lotSpotState(s);
     for(const c of cats) if(c.test(s,st)) c.items.push({cell:s.cell,stock:s.belongs||'',model:lotModelCode(s),row:g.n,spot:i+1,
-      detail:c.k==='todo'?(s.todo||[]).filter(t=>!['P','R','MAP'].includes(t)).map(t=>LOT_TODO[t]||t).join(', '):c.k==='notes'?s.note:c.k==='incoming'&&s.track?'Tracking link':'',
+      detail:c.k==='todo'?(s.todo||[]).filter(t=>!['P','R','MAP'].includes(t)).map(t=>LOT_TODO[t]||t).join(', '):c.k==='notes'?lotNoteParts(s.note).text:c.k==='incoming'&&s.track?'Tracking link':'',
       key:`${c.k}|${s.cell}|${s.belongs||''}`});
   });
   const keys=cats.flatMap(c=>c.items.map(i=>i.key));
@@ -3782,6 +3782,22 @@ const LOT_STATE_LABEL={yard:'In the service yard',here:'In its spot',away:'Off l
 // R: repair (R letter, orange repair or cyan parts fill, or repair/broken/damage in the note). Inbound: OTW in its cell.
 const LOT_PHOTO_RE=/\b(photos?|pics?|pictures?)\b/i, LOT_REPAIR_RE=/\b(repair(s|ed|ing)?|broken|damaged?|damages)\b/i;
 function lotNoteOf(s){ return String((s&&s.note)||''); }
+// What a sheet note shows in the app (22 Dec): the parts Lot Master already covers (dates typed for arrived, pulled, OTW, replaced
+// and DOL, their initials, and "(needs photos)", which has its own chip) come off; dated ones become short facts, and every other
+// word stays as written. Display only: statuses, search and the sync keep reading the full note.
+function lotNoteParts(note){
+  const facts=[], D='(\\d{1,2})[\\/.-](\\d{1,2})(?:[\\/.-](\\d{2,4}))?', INI='(?:\\s*-\\s*[A-Z]{2,3}(?![A-Za-z]))?';
+  const day=(m,d,y)=>{ y=y?+(y.length===2?'20'+y:y):0; const now=new Date().getFullYear(); return new Date(y||now,m-1,+d).toLocaleDateString('en-US',Object.assign({month:'short',day:'numeric'},y&&y!==now?{year:'numeric'}:{})); };
+  let t=String(note||'');
+  const take=(re,fact)=>{ t=t.replace(new RegExp(re,'g'),(all,m,d,y)=>{ if(fact) facts.push(fact+' '+day(m,d,y)); return ' '; }); };
+  take(`\\([Pp]ulled on ${D}\\)${INI}`,'Pulled'); take(`\\b[Pp]ulled on ${D}${INI}`,'Pulled');
+  take(`\\([Rr]epl\\.?\\s*sold ${D}\\)${INI}`,'Replaced a unit sold'); take(`\\b[Rr]epl\\.?\\s*sold ${D}${INI}`,'Replaces a unit sold');
+  take(`\\b(?:Arrived|ARRIVED|arrived) ${D}${INI}`,'Arrived'); take(`\\bOTW ${D}${INI}`,'OTW');
+  take(`\\bDOL\\s*\\d+(?:\\s+\\d{1,2}[\\/.-]\\d{1,2}(?:[\\/.-]\\d{2,4})?)?${INI}`,'');
+  t=t.replace(/\(\s*needs (?:interior )?(?:photos|pics|pictures)\s*\)/gi,' ').replace(/\s{2,}/g,' ').trim();
+  if(/^(OTW|[-,.;·]+)$/.test(t)) t='';
+  return {text:t,facts};
+}
 function lotInYard(stk){ const L=lotLayout(); stk=String(stk||''); return !!stk&&Object.values((L&&L.areas)||{}).some(a=>(a.units||[]).some(u=>String(u.stock)===stk)); }
 function lotNeedsPhotos(s){ return !!s&&!s.empty&&(s.status==='photos'||(s.todo||[]).includes('P')||LOT_PHOTO_RE.test(lotNoteOf(s))||(!!s.reserved&&!!s.belongs&&['arrived','replace'].includes(lotSpotState(s)))); }   // the P in "#P" counts once the unit is on the property
 function lotNeedsRepair(s){ return !!s&&!s.empty&&(s.status==='repair'||s.status==='parts'||(s.todo||[]).includes('R')||LOT_REPAIR_RE.test(lotNoteOf(s))); }
@@ -3802,7 +3818,7 @@ function lotInFilter(s,k){
   if(k==='photos') return lotNeedsPhotos(s);
   if(k==='repair') return lotNeedsRepair(s);
   if(k==='requests') return lotReqsOf(s).length>0;
-  if(k==='todo') return !!(s&&!s.empty&&(s.note||(s.todo||[]).some(t=>t!=='MAP'||!s.track)));
+  if(k==='todo') return !!(s&&!s.empty&&(lotNoteParts(s.note).text||(s.todo||[]).some(t=>t!=='MAP'||!s.track)));
   return true;
 }
 function lotSpotMatches(s){
@@ -3987,7 +4003,8 @@ function lotSpotCardHtml(cell){
   const s=lotSpotByCell()[cell]; if(!s) return '';
   if(s.empty&&s.stallSet) return stallCardHtml(s);
   if(s.empty) return '';
-  const st=lotSpotState(s), hit=lotUnitFor(s.belongs);
+  const st=lotSpotState(s), hit=lotUnitFor(s.belongs), note=lotNoteParts(s.note);
+  const days=hit&&st!=='incoming'?unitDaysOnLot(hit.u):null; if(days!=null) note.facts.push(`${days} day${days===1?'':'s'} on lot`);   // today's count, in place of the DOL typed on the sheet
   const title=hit?(hit.kind==='new'?[unitYear(hit.u),hit.u.productLine,hit.u.model].filter(Boolean).map(esc).join(' '):esc(usedTitle(hit.u))):lotEsc(s.model);
   const inYard=!s.yard&&s.belongs?lotYardSpots().find(y=>y.belongs===s.belongs):null;
   const pur=s.stallSet&&s.belongs?stallPurpose(s.belongs):null;
@@ -4007,10 +4024,10 @@ function lotSpotCardHtml(cell){
     <div class="lm-card-where">${lotEsc(lotSpotWhere(cell))}</div>
     <h3 class="lm-card-h" tabindex="-1">${s.belongs?'#'+lotEsc(s.belongs)+' · ':''}${title}</h3>${vinOps()&&s.belongs&&vin4(s.belongs)?`<p class="lm-vin muted">${lotEsc(vin4(s.belongs))}</p>`:''}
     ${hit&&hit.kind==='new'&&hit.u.manufacturer?`<div class="muted lm-card-line">${esc(hit.u.manufacturer)}</div>`:''}
-    <div class="lm-chips">${chips.join('')}</div>
+    <div class="lm-chips">${chips.join('')}</div>${note.facts.length?`<p class="muted lm-card-line lm-facts">${lotEsc(note.facts.join(' · '))}</p>`:''}
     ${reqs.length?`<div class="lm-card-sec">Open requests</div><ul class="lm-todo lm-reqs">${reqs.map(r=>`<li>${stIcon(r.kind)}<span><b>${lotEsc(REQ_LABEL[r.kind]||r.kind)}</b>${r.by_name?' · '+lotEsc(r.by_name):''}${r.note?' · '+lotEsc(r.note):''}</span></li>`).join('')}</ul>`:''}
     ${todo?`<div class="lm-card-sec">To do</div><ul class="lm-todo">${todo}</ul>`:''}
-    ${s.note?`<div class="lm-card-sec">Note on the sheet</div><p class="lm-note">${lotEsc(s.note)}</p>`:''}
+    ${note.text?`<div class="lm-card-sec">Note on the sheet</div><p class="lm-note">${lotEsc(note.text)}</p>`:''}
     <div class="lm-card-actions">
       ${s.belongs&&st==='incoming'&&stallCanEdit()?`<button class="btn lm-open" onclick="mvArrive('${jsq(s.belongs)}')">${svg(I.check)} Mark arrived</button>`:''}
       ${s.belongs&&ROLE_TABS[lmRole()].includes('move')?`<button class="btn lm-open" onclick="mvOpen('${jsq(s.belongs)}')">${svg(I.move)} Move</button>`:''}
@@ -4025,11 +4042,11 @@ function lotTipHtml(cell){
   const st=lotSpotState(s), hit=lotUnitFor(s.belongs);
   const name=hit?(hit.kind==='new'?[unitYear(hit.u),hit.u.productLine,hit.u.model].filter(Boolean).join(' '):usedTitle(hit.u)):s.model;
   const todo=(s.todo||[]).filter(t=>t!=='MAP'&&t!=='P'&&t!=='R').map(t=>LOT_TODO[t]||t);
-  const v=vinOps()&&s.belongs?vin4(s.belongs):'';
+  const v=vinOps()&&s.belongs?vin4(s.belongs):'', np=lotNoteParts(s.note), note=np.facts.concat(np.text||[]).join(' · ');
   return `<b>${s.belongs?'#'+lotEsc(s.belongs)+' · ':''}${lotEsc(name)}</b>${v?' · '+lotEsc(v):''}<br>${lotEsc(LOT_STATE_LABEL[st])}${s.status?' · '+lotEsc(LOT_STATUS[s.status].short):''}`
     +(lotNeedsPhotos(s)||lotNeedsRepair(s)?`<br>Needs: ${[lotNeedsPhotos(s)&&'photos',lotNeedsRepair(s)&&'repair'].filter(Boolean).join(', ')}`:'')
     +(lotReqsOf(s).length?`<br>Open request: ${lotEsc(lotReqsOf(s).map(r=>REQ_LABEL[r.kind]||r.kind).join(', '))}`:'')
-    +(todo.length?`<br>To do: ${lotEsc(todo.join(', '))}`:'')+(s.note?`<br><i>${lotEsc(s.note)}</i>`:'')
+    +(todo.length?`<br>To do: ${lotEsc(todo.join(', '))}`:'')+(note?`<br><i>${lotEsc(note)}</i>`:'')
     +(s.track?`<br><span class="lm-tip-link">${svg(I.truck)} Shipment tracking: click the spot</span>`:'');
 }
 function viewMap(){
