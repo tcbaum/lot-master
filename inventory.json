@@ -968,9 +968,9 @@
         "black": 45
       },
       "stock": "3692",
-      "webPrice": 53479,
+      "webPrice": 52230,
       "unlockPrice": "",
-      "availability": "on-order",
+      "availability": "active",
       "liveYear": "2027"
     },
     {
@@ -5839,7 +5839,7 @@
       "stock": "3376",
       "webPrice": 33695,
       "unlockPrice": 32995,
-      "availability": "pending",
+      "availability": "active",
       "liveYear": "2026",
       "lotArrivalDate": "2026-06-08",
       "specs": {
@@ -6949,7 +6949,7 @@
       "category": "travel-trailer",
       "webPrice": 18995,
       "unlockPrice": 18995,
-      "availability": "active",
+      "availability": "pending",
       "url": "https://www.clearcreekrvs.com/inventory/used/travel-trailer-2026-forest-river-viking-3674",
       "firstSeen": "2026-12-16T14:00:03.846Z",
       "lotArrivalDate": "2026-12-14"
@@ -7271,7 +7271,7 @@
       "category": "travel-trailer",
       "webPrice": 22995,
       "unlockPrice": 22995,
-      "availability": "active",
+      "availability": "pending",
       "url": "https://www.clearcreekrvs.com/inventory/used/2024-palomino-puma-travel-trailer-22fkc",
       "firstSeen": "2026-12-07T19:17:50.597Z",
       "lotArrivalDate": "2026-01-14"
