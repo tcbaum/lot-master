@@ -1678,6 +1678,9 @@ html.sbx .main{box-shadow:inset 0 3px 0 var(--amber,#f4b400)}
 @media (min-width:820px){ .set-cols{display:grid;grid-template-columns:minmax(300px,340px) minmax(0,1fr);gap:20px;align-items:start} .set-back{display:none}
   .set-page{position:sticky;top:calc(var(--topbar-h,0px) + 14px)} .set-page .panel-head{flex-direction:column;align-items:flex-start;gap:3px} .set-page .panel-head .sub{text-align:left}
   .set-row[aria-current]{background:var(--brand-soft)}.set-row[aria-current] .set-ic{background:var(--brand-fill);color:#fff} }
+.snd-vol{display:flex;align-items:center;gap:12px;padding:8px 0 4px;font-size:14px;font-weight:600}
+.snd-vol input{flex:1;min-width:0;height:44px;accent-color:var(--brand-fill)}.snd-vol span{min-width:42px;text-align:right;font-variant-numeric:tabular-nums}
+.snd-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.snd-list .btn{justify-content:flex-start;text-align:left;padding-left:12px;padding-right:8px}.snd-list .btn svg{flex:none}
 .qh{margin-top:16px;border-top:1px solid var(--line);padding-top:6px}
 .qh-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0}
 .qh-row p{margin:2px 0 0}
@@ -2259,6 +2262,7 @@ const I = {
   moon:'<path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/>',
   disk:'<ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
   people:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.7a3.5 3.5 0 0 1 0 6.6M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/>',
+  speaker:'<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.3 6.3a8 8 0 0 1 0 11.4"/>',
   bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',
   alert:'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4m0 4h.01"/>',
   check:'<path d="M20 6 9 17l-5-5"/>',
@@ -5650,7 +5654,7 @@ function adaptiveMatchCheck(){
     const right=step._assign[id]===id; if(right) correct++; else missed.push(id);
     const u=matchUnit(id); if(u){ schedule(u.srs, right?'good':'again'); recordAnswer(u,right,{test:true}); }
   });
-  step._checked=true; step._correct=correct;
+  step._checked=true; step._correct=correct; if(!missed.length) snd('correct');
   adaptiveTrackOutcome(correct===step.ids.length?'good':'again');
   missed.forEach(id=>session.steps.push({kind:'card',id,presentation:'flashcard'}));  // stragglers recycle in as flashcards
   saveState(); render();
@@ -5716,6 +5720,7 @@ function adaptivePitchAnswer(i){
   triggerHaptic('light');
   step._picked=i;
   const ok=step._opts[i]===step._answer;
+  if(ok) snd('correct');
   recordFeatureAnswer(step.key,ok); saveState();
   adaptiveTrackOutcome(ok?'easy':'again');
   render();
@@ -5842,6 +5847,7 @@ function computeSessionStats(){
     done:session.done||0, again:session.again||0, promoted, promotedIds, bestCombo:session.bestCombo||0, wrongIds };
 }
 function adaptiveSessionDone(){
+  if(session&&!session._rang){ session._rang=true; snd('session_done'); }
   const stats=computeSessionStats();
   recordSessionDrills(session._correct||new Set(), session._wrong||new Set());
   const badges=evalProficiency(), held=studyHeldFlush();
@@ -5950,7 +5956,7 @@ function wireFlashcardGestures(){
   card.onpointerup=release;
   card.onpointercancel=release;
 }
-function pick(id){ if(session.answered) return; triggerHaptic('light'); session._picked=id; session.answered=true; render(); }
+function pick(id){ if(session.answered) return; triggerHaptic('light'); const st=curStep(); if(st&&id===st.id) snd('correct'); session._picked=id; session.answered=true; render(); }
 // Real Vibration API, safely guarded — but iOS Safari/WebKit has never implemented
 // it, even for installed PWAs, so this is Android-only in practice. Silently a
 // no-op on iOS rather than throwing, so it's safe to call unconditionally either way.
@@ -7426,11 +7432,233 @@ function deleteUnit(id){ if(!confirm('Remove this unit and its card?')) return; 
 
 
 /* ---------- Settings ---------- */
+/* ---------- Sounds (21 Dec) ----------
+   "Rosewood & Brass", nine short sounds designed with Gemini from Taylor's brief; made by the browser (Web Audio), no files.
+   playSound(ctx,id,volume) and SOUND_CONFIG are Gemini's engine as delivered: tune a sound in its recipe.
+   The app calls snd(id), which adds the on/off switch, the volume (both kept on this device) and the audio context.
+   They only play while the app is open. A locked phone uses its own notification sound; the web can't change that. ---- */
+const SOUND_CONFIG = {
+  debounceMs: 150,
+  maxPeak: 0.40,         // ~-8 dBFS ceiling; keeps even chord peaks below -6 dBFS
+  filterStartHz: 1900,   // Warm rosewood top-end
+  filterEndHz: 1150,     // Gently darkens as each bar rings out
+  malletHz: 1250,        // Soft felt-on-wood strike frequency
+  malletQ: 1.8,
+  malletGain: 0.055,
+
+  // Each note: { t: offsetSec, freq: Hz, dur: sec, gain: 0..1, mallet?: mult, bright?: mult }
+  recipes: {
+    alert: [
+      { t: 0.00, freq: 659.25, dur: 0.20, gain: 0.72 }, // E5
+      { t: 0.13, freq: 880.00, dur: 0.38, gain: 0.84 }  // A5
+    ],
+    alert_urgent: [
+      { t: 0.00, freq: 659.25, dur: 0.15, gain: 0.76, bright: 1.25 }, // E5
+      { t: 0.11, freq: 880.00, dur: 0.18, gain: 0.84, bright: 1.25 }, // A5
+      { t: 0.28, freq: 880.00, dur: 0.40, gain: 0.88, bright: 1.30 }  // A5 (firm repeat)
+    ],
+    done: [
+      { t: 0.00, freq: 587.33, dur: 0.22, gain: 0.80 } // D5
+    ],
+    error: [
+      { t: 0.00, freq: 493.88, dur: 0.14, gain: 0.72, bright: 0.75, mallet: 0.7 }, // B4
+      { t: 0.11, freq: 440.00, dur: 0.23, gain: 0.76, bright: 0.70, mallet: 0.6 }  // A4
+    ],
+    claim: [
+      { t: 0.000, freq: 587.33, dur: 0.055, gain: 0.65, mallet: 1.7 }, // D5 latch
+      { t: 0.045, freq: 880.00, dur: 0.140, gain: 0.78, mallet: 1.4 }  // A5 click
+    ],
+    arrived: [
+      { t: 0.00, freq: 587.33, dur: 0.34, gain: 0.54 }, // D5
+      { t: 0.12, freq: 739.99, dur: 0.40, gain: 0.58 }, // F#5
+      { t: 0.24, freq: 880.00, dur: 0.50, gain: 0.64 }  // A5
+    ],
+    delivered: [
+      { t: 0.00, freq: 587.33,  dur: 0.55, gain: 0.42 }, // D5
+      { t: 0.12, freq: 739.99,  dur: 0.60, gain: 0.45 }, // F#5
+      { t: 0.24, freq: 880.00,  dur: 0.78, gain: 0.48 }, // A5
+      { t: 0.38, freq: 1174.66, dur: 1.05, gain: 0.54 }  // D6
+    ],
+    correct: [
+      { t: 0.00, freq: 880.00, dur: 0.15, gain: 0.64, mallet: 0.55, bright: 0.9 } // A5 light tap
+    ],
+    session_done: [
+      { t: 0.00, freq: 739.99,  dur: 0.18, gain: 0.54 }, // F#5
+      { t: 0.12, freq: 880.00,  dur: 0.20, gain: 0.58 }, // A5
+      { t: 0.25, freq: 1174.66, dur: 0.68, gain: 0.50 }, // D6
+      { t: 0.25, freq: 587.33,  dur: 0.68, gain: 0.38 }  // D5 grounding octave
+    ]
+  }
+};
+
+const _soundLastAt = new Map();
+const _soundNoiseCache = new WeakMap();
+
+function _getNoiseBuffer(ctx) {
+  let buf = _soundNoiseCache.get(ctx);
+  if (!buf) {
+    const len = Math.floor(ctx.sampleRate * 0.02);
+    buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const ch = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
+    _soundNoiseCache.set(ctx, buf);
+  }
+  return buf;
+}
+
+function playSound(ctx, id, volume = 1) {
+  if (!ctx || typeof id !== 'string') return;
+  const notes = SOUND_CONFIG.recipes[id];
+  if (!notes) return;
+
+  const vol = Math.max(0, Math.min(1, Number(volume)));
+  if (!Number.isFinite(vol) || vol <= 0) return;
+
+  const nowMs = performance.now();
+  if (nowMs - (_soundLastAt.get(id) || 0) < SOUND_CONFIG.debounceMs) return;
+  _soundLastAt.set(id, nowMs);
+
+  if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+
+  const t0 = ctx.currentTime + 0.005;
+  const nodes = [];
+  const master = ctx.createGain();
+  master.gain.setValueAtTime(vol * SOUND_CONFIG.maxPeak, t0);
+  master.connect(ctx.destination);
+  nodes.push(master);
+
+  let lastStop = t0;
+  let lastSource = null;
+
+  for (const n of notes) {
+    const start = t0 + n.t;
+    const end = start + n.dur;
+    const stopAt = end + 0.012;
+    const bright = n.bright || 1;
+    const malletMult = n.mallet !== undefined ? n.mallet : 1;
+
+    // Warm closing lowpass filter per note
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.Q.setValueAtTime(0.7, start);
+    filter.frequency.setValueAtTime(SOUND_CONFIG.filterStartHz * bright, start);
+    filter.frequency.exponentialRampToValueAtTime(SOUND_CONFIG.filterEndHz * bright, end);
+    filter.connect(master);
+    nodes.push(filter);
+
+    // 1. Fundamental rosewood body (sine)
+    const osc1 = ctx.createOscillator();
+    const g1 = ctx.createGain();
+    osc1.type = 'sine';
+    osc1.frequency.setValueAtTime(n.freq, start);
+    g1.gain.setValueAtTime(0.0001, start);
+    g1.gain.linearRampToValueAtTime(n.gain * 0.74, start + 0.006);
+    g1.gain.exponentialRampToValueAtTime(0.0001, end);
+    g1.gain.linearRampToValueAtTime(0, stopAt - 0.002);
+    osc1.connect(g1);
+    g1.connect(filter);
+    osc1.start(start);
+    osc1.stop(stopAt);
+    nodes.push(osc1, g1);
+
+    if (stopAt >= lastStop) {
+      lastStop = stopAt;
+      lastSource = osc1;
+    }
+
+    // 2. Warm wooden-brass fullness (filtered triangle, gently detuned)
+    const osc2 = ctx.createOscillator();
+    const g2 = ctx.createGain();
+    osc2.type = 'triangle';
+    osc2.frequency.setValueAtTime(n.freq * 1.001, start);
+    g2.gain.setValueAtTime(0.0001, start);
+    g2.gain.linearRampToValueAtTime(n.gain * 0.14 * bright, start + 0.007);
+    g2.gain.exponentialRampToValueAtTime(0.0001, start + Math.min(n.dur * 0.75, 0.45));
+    g2.gain.linearRampToValueAtTime(0, stopAt - 0.002);
+    osc2.connect(g2);
+    g2.connect(filter);
+    osc2.start(start);
+    osc2.stop(stopAt);
+    nodes.push(osc2, g2);
+
+    // 3. Soft 2nd bar overtone (carries outdoors without harshness)
+    const osc3 = ctx.createOscillator();
+    const g3 = ctx.createGain();
+    osc3.type = 'sine';
+    osc3.frequency.setValueAtTime(n.freq * 2, start);
+    g3.gain.setValueAtTime(0.0001, start);
+    g3.gain.linearRampToValueAtTime(n.gain * 0.10 * bright, start + 0.005);
+    g3.gain.exponentialRampToValueAtTime(0.0001, start + Math.min(n.dur * 0.4, 0.12));
+    g3.gain.linearRampToValueAtTime(0, stopAt - 0.002);
+    osc3.connect(g3);
+    g3.connect(filter);
+    osc3.start(start);
+    osc3.stop(stopAt);
+    nodes.push(osc3, g3);
+
+    // 4. Felt mallet strike transient (filtered noise burst)
+    if (malletMult > 0) {
+      const noise = ctx.createBufferSource();
+      noise.buffer = _getNoiseBuffer(ctx);
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(SOUND_CONFIG.malletHz * bright, start);
+      bp.Q.setValueAtTime(SOUND_CONFIG.malletQ, start);
+      const ng = ctx.createGain();
+      ng.gain.setValueAtTime(0.0001, start);
+      ng.gain.linearRampToValueAtTime(n.gain * SOUND_CONFIG.malletGain * malletMult, start + 0.002);
+      ng.gain.exponentialRampToValueAtTime(0.0001, start + 0.014);
+      noise.connect(bp);
+      bp.connect(ng);
+      ng.connect(master);
+      noise.start(start);
+      noise.stop(start + 0.018);
+      nodes.push(noise, bp, ng);
+    }
+  }
+
+  if (lastSource) {
+    lastSource.onended = () => {
+      for (const node of nodes) {
+        try { node.disconnect(); } catch (_) {}
+      }
+    };
+  }
+}
+let sndCtx=null;
+function sndIsOn(){ return state.settings.sounds!==false; }
+function sndVol(){ const v=Number(state.settings.soundVol); return Number.isFinite(v)&&state.settings.soundVol!=null?Math.max(0,Math.min(1,v)):0.7; }
+// Browsers only allow sound after a tap or key press, so the first one gets it ready
+function sndReady(){
+  if(!sndIsOn()) return; const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+  try{ if(!sndCtx){ if(navigator.audioSession) navigator.audioSession.type='ambient'; sndCtx=new AC(); }   // ambient: mixes with music and follows the phone's silent switch
+    if(sndCtx.state!=='running') sndCtx.resume().catch(()=>{}); }catch(_){ sndCtx=null; }
+}
+function snd(id){
+  const c=sndCtx; if(!id||!c||!sndIsOn()||document.visibilityState!=='visible') return;
+  try{ if(c.state==='running') playSound(c,id,sndVol());
+    else{ const t=Date.now(); c.resume().then(()=>{ if(Date.now()-t<600) playSound(c,id,sndVol()); }).catch(()=>{}); } }catch(_){ }   // a late sound is worse than none
+}
+['pointerup','keydown'].forEach(e=>document.addEventListener(e,sndReady,{capture:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{ if(!sndCtx) return; try{ (document.visibilityState==='visible'?sndCtx.resume():sndCtx.suspend()).catch(()=>{}); }catch(_){ } });
+function sndSet(on){ state.settings.sounds=!!on; saveState(); if(on){ sndReady(); snd('done'); } sndPaint('on'); }
+function sndSetVol(v){ state.settings.soundVol=Math.round(Math.max(5,Math.min(100,+v||0)))/100; saveState(); const o=$('#sndOut'); if(o) o.textContent=Math.round(sndVol()*100)+'%'; }
+function sndPaint(k){ setMenuPaint(); const el=$('#sndPanel'); if(!el) return; el.outerHTML=setSoundsHtml(); const b=$(`#sndPanel [data-k="${k}"]`); if(b) b.focus({preventScroll:true}); }
+const SND_LIST=[['alert','New alert'],['alert_urgent','Urgent alert'],['done','Posted or saved'],['error','Didn’t save'],['claim','Job claimed'],['arrived','Unit arrived'],['delivered','Unit delivered'],['correct','Right answer'],['session_done','Session finished']];
+function setSoundsHtml(){
+  const on=sndIsOn(), pct=Math.round(sndVol()*100);
+  return `<div class="panel" id="sndPanel"><div class="panel-head"><h3>Sounds</h3><span class="sub">Short sounds while Lot Master is open. Saved on this device.</span></div>
+    <div class="panel-pad"><div class="qh-row" style="padding-top:0"><div><b>Sounds</b><p class="muted" style="font-size:13px">When the app is closed or the phone is locked, the phone uses its own sound.</p></div>
+      <button class="sw${on?' on':''}" role="switch" aria-checked="${on}" aria-label="Sounds" data-k="on" onclick="sndSet(${!on})"><span></span></button></div>
+    ${on?`<div class="snd-vol"><label for="sndVol">Volume</label><input id="sndVol" type="range" min="5" max="100" step="5" value="${pct}" oninput="sndSetVol(this.value)" onchange="snd('alert')"><span id="sndOut">${pct}%</span></div>
+    <h4 class="tm-add-h">Hear them</h4><div class="snd-list">${SND_LIST.map(([k,l])=>`<button class="btn" onclick="snd('${k}')">${svg(I.speaker)} ${l}</button>`).join('')}</div>`:''}</div></div>`;
+}
+Object.assign(window,{snd,sndSet,sndSetVol});
 /* ---------- Settings (21 Dec): a menu whose rows open a page, like a phone's own settings ----------
    Phones show the menu or one page (.set-wrap.open); at 820px and wider the menu stays beside the page. setPage is the open
    page ('' = the menu; wide screens then show Account). go('settings') always lands on the menu. ---- */
 let setPage='';
-const SET_PAGES={account:setAccountHtml,notifications:()=>pushHtml(),study:setStudyHtml,appearance:setAppearanceHtml,guides:()=>guidesPanelHtml(),data:setDataHtml,view:()=>lmIsAdmin()?setViewAsHtml():'',team:()=>lmIsAdmin()?teamHtml():''};
+const SET_PAGES={account:setAccountHtml,notifications:()=>pushHtml(),sounds:setSoundsHtml,study:setStudyHtml,appearance:setAppearanceHtml,guides:()=>guidesPanelHtml(),data:setDataHtml,view:()=>lmIsAdmin()?setViewAsHtml():'',team:()=>lmIsAdmin()?teamHtml():''};
 function setHasStudy(){ return (ROLE_TABS[lmRole()]||[]).includes('study'); }
 function setPageNow(){ const p=setPage||'account'; if(!SET_PAGES[p]||(p==='study'&&!setHasStudy())||((p==='view'||p==='team')&&!lmIsAdmin())) return 'account'; return p; }
 function setOpen(p){
@@ -7449,7 +7677,7 @@ function setMenuHtml(){
   return `<div class="set-menu" id="setMenu">
     <div class="set-g"><button class="set-row set-me" data-p="account" ${cur==='account'?'aria-current="page"':''} onclick="setOpen('account')"><span class="set-av" aria-hidden="true">${esc(ini)}</span><span class="set-l"><b>${esc(nm||em||'Your account')}</b><span>${a?'Admin':ROLE_LABEL[lmRole()]} · ${!authUser?(em?'offline':'signed out'):pr?(pr.kind==='offline'?'waiting to sync':'sync error'):'synced'}</span></span><span class="set-c">${svg(I.chevR)}</span></button></div>
     <div class="set-g set-sw">${setSandboxHtml(sb)}</div>
-    <div class="set-g">${row('notifications',I.bell,'Notifications',push)}${setHasStudy()?row('study',I.study||I.book,'Study',`${s.newLimit} new a day`):''}${row('appearance',I.moon,'Appearance',{dark:'Dark',system:'System'}[s.theme]||'Light')}</div>
+    <div class="set-g">${row('notifications',I.bell,'Notifications',push)}${row('sounds',I.speaker,'Sounds',sndIsOn()?`On, ${Math.round(sndVol()*100)}%`:'Off')}${setHasStudy()?row('study',I.study||I.book,'Study',`${s.newLimit} new a day`):''}${row('appearance',I.moon,'Appearance',{dark:'Dark',system:'System'}[s.theme]||'Light')}</div>
     <div class="set-g">${row('guides',I.book,'Guides',left?`${left} to see`:'')}<button class="set-row" onclick="openFeedback()"><span class="set-ic">${svg(I.speech)}</span><span class="set-l">Send feedback</span><span class="set-c">${svg(I.chevR)}</span></button>${row('data',I.disk,'Data and storage',ghSyncStatus.lastError&&!ghSyncStatus.lastSyncAt?'Didn’t update':ghSyncStatus.lastSyncAt?`${nuAgo(new Date(ghSyncStatus.lastSyncAt).toISOString(),Date.now())}`:'')}</div>
     ${a?`<h2 class="set-h">Admin</h2><div class="set-g">${row('view',I.eye,'View as',ROLE_LABEL[lmRole()])}${row('team',I.people,'Team',lmTeam&&lmTeam.length?`${lmTeam.length} people`:'')}</div>
     <div class="set-g set-sw">${maintHtml()}</div>`:''}
@@ -8386,10 +8614,10 @@ function dealErrWords(raw){
 }
 async function dealWrite(fn,okMsg,opt){
   if(dealBusy) return false;
-  const fail=raw=>{ const w=dealErrWords(raw); if(opt&&opt.onError) opt.onError(w); else toast(w.msg+(w.more?' '+w.more:''),'warn'); };
+  const fail=raw=>{ snd('error'); const w=dealErrWords(raw); if(opt&&opt.onError) opt.onError(w); else toast(w.msg+(w.more?' '+w.more:''),'warn'); };
   if(!supabaseClient||!authUser||!navigator.onLine){ fail('offline'); return false; }
   dealBusy=true;
-  try{ await fn(); if(okMsg) toast(okMsg,'ok',opt&&opt.undo?{label:'Undo',fn:opt.undo}:null); await dealsFetch(); return true; }
+  try{ await fn(); if(okMsg){ snd(opt&&'sound' in opt?opt.sound:'done'); toast(okMsg,'ok',opt&&opt.undo?{label:'Undo',fn:opt.undo}:null); } await dealsFetch(); return true; }
   catch(e){ fail(String(e&&e.message||e)); return false; }
   finally{ dealBusy=false; }
 }
@@ -8404,7 +8632,7 @@ async function dealClaim(){
     const {data,error}=await sbx(supabaseClient.from('deals').update({rep_id:dealMe(),rep_name:dealMyName(),rep_email:dealMyEmail()||null})).eq('id',d.id).is('rep_id',null).is('rep_email',null).select();
     if(error) throw error; if(!data||!data.length) throw new Error('someone else claimed it first');
     await dealLog(d.id,'claim');
-  },'Claimed. Add the deal details next.');
+  },'Claimed. Add the deal details next.',{sound:'claim'});
 }
 function dealEdit(){ const d=dealById(dealOpenId); if(!d) return; dealMode='edit'; dealDraft=dealDraftFrom(d); dealErr=null; dealFieldErr=null; dealFilled=new Set(); dealConfirmDiscard=false; dealRefreshSheet(dealHasDetails(d)?'#dlCustomer':'#dlPaste'); }
 async function dealSaveDetails(btn){
@@ -8452,7 +8680,7 @@ async function dealChangeStatus(id,status){
   },status==='seen'?'Marked as seen':'Marked as done',status==='done'&&before?{undo:()=>dealChangeUndo(id,before)}:null);
 }
 async function dealChangeUndo(id,before){
-  await dealWrite(async()=>{ const {error}=await supabaseClient.from('deal_changes').update(before).eq('id',id); if(error) throw error; },'Change request back on the list');
+  await dealWrite(async()=>{ const {error}=await supabaseClient.from('deal_changes').update(before).eq('id',id); if(error) throw error; },'Change request back on the list',{sound:null});
 }
 window.dealChangeUndo=dealChangeUndo;
 async function dealSendNote(btn){
@@ -8471,16 +8699,16 @@ async function dealDeliver(hold){
   const d=dealById(dealOpenId); if(!d) return;
   const now=new Date().toISOString(), before={stage:d.stage,hold:!!d.hold,flag:d.flag||null,stage_at:{...(d.stage_at||{})},completed_at:d.completed_at||null};
   await dealWrite(async()=>{ await dealPatch(d.id,{stage:'delivered',hold:!!hold,flag:null,stage_at:{...(d.stage_at||{}),delivered:now},completed_at:hold?null:now}); await dealLog(d.id,'delivered',{stage:'delivered',text:hold?'hold':null}); },
-    hold?'Delivered, holding for pick-up':'Delivered. The deal is complete.',{undo:()=>dealUndo(d.id,before)});
+    hold?'Delivered, holding for pick-up':'Delivered. The deal is complete.',{sound:hold?'done':'delivered',undo:()=>dealUndo(d.id,before)});
 }
 async function dealPickedUp(){
   const d=dealById(dealOpenId); if(!d) return;
   const now=new Date().toISOString(), before={hold:!!d.hold,picked_up_at:d.picked_up_at||null,completed_at:d.completed_at||null};
-  await dealWrite(async()=>{ await dealPatch(d.id,{hold:false,picked_up_at:now,completed_at:now}); await dealLog(d.id,'pickup'); },'Picked up. The deal is complete.',{undo:()=>dealUndo(d.id,before)});
+  await dealWrite(async()=>{ await dealPatch(d.id,{hold:false,picked_up_at:now,completed_at:now}); await dealLog(d.id,'pickup'); },'Picked up. The deal is complete.',{sound:'delivered',undo:()=>dealUndo(d.id,before)});
 }
 // Undo from the toast: put the deal back exactly as it was.
 async function dealUndo(id,before){
-  await dealWrite(async()=>{ await dealPatch(id,before); await dealLog(id,'reopen',{stage:before.stage||null,text:'undo'}); },'Undone. The deal is active again.');
+  await dealWrite(async()=>{ await dealPatch(id,before); await dealLog(id,'reopen',{stage:before.stage||null,text:'undo'}); },'Undone. The deal is active again.',{sound:null});
   if(dealIsOpen()&&dealOpenId===id) dealRefreshSheet();
 }
 window.dealUndo=dealUndo;
@@ -8703,10 +8931,17 @@ function alBellHtml(side){
   return side?`<button class="al-side" onclick="alShow()" ${lab}>${svg(I.bell)}<span>Alerts</span>${n?`<span class="al-n">${t}</span>`:''}</button>`
     :`<button class="al-bell" onclick="alShow()" ${lab}>${svg(I.bell)}${n?`<span class="al-n">${t}</span>`:''}</button>`;
 }
+// A sound for an alert that lands while the app is open: only the ones worth a notification (not the quiet, list-only ones),
+// only fresh ones (not a backlog on reopening, or the one just tapped), and never in quiet hours (Maintenance skips them for Admin).
+const AL_URGENT=new Set(['bump','flag','lotso_fail']);
+function alRing(old,rows){
+  const have=new Set(old.map(a=>a.id)), now=Date.now(), hit=rows.filter(a=>!have.has(a.id)&&!a.read_at&&a.push_state!=='none'&&a.id!==alWant&&now-Date.parse(a.created_at)<120000);
+  if(hit.length&&(!qhNow()||(lmIsAdmin()&&lmMaint()))) snd(hit.some(a=>AL_URGENT.has(a.kind))?'alert_urgent':'alert');
+}
 async function alFetch(){
   if(!supabaseClient||!alOn()) return;
-  try{ const {data,error}=await supabaseClient.from('alerts').select('id,kind,title,body,for_label,tab,stock,deal_id,request_id,sandbox,created_at,read_at').order('created_at',{ascending:false}).limit(60); if(error) throw error;
-    alErr=false; const ch=lmChanged('alerts',data||[])||alRows==null; alRows=data||[]; if(ch){ renderNav(); if(alOpen) alRender(); } }
+  try{ const {data,error}=await supabaseClient.from('alerts').select('id,kind,title,body,for_label,tab,stock,deal_id,request_id,sandbox,created_at,read_at,push_state').order('created_at',{ascending:false}).limit(60); if(error) throw error;
+    alErr=false; if(alRows) alRing(alRows,data||[]); const ch=lmChanged('alerts',data||[])||alRows==null; alRows=data||[]; if(ch){ renderNav(); if(alOpen) alRender(); } }
   catch(_){ if(alRows==null){ alErr=true; if(alOpen) alRender(); } }
   alFollow();
 }
@@ -8843,6 +9078,11 @@ function pushHtml(){
    The server holds a push until quiet hours end; the Alerts list always fills right away. No row = 6 PM-8 AM and Sundays. */
 const QH_DEFAULT={quiet_from:18,quiet_to:8,days_off:[0]};
 let qhPrefs=null, qhErr='', qhBusy=false;
+function qhNow(){
+  const q=qhPrefs||QH_DEFAULT, p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',hourCycle:'h23',hour:'2-digit',weekday:'short'}).formatToParts(new Date()).map(x=>[x.type,x.value])), h=+p.hour, a=q.quiet_from, b=q.quiet_to;
+  if((q.days_off||[]).includes(['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday))) return true;
+  return a===b?false:a<b?h>=a&&h<b:h>=a||h<b;
+}
 const qhHour=h=>`${h%12||12} ${h%24<12?'AM':'PM'}`;
 function qhPaint(focus){ setMenuPaint(); const el=$('#qhBox'); if(!el) return; el.outerHTML=qhHtml(); if(focus){ const b=$('#qhBox [data-k="'+focus+'"]'); if(b) b.focus({preventScroll:true}); } }
 async function qhFetch(){
@@ -9108,7 +9348,7 @@ async function mvUndoGo(){
     undoBusy=false; undoClose(); lmPendDrop(m.stock?{stock:m.stock}:{area:m.area,stall:m.stall});
     mvMoves.unshift(Object.assign({id:'local-'+Date.now(),at:new Date().toISOString(),by_id:dealMe(),by_name:dealMyName(),stock:m.stock,model:m.model,area:m.area,stall:m.stall,posted:true,sandbox:true,move:'undo',undo_of:m.id,text:j.text||''},j.move||{}));
     toast('Posted: undo '+mvUndoWhat(m),'ok'); opsRerender(); movesFetch(); setTimeout(()=>{ syncLotPresence(); },8000);
-  }catch(e){ undoBusy=false; undoErr=String(e&&e.message||e); undoRender(); }
+  }catch(e){ undoBusy=false; snd('error'); undoErr=String(e&&e.message||e); undoRender(); }
 }
 Object.assign(window,{mvCanUndo,mvUndoAsk,mvUndoGo,undoClose});
 function mvStatus(m){ return lotRaw(()=>mvStatusSheet(m)); }
@@ -9213,7 +9453,7 @@ function mvSheetHtml(){
 }
 async function mvPost(btn){
   if(mvBusy) return; const u=mvUnits().find(x=>x.stock===mvStock); if(!u||!mvMove) return;
-  if(!navigator.onLine){ mvErr={off:true}; mvRefresh('.mv-cta'); return; }
+  if(!navigator.onLine){ snd('error'); mvErr={off:true}; mvRefresh('.mv-cta'); return; }
   mvBusy=true; mvErr=null; mvRefresh('.mv-cta');
   try{
     const {data}=await supabaseClient.auth.getSession(); const tok=data&&data.session&&data.session.access_token; if(!tok) throw new Error('Sign in again to post moves.');
@@ -9222,11 +9462,11 @@ async function mvPost(btn){
     const j=await r.json().catch(()=>({}));
     if(!r.ok||!j.ok) throw new Error(j.error||('HTTP '+r.status));
     lmPendAdd(Object.assign({stock:u.stock,model:u.model,move:mvMove},mvStallMove()&&mvSet&&mvStall?{area:mvSet,stall:mvStall}:{}));
-    mvSentAt=Date.now(); mvStep='sent'; mvRefresh('.mv-sent'); toast('Posted to '+(lmSandbox()?'Sandbox ':'')+'Inventory Control','ok');
+    snd('done'); mvSentAt=Date.now(); mvStep='sent'; mvRefresh('.mv-sent'); toast('Posted to '+(lmSandbox()?'Sandbox ':'')+'Inventory Control','ok');
     { const mid=j.move&&j.move.id, ids=new Set([mvReqId,...rqOpenFor(u.stock).filter(r=>r.kind===mvMove).map(r=>r.id)].filter(Boolean)); mvReqId=null;   // a matching request is now done
       for(const id of ids) reqDone(id,mid); }
     movesFetch(); setTimeout(()=>{ syncLotPresence(); },8000);
-  }catch(e){ const m=String(e&&e.message||e); mvBusy=false;
+  }catch(e){ snd('error'); const m=String(e&&e.message||e); mvBusy=false;
     mvErr=!navigator.onLine?{off:true}:/^Sign in again/.test(m)?{msg:m}:{msg:'Didn’t post. Check your signal and try again.',detail:/fetch|network/i.test(m)?'':m};
     if(mvIsOpen()&&mvStep==='confirm') mvRefresh('.mv-cta'); else toast('Couldn’t post: '+m,'warn'); }
   finally{ mvBusy=false; }
@@ -9316,7 +9556,7 @@ async function mvArrivePost(stock,vinCheck,note){
       body:JSON.stringify({move:'arrived',stock,model:u.model||'',name:dealMyName(),sandbox:lmSandbox(),vin_check:vinCheck,...(note?{note}:{})})});
     const j=await r.json().catch(()=>({}));
     if(!r.ok||!j.ok) throw new Error(j.error||('HTTP '+r.status));
-    mvArrivedNow[stock]=Date.now(); arvStock=stock; lmPendAdd({stock,model:u.model||'',move:'arrived'});
+    snd('arrived'); mvArrivedNow[stock]=Date.now(); arvStock=stock; lmPendAdd({stock,model:u.model||'',move:'arrived'});
     const mb=$('#modalBack'); if(mb&&mb.classList.contains('show')){ if(mvIsOpen()) mvStock=null; else if(dealIsOpen()) dealClose(); detailId=null; }
     lotMapSelect&&$('#lmCard')&&lotMapSelect(null);
     $('#modalBox').setAttribute('aria-label','#'+stock+' arrived');
@@ -9328,7 +9568,7 @@ async function mvArrivePost(stock,vinCheck,note){
     $('#modalBack').classList.add('show');
     setTimeout(()=>{ const f=$('#modalBox .arv-next button'); if(f) f.focus({preventScroll:true}); },30);
     toast('Posted: #'+stock+' arrived','ok'); movesFetch(); setTimeout(()=>{ syncLotPresence(); },8000); opsRerender();
-  }catch(e){ toast('Couldn’t mark it arrived: '+String(e&&e.message||e),'warn'); }
+  }catch(e){ snd('error'); toast('Couldn’t mark it arrived: '+String(e&&e.message||e),'warn'); }
   finally{ arvBusy=false; }
 }
 function mvArrivedGo(k){
@@ -9395,10 +9635,10 @@ async function stallPost(btn){
     const j=await r.json().catch(()=>({}));
     if(!r.ok||!j.ok) throw new Error(j.error||('HTTP '+r.status));
     lmPendAdd({move:cust?'free':'occupy',area:stSet,stall:stNo,note:cust?'':note});
-    const where=`${STALL_SHORT[stSet]} ${stNo}`; stBusy=false; stallClose(); lotMapSelect(null);
+    const where=`${STALL_SHORT[stSet]} ${stNo}`; snd('done'); stBusy=false; stallClose(); lotMapSelect(null);
     toast(cust?`Posted: ${where} open`:`Posted: ${where} taken by a customer`,'ok');
     movesFetch(); setTimeout(()=>{ syncLotPresence(); },8000);
-  }catch(e){ stBusy=false; const m=String(e&&e.message||e); stErr=/^Sign in again/.test(m)?m:'Didn’t post. Check your signal and try again.'; stallRefresh('#stGo'); }
+  }catch(e){ snd('error'); stBusy=false; const m=String(e&&e.message||e); stErr=/^Sign in again/.test(m)?m:'Didn’t post. Check your signal and try again.'; stallRefresh('#stGo'); }
 }
 window.stallOpen=stallOpen; window.stallClose=stallClose; window.stallPost=stallPost;
 
@@ -9495,11 +9735,11 @@ async function nuMark(key,kind,on){
   nuBusy=true; nuErr=null;
   try{
     if(on){ const {data,error}=await sbx(supabaseClient.from('move_marks').insert({key,kind,stock:j.stock,by_name:dealMyName(),sandbox:!!lmSandbox()}).select());
-      if(error){ if(String(error.code)==='23505'){ await nuFetch(); const o=nuMarks.find(m=>m.key===key&&m.kind===kind); if(kind==='claim'&&o) nuErr=`${o.by_name||'Someone'} has it already. Here’s the next one.`; return; } throw error; }
-      nuMarks=nuMarks.filter(m=>!(m.key===key&&m.kind===kind)).concat(data||[]); }
+      if(error){ if(String(error.code)==='23505'){ snd('error'); await nuFetch(); const o=nuMarks.find(m=>m.key===key&&m.kind===kind); if(kind==='claim'&&o) nuErr=`${o.by_name||'Someone'} has it already. Here’s the next one.`; return; } throw error; }
+      nuMarks=nuMarks.filter(m=>!(m.key===key&&m.kind===kind)).concat(data||[]); snd(kind==='claim'?'claim':'done'); }
     else { const q=sbx(supabaseClient.from('move_marks').delete()).eq('key',key).eq('kind',kind); const {error}=await (kind==='claim'?q.eq('by_id',dealMe()):q); if(error) throw error;
       nuMarks=nuMarks.filter(m=>!(m.key===key&&m.kind===kind&&(kind==='bump'||m.by_id===dealMe()))); }
-  }catch(e){ nuErr='Couldn’t save that: '+String(e&&e.message||e); }
+  }catch(e){ snd('error'); nuErr='Couldn’t save that: '+String(e&&e.message||e); }
   finally{ nuBusy=false; opsRerender(); }
 }
 const nuClaim=k=>nuMark(k,'claim',true), nuLetGo=k=>nuMark(k,'claim',false), nuBump=k=>nuMark(k,'bump',true), nuUnbump=k=>nuMark(k,'bump',false);
@@ -9573,9 +9813,9 @@ async function reqSend(btn){
   if(!navigator.onLine){ toast('You’re offline. Try again when you’re connected.','warn'); return; }
   rqBusy=true; if(btn) btn.disabled=true;
   try{
-    await rqInsert(rqStock,rqKind,rqNote);
+    await rqInsert(rqStock,rqKind,rqNote); snd('done');
     toast(`Requested: #${rqStock} ${REQ_LABEL[rqKind]}`,'ok'); reqClose(); renderNav();
-  }catch(e){ toast('Couldn’t send the request: '+String(e&&e.message||e),'warn'); if(btn) btn.disabled=false; }
+  }catch(e){ snd('error'); toast('Couldn’t send the request: '+String(e&&e.message||e),'warn'); if(btn) btn.disabled=false; }
   finally{ rqBusy=false; }
 }
 async function rqInsert(stock,kind,note){
@@ -9592,22 +9832,22 @@ async function mvAsk(btn){
   rqBusy=true; if(btn) btn.disabled=true;
   const stock=mvStock, kind=mvMove;
   try{
-    await rqInsert(stock,kind,mvNote);
+    await rqInsert(stock,kind,mvNote); snd('done');
     mvClose(); renderNav(); opsRerender();
     toast(`Asked the porters: #${stock} ${REQ_LABEL[kind]}`,'ok');
-  }catch(e){ toast('Couldn’t send the request: '+String(e&&e.message||e),'warn'); if(btn) btn.disabled=false; }
+  }catch(e){ snd('error'); toast('Couldn’t send the request: '+String(e&&e.message||e),'warn'); if(btn) btn.disabled=false; }
   finally{ rqBusy=false; }
 }
 window.mvAsk=mvAsk;
 async function rqUpdate(id,patch){
   const r=rqList.find(x=>x.id===id); if(!r) return false;
   try{ const {error}=await sbx(supabaseClient.from('move_requests').update(patch).eq('id',id)); if(error) throw error; Object.assign(r,patch); return true; }
-  catch(e){ toast('Couldn’t update the request: '+String(e&&e.message||e),'warn'); return false; }
+  catch(e){ snd('error'); toast('Couldn’t update the request: '+String(e&&e.message||e),'warn'); return false; }
 }
 async function reqCancel(id){ if(await rqUpdate(id,{status:'cancelled'})){ toast('Request cancelled','ok'); renderNav(); if(rqIsOpen()) rqRefresh(); else opsRerender(); } }
 async function reqDone(id,moveId){
   const ok=await rqUpdate(id,{status:'done',done_by_id:dealMe(),done_by_name:dealMyName(),done_at:new Date().toISOString(),...(moveId?{move_id:moveId}:{})});
-  if(ok){ renderNav(); if(!moveId){ toast('Request done','ok',{label:'Undo',fn:()=>reqUndo(id)}); opsRerender(); } }
+  if(ok){ renderNav(); if(!moveId){ snd('done'); toast('Request done','ok',{label:'Undo',fn:()=>reqUndo(id)}); opsRerender(); } }
 }
 async function reqUndo(id){ if(await rqUpdate(id,{status:'open',done_by_id:null,done_by_name:null,done_at:null})){ renderNav(); toast('Request reopened','ok'); if(rqIsOpen()) rqRefresh(); else opsRerender(); } }
 // "Move it": the move sheet with the request's move already picked; posting it closes the request
