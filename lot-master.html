@@ -173,7 +173,7 @@ a{color:var(--brand-deep)}
 .panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
 @media (max-width:600px){ .settings-view .panel-head{flex-direction:column;align-items:flex-start;gap:3px} .settings-view .panel-head .sub{text-align:left} }
 .settings-view .btn,.fb .btn,.settings-view .dl-seg-b{min-height:44px}
-.settings-view .sw::after{content:'';position:absolute;inset:-6px -2px}
+.settings-view .sw::after{content:'';position:absolute;inset:-8px -2px}
 .settings-view label.flex{min-height:44px}
 .settings-view details>summary{min-height:44px}
 #gate .gate-link{min-height:44px}
@@ -313,8 +313,8 @@ select.sel:focus{outline:none;border-color:var(--brand)}
 .browse-controls{display:flex;flex-direction:column;gap:10px;margin-bottom:14px;min-width:0}
 .browse-head{margin-bottom:0;align-items:center;flex-wrap:nowrap}
 .browse-head h1{font-size:20px;letter-spacing:.08em;text-transform:uppercase}
-.browse-controls .search input{padding:10px 14px 10px 38px}
-.filter-deck{display:flex;flex-direction:column;gap:8px;min-width:0}
+.browse-controls .search input{padding:10px 14px 10px 38px;min-height:44px}
+.filter-deck{display:flex;flex-direction:column;gap:13px;min-width:0}   /* 13px: room for both rows' 44px tap areas */
 /* row 1: Hide Inactives, Length, Weight (+ Dashboard route pill), Reset -- one line, scrolls sideways if it must */
 .filter-row{display:flex;align-items:center;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:1px}
 /* the rows scroll sideways, which clips overflow: 8px of inner room (cancelled by the margin) keeps the 44px tap area of
@@ -1820,6 +1820,10 @@ html.sbx .main{box-shadow:inset 0 3px 0 var(--amber,#f4b400)}
 .nu-row .rq-main{min-width:0;flex:1 1 auto}.nu-row .rq-top{flex-wrap:wrap}.nu-row .rq-top b{overflow-wrap:anywhere;white-space:normal}.nu-row .rq-acts{flex:none}
 .dl-vin{display:block;font-size:13px}
 .lotso-note{display:flex;gap:8px;align-items:center;margin:0 0 10px;padding:8px 12px;border-radius:10px;font-size:14px;color:var(--amber-ink);background:color-mix(in srgb,var(--amber) 16%,var(--card))}.lotso-note svg{width:18px;height:18px;flex:none}.lm-vin{margin:-2px 0 4px;font-size:13px;font-weight:600}
+.nu-type{flex:none;font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:7px;letter-spacing:.01em}
+.nu-type.t-req{background:var(--sky-soft);color:var(--brand-ink)}
+.nu-type.t-deal{background:var(--amber-soft);color:var(--amber-ink)}
+.nu-type.t-place{background:var(--mint-soft);color:var(--mint-ink)}
 .nu-top{display:flex;gap:10px;align-items:flex-start}.nu-main{min-width:0}.nu-why{font-size:14px;margin-top:2px}
 .nu-who{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:var(--amber-ink);background:color-mix(in srgb,var(--amber) 18%,var(--card));border-radius:7px;padding:2px 8px}
 .nu-who.mine{color:var(--mint-ink);background:color-mix(in srgb,var(--mint) 18%,var(--card))}.nu-all{margin-top:8px}
@@ -2124,7 +2128,7 @@ html[data-theme="dark"] .lm-road{fill:color-mix(in srgb,var(--page) 55%,#000)}
       </div>
       <div>
         <div class="brand-name">Lot Master</div>
-        <div class="brand-sub">Floorplan Trainer</div>
+        <div class="brand-sub" id="brandSub">Floorplan Trainer</div>
       </div>
     </div>
     <div id="sideMode" class="side-mode"></div>
@@ -4558,6 +4562,7 @@ function renderNav(){
     </button>`).join('');
   $('#tbDue').textContent=dc.total+' due';
   $('#tbDue').hidden=lmRole()!=='sales'||!!lmRoleGate();
+  const bs=$('#brandSub'); if(bs) bs.textContent=lmRoleGate()?'':{sales:'Floorplan Trainer',service:'Service and Yard',porter:'Yard Moves'}[lmRole()];
   const tm=$('#tbMode'), sm=$('#sideMode'); if(tm) tm.innerHTML=modeChipHtml(); if(sm) sm.innerHTML=modeChipHtml();
   document.documentElement.classList.toggle('sbx',lmSandbox());
 }
@@ -9167,6 +9172,8 @@ async function nuFetch(){
 }
 const nuLabel=j=>j.place?'Place on lot':j.req&&REQ_LABEL[j.move]?REQ_LABEL[j.move]:((MOVES.find(m=>m[0]===j.move)||[])[1]||j.move);
 function nuWho(j){ if(!j.claim) return ''; return j.claim.by_id===dealMe()?'You have it':`${j.claim.by_name||'Someone'} has it`; }
+// Each job's type as a tag, so a request reads differently from a sold-unit move at a glance (Taylor, 21 Dec)
+function nuTypeTag(j){ const [c,t]=j.req?['t-req','Request']:j.place?['t-place','Replacement']:['t-deal','Sold unit']; return `<span class="nu-type ${c}">${t}</span>`; }
 function nuCardHtml(){
   if(!nuCanUse()) return '';
   const jobs=nuJobs(), j=jobs[0];
@@ -9176,7 +9183,7 @@ function nuCardHtml(){
   const claim=mine?`<button class="btn" onclick="nuLetGo('${k}')">Let it go</button>`:theirs?'':`<button class="btn" onclick="nuClaim('${k}')"${nuBusy?' disabled':''}>Claim</button>`;
   return `<section id="nuCard" class="panel sv-panel nu-card"><h2>Next up</h2>
     <div class="nu-top"><span class="mv-move-i">${stIcon(j.place?'lot':j.move)}</span><div class="nu-main">
-      <div class="rq-top"><span class="sv-tag">#${esc(j.stock)}</span><b>${esc(nuLabel(j))}</b></div>
+      <div class="rq-top"><span class="sv-tag">#${esc(j.stock)}</span><b>${esc(nuLabel(j))}</b>${nuTypeTag(j)}</div>
       ${unitIdLine(j.stock)?`<div class="rq-title">${esc(unitIdLine(j.stock))}</div>`:''}<div class="muted nu-why">${esc(j.why)}</div>
       ${j.claim?`<div class="nu-who${mine?' mine':''}">${esc(nuWho(j))}</div>`:''}</div></div>
     ${nuErr?`<p class="vck-err" role="alert" style="margin:8px 0 0;color:var(--clay-ink);font-size:14px">${esc(nuErr)}</p>`:''}
@@ -9186,7 +9193,7 @@ function nuCardHtml(){
 function nuRowHtml(j){
   const k=esc(j.key), svc=lmRole()==='service';
   return `<div class="rq-row nu-row"><span class="mv-move-i">${stIcon(j.place?'lot':j.move)}</span>
-    <span class="rq-main"><span class="rq-top"><span class="sv-tag">#${esc(j.stock)}</span><b>${esc(nuLabel(j))}</b></span>
+    <span class="rq-main"><span class="rq-top"><span class="sv-tag">#${esc(j.stock)}</span><b>${esc(nuLabel(j))}</b>${nuTypeTag(j)}</span>
       ${unitIdLine(j.stock)?`<span class="rq-title">${esc(unitIdLine(j.stock))}</span>`:''}<span class="muted rq-by">${esc(j.why)}${j.claim?' · '+esc(nuWho(j)):''}</span></span>
     <span class="rq-acts">${svc?(j.bump?`<button class="btn" onclick="nuUnbump('${k}')">Unbump</button>`:`<button class="btn" onclick="nuBump('${k}')">Bump to top</button>`):''}</span></div>`;
 }
