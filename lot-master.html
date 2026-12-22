@@ -3726,7 +3726,17 @@ function lmPendApply(raw,list){
   return L;
 }
 Object.assign(window,{lmPendAdd,lmPendDrop,lmPendLive,lotRaw});
-function lotAllSpots(){ const l=lotLayout(); return l?l.spots:[]; }
+// A sold used unit has no replacement (Taylor, 22 Dec): once it has left its spot, that spot is open space to fill by hand,
+// even while the sheet still carries its old label. New units keep their gap: a duplicate replaces them.
+function lotUsedFreed(s){
+  if(s.empty||!s.belongs||s.onSpot||s.pend||lotIsOtw(s)) return false;
+  const hit=lotUnitFor(s.belongs); return !!hit&&hit.kind==='used'&&(s.status==='sold'||!!dealForStock(s.belongs));
+}
+function lotAllSpots(){
+  const l=lotLayout(); if(!l) return []; if(lmRawDepth||!l.spots.some(lotUsedFreed)) return l.spots;
+  return l.spots.map(s=>lotUsedFreed(s)?{cell:s.cell,c:s.c,r:s.r,x:s.x,y:s.y,w:s.w,h:s.h,tall:s.tall,todo:[],empty:true}:s);
+}
+function lotStatusLabel(s){ const hit=s.status==='sold'&&lotUnitFor(s.belongs); return hit&&hit.kind==='used'?'Sold':LOT_STATUS[s.status].label; }   // used units aren't replaced
 function lotSpots(){ return lotAllSpots().filter(s=>!s.empty); }
 function lotSpotByCell(){ const m={}; for(const s of lotAllSpots()) m[s.cell]=s; for(const s of lotYardSpots()) m[s.cell]=s; return m; }
 // The service yard below the lot (sheet rows 47+): each area's spots, drawn where the sheet puts them. Kept out of
@@ -3895,7 +3905,7 @@ function lotGroups(){
   const l=lotLayout(); if(!l) return [];
   const heads=(l.heads||[]).slice().sort((a,b)=>a.x-b.x||a.y-b.y);
   const groups=heads.map(h=>({h,spots:[]}));
-  for(const s of l.spots){
+  for(const s of lotAllSpots()){
     const g=groups.filter(g=>g.h.c===s.c&&g.h.r<s.r).sort((a,b)=>b.h.r-a.h.r)[0];
     if(g) g.spots.push(s);
   }
@@ -3967,7 +3977,7 @@ function lotPlanSvg(){
       out.push(`<g class="lm-parking"><rect x="${bx+3}" y="${by+3}" width="${b.w-6}" height="${b.h-6}" rx="8"/>${lines}${lotBldgText(b)}</g>`); continue; }
     out.push(`<g class="lm-bldg${b.kind==='building'?' named':''}"><rect x="${bx+3}" y="${by+3}" width="${b.w-6}" height="${b.h-9}" rx="8"/>${lotBldgText(b)}</g>`);
   }
-  for(const s of l.spots) out.push(lotStallSvg(s));
+  for(const s of lotAllSpots()) out.push(lotStallSvg(s));
   // the service yard: a pad and a name per area, then its spots
   for(const [k,a] of Object.entries(l.areas||{})){ if(k==='staged') continue; const sp=(a.spots||[]).filter(x=>x.x!=null); if(!sp.length) continue;
     const bx=a.box||sp[0], x0=Math.min(bx.x,...sp.map(x=>x.x)), x1=Math.max(...sp.map(x=>x.x+x.w)), y0=bx.y, y1=Math.max(...sp.map(x=>x.y+x.h));
@@ -4013,7 +4023,7 @@ function lotSpotCardHtml(cell){
   if(inYard) chips.push(`<button class="lm-chip c-yard" onclick="lotMapSelect('${inYard.cell}',{focus:true})">${stIcon(inYard.yard)}In ${lotEsc(inYard.yardName)} · ${inYard.cell}</button>`);
   else if(s.belongs&&!s.onSpot&&lotIsStaged(s.belongs)) chips.push(`<span class="lm-chip c-yard">${stIcon('staged')}Staged</span>`);
   if(s.pend) chips.unshift(`<span class="lm-chip c-pend">${s.pend==='out'?'Leaving':'Moving…'} · waiting on the Lot Map</span>`);
-  if(s.status) chips.push(`<span class="lm-chip c-${s.status}">${s.status==='sold'?stIcon('sold'):''}${LOT_STATUS[s.status].label}</span>`);
+  if(s.status) chips.push(`<span class="lm-chip c-${s.status}">${s.status==='sold'?stIcon('sold'):''}${lotStatusLabel(s)}</span>`);
   if(lotNeedsPhotos(s)&&s.status!=='photos') chips.push(`<span class="lm-chip c-photos"><b class="lm-mk-i mk-P" aria-hidden="true">P</b>Needs photos</span>`);
   if(lotNeedsRepair(s)&&!['repair','parts'].includes(s.status)) chips.push(`<span class="lm-chip c-needr"><b class="lm-mk-i mk-R" aria-hidden="true">R</b>Needs repair</span>`);
   const reqs=lotReqsOf(s);
@@ -9342,6 +9352,8 @@ function mvUnits(){
     out.set(String(d.stock),{stock:String(d.stock),model:d.model||'',where:'listed'});
   return [...out.values()];
 }
+// No spot to go back to: only on the Sold list, or in the yard with no label of its own on the lot (Lotso would refuse "on lot")
+function mvNoSpot(u){ return !!u&&(u.where==='listed'||(['service','wash','bay','west','south','power','staged'].includes(u.where)&&!lotSpotForStock(u.stock)&&!lotSideUnits().some(x=>String(x.stock)===String(u.stock)))); }
 function mvInv(stock){ return state.units.find(u=>String(u.stock||'').replace(/\D/g,'')===String(stock))||null; }
 function mvWhereText(u){
   if(!u) return '';
@@ -9518,7 +9530,7 @@ function mvSheetHtml(){
       <h2 style="font-size:20px;margin:0">${esc(mvTitle(u))}</h2><p class="muted" style="margin:2px 0 0;font-size:13px">${esc(mvWhereText(u))}${d?' · Sold, '+esc(DEAL_STAGE_LABEL[d.stage]||d.stage):''}${vinTail(u.stock)?' · '+esc(vinTail(u.stock)):''}</p></div></div>
     <button class="lm-iconbtn" onclick="mvClose()" aria-label="Close">${svg(I.x)}</button></div>`;
   const cur=u.where==='on'||u.where==='dups'?'lot':['service','wash','bay','power','staged'].includes(u.where)?u.where:null;
-  const noSpot=u.where==='listed';   // only on the Sold list: Grok has no spot to put it back on
+  const noSpot=mvNoSpot(u);
   const away=(u.where==='dupotw'||u.where==='spotw'||u.where==='offprop')&&!mvArrivedNow[u.stock];   // not on the property: nothing to move yet
   if(mvStep==='pick') return `<div class="modal-body mv">${head}
     <h3 class="mv-q">Where is it going?</h3>${away?`<p class="mv-note">${svg(I.alert)} <span>${u.where==='dupotw'||u.where==='spotw'?'This unit is on its way. It can be moved once it arrives.':'This unit is off the property. It can be moved once it’s back.'}</span></p>${(u.where==='dupotw'||u.where==='spotw')&&stallCanEdit()?`<button class="btn mv-arrive" id="mvArrive" onclick="mvArrive('${esc(u.stock)}')">${svg(I.check)} Mark arrived</button>`:''}`:''}
@@ -9981,7 +9993,7 @@ function rqSheetHtml(){
       <h2 style="font-size:20px;margin:0">${esc(rqUnitTitle(stock))}</h2><p class="muted" style="margin:2px 0 0;font-size:13px">${esc(u?mvWhereText(u):'Not on the Lot Map')}</p></div></div>
     <button class="lm-iconbtn" onclick="reqClose()" aria-label="Close">${svg(I.x)}</button></div>`;
   const openHtml=open.length?`<div class="rq-open" role="status">${open.map(r=>`<div class="rq-open-row"><span class="mv-move-i">${stIcon(r.kind)}</span><span class="rq-main"><b>${esc(REQ_LABEL[r.kind])} requested</b><span class="muted">${esc(r.by_name||'')} · ${esc(dealFmtWhen(r.created_at))}${r.note?' · “'+esc(r.note)+'”':''}</span></span>${r.by_id===dealMe()?`<button class="btn" onclick="reqCancel('${r.id}')">Cancel</button>`:''}</div>`).join('')}</div>`:'';
-  const taken=new Set(open.map(r=>r.kind)), cur=rqCurKind(u), noSpot=!!u&&u.where==='listed';
+  const taken=new Set(open.map(r=>r.kind)), cur=rqCurKind(u), noSpot=mvNoSpot(u);
   const need=rqKind==='arrange', ok=rqKind&&(!need||rqNote.trim().length>=3);
   return `<div class="modal-body mv rq">${head}${openHtml}
     <h3 class="mv-q">What does it need?</h3>
