@@ -1873,15 +1873,38 @@ html.sbx .main{box-shadow:inset 0 3px 0 var(--amber,#f4b400)}
 .arv-next{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}
 .arv-next .btn{min-height:52px;justify-content:flex-start}
 .vck .btn,.vck .input,.undo .btn,.nu-card .btn,#nuList .btn,#svNext .btn{min-height:44px}
-.nu-row .rq-main{min-width:0;flex:1 1 auto}.nu-row .rq-top{flex-wrap:wrap}.nu-row .rq-top b{overflow-wrap:anywhere;white-space:normal}.nu-row .rq-acts{flex:none}
 .dl-vin{display:block;font-size:13px}
 .lotso-note{display:flex;gap:8px;align-items:center;margin:0 0 10px;padding:8px 12px;border-radius:10px;font-size:14px;color:var(--amber-ink);background:color-mix(in srgb,var(--amber) 16%,var(--card))}.lotso-note svg{width:18px;height:18px;flex:none}.lm-vin{margin:-2px 0 4px;font-size:13px;font-weight:600}
+.nu-main{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1;text-align:left}
+.nu-name{font-size:15px;line-height:1.35;overflow-wrap:anywhere}.nu-vin{font-size:13px;white-space:nowrap}
+.nu-trip{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;font-size:14px;font-weight:600}
+.nu-leg{display:inline-flex;align-items:center;gap:5px}.nu-leg svg{width:17px;height:17px;color:var(--brand-ink);flex:none}
+.nu-arr{color:var(--muted);display:inline-grid}.nu-arr svg{width:14px;height:14px}
+.nu-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:13px}
+.nu-stage{display:inline-flex;align-items:center;gap:4px;font-weight:600}.nu-stage svg{width:15px;height:15px;color:var(--muted)}
+.nu-row{border-top:1px solid var(--line)}
+.nu-hit{display:flex;align-items:flex-start;gap:10px;width:100%;padding:12px 0;border:0;background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer;min-height:44px}
+.nu-hit:focus-visible,.nu-grip:focus-visible{outline:3px solid var(--brand-ink);outline-offset:1px;border-radius:10px}
+.nu-n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand-ink);font-size:13px;font-weight:700}
+.nu-chev{flex:none;color:var(--muted);padding-top:4px}.nu-chev svg{width:16px;height:16px;transition:transform .15s}.nu-row.open .nu-chev svg{transform:rotate(90deg)}
+.nu-row-acts{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 12px 36px}.nu-row-acts .btn,.nu-ord .btn{min-height:44px}
+.nu-set{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 12px;font-size:13.5px}
+.nu-late{display:flex;gap:8px;align-items:flex-start;margin:0 0 12px;padding:10px 12px;border-radius:10px;background:var(--amber-soft);color:var(--amber-ink);font-size:14px;font-weight:600}.nu-late svg{width:18px;height:18px;flex:none;margin-top:1px}
+.nu-olist{list-style:none;margin:0;padding:0;position:relative}
+.nu-oi{border-top:1px solid var(--line);transition:transform .15s}.nu-oi.drag{background:var(--card);position:relative;z-index:3;transition:none;box-shadow:var(--shadow-lg);border-radius:12px;border-color:transparent}
+.nu-orow{display:flex;align-items:flex-start;gap:8px;padding:10px 0}.nu-orow .nu-n{margin-top:2px}
+.nu-grip{flex:none;width:44px;height:44px;margin:-6px 0 0 -10px;border:0;background:none;color:var(--muted);display:grid;place-items:center;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}.nu-grip svg{width:22px;height:22px;pointer-events:none}
+.nu-dragging,.nu-dragging *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
+.nu-oi .nu-row-acts{padding-left:42px}.nu-oi .nu-row-acts .btn,.nu-foot .btn{padding-left:12px;padding-right:12px;font-size:14px}
+.nu-div{padding:7px 12px;border-radius:8px;margin:4px 0;background:var(--card-2);color:var(--muted);font-size:13px;font-weight:600}
+.nu-foot{position:sticky;bottom:0;margin:0 -22px -20px;padding:12px 22px calc(14px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line);z-index:4}
+@media (prefers-reduced-motion:reduce){ .nu-oi,.nu-chev svg{transition:none} }
 .nu-type{flex:none;font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:7px;letter-spacing:.01em}
 .nu-type.t-req{background:var(--sky-soft);color:var(--brand-ink)}
 .nu-type.t-deal{background:var(--amber-soft);color:var(--amber-ink)}
 .nu-type.t-place{background:var(--mint-soft);color:var(--mint-ink)}
-.nu-top{display:flex;gap:10px;align-items:flex-start}.nu-main{min-width:0}.nu-why{font-size:14px;margin-top:2px}
-.nu-who{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:var(--amber-ink);background:color-mix(in srgb,var(--amber) 18%,var(--card));border-radius:7px;padding:2px 8px}
+.nu-top{display:flex;gap:10px;align-items:flex-start}
+.nu-who{display:inline-block;align-self:flex-start;margin-top:2px;font-size:13px;font-weight:600;color:var(--amber-ink);background:color-mix(in srgb,var(--amber) 18%,var(--card));border-radius:7px;padding:2px 8px}
 .nu-who.mine{color:var(--mint-ink);background:color-mix(in srgb,var(--mint) 18%,var(--card))}.nu-all{margin-top:8px}
 .mv-undo{min-height:44px;flex:none;align-self:center;margin-left:auto}
 .vck-why{display:grid;gap:8px}
@@ -2263,6 +2286,10 @@ const I = {
   disk:'<ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
   people:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.7a3.5 3.5 0 0 1 0 6.6M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/>',
   speaker:'<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.3 6.3a8 8 0 0 1 0 11.4"/>',
+  right:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+  up:'<path d="M12 19V5M6 11l6-6 6 6"/>',
+  down:'<path d="M12 5v14M6 13l6 6 6-6"/>',
+  grip:'<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="3"/>',
   bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',
   alert:'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4m0 4h.01"/>',
   check:'<path d="M20 6 9 17l-5-5"/>',
@@ -8075,6 +8102,7 @@ function dealsStart(){
         .on('postgres_changes',{event:'*',schema:'public',table:'lot_moves'},()=>{ clearTimeout(dealsStart._m); dealsStart._m=setTimeout(movesFetch,300); })
         .on('postgres_changes',{event:'*',schema:'public',table:'move_requests'},()=>{ clearTimeout(dealsStart._q); dealsStart._q=setTimeout(reqFetch,300); })
         .on('postgres_changes',{event:'*',schema:'public',table:'move_marks'},()=>{ clearTimeout(dealsStart._k); dealsStart._k=setTimeout(nuFetch,300); })
+        .on('postgres_changes',{event:'*',schema:'public',table:'move_order'},()=>{ clearTimeout(dealsStart._k); dealsStart._k=setTimeout(nuFetch,300); })
         .on('postgres_changes',{event:'*',schema:'public',table:'alerts'},()=>{ clearTimeout(dealsStart._al); dealsStart._al=setTimeout(alFetch,300); })
         .on('postgres_changes',{event:'*',schema:'public',table:'app_settings'},()=>{ clearTimeout(dealsStart._a); dealsStart._a=setTimeout(lmMaintFetch,300); })
         .on('postgres_changes',{event:'*',schema:'public',table:'lotso_health'},()=>{ clearTimeout(dealsStart._h); dealsStart._h=setTimeout(lotsoHealthFetch,300); })
@@ -9656,13 +9684,14 @@ STAGE_ICON.west='stService'; STAGE_ICON.south='stService';
 let rqList=[], rqStock=null, rqKind=null, rqNote='', rqBusy=false, rqFrom=null, mvReqId=null;
 function rqOpen(){ return rqList.filter(r=>r.status==='open').slice().sort((a,b)=>a.created_at<b.created_at?-1:1); }   // oldest first
 /* Next up (18 Dec): one ordered job list for Service and Porter, computed from deals, requests and replacements.
-   Claims and bumps live in move_marks (nuMarks). Nothing on the sheet changes. */
-let nuMarks=[];
+   Claims live in move_marks (nuMarks). Service's own order (22 Dec, replaced Bump) lives in move_order (nuOrder): the jobs in
+   `keys` come first, in that order; every other job keeps sorting itself below them. Nothing on the sheet changes. */
+let nuMarks=[], nuOrder=null;
 const NU_CLAIM_MS=2*3600e3, NU_RECENT_MS=20*60000;
 function nuNextMove(d){ return !d||!dealActive(d)?null:({sold:'service',pulled:'service',service:'wash',wash:'bay'})[d.stage]||null; }
 function nuTime(t){ return new Date(t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}); }
 function nuAgo(t,now){ const m=Math.max(0,Math.round((now-Date.parse(t))/60000)); return m<60?`${m||1} min ago`:m<1440?`${Math.round(m/60)} h ago`:`${Math.round(m/1440)} d ago`; }
-function nuJobs(now=Date.now()){
+function nuJobs(now=Date.now(),plain){   // plain: the order itself, without lifting your claims or lowering other people's
   const jobs=[], day0=new Date(now); day0.setHours(0,0,0,0); const d0=day0.getTime(), d1=d0+864e5, d3=d0+4*864e5;
   const busy=new Set();   // units with a Lot Master post in the last 20 min, or a pending move
   for(const m of mvMoves) if(m.posted&&m.stock&&now-Date.parse(m.at)<NU_RECENT_MS) busy.add(String(m.stock));
@@ -9674,12 +9703,13 @@ function nuJobs(now=Date.now()){
     else jobs.push({...base,tier:6,sort:Date.parse(d.created_at)||0,why:isNaN(p)?'Sold, no pick-up date':`Pick-up ${new Date(p).toLocaleDateString('en-US',{month:'short',day:'numeric'})}`}); }
   for(const r of rqOpen()) jobs.push({key:'req:'+r.id,stock:String(r.stock),model:'',move:r.kind,req:r,tier:3,sort:Date.parse(r.created_at)||0,at:r.created_at,why:`Requested by ${r.by_name||'someone'} · ${nuAgo(r.created_at,now)}`});
   for(const r of lotPlaceReqs()) jobs.push({key:'place:'+r.stock,stock:String(r.stock),model:'',move:'lot',place:r,tier:5,sort:0,at:null,why:'Replaces a sold unit'});
-  const bumps=new Map(), claims=new Map();
-  for(const m of nuMarks){ if(m.kind==='bump') bumps.set(m.key,m); else if(m.kind==='claim'&&now-Date.parse(m.at)<NU_CLAIM_MS) claims.set(m.key,m); }
-  for(const j of jobs){ const b=bumps.get(j.key); if(b){ j.bump=b; j.tier=1; j.sort=-Date.parse(b.at); j.why='Bumped · '+j.why; } const c=claims.get(j.key); if(c) j.claim=c; }
+  const claims=new Map(), rank=new Map(((nuOrder&&nuOrder.keys)||[]).map((k,i)=>[k,i]));
+  for(const m of nuMarks) if(m.kind==='claim'&&now-Date.parse(m.at)<NU_CLAIM_MS) claims.set(m.key,m);
+  for(const j of jobs){ if(rank.has(j.key)){ j.set=true; j.auto=j.tier; j.tier=1; j.sort=rank.get(j.key); } const c=claims.get(j.key); if(c) j.claim=c; }
   jobs.sort((a,b)=>a.tier-b.tier||a.sort-b.sort);
   const seen=new Set(), out=[];
   for(const j of jobs){ if(busy.has(j.stock)||seen.has(j.stock)) continue; seen.add(j.stock); out.push(j); }
+  if(plain) return out;
   const me=dealMe(), mine=j=>j.claim&&j.claim.by_id===me, theirs=j=>j.claim&&j.claim.by_id!==me;
   return [...out.filter(mine),...out.filter(j=>!j.claim),...out.filter(theirs)];
 }
@@ -9687,11 +9717,25 @@ let nuErr=null, nuAll=false, nuBusy=false;
 const nuCanUse=()=>['service','porter'].includes(lmRole());
 async function nuFetch(){
   if(!supabaseClient||!authUser) return;
-  try{ const {data,error}=await sbx(supabaseClient.from('move_marks').select('*')).order('at',{ascending:false}).limit(300); if(error) throw error; nuMarks=data||[]; if(lmChanged('marks',nuMarks)&&(route==='move'||route==='dashboard')) opsRerender(); }
+  try{ const [a,b]=await Promise.all([sbx(supabaseClient.from('move_marks').select('*')).order('at',{ascending:false}).limit(300),sbx(supabaseClient.from('move_order').select('*')).eq('sandbox',!!lmSandbox()).maybeSingle()]);
+    if(a.error) throw a.error; nuMarks=a.data||[]; if(!b.error) nuOrder=b.data||null;
+    if(lmChanged('marks',[nuMarks,nuOrder])&&(route==='move'||route==='dashboard')) opsRerender(); }
   catch(_){ }
 }
 const nuLabel=j=>j.place?'Place on lot':j.req&&REQ_LABEL[j.move]?REQ_LABEL[j.move]:((MOVES.find(m=>m[0]===j.move)||[])[1]||j.move);
-function nuWho(j){ if(!j.claim) return ''; return j.claim.by_id===dealMe()?'You have it':`${j.claim.by_name||'Someone'} has it`; }
+function nuWho(j){ if(!j.claim) return ''; const m=Math.max(1,Math.ceil((Date.parse(j.claim.at)+NU_CLAIM_MS-Date.now())/60000)), left=m>=60?`${Math.floor(m/60)} h${m%60?` ${m%60} min`:''}`:`${m} min`;
+  return `${j.claim.by_id===dealMe()?'You have it':`${j.claim.by_name||'Someone'} has it`} · ${left} left`; }
+// Where the unit is now: [icon key, short name]
+const NU_AT={on:['lot','On Lot'],off:['off','Off its spot'],listed:['listed','Sold list'],toplace:['staged','Waiting to place'],spotw:['off','On its way'],dupotw:['off','On its way'],dups:['lot','Duplicates'],offprop:['off','Off property'],staged:['staged','Staged'],power:['power','Power'],service:['service','Service Bay'],wash:['wash','Wash Pad'],bay:['bay','Delivery Bay']};
+function nuAt(j,units){ const u=(units||mvUnits()).find(x=>x.stock===j.stock); if(!u) return null; return u.where==='west'||u.where==='south'?[u.where,`${u.where==='west'?'West':'South'}${u.stall!=null?' '+u.stall:' Bays'}`]:NU_AT[u.where]||null; }
+// One look for every Next up job: stock # and model, the trip (from → to), then what it is, the deal's stage and why
+function nuDetail(j,units){
+  const at=nuAt(j,units), inv=mvInv(j.stock), t=rqUnitTitle(j.stock), title=inv?[unitYear(inv),inv.productLine,inv.model].filter(Boolean).join(' '):t&&t!=='#'+j.stock&&t!=='Unit'?t:j.model||'', v=vin4(j.stock), dest=j.move==='bay'?'Delivery Bay':nuLabel(j), here=j.req&&j.move==='arrange';
+  const d=j.deal||(dealsState().list||[]).find(x=>String(x.stock)===j.stock&&dealActive(x)), leg=(k,n)=>`<span class="nu-leg">${stIcon(k)}${esc(n)}</span>`;
+  return `<span class="nu-name"><span class="sv-tag">#${esc(j.stock)}</span> <b>${esc(title)}</b>${v?` <span class="muted nu-vin">${esc(v)}</span>`:''}</span>
+    <span class="nu-trip">${at?leg(at[0],at[1])+(here?'<span class="nu-arr" aria-hidden="true">·</span>':`<span class="nu-arr">${svg(I.right)}<span class="sr-only"> to </span></span>`):''}${leg(j.place?'lot':j.move,dest)}</span>
+    <span class="nu-meta">${nuTypeTag(j)}${d&&DEAL_STAGE_LABEL[d.stage]&&!(at&&at[0]===d.stage)?`<span class="nu-stage">${stIcon(d.stage)}${esc(DEAL_STAGE_LABEL[d.stage])}</span>`:''}<span class="muted">${esc(j.why)}</span></span>`;
+}
 // Each job's type as a tag, so a request reads differently from a sold-unit move at a glance (Taylor, 21 Dec)
 function nuTypeTag(j){ const [c,t]=j.req?['t-req','Request']:j.place?['t-place','Replacement']:['t-deal','Sold unit']; return `<span class="nu-type ${c}">${t}</span>`; }
 function nuCardHtml(){
@@ -9701,32 +9745,104 @@ function nuCardHtml(){
   const mine=j.claim&&j.claim.by_id===dealMe(), theirs=j.claim&&!mine, arrange=j.req&&j.move==='arrange';
   const k=esc(j.key), main=arrange?`<button class="btn btn-primary" onclick="nuDone('${k}')">${svg(I.check)} Done</button>`:`<button class="btn btn-primary" onclick="nuMoveIt('${k}')">${svg(I.move)} Move it</button>`;
   const claim=mine?`<button class="btn" onclick="nuLetGo('${k}')">Let it go</button>`:theirs?'':`<button class="btn" onclick="nuClaim('${k}')"${nuBusy?' disabled':''}>Claim</button>`;
-  return `<section id="nuCard" class="panel sv-panel nu-card"><h2>Next up</h2>
-    <div class="nu-top"><span class="mv-move-i">${stIcon(j.place?'lot':j.move)}</span><div class="nu-main">
-      <div class="rq-top"><span class="sv-tag">#${esc(j.stock)}</span><b>${esc(nuLabel(j))}</b>${nuTypeTag(j)}</div>
-      ${unitIdLine(j.stock)?`<div class="rq-title">${esc(unitIdLine(j.stock))}</div>`:''}<div class="muted nu-why">${esc(j.why)}</div>
+  return `<section id="nuCard" class="panel sv-panel nu-card"><h2>Next up</h2>${nuSetHtml()}
+    <div class="nu-top"><span class="mv-move-i">${stIcon(j.place?'lot':j.move)}</span><div class="nu-main">${nuDetail(j)}
       ${j.claim?`<div class="nu-who${mine?' mine':''}">${esc(nuWho(j))}</div>`:''}</div></div>
     ${nuErr?`<p class="vck-err" role="alert" style="margin:8px 0 0;color:var(--clay-ink);font-size:14px">${esc(nuErr)}</p>`:''}
     <div class="flex nu-acts" style="gap:8px;margin-top:12px;flex-wrap:wrap">${main}${claim}</div></section>`
     +nuListHtml(jobs.slice(1));
 }
-function nuRowHtml(j){
-  const k=esc(j.key), svc=lmRole()==='service';
-  return `<div class="rq-row nu-row"><span class="mv-move-i">${stIcon(j.place?'lot':j.move)}</span>
-    <span class="rq-main"><span class="rq-top"><span class="sv-tag">#${esc(j.stock)}</span><b>${esc(nuLabel(j))}</b>${nuTypeTag(j)}</span>
-      ${unitIdLine(j.stock)?`<span class="rq-title">${esc(unitIdLine(j.stock))}</span>`:''}<span class="muted rq-by">${esc(j.why)}${j.claim?' · '+esc(nuWho(j)):''}</span></span>
-    <span class="rq-acts">${svc?(j.bump?`<button class="btn" onclick="nuUnbump('${k}')">Unbump</button>`:`<button class="btn" onclick="nuBump('${k}')">Bump to top</button>`):''}</span></div>`;
+// "Order set by Zach", Service's button to change it, and a note when a new pick-up for today landed below the jobs set
+function nuSetHtml(){
+  const plain=nuJobs(Date.now(),true), set=plain.filter(j=>j.set), svc=lmRole()==='service', who=set.length&&nuOrder&&nuOrder.by_name;
+  const known=new Set((nuOrder&&nuOrder.known)||[]), late=svc&&set.some(j=>j.auto>2)?plain.filter(j=>!j.set&&j.tier===2&&!known.has(j.key)):[];
+  if(!who&&!(svc&&plain.length>1)) return '';
+  return `<div class="nu-set">${who?`<span class="muted">Order set by ${esc(who)} · ${nuAgo(nuOrder.at,Date.now())}</span>`:'<span class="muted">Sorted automatically</span>'}${svc&&plain.length>1?`<button class="btn" onclick="nuOrdOpen()">${svg(I.grip)} Change the order</button>`:''}</div>
+    ${late.length?`<p class="nu-late">${svg(I.alert)}<span>${late.length===1?`#${esc(late[0].stock)} is a new pick-up for today`:`${late.length} new pick-ups for today are`}${late.length===1?', and it’s':''} below the jobs you put first.</span></p>`:''}`;
 }
-// Service dashboard: the yard's next five, with Bump to top / Unbump
-function svNextHtml(){ if(lmRole()!=='service') return ''; const jobs=nuJobs();
-  return `<section class="panel sv-panel" id="svNext"><h2>Next up for the yard</h2><p class="muted sv-sub">In order. Bump one to put it first for the porters.</p>
+let nuOpenKey=null;
+function nuToggle(k){ nuOpenKey=nuOpenKey===k?null:k; opsRerender(); const b=[...document.querySelectorAll('.nu-hit')].find(x=>x.dataset.k===k); if(b) b.focus({preventScroll:true}); }
+function nuRowHtml(j,i,all,first,units){
+  const k=esc(j.key), open=nuOpenKey===j.key, mine=j.claim&&j.claim.by_id===dealMe(), theirs=j.claim&&!mine, arrange=j.req&&j.move==='arrange';
+  return `<div class="nu-row${open?' open':''}"><button class="nu-hit" data-k="${k}" aria-expanded="${open}" onclick="nuToggle('${k}')"><span class="nu-n">${i+(first||1)}</span>
+    <span class="nu-main">${nuDetail(j,units)}${j.claim?`<span class="nu-who${mine?' mine':''}">${esc(nuWho(j))}</span>`:''}</span><span class="nu-chev">${svg(I.chevR)}</span></button>
+    ${open?`<div class="nu-row-acts">${arrange?`<button class="btn" onclick="nuDone('${k}')">${svg(I.check)} Done</button>`:`<button class="btn" onclick="nuMoveIt('${k}')">${svg(I.move)} Move it</button>`}${mine?`<button class="btn" onclick="nuLetGo('${k}')">Let it go</button>`:theirs?'':`<button class="btn" onclick="nuClaim('${k}')"${nuBusy?' disabled':''}>Claim</button>`}</div>`:''}</div>`;
+}
+// Service dashboard: the yard's next five
+function svNextHtml(){ if(lmRole()!=='service') return ''; const jobs=nuJobs(), units=mvUnits();
+  return `<section class="panel sv-panel" id="svNext"><h2>Next up for the yard</h2>${nuSetHtml()}
     ${nuErr?`<p class="vck-err" role="alert" style="margin:0 0 8px;color:var(--clay-ink);font-size:14px">${esc(nuErr)}</p>`:''}
-    ${jobs.length?jobs.slice(0,5).map(nuRowHtml).join(''):`<p class="dl-empty muted">Nothing waiting. Nice.</p>`}
+    ${jobs.length?jobs.slice(0,5).map((j,i,a)=>nuRowHtml(j,i,a,1,units)).join(''):`<p class="dl-empty muted">Nothing waiting. Nice.</p>`}
     ${jobs.length>5?`<button class="btn nu-all" onclick="go('move')">See all ${jobs.length} in Move</button>`:''}</section>`; }
+
+/* ---- Change the order (Service, Admin viewing as Service): a sheet, so live refreshes can't shuffle rows under a finger.
+   Drag a job by its handle, or tap the handle for To top / Up / Down; arrow keys work on the handle too.
+   nuOrd.n = how many jobs from the top are set; moving a job sets everything down to where it lands. ---- */
+let nuOrd=null;
+function nuOrdIsOpen(){ return !!(nuOrd&&$('#modalBox .nu-ord')); }
+function nuOrdOpen(){
+  if(lmRole()!=='service') return; const jobs=nuJobs(Date.now(),true); if(jobs.length<2) return;
+  nuOrd={jobs,n:jobs.filter(j=>j.set).length,was:jobs.map(j=>j.key).join(),top:jobs[0].key,at:nuOrder&&nuOrder.at,units:mvUnits(),pick:null,err:'',busy:false,ask:false,dirty:false};
+  $('#modalBox').setAttribute('aria-label','Change the order'); nuOrdRender(); $('#modalBox').scrollTop=0; $('#modalBack').classList.add('show');
+  setTimeout(()=>{ const b=$('#modalBox .nu-ord .lm-iconbtn'); if(b) b.focus({preventScroll:true}); },20);
+}
+function nuOrdClose(){ nuOrd=null; $('#modalBack').classList.remove('show'); $('#modalBox').setAttribute('aria-label','Details'); }
+function nuOrdTryClose(){ if(!nuOrd||nuOrd.busy) return; if(nuOrd.dirty&&!nuOrd.ask){ nuOrd.ask=true; nuOrdRender('.nu-keep'); return; } nuOrdClose(); }
+function nuOrdKeep(){ nuOrd.ask=false; nuOrdRender('.nu-save'); }
+function nuOrdRender(focus){
+  const o=nuOrd, box=$('#modalBox'), top=box.scrollTop;
+  box.innerHTML=`<div class="modal-body nu-ord"><div class="al-head"><h2 style="font-size:20px;margin:0">Change the order</h2><button class="lm-iconbtn" onclick="nuOrdTryClose()" aria-label="Close">${svg(I.x)}</button></div>
+    <p class="muted" style="margin:4px 0 10px;font-size:14px">Drag a job by its handle, or tap the handle to move it. Porters see it after you save.</p>
+    <ol class="nu-olist">${o.jobs.map((j,i)=>`${i===o.n&&i?'<li class="nu-div">Sorted automatically from here</li>':''}<li class="nu-oi${o.pick===i?' pick':''}" data-i="${i}">
+      <div class="nu-orow"><button class="nu-grip" data-i="${i}" aria-label="Move #${esc(j.stock)}, ${i+1} of ${o.jobs.length}" aria-expanded="${o.pick===i}">${svg(I.grip)}</button><span class="nu-n">${i+1}</span><span class="nu-main">${nuDetail(j,o.units)}${j.claim?`<span class="nu-who">${esc(nuWho(j))}</span>`:''}</span></div>
+      ${o.pick===i?`<div class="nu-row-acts"><button class="btn" onclick="nuOrdMove(${i},0,true)"${i?'':' disabled'}>To top</button><button class="btn" onclick="nuOrdMove(${i},${i-1},true)"${i?'':' disabled'}>${svg(I.up)} Up</button><button class="btn" onclick="nuOrdMove(${i},${i+1},true)"${i<o.jobs.length-1?'':' disabled'}>${svg(I.down)} Down</button></div>`:''}</li>`).join('')}</ol>
+    <p class="sr-only" id="nuSay" aria-live="polite"></p>
+    <div class="nu-foot">${o.err?`<p class="vck-err" role="alert" style="margin:0 0 8px;color:var(--clay-ink);font-size:14px">${esc(o.err)}</p>`:''}
+      ${o.ask?`<p style="margin:0 0 8px;font-weight:600">Discard your changes?</p><div class="flex" style="gap:8px;flex-wrap:wrap"><button class="btn btn-primary nu-keep" onclick="nuOrdKeep()">Keep editing</button><button class="btn" onclick="nuOrdClose()">Discard</button></div>`
+      :`<div class="flex" style="gap:8px;flex-wrap:wrap"><button class="btn btn-primary nu-save" onclick="nuOrdSave()"${o.busy||!o.dirty?' disabled':''}>${o.busy?'Saving…':o.err?'Try again':'Save order'}</button><button class="btn" onclick="nuOrdTryClose()"${o.busy?' disabled':''}>Cancel</button>${o.n&&!o.busy?`<button class="btn nu-auto" onclick="nuOrdAuto()">Back to automatic</button>`:''}</div>`}</div></div>`;
+  box.scrollTop=top; if(focus){ const b=box.querySelector(focus); if(b) b.focus({preventScroll:true}); }
+  if(o.say){ const t=o.say; o.say=''; setTimeout(()=>{ const n=$('#nuSay'); if(n) n.textContent=t; },60); }   // set after the redraw, so screen readers hear the change
+}
+function nuOrdMove(i,to,keep){
+  const o=nuOrd; if(!o||o.busy||i===to||to<0||to>=o.jobs.length) return; const [j]=o.jobs.splice(i,1); o.jobs.splice(to,0,j);
+  o.n=Math.min(o.jobs.length,Math.max(o.n+(i>=o.n&&to<=o.n?1:0),to+1)); o.dirty=true; o.err=''; o.ask=false; o.pick=keep?to:null; o.say=`#${j.stock} is now ${to+1} of ${o.jobs.length}`;
+  nuOrdRender(`.nu-grip[data-i="${to}"]`); const li=$(`#modalBox .nu-oi[data-i="${to}"]`); if(keep&&li&&li.scrollIntoView) li.scrollIntoView({block:'nearest'});
+}
+function nuOrdAuto(){ const o=nuOrd, was=nuOrder; nuOrder=null; const auto=nuJobs(Date.now(),true); nuOrder=was; o.jobs=auto; o.n=0; o.dirty=true; o.pick=null; o.err=''; o.say='Back to automatic order. Save to use it.'; nuOrdRender('.nu-save'); }
+async function nuOrdSave(){
+  const o=nuOrd; if(!o||o.busy||!o.dirty) return; const fail=m=>{ snd('error'); o.busy=false; o.err=m; if(nuOrd===o) nuOrdRender('.nu-save'); };
+  if(!navigator.onLine) return fail('You’re offline, so this didn’t save. Try again when you have signal.');
+  o.busy=true; o.err=''; nuOrdRender();
+  const first=o.jobs[0], row={keys:o.jobs.slice(0,o.n).map(j=>j.key),known:o.jobs.filter(j=>(j.auto||j.tier)===2).map(j=>j.key),by_name:dealMyName()};
+  if(!o.n) Object.assign(row,{first_key:null,first_stock:null}); else if(first.key!==o.top) Object.assign(row,{first_key:first.key,first_stock:first.stock});   // a different job is first: the porters get one alert
+  try{
+    const {data,error}=await sbx(supabaseClient.from('move_order').update(row)).eq('sandbox',!!lmSandbox()).eq('at',o.at).select(); if(error) throw error;
+    if(!data||!data.length){ await nuFetch(); if(nuOrd!==o) return; const by=nuOrder&&nuOrder.at!==o.at&&nuOrder.by_name; if(by){ nuOrd=null; nuOrdOpen(); if(nuOrd){ nuOrd.err=`${by} changed the order while you were editing. This is the latest; make your change again.`; nuOrdRender('.nu-grip'); snd('error'); } return; } throw new Error('not saved'); }
+    nuOrder=data[0]; snd('done'); nuOrdClose(); toast(o.n?'Order saved. Porters see it now.':'Back to automatic order','ok'); opsRerender();
+  }catch(_){ fail('Didn’t save. Check your signal and try again.'); }
+}
+// Drag by the handle. A press that doesn't travel is a tap, which opens the row's move buttons.
+function nuOrdDrag(e){
+  const g=e.target.closest&&e.target.closest('.nu-grip'); if(!g||!nuOrdIsOpen()||nuOrd.busy||(e.button!=null&&e.button>0)) return;
+  e.preventDefault(); const box=$('#modalBox'), li=g.closest('.nu-oi'), from=+g.dataset.i, lis=[...box.querySelectorAll('.nu-oi')], y0=e.clientY, s0=box.scrollTop, mids=lis.map(x=>x.offsetTop+x.offsetHeight/2), h=li.offsetHeight;
+  let to=from, on=false, y=y0, raf=0; try{ g.setPointerCapture(e.pointerId); }catch(_){ }
+  const place=()=>{ const dy=y-y0+box.scrollTop-s0, c=mids[from]+dy; to=from; for(let i=0;i<lis.length;i++){ if(i<from&&c<mids[i]){ to=i; break; } if(i>from&&c>mids[i]) to=i; }
+    li.style.transform=`translateY(${dy}px)`; lis.forEach((x,i)=>{ if(x!==li) x.style.transform=i>from&&i<=to?`translateY(${-h}px)`:i<from&&i>=to?`translateY(${h}px)`:''; }); };
+  const edge=()=>{ if(!on) return; const r=box.getBoundingClientRect(), f=box.querySelector('.nu-foot').offsetHeight, v=y<r.top+60?-9:y>r.bottom-f-50?9:0; if(v){ box.scrollTop+=v; place(); } raf=requestAnimationFrame(edge); };
+  const move=ev=>{ y=ev.clientY; if(!on&&Math.abs(y-y0)>6){ on=true; li.classList.add('drag'); box.classList.add('nu-dragging'); triggerHaptic('light'); raf=requestAnimationFrame(edge); } if(on) place(); };
+  const end=ev=>{ g.removeEventListener('pointermove',move); g.removeEventListener('pointerup',end); g.removeEventListener('pointercancel',end); cancelAnimationFrame(raf); box.classList.remove('nu-dragging');
+    if(on){ lis.forEach(x=>x.style.transform=''); li.classList.remove('drag'); if(ev.type==='pointerup'&&to!==from) nuOrdMove(from,to); }
+    else if(ev.type==='pointerup'){ nuOrd.pick=nuOrd.pick===from?null:from; nuOrdRender(`.nu-grip[data-i="${from}"]`); } };
+  g.addEventListener('pointermove',move); g.addEventListener('pointerup',end); g.addEventListener('pointercancel',end);
+}
+document.addEventListener('pointerdown',nuOrdDrag);
+document.addEventListener('keydown',e=>{ const g=e.target.closest&&e.target.closest('.nu-grip'); if(!g||!nuOrdIsOpen()) return; const i=+g.dataset.i;
+  if(e.key==='ArrowUp'||e.key==='ArrowDown'){ e.preventDefault(); nuOrdMove(i,i+(e.key==='ArrowUp'?-1:1)); } else if(e.key==='Enter'||e.key===' '){ e.preventDefault(); nuOrd.pick=nuOrd.pick===i?null:i; nuOrdRender(`.nu-grip[data-i="${i}"]`); } });
+Object.assign(window,{nuToggle,nuOrdOpen,nuOrdClose,nuOrdTryClose,nuOrdKeep,nuOrdMove,nuOrdAuto,nuOrdSave});
 function nuListHtml(rest){
   if(!rest.length) return '';
-  const shown=nuAll?rest:rest.slice(0,5);
-  return `<section id="nuList" class="panel sv-panel"><h2>After that</h2>${shown.map(nuRowHtml).join('')}
+  const shown=nuAll?rest:rest.slice(0,5), units=mvUnits();
+  return `<section id="nuList" class="panel sv-panel"><h2>After that</h2>${shown.map((j,i,a)=>nuRowHtml(j,i,a,2,units)).join('')}
     ${rest.length>5?`<button class="btn nu-all" onclick="nuAll=!nuAll;opsRerender()">${nuAll?'Show fewer':`See all ${rest.length+1}`}</button>`:''}</section>`;
 }
 async function nuMark(key,kind,on){
@@ -9735,19 +9851,19 @@ async function nuMark(key,kind,on){
   nuBusy=true; nuErr=null;
   try{
     if(on){ const {data,error}=await sbx(supabaseClient.from('move_marks').insert({key,kind,stock:j.stock,by_name:dealMyName(),sandbox:!!lmSandbox()}).select());
-      if(error){ if(String(error.code)==='23505'){ snd('error'); await nuFetch(); const o=nuMarks.find(m=>m.key===key&&m.kind===kind); if(kind==='claim'&&o) nuErr=`${o.by_name||'Someone'} has it already. Here’s the next one.`; return; } throw error; }
+      if(error){ if(String(error.code)==='23505'){ snd('error'); await nuFetch(); const o=nuMarks.find(m=>m.key===key&&m.kind===kind); if(kind==='claim'&&o) nuErr=`${o.by_name||'Someone'} has it already. Here’s the next one.`; const was=nuErr; setTimeout(()=>{ if(nuErr===was){ nuErr=null; if(route==='move'||route==='dashboard') opsRerender(); } },6000); return; } throw error; }
       nuMarks=nuMarks.filter(m=>!(m.key===key&&m.kind===kind)).concat(data||[]); snd(kind==='claim'?'claim':'done'); }
     else { const q=sbx(supabaseClient.from('move_marks').delete()).eq('key',key).eq('kind',kind); const {error}=await (kind==='claim'?q.eq('by_id',dealMe()):q); if(error) throw error;
       nuMarks=nuMarks.filter(m=>!(m.key===key&&m.kind===kind&&(kind==='bump'||m.by_id===dealMe()))); }
   }catch(e){ snd('error'); nuErr='Couldn’t save that: '+String(e&&e.message||e); }
   finally{ nuBusy=false; opsRerender(); }
 }
-const nuClaim=k=>nuMark(k,'claim',true), nuLetGo=k=>nuMark(k,'claim',false), nuBump=k=>nuMark(k,'bump',true), nuUnbump=k=>nuMark(k,'bump',false);
+const nuClaim=k=>nuMark(k,'claim',true), nuLetGo=k=>nuMark(k,'claim',false);
 function nuMoveIt(key){ const j=nuJobs().find(x=>x.key===key); if(!j) return;
   if(j.req) return reqMoveIt(j.req.id); if(j.place) return reqMoveIt(j.place.id);
   mvOpen(j.stock); if(mvIsOpen()) mvPickMove(j.move); }
 function nuDone(key){ const j=nuJobs().find(x=>x.key===key); if(j&&j.req) reqDone(j.req.id); }
-Object.assign(window,{vin4,unitIdLine,nuJobs,nuNextMove,nuFetch,nuClaim,nuLetGo,nuBump,nuUnbump,nuMoveIt,nuDone,nuCardHtml});
+Object.assign(window,{vin4,unitIdLine,nuJobs,nuNextMove,nuFetch,nuClaim,nuLetGo,nuMoveIt,nuDone,nuCardHtml});
 function rqOpenFor(stock){ return rqOpen().filter(r=>r.stock===String(stock)); }
 function rqCanRequest(){ return ['sales','service'].includes(lmRole()); }
 async function reqFetch(){
@@ -10860,8 +10976,8 @@ function wireGlobal(){
   setTimeout(()=>{ loadBrochureManifest(); },2500);   // brochure page list, so the first brochure tap opens instantly
   appScroller().addEventListener('scroll',()=>{ if(centerCands.size) scheduleCenterPick(); },{passive:true});
   window.addEventListener('resize',()=>{ if(centerCands.size) scheduleCenterPick(); if(route==='browse'){ cancelAnimationFrame(duoSync._r); duoSync._r=requestAnimationFrame(()=>{ duoSync(); fitBrowseLogoRow(); }); } if(route==='study'&&studySplitShown!==null&&studySplit()!==studySplitShown){ cancelAnimationFrame(duoSync._s); duoSync._s=requestAnimationFrame(()=>render()); } },{passive:true});
-  $('#modalBack').addEventListener('click',e=>{ if(e.target.id==='modalBack'){ if(fbIsOpen()) fbClose(); else if(spkIsOpen()) studyPickerClose(); else if(gdIsOpen()) gdClose(); else if(dealIsOpen()) dealTryClose(); else if(mvIsOpen()) mvClose(); else if(rqIsOpen()) reqClose(); else if(stallIsOpen()) stallClose(); else if(arvIsOpen()) mvArrivedGo('none'); else if(vckIsOpen()) vckClose(); else if(undoIsOpen()) undoClose(); else if(alIsOpen()) alClose(); else closeDetail(); } });
-  document.addEventListener('keydown',e=>{ if(zoomOpen){ zoomKey(e); return; } if(gdIsOpen()){ if(e.key==='Escape'){ gdClose(); return; } if(e.key==='ArrowRight'){ gdGo(gdStep+1); return; } if(e.key==='ArrowLeft'){ gdGo(gdStep-1); return; } } if(e.key==='Escape'){ if(fbIsOpen()){ fbClose(); return; } if(spkIsOpen()){ studyPickerClose(); return; } if(studyFocusActive()&&!$('#modalBack').classList.contains('show')&&!zoomOpen){ if(session.mode==='pitch') exitPitchDrill(); else endSession(); return; } if(dealIsOpen()){ dealTryClose(); return; } if(mvIsOpen()){ mvClose(); return; } if(stallIsOpen()){ stallClose(); return; } if(arvIsOpen()){ mvArrivedGo('none'); return; } if(vckIsOpen()){ vckClose(); return; } if(undoIsOpen()){ undoClose(); return; } if(alIsOpen()){ alClose(); return; } if(rqIsOpen()){ reqClose(); return; } closeBrochure(); closeDetail(); } if(detailId&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||'')){ if(e.key==='ArrowLeft'){navigateToSibling(-1);} else if(e.key==='ArrowRight'){navigateToSibling(1);} }
+  $('#modalBack').addEventListener('click',e=>{ if(e.target.id==='modalBack'){ if(fbIsOpen()) fbClose(); else if(spkIsOpen()) studyPickerClose(); else if(gdIsOpen()) gdClose(); else if(dealIsOpen()) dealTryClose(); else if(mvIsOpen()) mvClose(); else if(rqIsOpen()) reqClose(); else if(stallIsOpen()) stallClose(); else if(arvIsOpen()) mvArrivedGo('none'); else if(vckIsOpen()) vckClose(); else if(undoIsOpen()) undoClose(); else if(nuOrdIsOpen()) nuOrdTryClose(); else if(alIsOpen()) alClose(); else closeDetail(); } });
+  document.addEventListener('keydown',e=>{ if(zoomOpen){ zoomKey(e); return; } if(gdIsOpen()){ if(e.key==='Escape'){ gdClose(); return; } if(e.key==='ArrowRight'){ gdGo(gdStep+1); return; } if(e.key==='ArrowLeft'){ gdGo(gdStep-1); return; } } if(e.key==='Escape'){ if(fbIsOpen()){ fbClose(); return; } if(spkIsOpen()){ studyPickerClose(); return; } if(studyFocusActive()&&!$('#modalBack').classList.contains('show')&&!zoomOpen){ if(session.mode==='pitch') exitPitchDrill(); else endSession(); return; } if(dealIsOpen()){ dealTryClose(); return; } if(mvIsOpen()){ mvClose(); return; } if(stallIsOpen()){ stallClose(); return; } if(arvIsOpen()){ mvArrivedGo('none'); return; } if(vckIsOpen()){ vckClose(); return; } if(undoIsOpen()){ undoClose(); return; } if(nuOrdIsOpen()){ nuOrdTryClose(); return; } if(alIsOpen()){ alClose(); return; } if(rqIsOpen()){ reqClose(); return; } closeBrochure(); closeDetail(); } if(detailId&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||'')){ if(e.key==='ArrowLeft'){navigateToSibling(-1);} else if(e.key==='ArrowRight'){navigateToSibling(1);} }
     // Session keys never act behind a sheet, and Enter/Space/→ on a focused control belong to that control.
     const onCtl=/^(BUTTON|A|SUMMARY|INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||'');
     if(session&&route==='study'&&!$('#modalBack').classList.contains('show')&&!(onCtl&&(e.key==='Enter'||e.key===' '||e.key==='ArrowRight'))){
