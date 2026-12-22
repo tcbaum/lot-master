@@ -1816,7 +1816,9 @@ html.sbx .main{box-shadow:inset 0 3px 0 var(--amber,#f4b400)}
 .sv-ch-b{display:flex;flex-wrap:wrap;gap:8px}
 .sv-ch-b .btn{min-height:44px}
 .sv-ch.open .sv-ch-t>span:last-child{color:var(--amber-ink)}
-.mv-search{margin:0 0 14px}
+.mv-search{margin:0 0 18px}
+#mvHero>.sv-panel,#mvRest>.sv-panel,#svNext,#svNext+.sv-panel{margin-bottom:18px}   /* the same 18px between cards as everywhere else */
+#nuList h2{margin-bottom:12px}
 .mv-search input{min-height:48px;font-size:16px}
 .mv-note{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:var(--amber-soft);color:var(--text)}
 .mv-note svg{width:18px;height:18px;flex:none;color:var(--amber-ink);margin-top:1px}
@@ -2289,6 +2291,8 @@ const I = {
   right:'<path d="M5 12h14M13 6l6 6-6 6"/>',
   up:'<path d="M12 19V5M6 11l6-6 6 6"/>',
   down:'<path d="M12 5v14M6 13l6 6 6-6"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
   grip:'<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="3"/>',
   bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',
   alert:'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4m0 4h.01"/>',
@@ -7816,8 +7820,10 @@ const GUIDES=[
     {t:'Unit cards', b:'Each card shows the stock #, days on the lot and the price. Tap it for the full details. “Off lot” means the unit isn’t on its spot right now.', alt:'A unit card ringed'},
     {t:'Your training queue', b:'Due floorplans first, then your weakest. The count matches the top bar: what’s due for review plus today’s new ones. Your badges sit just below.', alt:'The training queue ringed'},
   ]},
-  {id:'svdash', tab:'dashboard', roles:['service'], title:'Service dashboard', blurb:'What needs service first', icon:'clipboard', v:1, whatsNew:'', steps:[
+  {id:'svdash', tab:'dashboard', roles:['service'], title:'Service dashboard', blurb:'What needs service first', icon:'clipboard', v:2, whatsNew:'You can now put the yard’s jobs in order. Tap Change the order.', steps:[
     {t:'Start here', b:'The top card says what’s waiting on you: pick-ups today, new change requests and active deals. The gold button jumps to the most urgent list.', alt:'The Service dashboard’s top card ringed'},
+    {t:'Next up for the yard', b:'The porters’ job list, in order: each unit, where it is, where it’s going and why. It sorts itself by pick-up time and requests. Tap a job to move it or claim it yourself.', alt:'The Next up for the yard list ringed'},
+    {t:'Change the order', b:'Drag a job by its handle, or tap the handle for To top, Up and Down. Tap Save order and the porters see it. Jobs you set stay on top; the rest keep sorting themselves. Back to automatic undoes it.', alt:'The Change the order sheet with a job’s move buttons ringed'},
     {t:'Change requests', b:'When sales edits a deal after the details are in, it lands here. Tap Got it when you’ve seen it and Done when it’s handled, or Open deal for the whole picture.', alt:'A change request with its Got it and Done buttons ringed'},
     {t:'Top priority', b:'The three deals that need you most, ranked by pick-up time and what’s still left to do. Tap one to open its deal.', alt:'The Top priority list ringed'},
     {t:'Service report', b:'Every active deal by stage: Pulled, Service Bay, Wash Pad, Delivery Bay, Holding, Details needed and Not on the map. Tap a stage to see its deals.', alt:'The Service report chips ringed'},
@@ -7842,11 +7848,12 @@ const GUIDES=[
     {t:'Where it’s parked', b:'The Lot Map line uses the same words as the Map: On lot, Inbound, Arrived, To place, Staged or a service area. Show on map takes you to its spot, and Request a move asks the yard team. A sold unit shows its deal here too.', alt:'The Lot Map and Deal lines ringed'},
     {t:'Pitch scripts and brochure', b:'Switch to Pitch Scripts for the top features and what to say, or open the brochure from the Specs tab.', alt:'The Specs and Pitch Scripts tabs ringed'},
   ]},
-  {id:'map', tab:'map', roles:['sales','service','porter'], title:'Map', blurb:'Find units and work your lanes', icon:'map', v:1, whatsNew:'', steps:[
+  {id:'map', tab:'map', roles:['sales','service','porter'], title:'Map', blurb:'Find units and work your lanes', icon:'map', v:2, whatsNew:'The service yard is on the Map now, with the West and South Bays.', steps:[
     {t:'The whole lot', b:'The sales lot, drawn from the lot sheet. Each row shows who looks after it, and your rows are gold.', alt:'A row label ringed on the lot map'},
     {t:'Zoom and move', b:'Pinch or double-tap to zoom, and drag to move around. On a computer, scroll to zoom.', alt:'The lot map ringed'},
-    {t:'Filter the map', b:'Tap a filter for units that are off lot, inbound (OTW), arrived, need photos (P) or repair (R), have an open request (yellow dot), or have notes and to-dos, then step through them one by one. Search finds a stock # or model.', alt:'The map filters ringed'},
-    {t:'Tap a spot', b:'Tap any spot for its unit, status, to-dos and notes, with buttons to open the unit or track an inbound shipment.', alt:'A spot’s details ringed'},
+    {t:'Filter the map', b:'Tap a filter for units that are off lot, inbound (OTW), arrived, need photos (P) or repair (R), have an open request (yellow dot), or have notes and to-dos, then step through them one by one. Search finds a stock #, a model or the end of a VIN.', alt:'The map filters ringed'},
+    {t:'Tap a spot', b:'Tap any spot for its unit, status, to-dos and notes. Sales and Service can request a move from here; Service and porters can move the unit and see the last 4 of its VIN.', alt:'A spot’s details ringed'},
+    {t:'The service yard', b:'Keep going down the Map for the bays, Wash Pad, Power and Staged. A unit in the West or South Bays shows if it’s there for service or delivery. Service and porters can tap an empty stall when a customer’s own rig takes it.', alt:'The West Bays ringed on the Map'},
     {t:'Your status report', b:'Tap the clipboard for your status report: a chip for each group, with counts. Tap a chip to see its units, then a unit to jump to its spot.', alt:'The status report ringed'},
     {t:'The key', b:'Tap the key button to see what each color and mark on the map means.', alt:'The map key ringed'},
   ]},
@@ -7859,19 +7866,28 @@ const GUIDES=[
     {t:'Messages', b:'Talk with service right on the deal. The latest messages show here, and Reply sends yours.', alt:'The messages ringed'},
     {t:'Delivered', b:'Once the unit is delivered, tap Mark delivered, or Delivered, holding for pick-up. Tapped it by mistake? Use Undo in the message, or Reopen the deal from Completed.', alt:'The delivered buttons ringed'},
   ]},
-  {id:'move', tab:'move', roles:['service','porter'], title:'Move', blurb:'Post moves and work requests', icon:'move', v:4, whatsNew:'Next up: the jobs in order. Claim one so nobody doubles up.', steps:[
+  {id:'svdeals', tab:'deals', roles:['service'], title:'Deals', blurb:'Take a sold unit through service', icon:'deal', v:1, whatsNew:'', steps:[
+    {t:'What needs you', b:'Deals with change requests to check off come first, then every active deal by stage. The number on the tab counts what’s waiting on you.', alt:'The Needs you list ringed'},
+    {t:'Where it is now', b:'Open a deal and the bar at the top shows its stage. It follows the Lot Map, so posting a move to Service Bay, Wash Pad or Delivery moves it along. Tap All stages for the dates.', alt:'The stage bar ringed'},
+    {t:'Check off the work', b:'The service items come from the sales team’s email. Tick each one as it’s finished, and sales sees who did it and when.', alt:'The service items ringed'},
+    {t:'Change requests', b:'When sales changes something after the details are in, it shows here. Tap Got it when you’ve seen it and Done when it’s handled.', alt:'A change request on the deal ringed'},
+    {t:'Messages and delivery', b:'Ask sales a question right on the deal. Once the customer has the unit, tap Mark delivered, or Delivered, holding for pick-up.', alt:'The deal’s messages ringed'},
+  ]},
+  {id:'move', tab:'move', roles:['service','porter'], title:'Move', blurb:'Work the job list and post moves', icon:'move', v:5, whatsNew:'Next up shows the unit, where it is and where it’s going. Tap any job to move it or claim it.', steps:[
     {t:'Start here', b:'The top card says what’s waiting: requests, replacements to place and staged units, with the Bays board below. Tap Bays to open the service yard on the Map.', alt:'The Move tab’s top card ringed'},
-    {t:'Find a unit', b:'Type a stock # or a model like 151BH. Each result says where the unit is right now. Tap it to move it.', alt:'The search box and a result ringed'},
-    {t:'Pick where it’s going', b:'For Service Bay or Walkthrough/Delivery, pick West or South Bays, then an open stall; taken stalls are greyed. On its way? Tap Mark arrived first. Service can tap Ask a porter to do it instead.', alt:'The West and South Bays choice and the stall numbers ringed'},
+    {t:'Next up', b:'The job to do first: the unit, where it is, where it’s going and why. Tap Move it, or Claim it so nobody doubles up. A claim lasts 2 hours.', alt:'The Next up card ringed'},
+    {t:'After that', b:'The rest of the jobs, in order. Tap any one to move it or claim it. When Service sets the order, the top card says who did it.', alt:'A job in the list opened, with its buttons ringed'},
+    {t:'Find any unit', b:'Type a stock #, a model like 151BH or the last 6 of a VIN. Each result says where the unit is right now. Tap it to move it.', alt:'The search box and a result ringed'},
+    {t:'Pick where it’s going', b:'For Service Bay or Walkthrough/Delivery, pick West or South Bays, then an open stall; taken stalls are greyed. Service can tap Ask a porter to do it instead.', alt:'The West and South Bays choice and the stall numbers ringed'},
     {t:'Review and post', b:'See the exact message and what changes on the Lot Map and the deal, then tap Post. In Sandbox it goes to Sandbox Inventory Control; the live thread opens at launch.', alt:'The message preview and Post button ringed'},
-    {t:'Watch it land', b:'The bot writes the move into the lot sheet, usually within seconds. Your move goes from Waiting on the Lot Map to On the map. If it didn’t post, Try again or Copy message.', alt:'The posted confirmation ringed'},
-    {t:'Requests', b:'Sales and Service ask here, oldest first. Move it opens the move with the spot already picked, and posting it closes the request. Done is for work that isn’t a move, with Undo for a few seconds.', alt:'A request with Move it and Done ringed'},
-    {t:'Staged and sold units', b:'Staged units wait for their next move, and sold units are grouped by their next stop. Tap Move it or a unit to move it on.', alt:'The Staged list ringed'},
+    {t:'Mark arrived', b:'When an inbound unit gets here, find it under Expected and tap Mark arrived. Type the last 4 of the VIN from the unit so the right one gets marked. Can’t read it? Post without a match and say why.', alt:'The VIN check ringed'},
+    {t:'Requests', b:'Sales and Service ask here, oldest first. Move it opens the move with the spot already picked, and posting it closes the request. Done is for work that isn’t a move.', alt:'A request with Move it and Done ringed'},
+    {t:'Check it landed, or undo it', b:'Your move shows on the Map right away while Lotso writes the sheet. The change log says Written to the sheet, or why Lotso couldn’t. Posted by mistake? Tap Undo there within 24 hours.', alt:'The change log with its Undo button ringed'},
   ]},
   {id:'settings', tab:'settings', roles:['sales','service','porter'], title:'Settings', blurb:'Your account, notifications and more', icon:'settings', v:3, whatsNew:'Settings is now a menu. Tap a row to open it.', steps:[
     {t:'One menu', b:'Everything is grouped into rows, and each row shows how it’s set now. Tap one to open it, and Settings at the top to come back.', alt:'The Settings menu ringed'},
     {t:'Your account', b:'Tap your name to change it, save your study progress or sign out. Sign out asks first, since you’ll need your password to get back in.', alt:'Your name at the top of the menu ringed'},
-    {t:'Notifications', b:'Turn them on for each phone or computer you use, and set the quiet hours when they should wait.', alt:'The Notifications page ringed'},
+    {t:'Notifications and sounds', b:'Turn notifications on for each phone or computer you use, and set the quiet hours when they should wait. Sounds, one row down, has its own switch and volume.', alt:'The Notifications page ringed'},
     {t:'Guides and feedback', b:'Every tab has a short guide like this one. Something wrong or missing, or an idea? Send feedback goes straight to the team, with a screenshot if it helps.', alt:'The Guides and Send feedback rows ringed'},
     {t:'Data and storage', b:'Refresh inventory pulls the latest units, prices and stock. Use it if something looks out of date. Your study progress is untouched.', alt:'The Data and storage page ringed'},
   ]},
@@ -7881,7 +7897,8 @@ function gdState(){ if(!state.guides||typeof state.guides!=='object') state.guid
 function gdGuide(id){ return GUIDES.find(g=>g.id===id); }
 function gdForRole(g){ return (g.roles||['sales']).includes(lmRole()); }
 function gdGuides(){ const tabs=ROLE_TABS[lmRole()]||[]; return GUIDES.filter(gdForRole).sort((a,b)=>tabs.indexOf(a.tab)-tabs.indexOf(b.tab)); }   // in the order of the role's tabs
-function gdImg(g,i){ return `${GITHUB_CONFIG.baseUrl}/guides/${g.id}-${i+1}.webp`; }
+const GD_PICS='1222';   // change this whenever the pictures in guides/ change: phones keep every picture they've loaded, by its address
+function gdImg(g,i){ return `${GITHUB_CONFIG.baseUrl}/guides/${g.id}-${i+1}.webp?p=${GD_PICS}`; }
 function gdIsOpen(){ const b=$('#modalBack'); return !!(b&&b.classList.contains('show')&&$('#modalBox .gd')); }
 function openGuide(id,step){
   const g=gdGuide(id); if(!g) return;
@@ -8518,6 +8535,8 @@ function dealParseEmail(text){
   // subject line (with or without "Subject:")
   let subj=lines[i]||''; if(/^subject:?\s*$/i.test(subj)){ i++; while(i<lines.length&&!lines[i]) i++; subj=lines[i]||''; }
   subj=subj.replace(/^subject:\s*/i,'');
+  // "3298 - 2024 FOREST RIVER PUMA 22FKC VIN: ..." names the unit, not the customer: the next line with words is the subject
+  if(/\bVIN\b/i.test(subj)||/^(stock\s*)?#?\s*\d{3,6}\s*[-–:]\s*(19|20)\d{2}\b/i.test(subj)){ i++; while(i<lines.length&&!lines[i]) i++; subj=lines[i]||''; subj=subj.replace(/^subject:\s*/i,''); }
   if(subj&&!/^(service|finance)\s*:/i.test(subj)){
     i++;
     const parts=subj.split(/\s*,\s*/);
