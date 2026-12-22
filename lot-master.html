@@ -1646,7 +1646,9 @@ body:has(#modalBack.show) .gd-nudge,body:has(#pdfBack.show) .gd-nudge,body:has(#
 .mode-chip.sbx{background:var(--amber-soft);border-color:color-mix(in srgb,var(--amber-ink) 40%,var(--line));color:var(--amber-ink)}
 .mode-chip:focus-visible{outline:3px solid var(--brand-ink);outline-offset:2px}
 .topbar .mode-chip{min-height:34px}
-@media (max-width:430px){ html.sbx .topbar .brand-name{display:none} }   /* phones: the mark alone leaves room for the Sandbox chip */
+.topbar .brand-name{white-space:nowrap}
+@media (max-width:520px){ .topbar .brand-name{display:none} }   /* phones and a folded Duo: the mark alone leaves room for the buttons */
+@media (max-width:360px){ .topbar .tb-due{display:none} }   /* Study's badge has the same number */
 .side-mode{padding:0 10px 10px}
 .side-mode .mode-chip{max-width:100%;font-size:11.5px;padding:0 9px;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.28);color:#dbe5ef;min-height:36px}
 .side-mode .mode-chip.sbx{background:#3a2e0c;border-color:#7a5a12;color:#ffd166}
@@ -2229,6 +2231,7 @@ const I = {
   mc:'<path d="M9 11l3 3 8-8"/><path d="M21 12v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11"/>',
   eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
   img:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>',
+  flask:'<path d="M9 3h6M10 3v6.5L4.6 18.4A1.8 1.8 0 0 0 6.2 21h11.6a1.8 1.8 0 0 0 1.6-2.6L14 9.5V3M7.5 15h9"/>',
   bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',
   alert:'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4m0 4h.01"/>',
   check:'<path d="M20 6 9 17l-5-5"/>',
@@ -8566,7 +8569,7 @@ function roleRouteOk(){ if(lmRoleGate()) return; const t=ROLE_TABS[lmRole()]; if
 function modeChipHtml(){
   if(lmRoleGate()) return '';
   const sb=lmSandbox(), r=lmRole(), a=lmIsAdmin(), mt=a&&lmMaint(), t=(a?`Admin · ${ROLE_LABEL[r]}`:ROLE_LABEL[r]);
-  return `<button class="mode-chip${sb?' sbx':''}" onclick="go('settings')" aria-label="${a?'Admin, viewing as '+ROLE_LABEL[r]:'Your role: '+ROLE_LABEL[r]}${mt?', maintenance on':''}${sb?', sandbox on':''}. Open Settings">${mt?`<span class="mt-i" title="Under Maintenance" aria-hidden="true">${svg(I.stService)}</span>`:''}${esc(t)}${sb?' · Sandbox':''}</button>`;
+  return `<button class="mode-chip${sb?' sbx':''}" onclick="go('settings')" aria-label="${a?'Admin, viewing as '+ROLE_LABEL[r]:'Your role: '+ROLE_LABEL[r]}${mt?', maintenance on':''}${sb?', sandbox on':''}. Open Settings">${sb?`<span class="mt-i" title="Sandbox" aria-hidden="true">${svg(I.flask)}</span>`:''}${mt?`<span class="mt-i" title="Under Maintenance" aria-hidden="true">${svg(I.stService)}</span>`:''}${esc(t)}</button>`;
 }
 /* Live updates (19 Dec): Realtime carries no request headers, so the database's Sandbox rule also reads the switch saved
    on the person's account (profiles.sandbox). Saved first on every toggle, and once per session at start. */
