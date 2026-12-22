@@ -4352,6 +4352,37 @@ function reconcileGithubInventory(payload){
   if(idsRepaired){ remoteSyncStatus.idsRepaired=idsRepaired; if(supabaseClient&&authUser) pushLocalToRemote(); }
   return changed;
 }
+/* Live details (22 Dec): stock #, prices, availability, arrival dates and used units come from the inventory_live table,
+   which only signed-in work accounts can read. inventory.json is public and holds just the floorplan catalog. When the
+   table can't be read (offline, signed out), units keep what this device last knew. */
+const LIVE_KEYS=['stock','webPrice','unlockPrice','availability','liveYear','lotArrivalDate'];
+let lmLive=null, lmLiveAt=0, lmCatalog=null;
+async function liveRead(){
+  if(!supabaseClient||!authUser) return null;
+  try{ const {data,error}=await supabaseClient.from('inventory_live').select('data').eq('id',1).maybeSingle();
+    if(error) throw error; const d=data&&data.data; if(!d||!d.units||typeof d.units!=='object') return null;
+    lmLive=d; lmLiveAt=Date.now(); return d; }
+  catch(_){ return null; }
+}
+function liveMerge(catalog,live){
+  if(!live&&!catalog.liveElsewhere) return catalog;   // a file from before the move still carries its own
+  const prev=live?null:new Map((state.units||[]).filter(u=>u.seed).map(u=>[u.id,u]));
+  return {...catalog, usedUnits:live?(live.usedUnits||[]):(state.usedUnits||[]),
+    units:catalog.units.map(u=>{ const c={...u}, from=(live?live.units[u.id]:prev.get(u.id))||{}; for(const k of LIVE_KEYS) c[k]=from[k]||''; return c; })};
+}
+// After signing in, and every half hour while the app is open
+async function liveFetch(){
+  const d=await liveRead(); if(!d) return false;
+  let changed=false;
+  if(lmCatalog) changed=reconcileGithubInventory(liveMerge(lmCatalog,d));
+  else if((state.units||[]).length){   // the catalog hasn't loaded (offline earlier): update the units already here
+    for(const u of state.units){ if(!u.seed) continue; const from=d.units[u.id]||{}; for(const k of LIVE_KEYS){ const v=from[k]||''; if((u[k]||'')!==v){ u[k]=v; changed=true; } } }
+    if(JSON.stringify(state.usedUnits||[])!==JSON.stringify(d.usedUnits||[])){ state.usedUnits=d.usedUnits||[]; changed=true; }
+    if(changed) saveState();
+  }
+  if(changed&&(route==='dashboard'||route==='browse')&&!$('#modalBack.show')) render();
+  return true;
+}
 let ghSyncStatus={ lastSyncAt:null, lastError:null, unitCount:0 };
 // scope='background' (auto, on boot) never surfaces an error to the rep; scope='force'
 // (the Settings button) reports success/failure via toast. Either way, on ANY failure —
@@ -4360,15 +4391,16 @@ let ghSyncStatus={ lastSyncAt:null, lastError:null, unitCount:0 };
 async function syncInventory(opts){
   opts=opts||{};
   try{
-    const payload=await fetchWithTimeout(ghInventoryUrl(opts.force), SYNC_TIMEOUT_MS);
+    const [payload,live]=await Promise.all([fetchWithTimeout(ghInventoryUrl(opts.force), SYNC_TIMEOUT_MS),liveRead()]);
     if(!validSyncPayload(payload)){
       ghSyncStatus.lastError='Received data was not in the expected format';
       if(opts.force) toast('Sync failed: unexpected data format','warn');
       return false;
     }
-    const dataChanged=reconcileGithubInventory(payload);
+    lmCatalog=payload;
+    const dataChanged=reconcileGithubInventory(liveMerge(payload,live||lmLive));
     ghSyncStatus={ lastSyncAt:Date.now(), lastError:null, unitCount:payload.units.length };
-    if(opts.force) toast('Synced — inventory and images refreshed','ok');
+    if(opts.force) toast(live||!payload.liveElsewhere?'Synced — inventory and images refreshed':'Floorplans refreshed. Prices couldn’t be checked, so they’re from last time.',live||!payload.liveElsewhere?'ok':'warn');
     if((opts.force||dataChanged) && (route==='dashboard'||route==='browse'||route==='settings'||route==='study')) render();   // "subtle" — background sync only re-renders when something actually changed
     return true;
   }catch(err){
@@ -8105,7 +8137,7 @@ function dealPickupSoon(d){ if(!d.pickup_at||!dealActive(d)) return false; const
 /* ---- loading and live updates ---- */
 function dealsStart(){
   if(!supabaseClient||!authUser) return;
-  lmRoleFetch(); lmMaintFetch(); pushCheck(); alStart(); qhFetch(); lmSandboxSave(); dealsFetch(); movesFetch(); reqFetch(); vinsFetch(); nuFetch(); lmRefreshAt=Date.now();
+  lmRoleFetch(); lmMaintFetch(); pushCheck(); alStart(); qhFetch(); lmSandboxSave(); dealsFetch(); movesFetch(); reqFetch(); vinsFetch(); nuFetch(); if(!lmLive) liveFetch(); lmRefreshAt=Date.now();
   clearInterval(dealsTimer);
   dealsTimer=setInterval(()=>{ if(document.visibilityState==='visible') lmRefreshAll(); },LM_REFRESH_MS);   // safety net for a dropped live connection
   if(!dealsStart._vis){ dealsStart._vis=true; document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&authUser&&Date.now()-lmRefreshAt>5000) lmRefreshAll(); }); }
@@ -8129,7 +8161,7 @@ function dealsStart(){
   }
 }
 const LM_REFRESH_MS=30000; let lmRefreshAt=0;
-function lmRefreshAll(){ lmRefreshAt=Date.now(); lmRoleFetch(); lmMaintFetch(); alFetch(); if(lmIsAdmin()&&route==='settings') lmTeamFetch(); dealsFetch(); movesFetch(); reqFetch(); nuFetch(); lotsoHealthFetch(); }
+function lmRefreshAll(){ lmRefreshAt=Date.now(); lmRoleFetch(); lmMaintFetch(); alFetch(); if(lmIsAdmin()&&route==='settings') lmTeamFetch(); dealsFetch(); movesFetch(); reqFetch(); nuFetch(); lotsoHealthFetch(); if(Date.now()-lmLiveAt>30*60000) liveFetch(); }
 Object.assign(window,{lmRefreshAll,lmSandboxSave});
 function dealsStop(){
   clearInterval(dealsTimer); dealsTimer=null;
@@ -10628,7 +10660,7 @@ function syncStatusLines(){
 }
 async function authSignOut(){
   if(!supabaseClient) return;
-  try{ await pushForget(); await supabaseClient.auth.signOut(); authUser=null; delete state.settings.myRole; delete state.settings.dealRole; lmTeam=null; alRows=null; lmLast.alerts=null; qhPrefs=null; qhErr=''; lmRoleErr=false; saveState(); gateMode='signin'; render(); toast('Signed out'); }
+  try{ await pushForget(); await supabaseClient.auth.signOut(); authUser=null; lmLive=null; delete state.settings.myRole; delete state.settings.dealRole; lmTeam=null; alRows=null; lmLast.alerts=null; qhPrefs=null; qhErr=''; lmRoleErr=false; saveState(); gateMode='signin'; render(); toast('Signed out'); }
   catch(err){ toast('Sign-out failed: '+(err.message||'unknown error'),'warn'); }
 }
 // One name for the rep: state.settings.userName is the source of truth on the device (dashboard greeting);
