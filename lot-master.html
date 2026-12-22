@@ -3883,9 +3883,10 @@ function lotGroups(){
     const g=groups.filter(g=>g.h.c===s.c&&g.h.r<s.r).sort((a,b)=>b.h.r-a.h.r)[0];
     if(g) g.spots.push(s);
   }
-  // number them like the plan reads: the upper lot left to right, then the lower (used) rows
-  const top=groups.filter(g=>g.h.r<30).sort((a,b)=>a.h.x-b.h.x||a.h.y-b.h.y), low=groups.filter(g=>g.h.r>=30).sort((a,b)=>a.h.x-b.h.x);
-  return top.concat(low).map((g,i)=>{ g.n=i+1; return g; });
+  // A merged side note can look like a header: only a header with spots below it is a lane.
+  // Number them like the plan reads: the upper lanes left to right, then the lower ones (a lane under another in its column) left to right.
+  const lanes=groups.filter(g=>g.spots.length), low=g=>lanes.some(o=>o!==g&&o.h.c===g.h.c&&o.h.r<g.h.r)?1:0;
+  return lanes.sort((a,b)=>low(a)-low(b)||a.h.x-b.h.x||a.h.y-b.h.y).map((g,i)=>{ g.n=i+1; return g; });
 }
 function lotGroupCaption(g){
   const count={}; let used=0, fresh=0;
@@ -7897,7 +7898,7 @@ function gdState(){ if(!state.guides||typeof state.guides!=='object') state.guid
 function gdGuide(id){ return GUIDES.find(g=>g.id===id); }
 function gdForRole(g){ return (g.roles||['sales']).includes(lmRole()); }
 function gdGuides(){ const tabs=ROLE_TABS[lmRole()]||[]; return GUIDES.filter(gdForRole).sort((a,b)=>tabs.indexOf(a.tab)-tabs.indexOf(b.tab)); }   // in the order of the role's tabs
-const GD_PICS='1222';   // change this whenever the pictures in guides/ change: phones keep every picture they've loaded, by its address
+const GD_PICS='1222b';   // change this whenever the pictures in guides/ change: phones keep every picture they've loaded, by its address
 function gdImg(g,i){ return `${GITHUB_CONFIG.baseUrl}/guides/${g.id}-${i+1}.webp?p=${GD_PICS}`; }
 function gdIsOpen(){ const b=$('#modalBack'); return !!(b&&b.classList.contains('show')&&$('#modalBox .gd')); }
 function openGuide(id,step){
