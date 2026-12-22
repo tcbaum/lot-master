@@ -1652,6 +1652,12 @@ body:has(#modalBack.show) .gd-nudge,body:has(#pdfBack.show) .gd-nudge,body:has(#
 .side-mode .mode-chip.sbx{background:#3a2e0c;border-color:#7a5a12;color:#ffd166}
 html.sbx .main{box-shadow:inset 0 3px 0 var(--amber,#f4b400)}
 .mt-i{display:inline-flex;margin-right:5px;vertical-align:-2px}.mt-i svg{width:14px;height:14px}
+.qh{margin-top:16px;border-top:1px solid var(--line);padding-top:6px}
+.qh-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0}
+.qh-row p{margin:2px 0 0}
+.qh-times{display:flex;gap:12px;padding:0 0 10px}
+.qh-times label{flex:1;max-width:180px;font-size:13px;color:var(--muted)}
+.qh-times select{display:block;width:100%;min-height:44px;margin-top:4px;font-size:16px}
 .al-bell{position:relative;width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--card-2);color:var(--text);display:grid;place-items:center;cursor:pointer;flex:none;padding:0}
 .al-bell::before{content:'';position:absolute;inset:-6px}
 .al-bell svg{width:18px;height:18px}
@@ -7763,7 +7769,7 @@ function dealPickupSoon(d){ if(!d.pickup_at||!dealActive(d)) return false; const
 /* ---- loading and live updates ---- */
 function dealsStart(){
   if(!supabaseClient||!authUser) return;
-  lmRoleFetch(); lmMaintFetch(); pushCheck(); alStart(); lmSandboxSave(); dealsFetch(); movesFetch(); reqFetch(); vinsFetch(); nuFetch(); lmRefreshAt=Date.now();
+  lmRoleFetch(); lmMaintFetch(); pushCheck(); alStart(); qhFetch(); lmSandboxSave(); dealsFetch(); movesFetch(); reqFetch(); vinsFetch(); nuFetch(); lmRefreshAt=Date.now();
   clearInterval(dealsTimer);
   dealsTimer=setInterval(()=>{ if(document.visibilityState==='visible') lmRefreshAll(); },LM_REFRESH_MS);   // safety net for a dropped live connection
   if(!dealsStart._vis){ dealsStart._vis=true; document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&authUser&&Date.now()-lmRefreshAt>5000) lmRefreshAll(); }); }
@@ -8523,7 +8529,7 @@ async function lmRoleFetch(){
     const em=String(authUser.email||'').trim().toLowerCase();
     const {data,error}=await supabaseClient.from('employees').select('role').eq('email',em).maybeSingle(); if(error) throw error;
     const r=(data&&data.role)||'none';
-    if(r!==state.settings.myRole||state.settings.myRoleFor!==em){ state.settings.myRole=r; state.settings.myRoleFor=em; saveState(); render(); if(r==='admin') lmTeamFetch(); alFetch(); }
+    if(r!==state.settings.myRole||state.settings.myRoleFor!==em){ state.settings.myRole=r; state.settings.myRoleFor=em; saveState(); render(); if(r==='admin') lmTeamFetch(); alFetch(); qhFetch(); }
   }catch(_){ if(lmRoleGate()==='loading'){ lmRoleErr=true; render(); } }
   finally{ lmRoleBusy=false; }
 }
@@ -8641,7 +8647,7 @@ async function lmMaintSet(on){
 }
 window.lmMaintSet=lmMaintSet; window.lmMaintFetch=lmMaintFetch;
 function maintHtml(){ const on=lmMaint();
-  return `<div class="sbx-row" style="margin-top:14px"><div><b>Under Maintenance</b><p class="muted" style="font-size:12.5px;margin:2px 0 0">${on?'On: the team gets no alerts. You still get yours. Turn it off when you’re done testing.':'Turn on while you test: the team gets no alerts, and you still get yours.'}</p>
+  return `<div class="sbx-row" style="margin-top:14px"><div><b>Under Maintenance</b><p class="muted" style="font-size:12.5px;margin:2px 0 0">${on?'On: the team gets no alerts. You get them all, labeled with who they’re for. Turn it off when you’re done testing.':'Turn on while you test: the team’s alerts come only to you, labeled with who they’re for.'}</p>
     ${lmMaintErr?`<p class="tm-err" id="mtErr" role="alert">${esc(lmMaintErr)}</p>`:''}</div>
     <button class="sw${on?' on':''}" role="switch" aria-checked="${on}" aria-label="Under Maintenance" onclick="lmMaintSet(${!on})"><span></span></button></div>`; }
 /* ---- Alerts (21 Dec, step 4a): the list behind the bell. The `alerts` Edge Function writes them; each person reads only
@@ -8668,7 +8674,7 @@ function alRender(){
     ${alUnread()?`<button class="btn" style="min-height:44px;margin-top:10px" onclick="alReadAll()">Mark all read</button>`:''}
     ${alRows==null?`<p class="muted" role="status" style="margin-top:14px">${alErr?'Couldn’t load your alerts. Check your connection; they’ll load when it’s back.':'Loading…'}</p>`
     :rows.length?`<ul class="al-list">${rows.map(a=>`<li><button class="al-row${a.read_at?'':' new'}" onclick="alTap('${a.id}')"><span class="al-dot" aria-hidden="true"></span><span class="al-m"><span class="al-t">${a.read_at?'':'<span class="sr-only">New: </span>'}${esc(a.title)}</span>${a.body?`<span>${esc(a.body)}</span>`:''}${a.for_label?`<span>${esc(a.for_label)}</span>`:''}</span><span class="al-when">${nuAgo(a.created_at,now)}</span></button></li>`).join('')}</ul>`
-    :'<p class="muted" style="margin-top:14px">Nothing yet. Sales, requests and arrivals will show here.</p>'}</div>`;
+    :`<p class="muted" style="margin-top:14px">${lmSandbox()?'Nothing yet. Sales, requests and arrivals will show here.':'Nothing yet. Alerts come from Sandbox for now. Turn on Sandbox in Settings to get them.'}</p>`}</div>`;
   box.scrollTop=top;
 }
 function alShow(){ if(!alOn()) return; alOpen=true; $('#modalBox').setAttribute('aria-label','Alerts'); alRender(); $('#modalBack').classList.add('show'); alFetch(); setTimeout(()=>{ const b=$('#modalBox .al .lm-iconbtn'); if(b) b.focus({preventScroll:true}); },20); }
@@ -8704,9 +8710,9 @@ function alStart(){
 }
 Object.assign(window,{alShow,alClose,alTap,alReadAll,alFetch,alBellHtml});
 /* ---- Notifications on this device (21 Dec, step 3). sw.js shows them; the `push` Edge Function stores the device and sends.
-   Until alerts are matched to roles (step 4) only Admin sees this panel and only a test can be sent.
+   Everyone has this panel since step 4b.
    state.settings.push: {on, for:<email>} on this device. sw.js must never cache the app. ---- */
-const PUSH_FOR_TEAM=false;   // step 4 turns this on for everyone
+const PUSH_FOR_TEAM=true;   // everyone (step 4b); who gets what is app_settings.alert_mode on the server
 let pushBusy=false, pushErr='', pushNote='';
 function pushStandalone(){ return navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches); }
 function pushIsApple(){ const ua=navigator.userAgent||''; return /iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1); }
@@ -8784,12 +8790,45 @@ function pushHtml(){
     on:`<p class="pn-state">On for this device</p>
       <div class="pn-row"><button class="btn" onclick="pushTest()"${d}>${pushBusy?'Working…':'Send me a test'}</button><button class="btn" onclick="pushOff()"${d}>Turn off</button></div>`}[st];
   return `<div class="panel" id="pushPanel" style="margin:0 0 18px">
-    <div class="panel-head"><h3>Notifications</h3><span class="sub">${PUSH_FOR_TEAM?'Alerts on this device, even when the app is closed.':'Testing: only you see this. You get everyone’s Sandbox alerts, labeled with who they’re for.'}</span></div>
+    <div class="panel-head"><h3>Notifications</h3><span class="sub">${lmSandbox()?'Alerts on this device, even when the app is closed.':'Alerts come from Sandbox for now. Turn Sandbox on above to get them.'}</span></div>
     <div class="panel-pad">${body}
       <p class="muted" role="status" style="margin:${pushNote?'10px':'0'} 0 0">${esc(pushNote)}</p>
       ${pushErr?`<p class="tm-err" role="alert">${esc(pushErr)}</p>`:''}
+      ${st==='on'||st==='off'?qhHtml():''}
     </div></div>`;
 }
+/* Quiet hours (step 4b): saved per person in public.alert_prefs, so they follow the account. Whole hours, Central time.
+   The server holds a push until quiet hours end; the Alerts list always fills right away. No row = 6 PM-8 AM and Sundays. */
+const QH_DEFAULT={quiet_from:18,quiet_to:8,days_off:[0]};
+let qhPrefs=null, qhErr='', qhBusy=false;
+const qhHour=h=>`${h%12||12} ${h%24<12?'AM':'PM'}`;
+function qhPaint(focus){ const el=$('#qhBox'); if(!el) return; el.outerHTML=qhHtml(); if(focus){ const b=$('#qhBox [data-k="'+focus+'"]'); if(b) b.focus({preventScroll:true}); } }
+async function qhFetch(){
+  if(!supabaseClient||!alOn()||qhBusy) return; const me=authUser.id;
+  try{ const {data,error}=await supabaseClient.from('alert_prefs').select('quiet_from,quiet_to,days_off').eq('user_id',me).maybeSingle(); if(error) throw error;
+    if(qhBusy||!authUser||authUser.id!==me) return; const next=data||QH_DEFAULT; if(!qhErr&&JSON.stringify(next)===JSON.stringify(qhPrefs)) return; qhPrefs=next; qhErr=''; qhPaint(); }
+  catch(_){ if(!qhPrefs){ qhErr='Couldn’t load your quiet hours. They’ll load when your connection is back.'; qhPaint(); } }
+}
+async function qhSave(change,focus){
+  if(qhBusy||!qhPrefs||!supabaseClient||!authUser) return; const was=qhPrefs, next={...was,...change};
+  if(('quiet_from' in change)!==('quiet_to' in change)&&next.quiet_from===next.quiet_to){ qhErr='Pick two different times, or turn quiet hours off.'; qhPaint(focus); return; }
+  qhBusy=true; qhPrefs=next; qhErr=''; qhPaint(focus);
+  try{ const {error}=await supabaseClient.from('alert_prefs').upsert({user_id:authUser.id,...next,updated_at:new Date().toISOString()}); if(error) throw error; }
+  catch(_){ qhPrefs=was; qhErr='That didn’t save. Check your connection and try again.'; }
+  finally{ qhBusy=false; qhPaint(focus); }
+}
+function qhHtml(){
+  const q=qhPrefs; if(!q) return `<div class="qh" id="qhBox"><p class="muted" role="status">${qhErr||'Loading quiet hours…'}</p></div>`;
+  const on=q.quiet_from!==q.quiet_to, sun=(q.days_off||[]).includes(0);
+  const sw=(k,v,label,js)=>`<button class="sw${v?' on':''}" role="switch" aria-checked="${v}" aria-label="${label}" data-k="${k}" onclick="${js}"><span></span></button>`;
+  const sel=(k,label)=>`<label>${label}<select class="input" data-k="${k}" onchange="qhSave({${k}:+this.value},'${k}')">${Array.from({length:24},(_,h)=>`<option value="${h}"${h===q[k]%24?' selected':''}>${qhHour(h)}</option>`).join('')}</select></label>`;
+  return `<div class="qh" id="qhBox">
+    <div class="qh-row"><div><b>Quiet hours</b><p class="muted">Notifications wait until they end. The Alerts list still fills.</p></div>${sw('hours',on,'Quiet hours',on?"qhSave({quiet_from:0,quiet_to:0},'hours')":"qhSave({quiet_from:18,quiet_to:8},'hours')")}</div>
+    ${on?`<div class="qh-times">${sel('quiet_from','From')}${sel('quiet_to','Until')}</div>`:''}
+    <div class="qh-row"><div><b>Quiet on Sundays</b><p class="muted">Sunday’s notifications wait until Monday.</p></div>${sw('sun',sun,'Quiet on Sundays',`qhSave({days_off:${sun?'[]':'[0]'}},'sun')`)}</div>
+    ${qhErr?`<p class="tm-err" role="alert">${qhErr}</p>`:''}</div>`;
+}
+Object.assign(window,{qhSave});
 /* ---- Team (Admin only): the employee list. A role change reaches that person's app on its next check (within 30 s). ---- */
 let lmTeam=null, lmTeamErr='';
 async function lmTeamFetch(){
@@ -10171,7 +10210,7 @@ function syncStatusLines(){
 }
 async function authSignOut(){
   if(!supabaseClient) return;
-  try{ await pushForget(); await supabaseClient.auth.signOut(); authUser=null; delete state.settings.myRole; delete state.settings.dealRole; lmTeam=null; alRows=null; lmLast.alerts=null; lmRoleErr=false; saveState(); gateMode='signin'; render(); toast('Signed out'); }
+  try{ await pushForget(); await supabaseClient.auth.signOut(); authUser=null; delete state.settings.myRole; delete state.settings.dealRole; lmTeam=null; alRows=null; lmLast.alerts=null; qhPrefs=null; qhErr=''; lmRoleErr=false; saveState(); gateMode='signin'; render(); toast('Signed out'); }
   catch(err){ toast('Sign-out failed: '+(err.message||'unknown error'),'warn'); }
 }
 // One name for the rep: state.settings.userName is the source of truth on the device (dashboard greeting);
