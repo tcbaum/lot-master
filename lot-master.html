@@ -4233,9 +4233,23 @@ function lotTipHtml(cell){
    switch once the sheet has them there (layout.south); until then nothing changes. */
 let lotSide='lot', lotSouthQ='', lotSouthF='all';
 const lotHasSouth=()=>!!(lotLayout()||{}).south, lotSouthOn=()=>lotSide==='south'&&lotHasSouth();
+/* Duplicates in Browse's order (23 Dec, Taylor's idea): brand, line and model as Browse lists them. Within a model the oldest in
+   stock comes first, then the ones on order, so the top one is the next to go out. A model Browse doesn't have goes last in its brand. */
+let lsRank=null, lsRankFor=null;
+function lotBrowseRank(){
+  if(lsRank&&lsRankFor===state.units&&lsRank.n===state.units.length) return lsRank;
+  const model=new Map(), brand=new Map(); let i=0;
+  for(const m of browseGroups(state.units)) for(const b of m.brands) for(const l of b.lines) for(const u of l.units){ const k=nrm(b.name), id=k+'|'+String(u.model||'').toUpperCase(); if(!model.has(id)) model.set(id,i); brand.set(k,i++); }
+  lsRankFor=state.units; return lsRank={model,brand,n:state.units.length};
+}
+function lotDupSort(list){
+  const R=lotBrowseRank(), row=list.map(u=>{ const [b,m]=lotModelKey(u.model).split('|'), k=nrm(b), at=R.model.get(k+'|'+m), end=R.brand.get(k), got=u.otw?null:u.got!==undefined?u.got:lotGotAt(u);
+    return {u,at:at!=null?at:end!=null?end+0.5:1e9,m,otw:u.otw?1:0,got:got==null?9e15:got}; });
+  return row.sort((a,b)=>a.at-b.at||a.m.localeCompare(b.m,undefined,{numeric:true})||a.otw-b.otw||a.got-b.got||String(a.u.stock).localeCompare(String(b.u.stock),undefined,{numeric:true})).map(x=>x.u);
+}
 function lotSouthGroups(){
   const L=lotLayout()||{}, S=L.south||{}, g=[];
-  for(const d of L.dups||[]) g.push({k:'dups',t:'Duplicates · '+(d.brand?lotBrandName(d.brand):'Other'),list:d.units||[]});
+  for(const d of L.dups||[]) g.push({k:'dups',t:'Duplicates · '+(d.brand?lotBrandName(d.brand):'Other'),list:lotDupSort(d.units||[])});
   g.push({k:'needs',t:'Needs a Spot',list:S.needs||[]},{k:'incoming',t:'Incoming Used',list:S.incoming||[]},{k:'offprop',t:'Off Property',list:L.offProperty||[]},{k:'staged',t:'Staged',list:lotStagedUnits()},{k:'sold',t:'Sold units off the retail lot',list:S.sold||[]});
   return g.filter(x=>x.list.length);
 }
