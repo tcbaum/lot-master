@@ -1627,6 +1627,11 @@ body:has(#modalBack.show) .gd-nudge,body:has(#pdfBack.show) .gd-nudge,body:has(#
 .tm-sel{min-height:44px;width:auto;min-width:118px;flex:0 0 auto}
 .tm-you{font-size:13px;color:var(--muted);white-space:nowrap}
 .tm-add-h{margin:16px 0 8px;font-size:14px}
+.ink-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap} .ink-top p{margin:0;font-size:13.5px;flex:1 1 200px} .ink-top .btn{min-height:44px}
+.ink-old{color:var(--amber-ink);font-weight:600} .ink-h{margin:20px 0 2px;font-size:15px}
+.ink-list{list-style:none;margin:0;padding:0} .ink-list li{padding:12px 0;border-bottom:1px solid var(--line)} .ink-list li:last-child{border-bottom:0}
+.ink-list p{margin:3px 0 0;font-size:13.5px} .ink-u{font-size:14.5px} .ink-u b{margin-right:6px}
+.ink-note{margin:0 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font-size:13.5px}
 .tm-add{display:grid;grid-template-columns:1fr;gap:8px}
 .tm-add .input,.tm-add .btn{min-height:44px}
 @media (min-width:1200px){ .tm-add{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto auto;align-items:center} }
@@ -7749,9 +7754,9 @@ Object.assign(window,{snd,sndSet,sndSetVol});
    Phones show the menu or one page (.set-wrap.open); at 820px and wider the menu stays beside the page. setPage is the open
    page ('' = the menu; wide screens then show Account). go('settings') always lands on the menu. ---- */
 let setPage='';
-const SET_PAGES={account:setAccountHtml,notifications:()=>pushHtml(),sounds:setSoundsHtml,study:setStudyHtml,appearance:setAppearanceHtml,guides:()=>guidesPanelHtml(),data:setDataHtml,view:()=>lmIsAdmin()?setViewAsHtml():'',team:()=>lmIsAdmin()?teamHtml():''};
+const SET_PAGES={account:setAccountHtml,notifications:()=>pushHtml(),sounds:setSoundsHtml,study:setStudyHtml,appearance:setAppearanceHtml,guides:()=>guidesPanelHtml(),data:setDataHtml,view:()=>lmIsAdmin()?setViewAsHtml():'',team:()=>lmIsAdmin()?teamHtml():'',intake:()=>lmIsAdmin()?intakeHtml():''};
 function setHasStudy(){ return (ROLE_TABS[lmRole()]||[]).includes('study'); }
-function setPageNow(){ const p=setPage||'account'; if(!SET_PAGES[p]||(p==='study'&&!setHasStudy())||((p==='view'||p==='team')&&!lmIsAdmin())) return 'account'; return p; }
+function setPageNow(){ const p=setPage||'account'; if(!SET_PAGES[p]||(p==='study'&&!setHasStudy())||(['view','team','intake'].includes(p)&&!lmIsAdmin())) return 'account'; return p; }
 function setOpen(p){
   const wide=matchMedia('(min-width:820px)').matches, show=()=>{ setPage=p; render(); if(!wide) toTop(); else { const pg=$('.set-page'), h=($('.topbar')||{}).offsetHeight||0; if(pg&&pg.getBoundingClientRect().top<h) toTop(); } };   // a page taller than the menu can't stick: bring its top back
   if(wide) show(); else viewSwap(show);
@@ -7770,7 +7775,7 @@ function setMenuHtml(){
     <div class="set-g set-sw">${setSandboxHtml(sb)}</div>
     <div class="set-g">${row('notifications',I.bell,'Notifications',push)}${row('sounds',I.speaker,'Sounds',sndIsOn()?`On, ${Math.round(sndVol()*100)}%`:'Off')}${setHasStudy()?row('study',I.study||I.book,'Study',`${s.newLimit} new a day`):''}${row('appearance',I.moon,'Appearance',{dark:'Dark',system:'System'}[s.theme]||'Light')}</div>
     <div class="set-g">${row('guides',I.book,'Guides',left?`${left} to see`:'')}<button class="set-row" onclick="openFeedback()"><span class="set-ic">${svg(I.speech)}</span><span class="set-l">Send feedback</span><span class="set-c">${svg(I.chevR)}</span></button>${row('data',I.disk,'Data and storage',ghSyncStatus.lastError&&!ghSyncStatus.lastSyncAt?'Didn’t update':ghSyncStatus.lastSyncAt?`${nuAgo(new Date(ghSyncStatus.lastSyncAt).toISOString(),Date.now())}`:'')}</div>
-    ${a?`<h2 class="set-h">Admin</h2><div class="set-g">${row('view',I.eye,'View as',ROLE_LABEL[lmRole()])}${row('team',I.people,'Team',lmTeam&&lmTeam.length?`${lmTeam.length} people`:'')}</div>
+    ${a?`<h2 class="set-h">Admin</h2><div class="set-g">${row('view',I.eye,'View as',ROLE_LABEL[lmRole()])}${row('team',I.people,'Team',lmTeam&&lmTeam.length?`${lmTeam.length} people`:'')}${row('intake',I.clipboard||I.layers,'Inventory intake',intakeCount()?`${intakeCount()} waiting`:'')}</div>
     <div class="set-g set-sw">${maintHtml()}</div>`:''}
   </div>`;
 }
@@ -8188,7 +8193,7 @@ function dealsStart(){
   }
 }
 const LM_REFRESH_MS=30000; let lmRefreshAt=0;
-function lmRefreshAll(){ lmRefreshAt=Date.now(); lmRoleFetch(); lmMaintFetch(); alFetch(); if(lmIsAdmin()&&route==='settings') lmTeamFetch(); dealsFetch(); movesFetch(); reqFetch(); nuFetch(); lotsoHealthFetch(); if(Date.now()-lmLiveAt>30*60000) liveFetch(); }
+function lmRefreshAll(){ lmRefreshAt=Date.now(); lmRoleFetch(); lmMaintFetch(); alFetch(); if(lmIsAdmin()&&route==='settings'){ lmTeamFetch(); intakeFetch(); } dealsFetch(); movesFetch(); reqFetch(); nuFetch(); lotsoHealthFetch(); if(Date.now()-lmLiveAt>30*60000) liveFetch(); }
 Object.assign(window,{lmRefreshAll,lmSandboxSave});
 function dealsStop(){
   clearInterval(dealsTimer); dealsTimer=null;
@@ -9267,6 +9272,52 @@ function teamHtml(){
       <p class="tm-err" id="tmErr" role="alert" hidden></p>
     </div></div>`;
 }
+
+/* ---- Inventory intake (Admin only, 22 Dec; step 1 of 4: view only). The Edge Function `intake` compares the IDS sheet with the
+   Sandbox map and saves what Lotso would add or mark arrived in public.inventory_intake; this page only shows it. ---- */
+let lmIntake=null, lmIntakeErr='', lmIntakeBusy=false;
+function intakeCount(){ const d=lmIntake&&lmIntake.data; return d?(d.add||[]).length+(d.arrive||[]).length:0; }
+function intakePaint(focus){ if(route!=='settings') return; setMenuPaint(); const el=$('#inkPanel'); if(!el) return; el.outerHTML=intakeHtml(); if(focus){ const b=$('#inkCheck'); if(b) b.focus({preventScroll:true}); } }
+async function intakeFetch(){
+  if(!supabaseClient||!lmIsAdmin()||lmIntakeBusy) return;
+  try{ const {data,error}=await supabaseClient.from('inventory_intake').select('data,ignored,sheet_changed_at,checked_at').eq('id',1).maybeSingle(); if(error||!data) throw error||new Error('empty');
+    lmIntakeErr=''; if(lmChanged('intake',data)||!lmIntake){ lmIntake=data; intakePaint(); } }
+  catch(_){ if(!lmIntake){ lmIntakeErr='Couldn’t load the list. Check your connection and try again.'; intakePaint(); } }
+}
+async function intakeCheck(){
+  if(lmIntakeBusy||!lmIsAdmin()) return; lmIntakeBusy=true; lmIntakeErr=''; intakePaint();
+  try{
+    const {data}=await supabaseClient.auth.getSession(), tok=data&&data.session&&data.session.access_token; if(!tok) throw new Error('Sign in again, then try once more.');
+    let r; try{ r=await fetch(`${SUPABASE_URL}/functions/v1/intake`,{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+tok},body:'{}'}); } catch(_){ throw new Error('Couldn’t reach Lot Master. Check your connection and try again.'); }
+    const out=await r.json().catch(()=>({})); if(!r.ok||!out.ok||!out.intake) throw new Error(out.error||'The check didn’t finish. Try again in a minute.');
+    lmIntake=out.intake; lmLast.intake=null;
+  }catch(e){ lmIntakeErr=e.message; }
+  finally{ lmIntakeBusy=false; intakePaint(true); }
+}
+function intakeHtml(){
+  if(!lmIntake&&!lmIntakeErr&&!lmIntakeBusy) setTimeout(intakeFetch,0);
+  const x=lmIntake||{}, d=x.data||{}, add=d.add||[], arr=d.arrive||[], chk=d.check||[], ign=x.ignored||[];
+  const day=v=>v?new Date(v+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}):'', tidy=s=>String(s||'').replace(/\b(?!XLS\b|AIM\b)[A-Z]{3,}\b/g,w=>w[0]+w.slice(1).toLowerCase());
+  const old=x.sheet_changed_at?Math.floor((Date.now()-new Date(x.sheet_changed_at))/864e5):null, ago=old==null?'':old<1?nuAgo(x.sheet_changed_at,Date.now()):`${old} day${old===1?'':'s'} ago`;
+  const li=(u,name,...lines)=>`<li><div class="ink-u"><b>#${esc(u.stock)}</b>${esc(name)}</div>${lines.filter(Boolean).map((l,i)=>`<p${i?' class="muted"':''}>${esc(l)}</p>`).join('')}</li>`;
+  const to=u=>u.to==='spot'?`its spot, ${u.cell} (${u.label})`:u.to==='dups'?`${u.group} duplicates`:'Needs a Spot';
+  const sec=(n,label,rows)=>n?`<h4 class="ink-h">${n} ${label}</h4><ul class="ink-list">${rows}</ul>`:'';
+  return `<div class="panel" id="inkPanel" style="margin:0 0 18px">
+    <div class="panel-head"><h3>Inventory intake</h3><span class="sub">What Lotso would add to the Sandbox map from the IDS sheet.</span></div>
+    <div class="panel-pad">
+      <p class="ink-note">This is a preview. Lotso doesn’t add anything yet, so compare it with what you’d do yourself.</p>
+      <div class="ink-top"><p class="${old>=3?'ink-old':'muted'}">${ago?`IDS sheet last changed ${esc(ago)}${old>=3?'. Time to refresh it.':''}`:lmIntake?'Not checked yet':''}${x.checked_at?`<br><span class="muted" style="font-weight:400">Checked ${esc(nuAgo(x.checked_at,Date.now()))}</span>`:''}</p>
+        <button class="btn" id="inkCheck" onclick="intakeCheck()" ${lmIntakeBusy?'disabled':''}>${svg(I.refresh)} ${lmIntakeBusy?'Checking…':'Check now'}</button></div>
+      ${lmIntakeErr?`<p class="tm-err" role="alert">${esc(lmIntakeErr)}</p>`:''}
+      ${!lmIntake?(lmIntakeErr?'':'<p class="muted" role="status">Loading…</p>'):d.problem?`<p class="tm-err" role="status">${esc(d.problem)} Nothing is suggested until that’s fixed.</p>`:`
+      ${sec(add.length,'to add',add.map(u=>li(u,tidy(u.unit),`${u.state==='arrived'?`Arrived ${day(u.received)}`:'Inbound'} → ${to(u)}`,u.why)).join(''))}
+      ${sec(arr.length,'to mark arrived',arr.map(u=>li(u,tidy(u.unit),`Received ${day(u.received)} in IDS`,u.why)).join(''))}
+      ${sec(chk.length,'to check',chk.map(u=>li(u,u.kind==='not_in_ids'?u.unit:tidy(u.unit),u.why)).join(''))}
+      ${x.checked_at&&!add.length&&!arr.length&&!chk.length?'<p style="margin:16px 0 0"><b>All caught up.</b> The Sandbox map has every unit in the IDS sheet.</p>':''}
+      ${d.total?`<p class="muted" style="font-size:12.5px;margin:16px 0 0">${d.placed} of ${d.total} units in the IDS sheet are on the Sandbox map. Sold units follow their deal.${ign.length?` Ignored: ${ign.map(s=>'#'+esc(s)).join(', ')}.`:''}</p>`:''}`}
+    </div></div>`;
+}
+Object.assign(window,{intakeCheck});
 
 /* ---- Service dashboard ---- */
 let svCat=null;
