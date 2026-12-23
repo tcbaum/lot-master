@@ -9409,7 +9409,9 @@ function qhHtml(){
 }
 Object.assign(window,{qhSave});
 /* ---- Team (Admin only): the employee list. A role change reaches that person's app on its next check (within 30 s). ---- */
-let lmTeam=null, lmTeamErr='';
+let lmTeam=null, lmTeamErr='', tmDraft={};   // tmDraft: what's typed under Add someone, so a redraw doesn't lose it
+function settingsSaved(){ if(route!=='settings') return; const a=document.activeElement; if(a&&a.matches&&a.matches('#view input:not([type=checkbox]),#view textarea')) setMenuPaint(); else render(); }   // a background save finished: don't redraw under the keyboard
+window.tmKeep=()=>{ tmDraft={name:($('#tmName')||{}).value||'',email:($('#tmEmail')||{}).value||'',role:($('#tmRole')||{}).value||'sales'}; };
 async function lmTeamFetch(){
   if(!supabaseClient||!lmIsAdmin()) return;
   try{ const {data,error}=await supabaseClient.from('employees').select('email,name,role').order('name'); if(error) throw error;
@@ -9432,7 +9434,7 @@ async function lmTeamAdd(btn){
   if((lmTeam||[]).some(x=>x.email===email)) return say('They’re already on the list.');
   say(''); if(btn) btn.disabled=true;
   try{ const {error}=await supabaseClient.from('employees').insert({email,name:name.trim(),role}); if(error) throw error;
-    toast(`Added ${name.trim()} as ${ROLE_LABEL[role]}`,'ok'); lmLast.team=null; await lmTeamFetch(); }
+    toast(`Added ${name.trim()} as ${ROLE_LABEL[role]}`,'ok'); tmDraft={}; lmLast.team=null; await lmTeamFetch(); }
   catch(_){ say('Couldn’t add them. Try again.'); }
   finally{ if(btn) btn.disabled=false; }
 }
@@ -9449,9 +9451,9 @@ function teamHtml(){
       ${lmTeam==null&&!lmTeamErr?'<p class="muted">Loading the team…</p>':`<ul class="tm-list">${rows}</ul>`}
       <h4 class="tm-add-h">Add someone</h4>
       <div class="tm-add">
-        <label class="sr-only" for="tmName">Name</label><input class="input" id="tmName" placeholder="Name" autocomplete="off">
-        <label class="sr-only" for="tmEmail">Work email</label><input class="input" id="tmEmail" type="email" inputmode="email" autocapitalize="off" autocomplete="off" placeholder="name@clearcreekrvs.com">
-        <label class="sr-only" for="tmRole">Role</label>${sel('tmRole','sales','')}
+        <label class="sr-only" for="tmName">Name</label><input class="input" id="tmName" value="${esc(tmDraft.name||'')}" oninput="tmKeep()" placeholder="Name" autocomplete="off">
+        <label class="sr-only" for="tmEmail">Work email</label><input class="input" id="tmEmail" value="${esc(tmDraft.email||'')}" oninput="tmKeep()" type="email" inputmode="email" autocapitalize="off" autocomplete="off" placeholder="name@clearcreekrvs.com">
+        <label class="sr-only" for="tmRole">Role</label>${sel('tmRole',tmDraft.role||'sales','onchange="tmKeep()"')}
         <button class="btn" onclick="lmTeamAdd(this)">Add</button>
       </div>
       <p class="tm-err" id="tmErr" role="alert" hidden></p>
@@ -9460,43 +9462,45 @@ function teamHtml(){
 
 /* ---- Inventory intake (Admin only, 22 Dec). The Edge Function `intake` compares the IDS sheet with the Sandbox map and saves what's
    missing in public.inventory_intake. Add sends one unit to Lotso (post-move "add": the server builds the message from the saved
-   suggestion); Skip hides one until IDS changes it; Ignore hides a unit for good. Arrivals are shown only, for now. ---- */
+   suggestion); Skip hides one until IDS changes it; Ignore hides a unit for good. Mark arrived (23 Dec) is for a unit IDS
+   has received that the map still calls inbound: post-move "arrived" with per_ids, so Lotso writes the IDS date. ---- */
 let lmIntake=null, lmIntakeErr='', lmIntakeBusy=false;
 const ikMark=u=>[u.st||'',u.received||'',u.kind||u.unit||''].join('|');
 const ikHidden=u=>((lmIntake&&lmIntake.ignored)||[]).includes(String(u.stock))||((lmIntake&&lmIntake.skipped)||{})[u.stock]===ikMark(u);
-function ikMove(stock){ return mvMoves.find(m=>m.move==='add'&&m.posted&&String(m.stock)===String(stock)&&Date.now()-Date.parse(m.at)<864e5&&!mvMoves.some(x=>x.undo_of===m.id&&x.posted))||null; }   // what Lotso did with an Add
+function ikMove(stock,kind='add'){ return mvMoves.find(m=>m.move===(kind==='arrive'?'arrived':'add')&&m.posted&&String(m.stock)===String(stock)&&Date.now()-Date.parse(m.at)<864e5&&!mvMoves.some(x=>x.undo_of===m.id&&x.posted))||null; }   // what Lotso did with an Add or a Mark arrived
 const ikLate=m=>m.lotso_ok==null&&Date.now()-Date.parse(m.at)>3e5;   // no word from Lotso in five minutes
-const ikOpen=u=>!ikHidden(u)&&(m=>!m||m.lotso_ok===false||ikLate(m))(ikMove(u.stock));   // still waiting for a decision
-function intakeCount(){ const d=lmIntake&&lmIntake.data; return d?(d.add||[]).filter(ikOpen).length+(d.arrive||[]).filter(u=>!ikHidden(u)).length:0; }
-let ikBusy=null, ikErr={}, ikAll=false, ikHidOpen=false;
-async function ikPost(stock){
+const ikOpen=(u,kind)=>!ikHidden(u)&&(m=>!m||m.lotso_ok===false||ikLate(m))(ikMove(u.stock,kind));   // still waiting for a decision
+function intakeCount(){ const d=lmIntake&&lmIntake.data; return d?(d.add||[]).filter(u=>ikOpen(u)).length+(d.arrive||[]).filter(u=>ikOpen(u,'arrive')).length:0; }
+let ikBusy=null, ikErr={}, ikAll='', ikHiding=false, ikHidOpen=false;
+async function ikPost(stock,kind){
   if(!navigator.onLine) throw new Error('You’re offline. Try again when you have signal.');
   const {data}=await supabaseClient.auth.getSession(), tok=data&&data.session&&data.session.access_token; if(!tok) throw new Error('Sign in again, then try once more.');
-  let r; try{ r=await fetch(`${SUPABASE_URL}/functions/v1/post-move`,{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+tok},body:JSON.stringify({move:'add',stock,name:dealMyName(),sandbox:true})}); }catch(_){ throw new Error('Didn’t send. Check your signal and try again.'); }
+  let r; try{ r=await fetch(`${SUPABASE_URL}/functions/v1/post-move`,{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+tok},body:JSON.stringify({...(kind==='arrive'?{move:'arrived',per_ids:true}:{move:'add'}),stock,name:dealMyName(),sandbox:true})}); }catch(_){ throw new Error('Didn’t send. Check your signal and try again.'); }
   const j=await r.json().catch(()=>({})); if(!r.ok||!j.ok) throw new Error(j.error||'HTTP '+r.status);
   if(j.move&&!mvMoves.some(m=>m.id===j.move.id)) mvMoves.unshift(j.move);
 }
-async function intakeAdd(stock){
+async function intakeAdd(stock,kind){
   stock=String(stock); if(ikBusy||!lmIsAdmin()||!lmSandbox()) return false; ikBusy=stock; delete ikErr[stock]; intakePaint(); let ok=true;
-  try{ await ikPost(stock); if(!ikAll) snd('done'); }catch(e){ ok=false; ikErr[stock]=String(e&&e.message||e); snd('error'); }
+  try{ await ikPost(stock,kind); if(!ikAll) snd(kind==='arrive'?'arrived':'done'); }catch(e){ ok=false; ikErr[stock]=String(e&&e.message||e); snd('error'); }
   finally{ ikBusy=null; intakePaint(); for(const t of [2500,6000,15000]) setTimeout(movesFetch,t); setTimeout(()=>{ syncLotPresence(); },9000); setTimeout(intakePaint,305000); } return ok;
 }
-async function intakeAddAll(){   // one at a time, ten at most; stops at the first one that doesn't go out
-  if(ikBusy||ikAll) return; const list=((lmIntake.data||{}).add||[]).filter(u=>ikOpen(u)&&!ikMove(u.stock)).slice(0,10); ikAll=true; let n=0;
-  for(const u of list){ if(!await intakeAdd(u.stock)) break; n++; } ikAll=false; intakePaint(); if(n){ snd('done'); toast(`${plural(n,'unit','units')} sent to Lotso`,'ok'); }
+async function intakeAddAll(kind='add'){   // one at a time, ten at most; stops at the first one that doesn't go out
+  if(ikBusy||ikAll) return; const list=((lmIntake.data||{})[kind]||[]).filter(u=>ikOpen(u,kind)&&!ikMove(u.stock,kind)).slice(0,10); ikAll=kind; let n=0;
+  for(const u of list){ if(!await intakeAdd(u.stock,kind)) break; n++; } ikAll=''; intakePaint(); if(n){ snd('done'); toast(`${plural(n,'unit','units')} sent to Lotso`,'ok'); }
 }
 async function intakeHide(stock,how,mark){
-  if(ikBusy||!lmIsAdmin()) return; ikBusy=String(stock);
-  try{ const {data,error}=await supabaseClient.rpc('intake_hide',{p_stock:String(stock),p_how:how,p_mark:mark||null}); if(error) throw error; Object.assign(lmIntake,data||{}); lmLast.intake=null; ikBusy=null; intakePaint();
+  if(ikBusy||!lmIsAdmin()) return; ikBusy=String(stock); ikHiding=true;
+  try{ const {data,error}=await supabaseClient.rpc('intake_hide',{p_stock:String(stock),p_how:how,p_mark:mark||null}); if(error) throw error; Object.assign(lmIntake,data||{}); lmLast.intake=null; ikBusy=null; ikHiding=false; intakePaint();
     if(how!=='show') toast(how==='ignore'?`#${stock} won’t come up again`:`#${stock} is hidden until IDS changes it`,'ok',{label:'Undo',fn:()=>intakeHide(stock,'show')}); }
-  catch(e){ ikBusy=null; snd('error'); toast('Couldn’t save that: '+String(e&&e.message||e),'warn'); intakePaint(); }
+  catch(e){ ikBusy=null; ikHiding=false; snd('error'); toast('Couldn’t save that: '+String(e&&e.message||e),'warn'); intakePaint(); }
 }
+const ikDone=m=>/^already/.test(m.lotso_result||''), ikDay=v=>v?new Date(v+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}):'';
 function ikActs(u,kind){
-  const s=esc(u.stock), mk=jsq(ikMark(u)), m=kind==='add'?ikMove(u.stock):null, err=ikErr[u.stock], b=(l,f,ic,a)=>`<button class="btn" data-ik="${s}${l}" onclick="${f}"${ikBusy?' disabled':''} aria-label="${a} #${s}">${ic?svg(ic)+' ':''}${l}</button>`;
-  if(ikBusy===String(u.stock)&&kind==='add') return '<p class="ink-st" role="status">Sending to Lotso…</p>';
-  if(m&&m.lotso_ok!==false&&!ikLate(m)) return m.lotso_ok?`<p class="ink-st ok" role="status">${svg(I.check)} Added to ${esc(String(m.lotso_result||'').replace(/^added: #\d+ to /,'')||'the map')}</p>${mvCanUndo(m,mvMoves,Date.now())?`<div class="ink-acts">${b('Undo',`mvUndoAsk('${jsq(m.id)}')`,I.undo,'Undo adding')}</div>`:''}`:'<p class="ink-st" role="status">Sending to Lotso…</p>';
-  const bad=err||(!m?'':ikLate(m)?'Lotso hasn’t answered. Trying again is safe: it won’t add a unit twice.':'Lotso couldn’t: '+lotsoWhy(m.lotso_result));
-  return `${bad?`<p class="ink-st bad" role="alert">${esc(bad)}</p>`:''}<div class="ink-acts">${kind==='add'?(lmSandbox()?b(bad?'Try again':'Add',`intakeAdd('${s}')`,I.plus,bad?'Try again to add':'Add'):'')+b('Skip',`intakeHide('${s}','skip','${mk}')`,'','Skip'):b('Got it',`intakeHide('${s}','skip','${mk}')`,I.check,'Got it:')}${b('Ignore',`intakeHide('${s}','ignore')`,'','Always ignore')}</div>`;
+  const s=esc(u.stock), mk=jsq(ikMark(u)), arr=kind==='arrive', go=arr?'Mark arrived':'Add', m=kind==='check'?null:ikMove(u.stock,kind), err=ikErr[u.stock], b=(l,f,ic,a)=>`<button class="btn" data-ik="${s}${l}" onclick="${f}"${ikBusy?' disabled':''} aria-label="${a} #${s}">${ic?svg(ic)+' ':''}${l}</button>`;
+  if(ikBusy===String(u.stock)&&kind!=='check'&&!ikHiding) return '<p class="ink-st" role="status">Sending to Lotso…</p>';
+  if(m&&m.lotso_ok!==false&&!ikLate(m)) return m.lotso_ok?`<p class="ink-st ok" role="status">${svg(I.check)} ${arr?(ikDone(m)?'Already marked arrived on the sheet':`Marked arrived${m.text&&/ per IDS /.test(m.text)?' '+ikDay(u.received):''}`):`Added to ${esc(String(m.lotso_result||'').replace(/^added: #\d+ to /,'')||'the map')}`}</p>${!ikDone(m)&&mvCanUndo(m,mvMoves,Date.now())?`<div class="ink-acts">${b('Undo',`mvUndoAsk('${jsq(m.id)}')`,I.undo,arr?'Undo marking arrived':'Undo adding')}</div>`:''}`:'<p class="ink-st" role="status">Sending to Lotso…</p>';
+  const bad=err||(!m?'':ikLate(m)?'Lotso hasn’t answered. Trying again is safe: it won’t change a unit twice.':'Lotso couldn’t: '+lotsoWhy(m.lotso_result));
+  return `${bad?`<p class="ink-st bad" role="alert">${esc(bad)}</p>`:''}<div class="ink-acts">${kind!=='check'?(lmSandbox()?b(bad?'Try again':go,`intakeAdd('${s}','${kind}')`,arr?I.check:I.plus,bad?'Try again to '+go.toLowerCase():go):'')+b('Skip',`intakeHide('${s}','skip','${mk}')`,'','Skip'):b('Got it',`intakeHide('${s}','skip','${mk}')`,I.check,'Got it:')}${b('Ignore',`intakeHide('${s}','ignore')`,'','Always ignore')}</div>`;
 }
 function intakePaint(focus){ if(route!=='settings') return; setMenuPaint(); const el=$('#inkPanel'); if(!el) return; const ae=document.activeElement, ik=ae&&el.contains(ae)&&ae.dataset&&ae.dataset.ik; el.outerHTML=intakeHtml(); if(ik){ const k=document.querySelector(`#inkPanel [data-ik="${ik}"]`)||document.querySelector(`#inkPanel [data-ik^="${ik.match(/^\d*/)[0]||'x'}"]`)||$('#inkCheck'); if(k) k.focus({preventScroll:true}); } if(focus){ const b=$('#inkCheck'); if(b) b.focus({preventScroll:true}); } }
 async function intakeFetch(){
@@ -9517,24 +9521,25 @@ async function intakeCheck(){
 }
 function intakeHtml(){
   if(!lmIntake&&!lmIntakeErr&&!lmIntakeBusy) setTimeout(intakeFetch,0);
-  const x=lmIntake||{}, d=x.data||{}, show=l=>(l||[]).filter(u=>!ikHidden(u)), add=show(d.add), arr=show(d.arrive), chk=show(d.check), ign=x.ignored||[], todo=add.filter(ikOpen), fresh=todo.filter(u=>!ikMove(u.stock));
+  const x=lmIntake||{}, d=x.data||{}, show=l=>(l||[]).filter(u=>!ikHidden(u)), add=show(d.add), arr=show(d.arrive), chk=show(d.check), ign=x.ignored||[], todo=add.filter(u=>ikOpen(u)), fresh=todo.filter(u=>!ikMove(u.stock)), arrTodo=arr.filter(u=>ikOpen(u,'arrive')), arrFresh=arrTodo.filter(u=>!ikMove(u.stock,'arrive'));
+  const allBtn=(kind,n,ic,label)=>n>=3&&lmSandbox()?`<button class="btn${kind==='arrive'&&fresh.length>=3?'':' btn-primary'} ink-all" data-ik="all${kind}" onclick="intakeAddAll('${kind}')"${ikBusy||ikAll?' disabled':''}>${svg(ic)} ${ikAll===kind?'Sending…':label(Math.min(10,n))}</button>`:'';
   const all=[...(d.add||[]),...(d.arrive||[]),...(d.check||[])], hid=[...new Set([...ign,...all.filter(u=>ikHidden(u)).map(u=>String(u.stock))])];
-  const day=v=>v?new Date(v+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}):'', tidy=s=>String(s||'').replace(/\b(?!XLS\b|AIM\b)[A-Z]{3,}\b/g,w=>w[0]+w.slice(1).toLowerCase());
+  const day=ikDay, tidy=s=>String(s||'').replace(/\b(?!XLS\b|AIM\b)[A-Z]{3,}\b/g,w=>w[0]+w.slice(1).toLowerCase());
   const old=x.sheet_changed_at?Math.floor((Date.now()-new Date(x.sheet_changed_at))/864e5):null, ago=old==null?'':old<1?nuAgo(x.sheet_changed_at,Date.now()):`${old} day${old===1?'':'s'} ago`;
   const li=(u,name,acts,...lines)=>`<li><div class="ink-u"><b>#${esc(u.stock)}</b>${esc(name)}</div>${lines.filter(Boolean).map((l,i)=>`<p${i?' class="muted"':''}>${esc(l)}</p>`).join('')}${acts}</li>`;
   const to=u=>u.to==='spot'?`its spot, ${u.cell} (${u.label})`:u.to==='dups'?`${u.group} duplicates`:'Needs a Spot';
   const sec=(n,label,rows)=>n?`<h4 class="ink-h">${n} ${label}</h4><ul class="ink-list">${rows}</ul>`:'';
   return `<div class="panel" id="inkPanel" style="margin:0 0 18px">
-    <div class="panel-head"><h3>Inventory intake</h3><span class="sub">Units in the IDS sheet that the Sandbox map is missing.</span></div>
+    <div class="panel-head"><h3>Inventory intake</h3><span class="sub">What the IDS sheet has that the Sandbox map doesn’t.</span></div>
     <div class="panel-pad">
-      <p class="ink-note">${lmSandbox()?'Add sends a unit to Lotso, which checks the sheet again and writes it in. Nothing is added without your tap.':'Turn on Sandbox to add units. Lotso writes only on the Sandbox map.'}</p>
+      <p class="ink-note">${lmSandbox()?'Lotso checks the sheet again before it adds a unit or marks one arrived. Nothing is written without your tap.':'Turn on Sandbox to add units or mark them arrived. Lotso writes only on the Sandbox map.'}</p>
       <div class="ink-top"><p class="${old>=3?'ink-old':'muted'}">${ago?`IDS sheet last changed ${esc(ago)}${old>=3?'. Time to refresh it.':''}`:lmIntake?'Not checked yet':''}${x.checked_at?`<br><span class="muted" style="font-weight:400">Checked ${esc(nuAgo(x.checked_at,Date.now()))}</span>`:''}</p>
         <button class="btn" id="inkCheck" onclick="intakeCheck()" ${lmIntakeBusy?'disabled':''}>${svg(I.refresh)} ${lmIntakeBusy?'Checking…':'Check now'}</button></div>
       ${lmIntakeErr?`<p class="tm-err" role="alert">${esc(lmIntakeErr)}</p>`:''}
       ${!lmIntake?(lmIntakeErr?'':'<p class="muted" role="status">Loading…</p>'):d.problem?`<p class="tm-err" role="status">${esc(d.problem)} Nothing is suggested until that’s fixed.</p>`:`
-      ${fresh.length>=3&&lmSandbox()?`<button class="btn btn-primary ink-all" data-ik="all" onclick="intakeAddAll()"${ikBusy||ikAll?' disabled':''}>${svg(I.plus)} ${ikAll?'Sending…':`Add all ${Math.min(10,fresh.length)}`}</button>`:''}
+      ${allBtn('add',fresh.length,I.plus,n=>`Add all ${n}`)}
       ${add.length?`<h4 class="ink-h">${todo.length?todo.length+' to add':'Added'}</h4><ul class="ink-list">${add.map(u=>li(u,tidy(u.unit),ikActs(u,'add'),`${u.state==='arrived'?`Arrived ${day(u.received)}`:'Inbound'} → ${to(u)}`,u.why)).join('')}</ul>`:''}
-      ${sec(arr.length,'to mark arrived',arr.map(u=>li(u,tidy(u.unit),'',`Received ${day(u.received)} in IDS`,u.why)).join(''))}
+      ${arr.length?`<h4 class="ink-h">${arrTodo.length?arrTodo.length+' to mark arrived':'Marked arrived'}</h4>${allBtn('arrive',arrFresh.length,I.check,n=>`Mark all ${n} arrived`)}<ul class="ink-list">${arr.map(u=>li(u,tidy(u.unit),ikActs(u,'arrive'),`Received ${day(u.received)} in IDS`,u.why)).join('')}</ul>`:''}
       ${sec(chk.length,'to check',chk.map(u=>li(u,u.kind==='not_in_ids'?u.unit:tidy(u.unit),ikActs(u,'check'),u.why)).join(''))}
       ${x.checked_at&&!add.length&&!arr.length&&!chk.length?'<p style="margin:16px 0 0"><b>All caught up.</b> The Sandbox map has every unit in the IDS sheet.</p>':''}
       ${d.total?`<p class="muted" style="font-size:12.5px;margin:16px 0 0">${d.placed} of ${d.total} units in the IDS sheet are on the Sandbox map. Sold units follow their deal.</p>`:''}
@@ -9687,7 +9692,7 @@ function mvConfirmedSheet(stock,move,area,stall){
 function mvPostLabel(m){
   const where=m.area&&m.stall?`${STALL_SHORT[m.area]||m.area} ${m.stall}`:'';
   if(m.move==='undo'){ const o=mvMoves.find(x=>x.id===m.undo_of); return 'Undo · '+(o?mvPostLabel(o):'a move'); }
-  if(m.move==='arrived') return 'Arrived';
+  if(m.move==='arrived') return mvPerIds(m)?'Arrived, from IDS':'Arrived';
   if(m.move==='add') return 'Added to '+((String(m.text||'').match(/added to (.+?), (?:inbound|arrived)/)||[])[1]||'the map');
   if(m.move==='replace') return `Next for ${lotSpotWhere(m.cell)}`;
   if(m.move==='occupy') return `Customer in ${where}`;
@@ -9696,8 +9701,9 @@ function mvPostLabel(m){
 }
 /* Undo (18 Dec): the latest Lot Master post for a unit (or a stall) can be undone for 24 h in the Sandbox; Lotso puts the sheet back. */
 const mvUndoKey=m=>m.stock?'s'+m.stock:(m.area&&m.stall?'t'+m.area+m.stall:null);
+const mvPerIds=m=>m.move==='arrived'&&/ per IDS \(/.test(m.text||'');   // marked arrived from the IDS date (Settings > Inventory intake)
 function mvCanUndo(m,moves,now){
-  if(!(m&&m.move==='add'?lmIsAdmin():['service','porter'].includes(lmRole()))||!lmSandbox()) return false;   // an added unit: Admin only
+  if(!((m&&(m.move==='add'||mvPerIds(m))&&lmIsAdmin())||(!(m&&m.move==='add')&&['service','porter'].includes(lmRole())))||!lmSandbox()) return false;   // an added unit: Admin only
   if(!m||!m.id||!m.posted||!m.sandbox||m.move==='undo'||m.lotso_ok===false||!mvUndoKey(m)||(m.move==='replace'&&!rpCan())) return false;
   if(moves.some(x=>x.undo_of===m.id&&x.posted)) return false;
   if(now-Date.parse(m.at)>24*3600e3) return false;
@@ -11237,7 +11243,7 @@ async function pushLocalToRemote(){
     if(storageOK&&db){ clearTimeout(saveTimer); saveTimer=setTimeout(()=>{ idbPut('app','state',JSON.parse(JSON.stringify(state))).catch(()=>{}); },500); }   // persist watermarks without re-triggering another upload
   }catch(err){ remoteSyncStatus.lastError=(err&&err.message)||'Sync failed'; /* nothing surfaced mid-study — the pill covers it */ }
   remoteSyncStatus.pushing=false; updateSyncPill();
-  if(route==='settings') render();
+  settingsSaved();
 }
 let pushTimer=null;
 function debouncedPushToRemote(){
