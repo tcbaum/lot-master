@@ -1631,6 +1631,9 @@ body:has(#modalBack.show) .gd-nudge,body:has(#pdfBack.show) .gd-nudge,body:has(#
 .ink-old{color:var(--amber-ink);font-weight:600} .ink-h{margin:20px 0 2px;font-size:15px}
 .ink-list{list-style:none;margin:0;padding:0} .ink-list li{padding:12px 0;border-bottom:1px solid var(--line)} .ink-list li:last-child{border-bottom:0}
 .ink-list p{margin:3px 0 0;font-size:13.5px} .ink-u{font-size:14.5px} .ink-u b{margin-right:6px}
+.ink-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}.ink-acts .btn,.ink-all{min-height:44px}.ink-all{margin:16px 0 0}
+.ink-list .ink-st{display:flex;align-items:center;gap:6px;margin:8px 0 0;font-weight:600;color:var(--muted)}.ink-st svg{width:16px;height:16px;flex:none}.ink-list .ink-st.ok{color:var(--mint-ink)}.ink-list .ink-st.bad{color:var(--clay-ink)}
+#inkHid{margin-top:14px}#inkHid summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;font-size:14px}
 .ink-note{margin:0 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font-size:13.5px}
 .tm-add{display:grid;grid-template-columns:1fr;gap:8px}
 .tm-add .input,.tm-add .btn{min-height:44px}
@@ -9455,14 +9458,50 @@ function teamHtml(){
     </div></div>`;
 }
 
-/* ---- Inventory intake (Admin only, 22 Dec; step 1 of 4: view only). The Edge Function `intake` compares the IDS sheet with the
-   Sandbox map and saves what Lotso would add or mark arrived in public.inventory_intake; this page only shows it. ---- */
+/* ---- Inventory intake (Admin only, 22 Dec). The Edge Function `intake` compares the IDS sheet with the Sandbox map and saves what's
+   missing in public.inventory_intake. Add sends one unit to Lotso (post-move "add": the server builds the message from the saved
+   suggestion); Skip hides one until IDS changes it; Ignore hides a unit for good. Arrivals are shown only, for now. ---- */
 let lmIntake=null, lmIntakeErr='', lmIntakeBusy=false;
-function intakeCount(){ const d=lmIntake&&lmIntake.data; return d?(d.add||[]).length+(d.arrive||[]).length:0; }
-function intakePaint(focus){ if(route!=='settings') return; setMenuPaint(); const el=$('#inkPanel'); if(!el) return; el.outerHTML=intakeHtml(); if(focus){ const b=$('#inkCheck'); if(b) b.focus({preventScroll:true}); } }
+const ikMark=u=>[u.st||'',u.received||'',u.kind||u.unit||''].join('|');
+const ikHidden=u=>((lmIntake&&lmIntake.ignored)||[]).includes(String(u.stock))||((lmIntake&&lmIntake.skipped)||{})[u.stock]===ikMark(u);
+function ikMove(stock){ return mvMoves.find(m=>m.move==='add'&&m.posted&&String(m.stock)===String(stock)&&Date.now()-Date.parse(m.at)<864e5&&!mvMoves.some(x=>x.undo_of===m.id&&x.posted))||null; }   // what Lotso did with an Add
+const ikLate=m=>m.lotso_ok==null&&Date.now()-Date.parse(m.at)>3e5;   // no word from Lotso in five minutes
+const ikOpen=u=>!ikHidden(u)&&(m=>!m||m.lotso_ok===false||ikLate(m))(ikMove(u.stock));   // still waiting for a decision
+function intakeCount(){ const d=lmIntake&&lmIntake.data; return d?(d.add||[]).filter(ikOpen).length+(d.arrive||[]).filter(u=>!ikHidden(u)).length:0; }
+let ikBusy=null, ikErr={}, ikAll=false, ikHidOpen=false;
+async function ikPost(stock){
+  if(!navigator.onLine) throw new Error('You’re offline. Try again when you have signal.');
+  const {data}=await supabaseClient.auth.getSession(), tok=data&&data.session&&data.session.access_token; if(!tok) throw new Error('Sign in again, then try once more.');
+  let r; try{ r=await fetch(`${SUPABASE_URL}/functions/v1/post-move`,{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+tok},body:JSON.stringify({move:'add',stock,name:dealMyName(),sandbox:true})}); }catch(_){ throw new Error('Didn’t send. Check your signal and try again.'); }
+  const j=await r.json().catch(()=>({})); if(!r.ok||!j.ok) throw new Error(j.error||'HTTP '+r.status);
+  if(j.move&&!mvMoves.some(m=>m.id===j.move.id)) mvMoves.unshift(j.move);
+}
+async function intakeAdd(stock){
+  stock=String(stock); if(ikBusy||!lmIsAdmin()||!lmSandbox()) return false; ikBusy=stock; delete ikErr[stock]; intakePaint(); let ok=true;
+  try{ await ikPost(stock); if(!ikAll) snd('done'); }catch(e){ ok=false; ikErr[stock]=String(e&&e.message||e); snd('error'); }
+  finally{ ikBusy=null; intakePaint(); for(const t of [2500,6000,15000]) setTimeout(movesFetch,t); setTimeout(()=>{ syncLotPresence(); },9000); setTimeout(intakePaint,305000); } return ok;
+}
+async function intakeAddAll(){   // one at a time, ten at most; stops at the first one that doesn't go out
+  if(ikBusy||ikAll) return; const list=((lmIntake.data||{}).add||[]).filter(u=>ikOpen(u)&&!ikMove(u.stock)).slice(0,10); ikAll=true; let n=0;
+  for(const u of list){ if(!await intakeAdd(u.stock)) break; n++; } ikAll=false; intakePaint(); if(n){ snd('done'); toast(`${plural(n,'unit','units')} sent to Lotso`,'ok'); }
+}
+async function intakeHide(stock,how,mark){
+  if(ikBusy||!lmIsAdmin()) return; ikBusy=String(stock);
+  try{ const {data,error}=await supabaseClient.rpc('intake_hide',{p_stock:String(stock),p_how:how,p_mark:mark||null}); if(error) throw error; Object.assign(lmIntake,data||{}); lmLast.intake=null; ikBusy=null; intakePaint();
+    if(how!=='show') toast(how==='ignore'?`#${stock} won’t come up again`:`#${stock} is hidden until IDS changes it`,'ok',{label:'Undo',fn:()=>intakeHide(stock,'show')}); }
+  catch(e){ ikBusy=null; snd('error'); toast('Couldn’t save that: '+String(e&&e.message||e),'warn'); intakePaint(); }
+}
+function ikActs(u,kind){
+  const s=esc(u.stock), mk=jsq(ikMark(u)), m=kind==='add'?ikMove(u.stock):null, err=ikErr[u.stock], b=(l,f,ic,a)=>`<button class="btn" data-ik="${s}${l}" onclick="${f}"${ikBusy?' disabled':''} aria-label="${a} #${s}">${ic?svg(ic)+' ':''}${l}</button>`;
+  if(ikBusy===String(u.stock)&&kind==='add') return '<p class="ink-st" role="status">Sending to Lotso…</p>';
+  if(m&&m.lotso_ok!==false&&!ikLate(m)) return m.lotso_ok?`<p class="ink-st ok" role="status">${svg(I.check)} Added to ${esc(String(m.lotso_result||'').replace(/^added: #\d+ to /,'')||'the map')}</p>${mvCanUndo(m,mvMoves,Date.now())?`<div class="ink-acts">${b('Undo',`mvUndoAsk('${jsq(m.id)}')`,I.undo,'Undo adding')}</div>`:''}`:'<p class="ink-st" role="status">Sending to Lotso…</p>';
+  const bad=err||(!m?'':ikLate(m)?'Lotso hasn’t answered. Trying again is safe: it won’t add a unit twice.':'Lotso couldn’t: '+lotsoWhy(m.lotso_result));
+  return `${bad?`<p class="ink-st bad" role="alert">${esc(bad)}</p>`:''}<div class="ink-acts">${kind==='add'?(lmSandbox()?b(bad?'Try again':'Add',`intakeAdd('${s}')`,I.plus,bad?'Try again to add':'Add'):'')+b('Skip',`intakeHide('${s}','skip','${mk}')`,'','Skip'):b('Got it',`intakeHide('${s}','skip','${mk}')`,I.check,'Got it:')}${b('Ignore',`intakeHide('${s}','ignore')`,'','Always ignore')}</div>`;
+}
+function intakePaint(focus){ if(route!=='settings') return; setMenuPaint(); const el=$('#inkPanel'); if(!el) return; const ae=document.activeElement, ik=ae&&el.contains(ae)&&ae.dataset&&ae.dataset.ik; el.outerHTML=intakeHtml(); if(ik){ const k=document.querySelector(`#inkPanel [data-ik="${ik}"]`)||document.querySelector(`#inkPanel [data-ik^="${ik.match(/^\d*/)[0]||'x'}"]`)||$('#inkCheck'); if(k) k.focus({preventScroll:true}); } if(focus){ const b=$('#inkCheck'); if(b) b.focus({preventScroll:true}); } }
 async function intakeFetch(){
   if(!supabaseClient||!lmIsAdmin()||lmIntakeBusy) return;
-  try{ const {data,error}=await supabaseClient.from('inventory_intake').select('data,ignored,sheet_changed_at,checked_at').eq('id',1).maybeSingle(); if(error||!data) throw error||new Error('empty');
+  try{ const {data,error}=await supabaseClient.from('inventory_intake').select('data,ignored,skipped,sheet_changed_at,checked_at').eq('id',1).maybeSingle(); if(error||!data) throw error||new Error('empty');
     lmIntakeErr=''; if(lmChanged('intake',data)||!lmIntake){ lmIntake=data; intakePaint(); } }
   catch(_){ if(!lmIntake){ lmIntakeErr='Couldn’t load the list. Check your connection and try again.'; intakePaint(); } }
 }
@@ -9478,28 +9517,31 @@ async function intakeCheck(){
 }
 function intakeHtml(){
   if(!lmIntake&&!lmIntakeErr&&!lmIntakeBusy) setTimeout(intakeFetch,0);
-  const x=lmIntake||{}, d=x.data||{}, add=d.add||[], arr=d.arrive||[], chk=d.check||[], ign=x.ignored||[];
+  const x=lmIntake||{}, d=x.data||{}, show=l=>(l||[]).filter(u=>!ikHidden(u)), add=show(d.add), arr=show(d.arrive), chk=show(d.check), ign=x.ignored||[], todo=add.filter(ikOpen), fresh=todo.filter(u=>!ikMove(u.stock));
+  const all=[...(d.add||[]),...(d.arrive||[]),...(d.check||[])], hid=[...new Set([...ign,...all.filter(u=>ikHidden(u)).map(u=>String(u.stock))])];
   const day=v=>v?new Date(v+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}):'', tidy=s=>String(s||'').replace(/\b(?!XLS\b|AIM\b)[A-Z]{3,}\b/g,w=>w[0]+w.slice(1).toLowerCase());
   const old=x.sheet_changed_at?Math.floor((Date.now()-new Date(x.sheet_changed_at))/864e5):null, ago=old==null?'':old<1?nuAgo(x.sheet_changed_at,Date.now()):`${old} day${old===1?'':'s'} ago`;
-  const li=(u,name,...lines)=>`<li><div class="ink-u"><b>#${esc(u.stock)}</b>${esc(name)}</div>${lines.filter(Boolean).map((l,i)=>`<p${i?' class="muted"':''}>${esc(l)}</p>`).join('')}</li>`;
+  const li=(u,name,acts,...lines)=>`<li><div class="ink-u"><b>#${esc(u.stock)}</b>${esc(name)}</div>${lines.filter(Boolean).map((l,i)=>`<p${i?' class="muted"':''}>${esc(l)}</p>`).join('')}${acts}</li>`;
   const to=u=>u.to==='spot'?`its spot, ${u.cell} (${u.label})`:u.to==='dups'?`${u.group} duplicates`:'Needs a Spot';
   const sec=(n,label,rows)=>n?`<h4 class="ink-h">${n} ${label}</h4><ul class="ink-list">${rows}</ul>`:'';
   return `<div class="panel" id="inkPanel" style="margin:0 0 18px">
-    <div class="panel-head"><h3>Inventory intake</h3><span class="sub">What Lotso would add to the Sandbox map from the IDS sheet.</span></div>
+    <div class="panel-head"><h3>Inventory intake</h3><span class="sub">Units in the IDS sheet that the Sandbox map is missing.</span></div>
     <div class="panel-pad">
-      <p class="ink-note">This is a preview. Lotso doesn’t add anything yet, so compare it with what you’d do yourself.</p>
+      <p class="ink-note">${lmSandbox()?'Add sends a unit to Lotso, which checks the sheet again and writes it in. Nothing is added without your tap.':'Turn on Sandbox to add units. Lotso writes only on the Sandbox map.'}</p>
       <div class="ink-top"><p class="${old>=3?'ink-old':'muted'}">${ago?`IDS sheet last changed ${esc(ago)}${old>=3?'. Time to refresh it.':''}`:lmIntake?'Not checked yet':''}${x.checked_at?`<br><span class="muted" style="font-weight:400">Checked ${esc(nuAgo(x.checked_at,Date.now()))}</span>`:''}</p>
         <button class="btn" id="inkCheck" onclick="intakeCheck()" ${lmIntakeBusy?'disabled':''}>${svg(I.refresh)} ${lmIntakeBusy?'Checking…':'Check now'}</button></div>
       ${lmIntakeErr?`<p class="tm-err" role="alert">${esc(lmIntakeErr)}</p>`:''}
       ${!lmIntake?(lmIntakeErr?'':'<p class="muted" role="status">Loading…</p>'):d.problem?`<p class="tm-err" role="status">${esc(d.problem)} Nothing is suggested until that’s fixed.</p>`:`
-      ${sec(add.length,'to add',add.map(u=>li(u,tidy(u.unit),`${u.state==='arrived'?`Arrived ${day(u.received)}`:'Inbound'} → ${to(u)}`,u.why)).join(''))}
-      ${sec(arr.length,'to mark arrived',arr.map(u=>li(u,tidy(u.unit),`Received ${day(u.received)} in IDS`,u.why)).join(''))}
-      ${sec(chk.length,'to check',chk.map(u=>li(u,u.kind==='not_in_ids'?u.unit:tidy(u.unit),u.why)).join(''))}
+      ${fresh.length>=3&&lmSandbox()?`<button class="btn btn-primary ink-all" data-ik="all" onclick="intakeAddAll()"${ikBusy||ikAll?' disabled':''}>${svg(I.plus)} ${ikAll?'Sending…':`Add all ${Math.min(10,fresh.length)}`}</button>`:''}
+      ${add.length?`<h4 class="ink-h">${todo.length?todo.length+' to add':'Added'}</h4><ul class="ink-list">${add.map(u=>li(u,tidy(u.unit),ikActs(u,'add'),`${u.state==='arrived'?`Arrived ${day(u.received)}`:'Inbound'} → ${to(u)}`,u.why)).join('')}</ul>`:''}
+      ${sec(arr.length,'to mark arrived',arr.map(u=>li(u,tidy(u.unit),'',`Received ${day(u.received)} in IDS`,u.why)).join(''))}
+      ${sec(chk.length,'to check',chk.map(u=>li(u,u.kind==='not_in_ids'?u.unit:tidy(u.unit),ikActs(u,'check'),u.why)).join(''))}
       ${x.checked_at&&!add.length&&!arr.length&&!chk.length?'<p style="margin:16px 0 0"><b>All caught up.</b> The Sandbox map has every unit in the IDS sheet.</p>':''}
-      ${d.total?`<p class="muted" style="font-size:12.5px;margin:16px 0 0">${d.placed} of ${d.total} units in the IDS sheet are on the Sandbox map. Sold units follow their deal.${ign.length?` Ignored: ${ign.map(s=>'#'+esc(s)).join(', ')}.`:''}</p>`:''}`}
+      ${d.total?`<p class="muted" style="font-size:12.5px;margin:16px 0 0">${d.placed} of ${d.total} units in the IDS sheet are on the Sandbox map. Sold units follow their deal.</p>`:''}
+      ${hid.length?`<details id="inkHid"${ikHidOpen?' open':''} ontoggle="ikHidSet(this.open)"><summary>Hidden (${hid.length})</summary><ul class="ink-list ink-hid">${hid.map(s=>{ const u=all.find(z=>String(z.stock)===s); return `<li><div class="ink-u"><b>#${esc(s)}</b>${u?esc(tidy(u.unit)):''}</div><p class="muted">${ign.includes(s)?'Ignored':'Skipped until IDS changes it'}</p><div class="ink-acts"><button class="btn" data-ik="${esc(s)}show" onclick="intakeHide('${esc(s)}','show')" aria-label="Show #${esc(s)} again"${ikBusy?' disabled':''}>Show again</button></div></li>`; }).join('')}</ul></details>`:''}`}
     </div></div>`;
 }
-Object.assign(window,{intakeCheck});
+Object.assign(window,{intakeCheck,intakeAdd,intakeAddAll,intakeHide,ikHidSet:v=>{ ikHidOpen=v; }});
 
 /* ---- Service dashboard ---- */
 let svCat=null;
@@ -9646,6 +9688,7 @@ function mvPostLabel(m){
   const where=m.area&&m.stall?`${STALL_SHORT[m.area]||m.area} ${m.stall}`:'';
   if(m.move==='undo'){ const o=mvMoves.find(x=>x.id===m.undo_of); return 'Undo · '+(o?mvPostLabel(o):'a move'); }
   if(m.move==='arrived') return 'Arrived';
+  if(m.move==='add') return 'Added to '+((String(m.text||'').match(/added to (.+?), (?:inbound|arrived)/)||[])[1]||'the map');
   if(m.move==='replace') return `Next for ${lotSpotWhere(m.cell)}`;
   if(m.move==='occupy') return `Customer in ${where}`;
   if(m.move==='free') return `${where} open`;
@@ -9654,7 +9697,7 @@ function mvPostLabel(m){
 /* Undo (18 Dec): the latest Lot Master post for a unit (or a stall) can be undone for 24 h in the Sandbox; Lotso puts the sheet back. */
 const mvUndoKey=m=>m.stock?'s'+m.stock:(m.area&&m.stall?'t'+m.area+m.stall:null);
 function mvCanUndo(m,moves,now){
-  if(!['service','porter'].includes(lmRole())||!lmSandbox()) return false;
+  if(!(m&&m.move==='add'?lmIsAdmin():['service','porter'].includes(lmRole()))||!lmSandbox()) return false;   // an added unit: Admin only
   if(!m||!m.id||!m.posted||!m.sandbox||m.move==='undo'||m.lotso_ok===false||!mvUndoKey(m)||(m.move==='replace'&&!rpCan())) return false;
   if(moves.some(x=>x.undo_of===m.id&&x.posted)) return false;
   if(now-Date.parse(m.at)>24*3600e3) return false;
@@ -9691,7 +9734,7 @@ async function mvUndoGo(){
     if(!r.ok||!j.ok) throw new Error(j.error||('HTTP '+r.status));
     undoBusy=false; undoClose(); lmPendDrop(m.stock?{stock:m.stock}:{area:m.area,stall:m.stall});
     mvMoves.unshift(Object.assign({id:'local-'+Date.now(),at:new Date().toISOString(),by_id:dealMe(),by_name:dealMyName(),stock:m.stock,model:m.model,area:m.area,stall:m.stall,posted:true,sandbox:true,move:'undo',undo_of:m.id,text:j.text||''},j.move||{}));
-    toast('Posted: undo '+mvUndoWhat(m),'ok'); opsRerender(); movesFetch(); setTimeout(()=>{ syncLotPresence(); },8000);
+    toast('Posted: undo '+mvUndoWhat(m),'ok'); opsRerender(); if(route==='settings') intakePaint(); movesFetch(); setTimeout(()=>{ syncLotPresence(); },8000);
   }catch(e){ undoBusy=false; snd('error'); undoErr=String(e&&e.message||e); undoRender(); }
 }
 Object.assign(window,{mvCanUndo,mvUndoAsk,mvUndoGo,undoClose});
@@ -9746,6 +9789,7 @@ function mvStatusSheet(m){
   if(m.id&&mvMoves.some(x=>x.undo_of===m.id&&x.posted)) return ['muted','Undone'];
   const stallPost=m.move==='occupy'||m.move==='free';
   if(stallPost){ const t=stallGet(m.area,m.stall); if(t&&(m.move==='occupy')===(t.customer!=null)) return ['mint','On the map']; }
+  else if(m.move==='add'){ if(mvUnits().some(x=>x.stock===String(m.stock))) return ['mint','On the map']; }
   else if(m.move==='arrived'){ const u=mvUnits().find(x=>x.stock===String(m.stock)); if(u&&u.where!=='spotw'&&u.where!=='dupotw') return ['mint','On the map']; }
   else if(mvConfirmed(m.stock,m.move,m.area,m.stall)) return ['mint','On the map'];
   const i=mvMoves.indexOf(m), newer=i>0?mvMoves.slice(0,i):mvMoves.filter(x=>x.at>m.at);   // newest first
@@ -9775,7 +9819,7 @@ function lotsoNoteHtml(){
 }
 async function movesFetch(){
   if(!supabaseClient||!authUser) return;
-  try{ const {data,error}=await sbx(supabaseClient.from('lot_moves').select('*')).order('at',{ascending:false}).limit(40); if(error) throw error; mvMoves=data||[]; if(!lmChanged('moves',mvMoves)) return; if(mvIsOpen()&&mvStep==='sent') mvRefresh(); else opsRerender(); }
+  try{ const {data,error}=await sbx(supabaseClient.from('lot_moves').select('*')).order('at',{ascending:false}).limit(40); if(error) throw error; mvMoves=data||[]; if(!lmChanged('moves',mvMoves)) return; if(route==='settings') intakePaint(); if(mvIsOpen()&&mvStep==='sent') mvRefresh(); else opsRerender(); }
   catch(_){ }
 }
 function mvResultsHtml(res){
@@ -10453,7 +10497,7 @@ function mvRestHtml(){
   if(mvQuery.trim()) return '';
   const ds=dealsState(), reqs=rqReady(), mine=mvMoves.filter(m=>m.by_id===dealMe()).slice(0,8);
   const waiting=mine.filter(m=>mvStatus(m)[0]==='amber'||mvStatus(m)[0]==='clay');
-  const rows=list=>list.map(m=>{ const [k,t]=mvStatus(m); return `<div class="mv-move"><span class="mv-move-i">${m.move==='occupy'||m.move==='free'?svg(I.customer):m.move==='arrived'?svg(I.check):m.move==='undo'?svg(I.undo):stIcon(m.move==='replace'?'lot':m.move)}</span>${m.stock?`<span class="sv-tag">#${esc(m.stock)}</span>`:''}<span class="mv-move-t"><b>${esc((m.model?m.model+' · ':'')+mvPostLabel(m))}</b><span class="muted">${esc(dealFmtWhen(m.at))} · ${esc(m.by_name||'')}${m.move==='arrived'&&m.vin_check&&m.vin_check!=='match'?' · VIN not checked':''}</span><span class="dl-chip ${k} mv-move-chip">${t}</span></span>${mvCanUndo(m,mvMoves,Date.now())?`<button class="btn mv-undo" onclick="mvUndoAsk('${esc(m.id)}')" aria-label="Undo ${esc(mvUndoWhat(m))}">Undo</button>`:''}</div>`; }).join('');
+  const rows=list=>list.map(m=>{ const [k,t]=mvStatus(m); return `<div class="mv-move"><span class="mv-move-i">${m.move==='occupy'||m.move==='free'?svg(I.customer):m.move==='arrived'?svg(I.check):m.move==='undo'?svg(I.undo):stIcon(m.move==='replace'||m.move==='add'?'lot':m.move)}</span>${m.stock?`<span class="sv-tag">#${esc(m.stock)}</span>`:''}<span class="mv-move-t"><b>${esc((m.model?m.model+' · ':'')+mvPostLabel(m))}</b><span class="muted">${esc(dealFmtWhen(m.at))} · ${esc(m.by_name||'')}${m.move==='arrived'&&m.vin_check&&m.vin_check!=='match'?' · VIN not checked':''}</span><span class="dl-chip ${k} mv-move-chip">${t}</span></span>${mvCanUndo(m,mvMoves,Date.now())?`<button class="btn mv-undo" onclick="mvUndoAsk('${esc(m.id)}')" aria-label="Undo ${esc(mvUndoWhat(m))}">Undo</button>`:''}</div>`; }).join('');
   const groups=[['pulled','Pulled','Sold and off the retail lot: next stop, a service bay.'],['service','Service Bay','In inspection: next stop, the wash pad.'],['wash','Wash Pad','Being detailed: next stop, the delivery bay.']]
     .map(([k,t,sub])=>[k,t,sub,ds.list.filter(d=>dealActive(d)&&d.stage===k).sort(dealByPickup)]).filter(g=>g[3].length);
   const card=d=>{ const v=vin4(d.stock); let h=dealCardHtml(d).replace(`onclick="openDeal('${d.id}')"`,`onclick="mvOpen('${esc(d.stock)}')"`).replace('aria-label="Deal for stock','aria-label="Move stock');
