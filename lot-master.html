@@ -9354,6 +9354,7 @@ function alReadAll(){ alRead((alRows||[]).map(a=>a.id)); }
 function alTap(id){ const a=(alRows||[]).find(x=>x.id===id); if(!a) return; alRead([id]); alClose(); alGo(a); }
 // Opens what the alert is about, on a tab this person has
 async function alGo(a){
+  if(a.kind==='ids_old'){ go('settings','intake'); return; }   // the IDS sheet needs a refresh (Admin)
   const tabs=ROLE_TABS[lmRole()], tab=[a.tab,'move','map'].find(t=>tabs.includes(t))||tabs[0];
   if(a.sandbox&&!lmSandbox()){ toast('That’s a Sandbox alert. Turn on Sandbox in Settings to open it.','warn'); return; }
   go(tab); if(!a.deal_id||!tabs.includes('deals')) return;
