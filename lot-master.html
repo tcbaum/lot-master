@@ -2215,6 +2215,7 @@ html[data-theme="dark"] .lm-road{fill:color-mix(in srgb,var(--page) 55%,#000)}
 @media (min-width:820px){
   .lm-viewport{height:calc(var(--vh-full,100vh) - 230px)}
   .lm-card{left:auto;right:64px;top:10px;bottom:auto;width:340px;max-height:calc(100% - 20px)}
+  .lm-card.flip{left:10px;right:auto}
 }
 </style>
 </head>
@@ -3599,6 +3600,19 @@ const LOT_REPS=[
   {id:'aarons', name:'Aaron Shumake',   short:'Aaron S.', first:'Aaron', email:'aarons@clearcreekrvs.com',  rows:[5,6]},
   {id:'brookew',name:'Brooke Walraven', short:'Brooke',   first:'Brooke',email:'brookew@clearcreekrvs.com', rows:[7,8,9]},
 ];
+/* The used lanes: used units only go in these rows (Taylor, 23 Dec). A list of its own, so lanes can change without the reps. */
+const LOT_USED_ROWS=[7,8,9];
+const lotUsedCells=()=>new Set(lotGroups().filter(g=>LOT_USED_ROWS.includes(g.n)).flatMap(g=>g.spots.map(s=>s.cell)));
+// New or used? The live sheet knows most units; IDS (public.unit_kinds) also knows the ones that just came in. '' = nobody knows.
+function unitKind(stock){ const s=String(stock||''), h=lotUnitFor(s), k=state.unitKinds||{}; if(h) return h.kind; if((k.used||[]).includes(s)) return 'used'; if((k.new||[]).includes(s)) return 'new';
+  return (((lotLayout()||{}).south||{}).incoming||[]).some(u=>String(u.stock)===s)?'used':''; }
+let kindsAt=0;
+async function kindsFetch(now){
+  if(!supabaseClient||!supabaseClient.rpc||!authUser||!rpCan()||(!now&&Date.now()-kindsAt<10*60000)) return; kindsAt=Date.now();
+  try{ const {data,error}=await supabaseClient.rpc('unit_kinds'); if(error||!data||!Array.isArray(data.used)) return; if(JSON.stringify(data)===JSON.stringify(state.unitKinds||null)) return;
+    state.unitKinds=data; lotNextMemo=null; saveState(); if(route==='map'){ if($('#lmCam')){ pkMark(); lotRedraw(); if(pkStock) pkPaint(); } } else opsRerender(); }
+  catch(_){ }
+}
 function lotRowRep(n){ return LOT_REPS.find(r=>r.rows.includes(n))||null; }
 function lotMyRep(){ const e=String((authUser&&authUser.email)||storedAuthEmail()||'').toLowerCase(); return LOT_REPS.find(r=>r.email===e)||null; }
 function lotRowsText(rows){ return rows.length===1?`Row ${rows[0]}`:`Rows ${rows.slice(0,-1).join(', ')} & ${rows[rows.length-1]}`; }
@@ -3791,14 +3805,14 @@ function lotGotAt(u){
 // The approval someone just posted for a spot, until the sheet shows it (20 min at most)
 function lotApproved(cell){ return mvMoves.find(m=>m.move==='replace'&&m.posted&&m.lotso_ok!==false&&m.cell===cell&&Date.now()-Date.parse(m.at)<20*60000&&!mvMoves.some(x=>x.undo_of===m.id&&x.posted))||null; }
 let lotNextMemo=null;
-function lotNextPlan(){
+function lotNextPlan(){   // used units are never suggested: they aren't replacements
   const L=lotLayout(), ds=dealsState().list; if(!L) return new Map();
   if(lotNextMemo&&lotNextMemo.L===L&&lotNextMemo.ds===ds&&lotNextMemo.mv===mvMoves&&Date.now()-lotNextMemo.t<1000) return lotNextMemo.out;
   const spots=lotSpots(), out=new Map(), has=new Set(spots.map(s=>s.belongs).filter(Boolean).map(String));
   const gaps=spots.filter(s=>!s.belongs&&s.model&&['reserved','open'].includes(lotSpotState(s))).map(s=>{ const m=String(s.note||'').match(/\((\d{4,5}) sold/i); return {s,sold:s.soldFrom||(m&&m[1])||null,at:lotNoteDay(s.note,/\bsold (\d{1,2}\/\d{1,2}\/\d{2,4})/i)}; })
     .sort((a,b)=>(a.sold?0:1)-(b.sold?0:1)||(a.at==null?Infinity:a.at)-(b.at==null?Infinity:b.at)||0);
   for(const g of gaps){ g.ok=lotApproved(g.s.cell); if(g.ok) has.add(String(g.ok.stock)); }
-  const pool=lotSideUnits().filter(u=>u.where==='dups'&&u.stock&&!has.has(String(u.stock))&&!dealForStock(u.stock)).map(u=>({stock:String(u.stock),model:u.model,otw:!!u.otw,got:u.otw?null:lotGotAt(u),key:lotModelKey(u.model)}))
+  const pool=lotSideUnits().filter(u=>u.where==='dups'&&u.stock&&!has.has(String(u.stock))&&!dealForStock(u.stock)&&unitKind(u.stock)!=='used').map(u=>({stock:String(u.stock),model:u.model,otw:!!u.otw,got:u.otw?null:lotGotAt(u),key:lotModelKey(u.model)}))
     .sort((a,b)=>a.otw-b.otw||(a.got==null?Infinity:a.got)-(b.got==null?Infinity:b.got)||Number(a.stock)-Number(b.stock));
   const taken=new Set();
   for(const g of gaps){ const list=pool.filter(u=>u.key===lotModelKey(g.s.model)), next=g.ok?null:list.find(u=>!taken.has(u.stock))||null; if(next) taken.add(next.stock);
@@ -4004,11 +4018,10 @@ function lotGroups(){
   return lanes.sort((a,b)=>low(a)-low(b)||a.h.x-b.h.x||a.h.y-b.h.y).map((g,i)=>{ g.n=i+1; return g; });
 }
 function lotGroupCaption(g){
-  const count={}; let used=0, fresh=0;
+  const count={};
   for(const s of g.spots){ if(s.empty) continue; const hit=lotUnitFor(s.belongs);
-    if(hit&&hit.kind==='used') used++; else if(hit) fresh++;
     const line=hit?(hit.kind==='used'?'Used':(hit.u.productLine||'')):lotLineOf(s.model); if(line) count[line]=(count[line]||0)+1; }
-  g.used=used>fresh;
+  g.used=LOT_USED_ROWS.includes(g.n);
   return Object.entries(count).sort((a,b)=>b[1]-a[1]).slice(0,2).map(e=>e[0].replace(/ (Travel[- ]Trailer|Fifth Wheel|Series)$/,'')).join(' · ');
 }
 /* Pick a space (23 Dec): a unit on Needs a Spot (or Incoming Used) has no model spot to go to, so Service or Admin gives it an open
@@ -4017,44 +4030,47 @@ function lotGroupCaption(g){
 let pkStock=null, pkCell=null, pkBusy=false, pkErr=null, pkMarks=null;
 const pkOn=()=>!!pkStock, pkState=()=>({stock:pkStock,cell:pkCell});
 function pkUnits(){ return rpCan()?lotSideUnits().filter(u=>['needs','incoming'].includes(u.where)&&!u.otw&&u.stock&&!dealForStock(u.stock)):[]; }
-function pkSpaces(){   // blank on the sheet itself, not only in the app; in row order
+function pkSpaces(stock=pkStock){   // blank on the sheet itself, not only in the app; in row order. A used unit gets the used lanes only.
+  const only=stock&&unitKind(stock)==='used'?lotUsedCells():null;
   const raw=new Set(lotRaw(()=>lotAllSpots()).filter(s=>s.empty).map(s=>s.cell)), at={}; lotGroups().forEach((g,i)=>g.spots.forEach((s,k)=>{ at[s.cell]=i*1000+k; }));
-  return lotAllSpots().filter(s=>s.empty&&!s.tall&&raw.has(s.cell)&&!lotApproved(s.cell)).sort((a,b)=>(at[a.cell]==null?1e9:at[a.cell])-(at[b.cell]==null?1e9:at[b.cell])||a.x-b.x||a.y-b.y);
+  return lotAllSpots().filter(s=>s.empty&&!s.tall&&raw.has(s.cell)&&(!only||only.has(s.cell))&&!lotApproved(s.cell)).sort((a,b)=>(at[a.cell]==null?1e9:at[a.cell])-(at[b.cell]==null?1e9:at[b.cell])||a.x-b.x||a.y-b.y);
 }
-function pkMark(){ pkMarks=pkStock||pkUnits().length?new Set(pkSpaces().map(s=>s.cell)):null; }
+function pkMark(){ const us=pkStock?[pkStock]:pkUnits().map(u=>u.stock); pkMarks=us.length?new Set(us.flatMap(s=>pkSpaces(s).map(x=>x.cell))):null; }
 function pkName(u){ const h=lotUnitFor(u.stock); return h?(h.kind==='new'?[unitYear(h.u),h.u.productLine,h.u.model].filter(Boolean).join(' '):usedTitle(h.u)):lotFixModel(u.model||'')||'Unit'; }
 function pkStart(stock,cell){
   const u=pkUnits().find(x=>String(x.stock)===String(stock)); if(!u) return;
-  pkStock=String(stock); pkCell=cell||null; pkErr=null; pkBusy=false; lotSide='lot'; lotMapSel=null; lotMapQuery=''; lotMapSearchOpen=false; lotMapFilter='all'; lotMapPending=null; lotReportOpen=false; lotYardOpen=false; lotMapKeyOpen=false;
+  kindsFetch(); pkStock=String(stock); pkCell=cell||null; pkErr=null; pkBusy=false; lotSide='lot'; lotMapSel=null; lotMapQuery=''; lotMapSearchOpen=false; lotMapFilter='all'; lotMapPending=null; lotReportOpen=false; lotYardOpen=false; lotMapKeyOpen=false;
   const show=()=>{ if(!pkStock||route!=='map') return; if(cell) lotFocusCell(cell); else pkFit(); const h=$('#lmCard .lm-card-h'); if(h) h.focus({preventScroll:true}); };
   if(route==='map') render(); else go('map'); setTimeout(show,route==='map'?60:420);
 }
 function pkFit(){ const l=pkSpaces(); if(!l.length||!lotMapCam) return; lotMapFit(); }
 function pkStop(quiet){ if(!pkStock) return; pkStock=null; pkCell=null; pkErr=null; pkBusy=false; if(quiet) return; const c=$('#lmCard'); if(c) c.remove(); if(route==='map'&&$('#lmCam')) lotRedraw(); }
 function pkCardHtml(){
-  const u=lotSideUnits().find(x=>String(x.stock)===pkStock)||{stock:pkStock,model:''}, l=pkSpaces(); let i=l.findIndex(s=>s.cell===pkCell);
-  if(pkCell&&i<0&&!pkBusy){ pkErr=pkErr||'That space was just filled. Pick another.'; pkCell=null; }
+  const u=lotSideUnits().find(x=>String(x.stock)===pkStock)||{stock:pkStock,model:''}, l=pkSpaces(), kind=unitKind(pkStock), rows=lotRowsText(LOT_USED_ROWS); let i=l.findIndex(s=>s.cell===pkCell);
+  if(pkCell&&i<0&&!pkBusy){ pkErr=pkErr||(pkSpaces('').some(s=>s.cell===pkCell)?'This is a used unit, so it goes in the used lanes. Pick another space.':'That space was just filled. Pick another.'); pkCell=null; }
   return `<div class="lm-card pk" id="lmCard" role="region" aria-label="Pick a space"><button class="lm-card-x" onclick="pkStop()" aria-label="Stop picking a space">${svg(I.x)}</button>
     <div class="lm-card-where">Pick a space</div><h3 class="lm-card-h" tabindex="-1">#${esc(pkStock)} · ${esc(pkName(u))}</h3>
     ${l.length?`<div class="pk-step"><button class="lm-iconbtn" onclick="pkStep(-1)" aria-label="Previous open space"${pkBusy?' disabled':''}>${svg(I.chevL)}</button>
-      <span aria-live="polite">${i>=0?`<b>${esc(lotSpotWhere(pkCell))}</b><span class="muted">${i+1} of ${l.length} open spaces</span>`:`<b>${plural(l.length,'open space','open spaces')}</b><span class="muted">Tap one on the map, or use the arrows</span>`}</span>
-      <button class="lm-iconbtn" onclick="pkStep(1)" aria-label="Next open space"${pkBusy?' disabled':''}>${svg(I.chevR)}</button></div>`:'<p class="muted lm-card-line">No open space on the lot right now.</p>'}
+      <span aria-live="polite">${i>=0?`<b>${esc(lotSpotWhere(pkCell))}</b><span class="muted">${l.length===1?`The only open space${kind==='used'?' in the used lanes':''}`:`${i+1} of ${l.length} open spaces${kind==='used'?' in the used lanes':''}`}</span>`:`<b>${plural(l.length,'open space','open spaces')}${kind==='used'?' in the used lanes':''}</b><span class="muted">${kind==='used'?rows+'. ':''}Tap one on the map, or use the arrows</span>`}</span>
+      <button class="lm-iconbtn" onclick="pkStep(1)" aria-label="Next open space"${pkBusy?' disabled':''}>${svg(I.chevR)}</button></div>`:`<p class="muted lm-card-line">${kind==='used'?`No open space in the used lanes (${rows.toLowerCase()}) right now.`:'No open space on the lot right now.'}</p>`}
+    ${l.length&&!kind?`<p class="mv-note pk-hint">${svg(I.alert)} <span>Lot Master can’t tell if this one is new or used. Used units go in ${rows.toLowerCase()}.</span></p>`:''}
     ${pkErr?`<p class="pk-err" role="alert">${esc(pkErr)}</p>`:''}
     ${l.length?`<button class="btn btn-primary pk-go" onclick="pkGo()"${pkBusy||i<0?' disabled':''}>${svg(I.check)} ${pkBusy?'Posting…':pkErr&&i>=0?'Try again':'Put it here'}</button>`:''}</div>`;
 }
 function pkSpaceCardHtml(cell){   // an open space, tapped on its own: who is waiting for one?
-  const us=pkUnits(); if(!us.length||!pkMarks||!pkMarks.has(cell)) return '';
+  const ok=lotUsedCells().has(cell), us=pkUnits().filter(u=>ok||unitKind(u.stock)!=='used'); if(!us.length||!pkMarks||!pkMarks.has(cell)) return '';
   return `<div class="lm-card" id="lmCard" role="region" aria-label="Open space"><button class="lm-card-x" onclick="lotMapSelect(null)" aria-label="Close spot details">${svg(I.x)}</button>
     <div class="lm-card-where">${lotEsc(lotSpotWhere(cell))}</div><h3 class="lm-card-h" tabindex="-1">Open space</h3><p class="muted lm-card-line">Which unit goes here?</p>
     <div class="rp-list pk-list">${us.map(u=>`<button type="button" class="rp-row" onclick="pkStart('${jsq(u.stock)}','${cell}')"><b>#${esc(u.stock)}</b><span>${esc(pkName(u))}</span></button>`).join('')}</div></div>`;
 }
-function pkPaint(focusSel){ const c=$('#lmCard'), box=$('#lmViewport'); if(!box||!pkStock) return; if(c) c.outerHTML=pkCardHtml(); else box.insertAdjacentHTML('beforeend',pkCardHtml());
+function pkPaint(focusSel){ const c=$('#lmCard'), box=$('#lmViewport'); if(!box||!pkStock) return; const flip=c&&c.classList.contains('flip'); if(c) c.outerHTML=pkCardHtml(); else box.insertAdjacentHTML('beforeend',pkCardHtml()); if(flip) $('#lmCard').classList.add('flip');
   document.querySelectorAll('#lmCam .lm-st.sel').forEach(g=>g.classList.remove('sel')); if(pkCell){ const g=document.querySelector(`#lmCam [data-cell="${pkCell}"]`); if(g) g.classList.add('sel'); }
   const f=focusSel&&$(focusSel); if(f) f.focus({preventScroll:true}); }
 function pkSel(cell,focusSel){ if(!pkStock||pkBusy||!pkSpaces().some(s=>s.cell===cell)) return; pkCell=cell; pkErr=null; pkPaint(focusSel||'#lmCard .pk-go'); lotFocusCell(cell); }
 function pkStep(d){ const l=pkSpaces(); if(!l.length||pkBusy) return; const i=l.findIndex(s=>s.cell===pkCell); pkSel(l[i<0?(d>0?0:l.length-1):(i+d+l.length)%l.length].cell,`#lmCard [aria-label="${d>0?'Next':'Previous'} open space"]`); }
 async function pkGo(){
   const stock=pkStock, cell=pkCell, u=pkUnits().find(x=>String(x.stock)===stock); if(!stock||!cell||pkBusy) return;
+  if(!pkSpaces().some(s=>s.cell===cell)){ pkPaint('#lmCard .lm-card-h'); return; }
   if(!u){ pkErr='This unit isn’t waiting for a space anymore.'; pkPaint('#lmCard .pk-go'); return; }
   if(!navigator.onLine){ pkErr='You’re offline. Try again when you have signal.'; pkPaint('#lmCard .pk-go'); return; }
   pkBusy=true; pkErr=null; pkPaint();
@@ -4071,7 +4087,7 @@ async function pkGo(){
 function pkPanelHtml(){ const l=pkUnits(); if(!l.length) return '';
   return `<section class="panel sv-panel" id="svPick"><h2>Needs a space <span class="dl-count">${l.length}</span></h2><p class="muted sv-sub">Here, with no spot on the lot yet. Pick a space and porters get the job.</p>
     ${l.map(u=>`<div class="rq-row"><span class="mv-move-i">${stIcon('lot')}</span><span class="rq-main"><span class="rq-top"><span class="sv-tag">#${esc(u.stock)}</span><b>${esc(pkName(u))}</b></span><span class="muted rq-by">${esc(lotSideWhere(u))}</span></span><span class="rq-acts"><button class="btn" onclick="pkStart('${jsq(u.stock)}')" aria-label="Pick a space for #${esc(u.stock)}">Pick a space</button></span></div>`).join('')}</section>`; }
-Object.assign(window,{pkStart,pkStop,pkStep,pkSel,pkGo,pkOn,pkState});
+Object.assign(window,{pkStart,pkStop,pkStep,pkSel,pkGo,pkOn,pkState,kindsFetch});
 function lotStallSvg(s){
   const st=lotSpotState(s), x=LOT_OX+s.x+1.5, y=LOT_OY+s.y+1.5, w=s.w-3, h=s.h-3, tall=s.tall;
   const status=s.status, marks=s.empty?[]:[st==='away'&&'off',lotNeedsPhotos(s)&&'P',lotNeedsRepair(s)&&'R'].filter(Boolean), req=lotReqsOf(s).length>0;
@@ -4386,8 +4402,11 @@ function lotFocusCell(cell,span,exact){
   const s=lotSpotByCell()[cell]; if(!s) return;
   const x=LOT_OX+s.x+s.w/2, y=LOT_OY+s.y+s.h/2, {w,h}=lotVpSize(), a=w/h, side=w>=700;
   const cw=exact&&span?span:Math.min(lotMapCam.w,span||(side?900:520)), ch=cw/a;
-  lotMapCam=lotCamClamp({x:x-cw*(side?.3:.5),y:y-ch*(side?.5:.3),w:cw,h:ch}); lotCamApply();   // keep the spot clear of the details card
+  lotMapCam=lotCamClamp({x:x-cw*(side?.3:.5),y:y-ch*(side?.5:.3),w:cw,h:ch}); lotCamApply(); lotCardClear(cell);   // keep the spot clear of the details card
 }
+// Beside the map (wide screens) the card sits on the right; a spot in the last lanes can't slide out from under it, so the card moves to the left
+function lotCardClear(cell){ const c=$('#lmCard'), g=document.querySelector(`#lmCam [data-cell="${cell}"]`); if(!c||!g||lotVpSize().w<700) return;
+  c.classList.remove('flip'); const a=c.getBoundingClientRect(), b=g.getBoundingClientRect(); if(b.right>a.left&&b.left<a.right&&b.bottom>a.top-14&&b.top<a.bottom+14) c.classList.add('flip'); }
 function lotMapSelect(cell,opts){
   if(pkStock){ if(cell) pkSel(cell); return; }   // picking a space: only the open ones answer
   const prev=lotMapSel; lotMapSel=cell;
@@ -4397,7 +4416,7 @@ function lotMapSelect(cell,opts){
   if(cell){
     const g=document.querySelector(`#lmCam [data-cell="${cell}"]`); if(g) g.classList.add('sel');
     box.insertAdjacentHTML('beforeend',lotSpotCardHtml(cell));
-    if(opts&&opts.focus) lotFocusCell(cell);
+    if(opts&&opts.focus) lotFocusCell(cell); else lotCardClear(cell);
     const h=$('#lmCard .lm-card-h'); if(h) h.focus({preventScroll:true});
   } else if(prev){ const g=document.querySelector(`#lmCam [data-cell="${prev}"]`); if(g) g.focus({preventScroll:true}); }
 }
@@ -8426,7 +8445,7 @@ function dealPickupSoon(d){ if(!d.pickup_at||!dealActive(d)) return false; const
 /* ---- loading and live updates ---- */
 function dealsStart(){
   if(!supabaseClient||!authUser) return;
-  lmRoleFetch(); lmMaintFetch(); pushCheck(); alStart(); qhFetch(); lmSandboxSave(); dealsFetch(); movesFetch(); reqFetch(); vinsFetch(); nuFetch(); if(!lmLive) liveFetch(); lmRefreshAt=Date.now();
+  lmRoleFetch(); lmMaintFetch(); pushCheck(); alStart(); qhFetch(); lmSandboxSave(); dealsFetch(); movesFetch(); reqFetch(); vinsFetch(); nuFetch(); kindsFetch(); if(!lmLive) liveFetch(); lmRefreshAt=Date.now();
   clearInterval(dealsTimer);
   dealsTimer=setInterval(()=>{ if(document.visibilityState==='visible') lmRefreshAll(); },LM_REFRESH_MS);   // safety net for a dropped live connection
   if(!dealsStart._vis){ dealsStart._vis=true; document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&authUser&&Date.now()-lmRefreshAt>5000) lmRefreshAll(); }); }
@@ -8450,7 +8469,7 @@ function dealsStart(){
   }
 }
 const LM_REFRESH_MS=30000; let lmRefreshAt=0;
-function lmRefreshAll(){ lmRefreshAt=Date.now(); lmRoleFetch(); lmMaintFetch(); alFetch(); if(lmIsAdmin()&&route==='settings'){ lmTeamFetch(); intakeFetch(); } dealsFetch(); movesFetch(); reqFetch(); nuFetch(); lotsoHealthFetch(); if(Date.now()-lmLiveAt>30*60000) liveFetch(); }
+function lmRefreshAll(){ lmRefreshAt=Date.now(); lmRoleFetch(); lmMaintFetch(); alFetch(); if(lmIsAdmin()&&route==='settings'){ lmTeamFetch(); intakeFetch(); } dealsFetch(); movesFetch(); reqFetch(); nuFetch(); lotsoHealthFetch(); kindsFetch(); if(Date.now()-lmLiveAt>30*60000) liveFetch(); }
 Object.assign(window,{lmRefreshAll,lmSandboxSave});
 function dealsStop(){
   clearInterval(dealsTimer); dealsTimer=null;
