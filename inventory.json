@@ -52,7 +52,10 @@
         "Leather sleeper sofa and theater seats",
         "23 cu ft residential fridge | Dishwasher, coffee bar",
         "Convertible dining table | Exterior TV, quad-step entry"
-      ]
+      ],
+      "specs": {
+        "slides": 4
+      }
     },
     {
       "id": "alliance-avenue-fifth-wheel-32rls",
@@ -80,7 +83,8 @@
         "gvwr": 13995,
         "fresh": 98,
         "gray": 106,
-        "black": 53
+        "black": 53,
+        "slides": 3
       }
     },
     {
@@ -107,7 +111,8 @@
       "specs": {
         "fresh": 98,
         "gray": 106,
-        "black": 53
+        "black": 53,
+        "slides": 3
       }
     },
     {
@@ -136,7 +141,8 @@
         "gvwr": 14995,
         "fresh": 98,
         "gray": 106,
-        "black": 53
+        "black": 53,
+        "slides": 3
       }
     },
     {
@@ -165,7 +171,8 @@
         "gvwr": 15995,
         "fresh": 98,
         "gray": 106,
-        "black": 106
+        "black": 106,
+        "slides": 2
       }
     },
     {
@@ -194,7 +201,8 @@
         "gvwr": 15995,
         "fresh": 98,
         "gray": 106,
-        "black": 53
+        "black": 53,
+        "slides": 3
       }
     },
     {
@@ -217,7 +225,10 @@
         "Floating dinette | Movable ottoman with storage",
         "Fireplace | 50\" TV with hidden storage",
         "Olympic queen | 66\"×80\", hutch by the door"
-      ]
+      ],
+      "specs": {
+        "slides": 2
+      }
     },
     {
       "id": "alliance-avenue-travel-trailer-332rl",
@@ -245,7 +256,8 @@
         "gvwr": 11950,
         "fresh": 71,
         "gray": 106,
-        "black": 53
+        "black": 53,
+        "slides": 3
       }
     },
     {
@@ -274,7 +286,8 @@
         "gvwr": 11950,
         "fresh": 71,
         "gray": 106,
-        "black": 53
+        "black": 53,
+        "slides": 3
       }
     },
     {
@@ -303,7 +316,8 @@
         "gvwr": 10995,
         "fresh": 48,
         "gray": 106,
-        "black": 53
+        "black": 53,
+        "slides": 1
       }
     },
     {
@@ -332,7 +346,8 @@
         "gvwr": 10995,
         "fresh": 48,
         "gray": 106,
-        "black": 53
+        "black": 53,
+        "slides": 2
       }
     },
     {
@@ -361,7 +376,8 @@
         "gvwr": 11495,
         "fresh": 48,
         "gray": 106,
-        "black": 53
+        "black": 53,
+        "slides": 1
       }
     },
     {
@@ -390,7 +406,8 @@
         "gvwr": 11495,
         "fresh": 48,
         "gray": 106,
-        "black": 53
+        "black": 53,
+        "slides": 2
       }
     },
     {
@@ -419,7 +436,8 @@
         "gvwr": 11895,
         "fresh": 48,
         "gray": 106,
-        "black": 53
+        "black": 53,
+        "slides": 2
       }
     },
     {
@@ -448,7 +466,8 @@
         "gvwr": 11895,
         "fresh": 48,
         "gray": 106,
-        "black": 53
+        "black": 53,
+        "slides": 1
       }
     },
     {
@@ -477,7 +496,8 @@
         "gvwr": 11995,
         "fresh": 48,
         "gray": 106,
-        "black": 53
+        "black": 53,
+        "slides": 2
       }
     },
     {
@@ -506,7 +526,8 @@
         "gvwr": 8450,
         "fresh": 45,
         "gray": 90,
-        "black": 45
+        "black": 45,
+        "slides": 1
       }
     },
     {
@@ -532,7 +553,8 @@
       "specs": {
         "fresh": 45,
         "gray": 90,
-        "black": 45
+        "black": 45,
+        "slides": 2
       }
     },
     {
@@ -561,7 +583,8 @@
         "gvwr": 8250,
         "fresh": 45,
         "gray": 90,
-        "black": 45
+        "black": 45,
+        "slides": 1
       }
     },
     {
@@ -590,7 +613,8 @@
         "gvwr": 9250,
         "fresh": 45,
         "gray": 90,
-        "black": 45
+        "black": 45,
+        "slides": 2
       }
     },
     {
@@ -619,7 +643,8 @@
         "gvwr": 8850,
         "fresh": 45,
         "gray": 90,
-        "black": 45
+        "black": 45,
+        "slides": 1
       }
     },
     {
@@ -648,7 +673,8 @@
         "gvwr": 9450,
         "fresh": 45,
         "gray": 90,
-        "black": 45
+        "black": 45,
+        "slides": 2
       }
     },
     {
@@ -677,7 +703,8 @@
         "gvwr": 9250,
         "fresh": 45,
         "gray": 82,
-        "black": 45
+        "black": 45,
+        "slides": 1
       }
     },
     {
@@ -706,7 +733,8 @@
         "gvwr": 9450,
         "fresh": 45,
         "gray": 90,
-        "black": 45
+        "black": 45,
+        "slides": 2
       }
     },
     {
@@ -735,7 +763,8 @@
         "gvwr": 10450,
         "fresh": 45,
         "gray": 90,
-        "black": 45
+        "black": 45,
+        "slides": 2
       }
     },
     {
@@ -764,7 +793,8 @@
         "gvwr": 7450,
         "fresh": 45,
         "gray": 45,
-        "black": 45
+        "black": 45,
+        "slides": 1
       }
     },
     {
@@ -791,7 +821,8 @@
       "specs": {
         "fresh": 45,
         "gray": 82,
-        "black": 45
+        "black": 45,
+        "slides": 2
       }
     },
     {
@@ -820,7 +851,8 @@
         "gvwr": 7450,
         "fresh": 45,
         "gray": 74,
-        "black": 45
+        "black": 45,
+        "slides": 1
       }
     },
     {
@@ -849,7 +881,8 @@
         "gvwr": 8450,
         "fresh": 45,
         "gray": 82,
-        "black": 45
+        "black": 45,
+        "slides": 1
       }
     },
     {
@@ -878,7 +911,8 @@
         "gvwr": 8450,
         "fresh": 45,
         "gray": 82,
-        "black": 45
+        "black": 45,
+        "slides": 1
       }
     },
     {
@@ -907,7 +941,8 @@
         "gvwr": 8450,
         "fresh": 45,
         "gray": 82,
-        "black": 45
+        "black": 45,
+        "slides": 1
       }
     },
     {
@@ -952,7 +987,8 @@
         "gvwr": 16000,
         "fresh": 98,
         "gray": 106,
-        "black": 53
+        "black": 53,
+        "slides": 3
       }
     },
     {
@@ -981,7 +1017,8 @@
         "gvwr": 16000,
         "fresh": 98,
         "gray": 106,
-        "black": 53
+        "black": 53,
+        "slides": 3
       }
     },
     {
@@ -1010,7 +1047,8 @@
         "gvwr": 16500,
         "fresh": 98,
         "gray": 106,
-        "black": 53
+        "black": 53,
+        "slides": 3
       }
     },
     {
@@ -1038,7 +1076,8 @@
         "gvwr": 18000,
         "fresh": 98,
         "gray": 106,
-        "black": 106
+        "black": 106,
+        "slides": 3
       }
     },
     {
@@ -1067,7 +1106,8 @@
         "gvwr": 18000,
         "fresh": 98,
         "gray": 106,
-        "black": 53
+        "black": 53,
+        "slides": 5
       }
     },
     {
@@ -1096,7 +1136,8 @@
         "gvwr": 18000,
         "fresh": 98,
         "gray": 106,
-        "black": 106
+        "black": 106,
+        "slides": 4
       }
     },
     {
@@ -1125,7 +1166,8 @@
         "gvwr": 19000,
         "fresh": 98,
         "gray": 106,
-        "black": 53
+        "black": 53,
+        "slides": 5
       }
     },
     {
@@ -1154,7 +1196,8 @@
         "gvwr": 19000,
         "fresh": 98,
         "gray": 106,
-        "black": 53
+        "black": 53,
+        "slides": 4
       }
     },
     {
@@ -1183,7 +1226,8 @@
         "gvwr": 18000,
         "fresh": 98,
         "gray": 159,
-        "black": 106
+        "black": 106,
+        "slides": 4
       }
     },
     {
@@ -1204,7 +1248,8 @@
         "gvwr": 21000,
         "fresh": 98,
         "gray": 106,
-        "black": 106
+        "black": 106,
+        "slides": 3
       },
       "keyFeatures": [
         "14' garage | Two 60\" Happijac roll-over sofas, 60\"×88\" bed above",
@@ -1234,7 +1279,10 @@
         "Kitchen island | Dishwasher, 18.6 cu ft fridge",
         "Trundle bed sofa | Faces the entertainment wall",
         "Two entry doors"
-      ]
+      ],
+      "specs": {
+        "slides": 2
+      }
     },
     {
       "id": "grand-design-imagine-2300mk",
@@ -2377,7 +2425,10 @@
         "Induction cooktop | 12V fridge",
         "Washer/dryer combo prep | Plus a separate dryer prep",
         "40\" exterior TV | Optional"
-      ]
+      ],
+      "specs": {
+        "slides": 2
+      }
     },
     {
       "id": "grand-design-lineage-series-f-31zw",
@@ -2398,7 +2449,10 @@
         "Washer/dryer prep",
         "Full rear wardrobe",
         "40\" exterior TV | Optional"
-      ]
+      ],
+      "specs": {
+        "slides": 2
+      }
     },
     {
       "id": "grand-design-lineage-series-f-31zw5",
@@ -2410,7 +2464,10 @@
       "price": null,
       "weight": null,
       "length": "33' 9\"",
-      "status": "A"
+      "status": "A",
+      "specs": {
+        "slides": 2
+      }
     },
     {
       "id": "grand-design-lineage-series-m-25fw",
@@ -2432,7 +2489,10 @@
         "Booth dinette | Optional",
         "Full rear wardrobe",
         "40\" exterior TV | Optional"
-      ]
+      ],
+      "specs": {
+        "slides": 1
+      }
     },
     {
       "id": "grand-design-lineage-series-m-25tk",
@@ -2453,7 +2513,10 @@
         "Booth dinette | Optional",
         "10 cu ft fridge | Plus pantry",
         "40\" exterior TV | Optional"
-      ]
+      ],
+      "specs": {
+        "slides": 1
+      }
     },
     {
       "id": "grand-design-lineage-series-vt-lvt1",
@@ -2498,7 +2561,10 @@
         "Lagun table | Swivels by the cab seats",
         "Undermount cooktop | 5 cu ft fridge",
         "Swing-arm TV"
-      ]
+      ],
+      "specs": {
+        "slides": 0
+      }
     },
     {
       "id": "grand-design-lineage-series-vp-lvp2",
@@ -2519,7 +2585,10 @@
         "Lagun table | Swivels by the cab seats",
         "Undermount cooktop | 5 cu ft fridge",
         "Swing-arm TV"
-      ]
+      ],
+      "specs": {
+        "slides": 0
+      }
     },
     {
       "id": "grand-design-momentum-g-class-320g",
