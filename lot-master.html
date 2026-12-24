@@ -8116,7 +8116,7 @@ function setAccountHtml(){
     <div class="panel-pad">
       <div class="field"><label for="setName">Your name</label><input id="setName" type="text" maxlength="40" autocomplete="name" autocapitalize="words" placeholder="e.g. Alex" value="${esc(state.settings.userName||'')}" onchange="setRepName(this.value)">
         <p class="muted" style="font-size:12px;margin:6px 0 0">${authUser?'Saved to your account — it follows you to any device you sign in on.':'Shown on your dashboard.'}</p></div>
-      ${lmIsAdmin()?'':`<div class="field"><span class="dl-lab">Your role</span><p class="role-mine">${esc(ROLE_LABEL[r])}</p><p class="muted" style="font-size:12.5px;margin:4px 0 0">${LM_ROLE_WHAT[r]} Ask Taylor to change it.</p></div>`}
+      ${lmIsAdmin()?'':`<div class="field"><span class="dl-lab">Your role</span><p class="role-mine">${esc(ROLE_LABEL[r])}</p><p class="muted" style="font-size:12.5px;margin:4px 0 0">${LM_ROLE_WHAT[r]} Ask an Admin to change it.</p></div>`}
       ${!authReady ? `<p class="muted" style="font-size:13px">Checking session…</p>` :
         (!supabaseClient && storedAuthEmail()) ? `
         <p style="font-size:13.5px;margin:0 0 4px">Signed in as <b>${esc(storedAuthEmail())}</b></p>
@@ -9258,13 +9258,35 @@ async function lmRoleFetch(){
   if(!supabaseClient||!authUser||lmRoleBusy) return; lmRoleBusy=true;
   try{
     const em=String(authUser.email||'').trim().toLowerCase();
-    const {data,error}=await supabaseClient.from('employees').select('role').eq('email',em).maybeSingle(); if(error) throw error;
-    const r=(data&&data.role)||'none';
+    const ask=async()=>{ const {data,error}=await supabaseClient.from('employees').select('role').eq('email',em).maybeSingle(); if(error) throw error; return (data&&data.role)||'none'; };
+    let r=await ask();
+    if(r==='none'&&state.settings.myRoleFor===em&&lmMyRole()&&lmMyRole()!=='none'){   // had a role here before: taken off the list. Ask twice, so one odd answer erases nothing.
+      await new Promise(f=>setTimeout(f,1500)); r=await ask(); if(!authUser||String(authUser.email||'').trim().toLowerCase()!==em) return;
+      if(r==='none'){ await lmAccessEnded(); return; }
+    }
     if(r!==state.settings.myRole||state.settings.myRoleFor!==em){ state.settings.myRole=r; state.settings.myRoleFor=em; saveState(); render(); if(r==='admin') lmTeamFetch(); alFetch(); qhFetch(); }
   }catch(_){ if(lmRoleGate()==='loading'){ lmRoleErr=true; render(); } }
   finally{ lmRoleBusy=false; }
 }
 let lmRoleErr=false;
+/* Taken off the team list (24 Dec): what the phone saved about work goes (deals, customer names, prices, stock #s, VINs, the Map), then
+   the person is signed out. Study progress stays. It all loads again if they're added back and sign in. */
+function lmEraseWork(){
+  state.deals={list:[],events:[],changes:[],fetchedAt:0,seenAt:null};
+  for(const u of state.units||[]){ if(u.seed) for(const k of LIVE_KEYS) u[k]=''; }
+  state.usedUnits=[]; state.lotLayout=null; state.lotPresence={map:{}}; for(const k of ['lotLive','lotSbx','unitKinds','areaSeen']) delete state[k];
+  lmLive=null; lmLiveAt=0; lmVins=new Map(); mvMoves=[]; rqList=[]; lrList=[]; lrUrls.clear(); for(const k in lrDrafts) delete lrDrafts[k]; nuMarks=[]; nuOrder=null; lmPend=[]; lmPendV++; lotNextMemo=null;
+  lmTeam=null; lmIntake=null; alRows=null; for(const k in lmLast) delete lmLast[k];
+}
+async function lmAccessEnded(){
+  try{ closeZoom(); closeBrochure(); }catch(_){ }
+  $('#modalBack').classList.remove('show'); $('#modalBox').innerHTML=''; $('#modalBox').setAttribute('aria-label','Details'); dealOpenId=null; dealDraft=null; detailId=null;   // whatever was open
+  lmEraseWork(); saveState(); clearTimeout(saveTimer); if(storageOK&&db) await idbPut('app','state',JSON.parse(JSON.stringify(state))).catch(()=>{});   // on disk now, not in half a second
+  await pushForget();
+  try{ const {error}=await supabaseClient.auth.signOut(); if(error) await supabaseClient.auth.signOut({scope:'local'}); }catch(_){ }
+  authUser=null; for(const k of ['myRole','myRoleFor','dealRole']) delete state.settings[k]; qhPrefs=null; qhErr=''; lmRoleErr=false; saveState();
+  gateMode='signin'; gateNotice='Your work email is no longer on the team list, so Lot Master signed you out. If that’s a mistake, ask an Admin to add you back, then sign in.'; render();
+}
 // Request access: an access note to Taylor through the feedback channel (emailed to feedback@lotmaster.pro)
 let lmAccessErr='';
 async function lmRequestAccess(btn){
@@ -9275,7 +9297,7 @@ async function lmRequestAccess(btn){
     const r=await fetch(`${SUPABASE_URL}/functions/v1/send-feedback`,{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+tok},
       body:JSON.stringify({kind:'missing',message:`Access request: ${nm} (${em}) signed in but isn’t on the team list. Add them in Settings → Team with their role.`,context:fbContext()})});
     const out=await r.json().catch(()=>({})); if(!r.ok||!out.ok) throw new Error(out.error||`Couldn’t send (error ${r.status}). Try again.`);
-    state.settings.accessAskedFor=em; saveState(); toast('Request sent to Taylor','ok');
+    state.settings.accessAskedFor=em; saveState(); toast('Request sent to an Admin','ok');
   }catch(e){ lmAccessErr=(e&&e.message)||'Couldn’t send. Try again.'; }
   finally{ render(); }
 }
@@ -9284,7 +9306,7 @@ function roleGateHtml(g){
   const none=g==='none', asked=!!(authUser&&state.settings.accessAskedFor===String(authUser.email||'').toLowerCase());
   return `<section class="panel role-gate" role="status"><div class="panel-pad">
     <h2>${none?'Your role isn’t set up yet':'Checking your role…'}</h2>
-    <p class="muted">${none?(asked?'Request sent. Lot Master opens to your tabs as soon as Taylor adds you.':'Request access, and Taylor adds you to the team list. Then Lot Master opens to your tabs.'):(lmRoleErr?'Lot Master needs a connection the first time to find your role. Check your signal, then try again.':'One moment while Lot Master finds your role.')}</p>
+    <p class="muted">${none?(asked?'Request sent. Lot Master opens to your tabs as soon as an Admin adds you.':'Request access, and an Admin will add you to the team list. Then Lot Master opens to your tabs.'):(lmRoleErr?'Lot Master needs a connection the first time to find your role. Check your signal, then try again.':'One moment while Lot Master finds your role.')}</p>
     ${none&&lmAccessErr?`<p class="tm-err" role="alert">${esc(lmAccessErr)}</p>`:''}
     <div class="role-gate-acts">${none&&!asked?`<button class="btn btn-primary" onclick="lmRequestAccess(this)">Request access</button><button class="btn" onclick="lmRoleFetch()">Check again</button>`
       :`<button class="btn btn-primary" onclick="lmRoleErr=false;lmRoleFetch();render()">Check again</button>`}
@@ -11180,7 +11202,7 @@ function authFriendlyError(err){
   if(code==='invalid_credentials'||/invalid login credentials/.test(m)) return 'That email and password don’t match.';
   if(code==='weak_password'||/password should be|password is too/.test(m)) return 'Choose a longer password (at least 8 characters).';
   if(code==='email_address_invalid'||/invalid.*email|email.*invalid/.test(m)) return 'Check the email address.';
-  if(/not authorized|email address not authorized/.test(m)) return 'Sign-up email can’t be sent to that address yet. Ask Taylor to finish the email setup.';
+  if(/not authorized|email address not authorized/.test(m)) return 'Sign-up email can’t be sent to that address yet. Ask an Admin to finish the email setup.';
   return (err&&err.message)||'Something went wrong. Try again.';
 }
 let authPendingPw='';   // the password just chosen at sign-up, in memory only (never saved): see authVerifyCode
