@@ -1842,9 +1842,11 @@ button.lr-ph{cursor:zoom-in}
 .lr-mail dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .lr-mail dt{color:var(--muted);font-size:13px}
 .lr-mail dd{margin:0}
-.lr-body{margin:10px 0 0;white-space:pre-wrap;line-height:1.45}
-.lr-att{display:flex;align-items:center;gap:6px;margin:8px 0 0;font-size:13px}
-.lr-att svg{width:15px;height:15px}
+.lr-body{margin:10px 0 0;line-height:1.45}
+.lr-body p{margin:0}
+.lr-body ul{margin:6px 0 0;padding-left:20px}
+.lr-body li{margin:2px 0}
+.lr-pre{white-space:pre-wrap}
 .lr-foot{font-size:12.5px;margin:8px 0 0}
 .lr-open{margin-top:16px;padding:12px 14px 2px;border-radius:12px;background:var(--clay-soft)}
 .lr-open h3{font-size:13px;margin:0}
@@ -10763,8 +10765,8 @@ function lrClose(){ if(lrBusy) return; $('#modalBack').classList.remove('show');
 function lrRefresh(focusSel){ const box=$('#modalBox'); if(!box||!lrIsOpen()) return; const top=box.scrollTop; box.innerHTML=lrHtml(); hydrateImages(box); box.scrollTop=top; const f=focusSel&&box.querySelector(focusSel); if(f) f.focus({preventScroll:true}); }
 function lrMailHtml(){
   const d=lrDraft(), test=lrMode()!=='live'||d.practice, why=d.reason.trim();
-  return `<div class="lr-mail"><dl><dt>From</dt><dd>${esc(dealMyName())} <span class="muted">${LR_FROM}</span></dd><dt>To</dt><dd>${esc(test?dealMyEmail():LR_TO)}</dd><dt>Subject</dt><dd>${test?'[Test] ':''}#${esc(lrStock)} ${esc(lrUnitName(lrStock))}</dd></dl>
-    <p class="lr-body">${esc(dealMyName())} submitted a Repair Request for: ${why?esc(why):'<span class="muted">what needs repair</span>'}</p>${d.photos.length?`<p class="muted lr-att">${svg(I.img)} ${plural(d.photos.length,'photo attached','photos attached')}</p>`:''}</div>
+  return `<div class="lr-mail"><dl><dt>From</dt><dd>Lot Repair Request from ${esc(dealMyName())} <span class="muted">${LR_FROM}</span></dd><dt>To</dt><dd>${esc(test?dealMyEmail():LR_TO)}</dd><dt>Subject</dt><dd>${test?'[Test] ':''}#${esc(lrStock)} ${esc(lrUnitName(lrStock))}</dd></dl>
+    <div class="lr-body"><p>${esc(dealMyName())} submitted a Repair Request:</p><ul><li><b>Unit:</b> #${esc(lrStock)} ${esc(lrUnitName(lrStock))}</li><li><b>Issue:</b> ${why?`<span class="lr-pre">${esc(why)}</span>`:'<span class="muted">what needs repair</span>'}</li><li><b>Photos:</b> ${d.photos.length?`${d.photos.length} attached`:'None'}</li></ul></div></div>
     <p class="muted lr-foot">${test?'This is a test: the email goes only to you.':'Replies go to '+esc(dealMyEmail())+'.'} The unit gets its R as soon as this sends.</p>`;
 }
 function lrType(v){ lrDraft().reason=v; const m=$('#lrMail'); if(m) m.innerHTML=lrMailHtml(); }
