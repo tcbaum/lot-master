@@ -3570,7 +3570,7 @@ async function syncLotPresence(){
       const changed=JSON.stringify((state.lotPresence||{}).map||{})!==JSON.stringify(map);
       state.lotPresence={map, mapModified:(meta&&meta[0]&&meta[0].file_modified)||null, checkedAt:Date.now()};
       saveState();
-      if(changed&&(route==='dashboard'||route==='browse')&&!$('#modalBack.show')) render();
+      if(changed&&(route==='dashboard'||route==='browse')){ if(lmDialogOpen()) lmLater(); else render(); }
     }
     try{   // the Map tab's spot layout (same sync, separate table); missing table or offline = keep the last copy
       const lay=await get(`lot_map_layout?select=layout,synced_at,file_modified&id=eq.${row}`);
@@ -3587,7 +3587,7 @@ async function syncLotPresence(){
         state.lotLayout={layout:row.layout, syncedAt:row.synced_at||null, fileModified:row.file_modified||null};
         saveState();
         if(route==='map'){ if(!$('#lotmap')) render(); else if(lchanged&&lotSouthOn()) lotSouthRefresh(); else if(lchanged){ lotRedraw(); const y=$('#lmYard'); if(y&&lotYardOpen) y.innerHTML=lotYardHtml(); } }
-        else if(lchanged&&route==='move'&&!mvIsOpen()&&!(document.activeElement&&document.activeElement.id==='mvq')) render();
+        else if(lchanged) opsRerender();
         if(lchanged&&mvIsOpen()&&mvStep==='sent') mvRefresh();
       }
     }catch(_){}
@@ -3615,7 +3615,7 @@ function startLotPresence(){
    along the north with the entrance above sheet columns AA-AB. */
 const LOT_OX=86, LOT_OY=92;                                  // room for CR 207 (west) and the road (north)
 const LOT_STATUS={   // sheet fill colors (its own legend)
-  sold:{label:'Sold, replace with stock # posted',short:'Sold'},
+  sold:{label:'Sold',short:'Sold'},   // the sheet's own words are "Sold, replace with stock # posted": lotStatusLabel says what's really there
   out:{label:'Out of stock / not in inventory',short:'Not in stock'},
   parts:{label:'Holding for parts warranty',short:'Parts hold'},
   repair:{label:'Pulled for repair',short:'Repair'},
@@ -3852,7 +3852,7 @@ function lotNextPlan(){   // used units are never suggested: they aren't replace
   const taken=new Set();
   for(const g of gaps){ const list=pool.filter(u=>u.key===lotModelKey(g.s.model)), next=g.ok?null:list.find(u=>!taken.has(u.stock))||null; if(next) taken.add(next.stock);
     out.set(g.s.cell,{cell:g.s.cell,model:lotFixModel(g.s.model),sold:g.sold,next,list,ok:g.ok}); }
-  lotNextMemo={L,ds,mv:mvMoves,t:Date.now(),out}; return out;
+  lotNextMemo={L,ds,mv:mvMoves,t:Date.now(),out,pool,taken}; return out;
 }
 function lotNextOf(cell){ return lmRole()==='porter'?null:lotNextPlan().get(cell)||null; }
 const rpCan=()=>!!lmSandbox()&&(lmRole()==='service'||(lmIsAdmin()&&lmRole()!=='porter'));   // Sandbox only until the live lot moves over
@@ -3870,7 +3870,12 @@ function lotAllSpots(){
   const l=lotLayout(); if(!l) return []; if(lmRawDepth||!l.spots.some(s=>lotUsedFreed(s)||lotNewGone(s))) return l.spots;
   return l.spots.map(s=>lotNewGone(s)?Object.assign({},s,{belongs:null,stock:null,onSpot:false,reserved:true,status:null,todo:[],note:'',track:null,soldFrom:String(s.belongs)}):lotUsedFreed(s)?{cell:s.cell,c:s.c,r:s.r,x:s.x,y:s.y,w:s.w,h:s.h,tall:s.tall,todo:[],empty:true}:s);
 }
-function lotStatusLabel(s){ const hit=s.status==='sold'&&lotUnitFor(s.belongs); return hit&&hit.kind==='used'?'Sold':LOT_STATUS[s.status].label; }   // used units aren't replaced
+// A sold new unit still on its spot: a duplicate is only mentioned when there is one that no other spot is waiting for (26 Dec)
+function lotStatusLabel(s){
+  if(s.status!=='sold'||lmRole()==='porter'||unitKind(s.belongs)==='used') return LOT_STATUS[s.status].label;
+  lotNextPlan(); const m=lotNextMemo, u=lotLayout()&&m?m.pool.find(x=>x.key===lotModelKey(s.model)&&x.stock!==String(s.belongs)&&!m.taken.has(x.stock)):null;
+  return u?`Sold, duplicate ${u.otw?'on order':'in stock'}`:'Sold';
+}
 function lotSpots(){ return lotAllSpots().filter(s=>!s.empty); }
 function lotSpotByCell(){ const m={}; for(const s of lotAllSpots()) m[s.cell]=s; for(const s of lotYardSpots()) m[s.cell]=s; return m; }
 // The service yard below the lot (sheet rows 47+): each area's spots, drawn where the sheet puts them. Kept out of
@@ -4498,6 +4503,15 @@ function lotRedraw(){
   const sp=lotSpots().filter(s=>!s.empty);
   document.querySelectorAll('.lm-filters .chip').forEach(b=>{ const k=(b.getAttribute('onclick').match(/'(\w+)'/)||[])[1], on=k===lotMapFilter; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on);
     const n=b.querySelector('.lm-n'); if(n) n.textContent=sp.filter(s=>lotInFilter(s,k)).length; });
+  lotCardRefresh();
+}
+// The open spot's card says the same as the map under it (it used to keep what it said when it was opened).
+function lotCardRefresh(){
+  const c=$('#lmCard'); if(!c||!lotMapSel||pkStock||c.classList.contains('pk')) return;
+  const html=lotSpotCardHtml(lotMapSel), t=document.createElement('template'); t.innerHTML=html.trim(); const n=t.content.firstElementChild;
+  if(!n||n.outerHTML===c.outerHTML) return;
+  const had=c.contains(document.activeElement), top=c.scrollTop; n.style.cssText=c.style.cssText; c.replaceWith(n); n.scrollTop=top;
+  if(had){ const h=n.querySelector('.lm-card-h'); if(h) h.focus({preventScroll:true}); }
 }
 // The map box takes exactly the height left between the filters and the bottom nav, so the screen never scrolls.
 function lotSizeViewport(){
@@ -4738,7 +4752,7 @@ async function liveFetch(){
     if(JSON.stringify(state.usedUnits||[])!==JSON.stringify(d.usedUnits||[])){ state.usedUnits=d.usedUnits||[]; changed=true; }
     if(changed) saveState();
   }
-  if(changed&&(route==='dashboard'||route==='browse')&&!$('#modalBack.show')) render();
+  if(changed&&(route==='dashboard'||route==='browse')){ if(lmDialogOpen()) lmLater(); else render(); }
   return true;
 }
 let ghSyncStatus={ lastSyncAt:null, lastError:null, unitCount:0 };
@@ -7815,6 +7829,21 @@ function zbApplyPages(pages){
 }
 window.zbGo=zbGo;
 
+/* ---------- Catching up behind a dialog (26 Dec) ----------
+   New data doesn't redraw the page while a sheet is open over it. Whoever skips that redraw calls lmLater(); when the sheet
+   closes, the page is drawn once with the newest data. Wired before the focus code, so focus lands on the fresh card. */
+let lmStale=false;
+const lmDialogOpen=()=>{ const b=$('#modalBack'); return !!(b&&b.classList.contains('show')); };
+function lmLater(){ lmStale=true; }
+function lmMapRepaint(){ if(route!=='map') return; if(!$('#lotmap')) render(); else if(lotSouthOn()) lotSouthRefresh(); else lotRedraw(); }
+function lmCatchUp(){
+  if(!lmStale||lmDialogOpen()) return; lmStale=false;
+  if(route==='map') lmMapRepaint();
+  else if(['deals','move','dashboard','browse'].includes(route)){ const sc=appScroller(), top=sc.scrollTop; render(); sc.scrollTop=top; }
+}
+if('MutationObserver' in window) new MutationObserver(lmCatchUp).observe(document.getElementById('modalBack'),{attributes:true,attributeFilter:['class']});
+Object.assign(window,{lmLater,lmCatchUp});
+
 /* ---------- Dialog focus: page behind is inert while any overlay is open ----------
    The detail sheet, brochure and zoom layers are opened from many places, so this watches their "show" class instead
    of hooking every opener: while one is open, .app and the bottom nav are inert (Tab, taps and screen readers stay
@@ -8452,7 +8481,7 @@ const DEAL_FIELDS=[   // what a change request compares, in the order the summar
   ['customer','Customer'],['pickup_at','Pick-up'],['pickup_note','Pick-up note'],['signed','Signed'],['signed_date','Signed on'],
   ['need_keys','Keys'],['down_payment','Down payment'],['down_status','Down payment status'],['owed','Owed'],
   ['trade','Trade'],['trade_stock','Trade stock #'],['tow_vehicle','Tow vehicle'],['notes','Notes']];
-let dealOpenId=null, dealMode='view', dealDraft=null, dealBusy=false, dealsTimer=null, dealsChannel=null, dealsFetching=false, dealsRefetch=false;
+let dealOpenId=null, dealMode='view', dealDraft=null, dealBase=null, dealBusy=false, dealsTimer=null, dealsChannel=null, dealsFetching=false, dealsRefetch=false;
 let dealsListTab='active', dealConfirmCancel=false, dealConfirmDiscard=false, dealErr=null, dealFieldErr=null, dealFilled=new Set();
 function dealsState(){ if(!state.deals||typeof state.deals!=='object') state.deals={list:[],events:[],changes:[],fetchedAt:0,seenAt:null}; return state.deals; }
 function dealRole(){ return lmRole()==='service'?'service':'sales'; }
@@ -8475,6 +8504,10 @@ function dealMyEmail(){ return String((authUser&&authUser.email)||storedAuthEmai
 // A deal is yours by account, or by work email when it was assigned to you before you signed up.
 function dealMine(d){ return !!(d&&((d.rep_id&&d.rep_id===dealMe())||(d.rep_email&&dealMyEmail()&&String(d.rep_email).toLowerCase()===dealMyEmail()))); }
 function dealHasRep(d){ return !!(d&&(d.rep_id||d.rep_email||d.rep_name)); }
+// Sales, Service and Admin can edit any deal's details, delivered ones too (26 Dec). Porters can't, and neither can a deal that fell through.
+function dealCanEdit(d){ return !!d&&['sales','service'].includes(lmRole())&&d.stage!=='cancelled'; }
+// Saved as is, with nothing for service to check off: service's own edits, and fixes to a finished deal.
+function dealEditDirect(d){ return (dealRole()==='service'&&!dealMine(d))||!dealActive(d); }
 function dealById(id){ return dealsState().list.find(d=>d.id===id)||null; }
 function dealForStock(stock){ const s=String(stock||'').replace(/\D/g,''); return s?dealsState().list.find(d=>dealActive(d)&&String(d.stock)===s)||null:null; }
 function dealOpenChanges(d){ return dealsState().changes.filter(c=>c.deal_id===d.id&&c.status!=='done'); }
@@ -8578,7 +8611,9 @@ function dealsRefresh(){
   renderNav();
   if(dealIsOpen()&&dealMode==='view') dealRefreshSheet();
   if(mvIsOpen()&&mvStep==='sent') mvRefresh();   // the "Deal moved to…" step
-  if((route==='deals'||route==='move'||(route==='dashboard'&&lmRole()==='service'))&&!dealIsOpen()&&!mvIsOpen()&&!rqIsOpen()&&!lrIsOpen()&&!(route==='move'&&document.activeElement&&document.activeElement.id==='mvq')){ const v=$('#view'); if(v){ const sc=appScroller(), top=sc.scrollTop; render(); sc.scrollTop=top; } }
+  if(dealIsOpen()||mvIsOpen()||rqIsOpen()||lrIsOpen()){ lmLater(); return; }
+  if(route==='map') lmMapRepaint();   // a deal changes what a spot shows
+  if((route==='deals'||route==='move'||(route==='dashboard'&&lmRole()==='service'))&&!(route==='move'&&document.activeElement&&document.activeElement.id==='mvq')){ const v=$('#view'); if(v){ const sc=appScroller(), top=sc.scrollTop; render(); sc.scrollTop=top; } }
 }
 
 /* ---- what counts as news for this person ---- */
@@ -8648,7 +8683,7 @@ function dealCardHtml(d){
   const cur=DEAL_ORDER[d.stage]||0, done=!!d.completed_at;
   const dots=DEAL_STAGES.map(([k,l],i)=>`<span class="dl-dot${i+1<cur||done?' done':i+1===cur?' cur':''}" title="${esc(l)}"></span>`).join('');
   const pu=dealFmtPickup(d), unseen=dealUnseen(d);
-  return `<button class="dl-card${unseen?' new':''}" onclick="openDeal('${d.id}')" aria-label="Deal for stock ${esc(d.stock)}, ${esc(dealTitle(d))}, ${esc(d.stage==='cancelled'?'fell through':DEAL_STAGE_LABEL[d.stage]||d.stage)}${unseen?', new updates':''}">
+  return `<button class="dl-card${unseen?' new':''}" data-uid="deal-${d.id}" onclick="openDeal('${d.id}')" aria-label="Deal for stock ${esc(d.stock)}, ${esc(dealTitle(d))}, ${esc(d.stage==='cancelled'?'fell through':DEAL_STAGE_LABEL[d.stage]||d.stage)}${unseen?', new updates':''}">
     <span class="dl-fig">${im?ghImg(im,'loading="lazy"'):svg(I.deal)}</span>
     <span class="dl-main">
       <span class="dl-top"><b>#${esc(d.stock)}</b>${dealStageChip(d,d.stage==='cancelled'?'Fell through':d.hold&&!d.completed_at?'Delivered · holding':done&&d.stage==='delivered'?'Complete':DEAL_STAGE_LABEL[d.stage]||d.stage)}${unseen?'<span class="dl-newdot" aria-hidden="true"></span>':''}</span>
@@ -8709,22 +8744,24 @@ function setDealsTab(t){ dealsListTab=t==='past'?'past':'active'; render(); }
 function dealsMarkSeen(){ const ds=dealsState(); if(!ds.fetchedAt) return; clearTimeout(dealsMarkSeen._t); dealsMarkSeen._t=setTimeout(()=>{ if(route!=='deals') return; ds.seenAt=new Date().toISOString(); saveState(); renderNav(); },1500); }
 
 /* ---- the deal sheet ---- */
-function dealIsOpen(){ const b=$('#modalBack'); return !!(b&&b.classList.contains('show')&&$('#modalBox .deal')); }
+function dealIsOpen(){ return lmDialogOpen()&&!!$('#modalBox .deal'); }
 function openDeal(id,mode){
   const d=dealById(id); if(!d){ toast('That deal isn’t loaded yet','warn'); return; }
   const mb=$('#modalBack'); if(mb&&mb.classList.contains('show')&&!dealIsOpen()){ closeZoom&&closeZoom(); detailId=null; }
   dealOpenId=id; dealMode=mode||'view'; dealConfirmCancel=false; dealConfirmDiscard=false; dealErr=null; dealFieldErr=null; dealFilled=new Set();
-  if(dealMode==='edit') dealDraft=dealDraftFrom(d);
+  if(dealMode==='edit') dealEditFrom(d);
   $('#modalBox').setAttribute('aria-label','Deal for stock '+d.stock);
   $('#modalBox').innerHTML=dealSheetHtml(d);
   $('#modalBack').classList.add('show');
   hydrateImages($('#modalBox'));
   const f=$('#modalBox .deal [data-autofocus]')||$('#modalBox .deal .lm-iconbtn'); if(f) setTimeout(()=>f.focus({preventScroll:true}),30);
 }
+// The form remembers the deal as it was when it opened, so saving only touches what this person changed.
+function dealEditFrom(d){ dealBase=JSON.parse(JSON.stringify(d)); dealDraft=dealDraftFrom(d); }
 function dealClose(){ $('#modalBack').classList.remove('show'); $('#modalBox').setAttribute('aria-label','Details'); dealOpenId=null; dealDraft=null; dealMode='view'; dealConfirmDiscard=false; dealErr=null; dealFieldErr=null; dealFilled=new Set(); }
 // Unsaved typing (or a pasted email) in the details form?
 function dealDirty(){
-  if(dealMode!=='edit'||!dealDraft) return false; const d=dealById(dealOpenId); if(!d) return false;
+  if(dealMode!=='edit'||!dealDraft) return false; const d=dealBase||dealById(dealOpenId); if(!d) return false;
   const a={...dealDraft}, b=dealDraftFrom(d); return JSON.stringify(a)!==JSON.stringify(b);
 }
 // X, the backdrop and Escape come here: ask before throwing away what was typed.
@@ -8819,10 +8856,10 @@ function dealDetailsHtml(d,mine){
   if(d.signed!=null) add('Paperwork',d.signed?`Signed${d.signed_date?' '+esc(new Date(d.signed_date+'T12:00').toLocaleDateString([], {month:'short',day:'numeric'})):''}`:'<span class="dl-chip clay">Needs to sign</span>');
   if(d.need_keys) add('Keys','Need keys');
   add('Notes',d.notes?esc(d.notes).replace(/\n/g,'<br>'):'');
-  const can=(mine||dealRole()==='service')&&dealActive(d), svc=dealRole()==='service'&&!mine;
+  const can=dealCanEdit(d);
   const sp=`<div class="dl-rep"><span class="dl-lab" style="margin:0">Salesperson</span><b>${d.rep_name?esc(d.rep_name)+(mine?' (you)':''):'<span class="dl-unclaimed">Not assigned</span>'}</b>${dealActive(d)?`<button class="linkbtn dl-rep-btn" onclick="dealAssignOpen()">${dealHasRep(d)?'Change':'Assign'}</button>`:''}</div>`;
-  if(!rows.length) return `<section class="dl-block"><h3>Deal details</h3>${sp}<p class="muted" style="margin:8px 0 0">${can?'No details yet. Paste the service email or fill in the form.':dealHasRep(d)?`${esc(d.rep_name||'The salesperson')} hasn’t added details yet.`:'Claim the deal to add details.'}</p>${can?`<button class="btn" style="margin-top:10px" onclick="dealEdit()">${svg(I.clipboard)} Add details</button>`:''}</section>`;
-  return `<section class="dl-block"><div class="dl-block-h"><h3>Deal details</h3>${can?`<button class="btn btn-sm" onclick="dealEdit()">${svg(I.clipboard)} ${dealHasDetails(d)&&!svc?'Request a change':'Edit'}</button>`:''}</div>${sp}
+  if(!rows.length) return `<section class="dl-block"><h3>Deal details</h3>${sp}<p class="muted" style="margin:8px 0 0">${can?'No details yet. Paste the service email or fill in the form.':'No details were added.'}</p>${can?`<button class="btn" style="margin-top:10px" onclick="dealEdit()">${svg(I.clipboard)} Add details</button>`:''}</section>`;
+  return `<section class="dl-block"><div class="dl-block-h"><h3>Deal details</h3>${can?`<button class="btn btn-sm" onclick="dealEdit()">${svg(I.clipboard)} Edit</button>`:''}</div>${sp}
     <dl class="kv dl-kv">${rows.join('')}</dl></section>`;
 }
 function dealItemsHtml(d,role){
@@ -8880,7 +8917,7 @@ function dealFormHtml(d){
   const discard=dealConfirmDiscard?`<div class="dl-discard" role="alert"><b>Discard your changes?</b><span class="muted">What you typed${f.paste?' and the pasted email':''} will be lost.</span><div class="flex wrap" style="gap:8px;margin-top:8px"><button class="btn" onclick="dealConfirmDiscard=false;dealRefreshSheet('#dlCustomer')">Keep editing</button><button class="btn" onclick="dealClose()">Discard</button></div></div>`:'';
   const err=dealErr?`<p class="mv-note mv-err dl-save-err" role="alert">${svg(I.alert)} <span><b>${esc(dealErr.msg)}</b>${dealErr.more?' '+esc(dealErr.more):''}${dealErr.detail?` <span class="mv-err-d">(${esc(dealErr.detail)})</span>`:''}</span></p>`:'';
   return `${discard}<div class="dl-form">
-    ${first||(dealRole()==='service'&&!dealMine(d))?'':`<p class="dl-note-change">${svg(I.alert)} Details are already with service, so saving sends them a change request to check off.</p>`}
+    ${first||dealEditDirect(d)?'':`<p class="dl-note-change">${svg(I.alert)} Saves right away. Service also gets what changed, to check off.</p>`}
     <details class="dl-paste" ${first&&!f.customer?'open':''}><summary>${svg(I.clipboard)} Paste the service email</summary>
       <p class="muted" style="font-size:12.5px;margin:6px 0">Copy the whole email (subject line too) and paste it here. Check each field after it fills in.</p>
       <textarea id="dlPaste" class="fb-msg" rows="6" placeholder="e.g. Jane Doe PU 12/19 10am, Trade #3511, Signed 12/10 …" oninput="dealDraft.paste=this.value">${esc(f.paste)}</textarea>
@@ -8898,7 +8935,7 @@ function dealFormHtml(d){
     <div class="field${dealFilled.has('items')?' dl-filled':''}"><label for="dlItems">Service items (one per line)${from('items')}</label><textarea id="dlItems" class="fb-msg" rows="4" placeholder="e.g. PDI" oninput="dealDraft.items=this.value;dealFieldTouched(this,'items')">${esc(f.items)}</textarea></div>
     <div class="field${dealFilled.has('notes')?' dl-filled':''}"><label for="dlNotes">Notes for service${from('notes')}</label><textarea id="dlNotes" class="fb-msg" rows="3" maxlength="2000" oninput="dealDraft.notes=this.value;dealFieldTouched(this,'notes')">${esc(f.notes)}</textarea></div>
     ${err}<div class="flex wrap" style="gap:9px;margin-top:6px">
-      <button class="btn btn-primary" id="dlSave" onclick="dealSaveDetails(this)">${svg(I.check)} ${dealRole()==='service'&&!dealMine(d)?'Save details':first?'Save and send to service':'Send change request'}</button>
+      <button class="btn btn-primary" id="dlSave" onclick="dealSaveDetails(this)">${svg(I.check)} ${first?dealEditDirect(d)?'Save details':'Save and send to service':'Save changes'}</button>
       <button class="btn" onclick="dealMode='view';dealDraft=null;dealErr=null;dealFieldErr=null;dealFilled=new Set();dealRefreshSheet()">Cancel</button></div>
   </div>`;
 }
@@ -9074,26 +9111,26 @@ async function dealClaim(){
     await dealLog(d.id,'claim');
   },'Claimed. Add the deal details next.',{sound:'claim'});
 }
-function dealEdit(){ const d=dealById(dealOpenId); if(!d) return; dealMode='edit'; dealDraft=dealDraftFrom(d); dealErr=null; dealFieldErr=null; dealFilled=new Set(); dealConfirmDiscard=false; dealRefreshSheet(dealHasDetails(d)?'#dlCustomer':'#dlPaste'); }
+function dealEdit(){ const d=dealById(dealOpenId); if(!dealCanEdit(d)) return; dealMode='edit'; dealEditFrom(d); dealErr=null; dealFieldErr=null; dealFilled=new Set(); dealConfirmDiscard=false; dealRefreshSheet(dealHasDetails(d)?'#dlCustomer':'#dlPaste'); }
 async function dealSaveDetails(btn){
-  const d=dealById(dealOpenId); if(!d||!dealDraft) return;
-  const row=dealDraftToRow(dealDraft,d), first=!dealHasDetails(d);
+  const d=dealById(dealOpenId); if(!dealCanEdit(d)||!dealDraft) return;
+  const base=dealBase||d, row=dealDraftToRow(dealDraft,d), was=dealDraftToRow(dealDraftFrom(base),base), first=!dealHasDetails(d), direct=dealEditDirect(d);
+  const same=k=>k==='service_items'?row[k].map(i=>i.t).join('\n')===was[k].map(i=>i.t).join('\n'):row[k]===was[k], patch=Object.fromEntries(Object.entries(row).filter(([k])=>!same(k)));
   if(!row.customer){ dealFieldErr='customer'; dealErr=null; dealRefreshSheet('#dlCustomer'); const c=$('#dlCustomer'); if(c) c.scrollIntoView({block:'center'}); return; }
-  const {lines,diff}=dealDiff(d,row);
-  if(!first&&!lines.length){ dealMode='view'; dealDraft=null; dealRefreshSheet(); toast('No changes to send'); return; }
+  const {lines,diff}=dealDiff(base,row);
+  if(!first&&!lines.length){ dealMode='view'; dealDraft=null; dealRefreshSheet(); toast('No changes to save'); return; }
   if(btn){ btn.disabled=true; } dealErr=null;
   const ok=await dealWrite(async()=>{
-    const svc=dealRole()==='service'&&!dealMine(d);
-    await dealPatch(d.id,{...row,...(first?{details_at:new Date().toISOString()}:{}),...(dealHasRep(d)||svc?{}:{rep_id:dealMe(),rep_name:dealMyName(),rep_email:dealMyEmail()||null})});
+    await dealPatch(d.id,{...patch,...(first?{details_at:new Date().toISOString()}:{})});   // editing never claims the deal
     if(first) await dealLog(d.id,'details');
-    else if(svc) await dealLog(d.id,'edit',{text:lines.length>1?`${lines[0]} (+${lines.length-1} more)`:lines[0]});
+    else if(direct) await dealLog(d.id,'edit',{text:lines.length>1?`${lines[0]} (+${lines.length-1} more)`:lines[0]});
     else{
       const summary=lines.join('\n');
       const {error}=await supabaseClient.from('deal_changes').insert({deal_id:d.id,by_id:dealMe(),by_name:dealMyName(),summary,diff});
       if(error) throw error;
       await dealLog(d.id,'change',{text:lines.length>1?`${lines[0]} (+${lines.length-1} more)`:lines[0]});
     }
-  },first?(dealRole()==='service'&&!dealMine(d)?'Details saved':'Sent to service'):(dealRole()==='service'&&!dealMine(d)?'Details updated':'Change request sent to service'),
+  },first?(direct?'Details saved':'Sent to service'):direct?'Details updated':'Saved. Service will see what changed.',
   {onError:w=>{ dealErr=w; if(dealIsOpen()&&dealMode==='edit'){ dealRefreshSheet('#dlSave'); const e=$('#modalBox .dl-save-err'); if(e) e.scrollIntoView({block:'center'}); } else toast(w.msg,'warn'); }});
   if(btn) btn.disabled=false;
   if(ok){ dealMode='view'; dealDraft=null; dealErr=null; dealFilled=new Set(); dealRefreshSheet(); }
@@ -9991,7 +10028,7 @@ function lotsoNoteHtml(){
 }
 async function movesFetch(){
   if(!supabaseClient||!authUser) return;
-  try{ const {data,error}=await sbx(supabaseClient.from('lot_moves').select('*')).order('at',{ascending:false}).limit(40); if(error) throw error; mvMoves=data||[]; if(!lmChanged('moves',mvMoves)) return; if(route==='settings') intakePaint(); if(mvIsOpen()&&mvStep==='sent') mvRefresh(); else opsRerender(); }
+  try{ const {data,error}=await sbx(supabaseClient.from('lot_moves').select('*')).order('at',{ascending:false}).limit(40); if(error) throw error; mvMoves=data||[]; if(!lmChanged('moves',mvMoves)) return; if(route==='settings') intakePaint(); if(mvIsOpen()&&mvStep==='sent'){ mvRefresh(); lmLater(); } else opsRerender(); if(route==='map'&&$('#lotmap')) lmMapRepaint(); }
   catch(_){ }
 }
 function mvResultsHtml(res){
@@ -10455,7 +10492,7 @@ async function reqFetch(){
   }catch(_){ }
 }
 function opsRerender(){
-  if(mvIsOpen()||rqIsOpen()) { if(rqIsOpen()) rqRefresh(); return; }
+  if(mvIsOpen()||rqIsOpen()) { if(rqIsOpen()) rqRefresh(); lmLater(); return; }
   if(route==='move'){ const a=document.activeElement;
     if(a&&a.id==='mvq'){ const el=$('#mvRest'); if(el){ el.innerHTML=mvRestHtml(); hydrateImages(el); } return; }   // typing in search: leave it alone
     const sc=appScroller(), top=sc.scrollTop; render(); sc.scrollTop=top; }
@@ -10755,7 +10792,7 @@ async function lrFetch(){
     lrList=data; lrRedraw();
   }catch(_){ /* keep the last list */ }
 }
-function lrRedraw(){ if(route==='map'&&lotSouthOn()) lotSouthRefresh(); else if(route==='map') lotRedraw(); else if(!dealIsOpen()&&!lrIsOpen()) opsRerender(); }
+function lrRedraw(){ if(route==='map'&&lotSouthOn()) lotSouthRefresh(); else if(route==='map') lotRedraw(); else if(dealIsOpen()||lrIsOpen()) lmLater(); else opsRerender(); }
 async function lrApi(body){
   if(!supabaseClient||!navigator.onLine) throw new Error('You’re offline.');
   const {data}=await supabaseClient.auth.getSession(); const tok=data&&data.session&&data.session.access_token; if(!tok) throw new Error('Your sign-in ran out. Sign in again.');
