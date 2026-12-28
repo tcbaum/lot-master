@@ -2196,6 +2196,18 @@ html[data-theme="dark"] .lm-road{fill:color-mix(in srgb,var(--page) 55%,#000)}
 .lm-key-wide{flex-basis:100%;color:var(--muted);font-size:12.5px}
 .lm-chip.c-needr{background:var(--clay-soft);color:var(--clay-ink);border-color:transparent}
 .lm-chip.c-photos{background:var(--brand-soft);color:var(--brand-ink);border-color:transparent}
+.lm-chip.c-ready{background:var(--mint-soft);color:var(--mint-ink);border-color:transparent}
+/* Ready for photos (28 Dec): hollow P = needs photos, solid P = ready */
+.lm-mk.mk-P.ph-need rect{fill:var(--card)} .lm-mk.mk-P.ph-ready rect{fill:var(--brand-fill);stroke:var(--brand-fill)} .lm-mk.mk-P.ph-ready text{fill:#fff}
+.lm-mk-i.mk-P.ph-need,.lm-keygrid .k-mk.mk-P.ph-need{background:var(--card)!important} .lm-mk-i.mk-P.ph-ready,.lm-keygrid .k-mk.mk-P.ph-ready{background:var(--brand-fill)!important;color:#fff;border-color:var(--brand-fill)!important}
+.ph-box{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card-2)}
+.ph-t{display:block;font-size:14.5px}.ph-by{margin:2px 0 0;font-size:13px}.ph-wait{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:600;color:var(--amber-ink)}.ph-err{margin:8px 0 0;font-size:14px;color:var(--clay-ink)}
+.ph-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.ph-acts .btn{min-height:44px;flex:1 1 auto;justify-content:center}
+.ph-box .link{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0;border:0;background:none;color:var(--brand-ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.ph-box .link:focus-visible{outline:3px solid var(--brand-ink);outline-offset:2px;border-radius:6px}
+.lm-ready{padding-bottom:10px}.ph-g h3{margin:12px 0 6px;font-size:13.5px}.ph-g h3 span{font-weight:500;color:var(--muted)}.ph-g ul{list-style:none;margin:0;padding:0}
+.ph-row{display:flex;align-items:stretch;gap:6px;margin-bottom:6px}.ph-row .lm-rep-item{flex:1;min-width:0;margin:0}.ph-row .btn{min-height:44px;flex:none;padding-inline:12px;font-size:13px}.ph-none{margin:10px 0}
+.lm-hits-list{min-height:44px;padding-inline:12px}
 .lm-reqs{list-style:none;padding-left:0}
 .lm-reqs li{display:flex;align-items:center;gap:7px}
 .lm-reqs li svg{width:16px;height:16px;flex-shrink:0;color:var(--amber-ink)}
@@ -3687,6 +3699,7 @@ const LOT_REPORT_CATS=[
   {k:'arrived', label:'Arrived',              pri:true, test:(s,st)=>st==='arrived'},
   {k:'incoming',label:'Inbound',              pri:true, test:s=>lotIsOtw(s)},
   {k:'photos',  label:'Needs photos',         pri:true, test:s=>lotNeedsPhotos(s)},
+  {k:'ready',   label:'Ready for photos',     pri:true, sb:true, test:s=>lotReadyPhotos(s)},   // Sandbox: marked, waiting for the photographer; nothing for the rep to do
   {k:'repair',  label:'Repair or parts hold', pri:true, test:s=>lotNeedsRepair(s)},
   {k:'away',    label:'Off lot',              pri:true, test:(s,st)=>st==='away'},
   {k:'notes',   label:'Notes',                pri:true, test:s=>!!lotNoteParts(s.note).text},
@@ -3697,17 +3710,17 @@ const LOT_REPORT_CATS=[
 function lotAreaReport(rep){
   if(!rep||!lotLayout()) return null;
   const groups=lotGroups().filter(g=>rep.rows.includes(g.n));
-  const cats=LOT_REPORT_CATS.map(c=>({...c,items:[]}));
+  const cats=LOT_REPORT_CATS.filter(c=>!c.sb||phOn()).map(c=>({...c,items:[]}));
   let spots=0;
   for(const g of groups) g.spots.forEach((s,i)=>{
     if(s.empty) return; spots++;
     const st=lotSpotState(s);
     for(const c of cats) if(c.test(s,st)) c.items.push({cell:s.cell,stock:s.belongs||'',model:lotModelCode(s),row:g.n,spot:i+1,
-      detail:c.k==='todo'?(s.todo||[]).filter(t=>!['P','R','MAP'].includes(t)).map(t=>LOT_TODO[t]||t).join(', '):c.k==='notes'?lotNoteParts(s.note).text:c.k==='incoming'&&s.track?'Tracking link':'',
+      detail:c.k==='todo'?(s.todo||[]).filter(t=>!['P','R','MAP'].includes(t)).map(t=>LOT_TODO[t]||t).join(', '):c.k==='notes'?lotNoteParts(s.note).text:c.k==='incoming'&&s.track?'Tracking link':phOn()&&(c.k==='photos'||c.k==='ready')?phWhat(phState(s).need):'',
       key:`${c.k}|${s.cell}|${s.belongs||''}`});
   });
-  const keys=cats.flatMap(c=>c.items.map(i=>i.key));
-  return {rep,cats:cats.filter(c=>c.items.length),shown:cats.filter(c=>c.pri||c.items.length),spots,keys,total:new Set(cats.flatMap(c=>c.items.map(i=>i.cell))).size};
+  const todo=cats.filter(c=>c.k!=='ready'), keys=todo.flatMap(c=>c.items.map(i=>i.key));
+  return {rep,cats:cats.filter(c=>c.items.length),shown:cats.filter(c=>c.pri||c.items.length),spots,keys,total:new Set(todo.flatMap(c=>c.items.map(i=>i.cell))).size};
 }
 // "New since you last looked": keys the rep hasn't seen in their report yet (none counted until they've opened it once).
 function lotAreaNew(rep){
@@ -3748,6 +3761,7 @@ function lotReportToggleCat(k){ lotReportCat=lotReportCat===k?null:k; lotReportR
 window.lotReportToggleCat=lotReportToggleCat;
 function lotMapToggleReport(force){
   lotReportOpen=typeof force==='boolean'?force:!lotReportOpen;
+  if(lotReportOpen&&phListOpen) phToggleList(false,true);
   if(lotReportOpen&&lotMapKeyOpen) lotMapToggleKey();
   if(lotReportOpen&&lotYardOpen) lotMapToggleYard();
   const el=$('#lmReport'), b=$('.lm-bar [aria-controls="lmReport"]');
@@ -4008,7 +4022,28 @@ function lotNoteParts(note){
   return {text:t,facts};
 }
 function lotInYard(stk){ const L=lotLayout(); stk=String(stk||''); return !!stk&&Object.values((L&&L.areas)||{}).some(a=>(a.units||[]).some(u=>String(u.stock)===stk)); }
-function lotNeedsPhotos(s){ return !!s&&!s.empty&&(s.status==='photos'||(s.todo||[]).includes('P')||LOT_PHOTO_RE.test(lotNoteOf(s))||(!!s.reserved&&!/^-DIGM/.test(s.model||'')&&!!s.belongs&&['arrived','replace'].includes(lotSpotState(s)))); }   // the P in "#P" counts once the unit is on the property
+/* Ready for photos (28 Dec, Sandbox). The words on the sheet say what a unit needs, "(needs photos)" or "(needs interior photos)" (or its
+   grey fill); a P beside its cell, or in "#P" while it's away with those words, says a rep walked it and it's ready. On the live sheet
+   a P still means "needs photos" (lotNeedsPhotosLive). Marks go through post-move to Lotso, never to GroupMe. */
+const PH_WORDS=/\((?:needs|new)\s+(?:[a-z]+\s+)?photos?\b[^)]*\)|\bnew photos\b/i, PH_PEND_MS=5*60000;
+let phMoves=[], phPend=new Map(), phBusy='', phErr=null, phListOpen=false, phAsk='';
+const phOn=()=>!!lmSandbox(), phCan=()=>phOn()&&(lmRole()==='sales'||lmIsAdmin()), phWhat=n=>n==='int'?'Interior only':'Full set';
+function phSheet(s){   // what the sheet says: {need:'full'|'int'|'', ready}
+  const no={need:'',ready:false}; if(!s||s.empty||s.yard||!s.belongs||s.status==='sold'||lotIsOtw(s)||dealForStock(s.belongs)) return no;
+  const n=lotNoteOf(s), w=n.match(PH_WORDS), need=w?(/interior/i.test(w[0])?'int':'full'):s.status==='photos'?'int':LOT_PHOTO_RE.test(n)?'full':'';
+  if(s.onSpot){ const ready=(s.todo||[]).includes('P'); return {need:need||(ready?'full':''),ready}; }
+  const P=!!s.reserved&&!/^-DIGM/.test(s.model||'');
+  return {need:need||(P&&['arrived','replace'].includes(lotSpotState(s))?'full':''),ready:P&&!!need};
+}
+function phState(s){   // the sheet, or what was just tapped here until the sheet has it
+  const a=phSheet(s), p=s&&s.belongs&&!s.yard&&phOn()?phPend.get(String(s.belongs)):null; if(!p) return a;
+  if(Date.now()-p.at>PH_PEND_MS||(a.need===p.want.need&&a.ready===p.want.ready)){ phPend.delete(String(s.belongs)); return a; }
+  return p.want;
+}
+const lotReadyPhotos=s=>phOn()&&!!s&&!s.empty&&phState(s).ready;
+function lotStat(s){ return phOn()&&s&&s.status==='photos'?(x=>x.need==='int'&&!x.ready?'photos':null)(phState(s)):s&&s.status; }   // the grey goes with what's needed
+function lotNeedsPhotos(s){ if(phOn()&&s&&!s.empty){ const x=phState(s); return !!x.need&&!x.ready; } return lotNeedsPhotosLive(s); }
+function lotNeedsPhotosLive(s){ return !!s&&!s.empty&&(s.status==='photos'||(s.todo||[]).includes('P')||LOT_PHOTO_RE.test(lotNoteOf(s))||(!!s.reserved&&!/^-DIGM/.test(s.model||'')&&!!s.belongs&&['arrived','replace'].includes(lotSpotState(s)))); }   // the P in "#P" counts once the unit is on the property
 function lotNeedsRepair(s){ return !!s&&!s.empty&&(s.status==='repair'||s.status==='parts'||((s.todo||[]).includes('R')&&!lrCleared(s.belongs))||LOT_REPAIR_RE.test(lotNoteOf(s))||lrOpenFor(s.belongs).length>0); }
 function lotIsOtw(s){ return !!s&&!s.empty&&!s.onSpot&&/\bOTW\b/i.test(lotNoteOf(s)); }
 function lotReqsOf(s){ return s&&!s.empty&&s.belongs&&typeof rqOpenFor==='function'?rqOpenFor(s.belongs).concat(lotPlaceReqs().filter(r=>r.stock===String(s.belongs))):[]; }
@@ -4026,6 +4061,7 @@ function lotInFilter(s,k){
   if(k==='incoming') return lotIsOtw(s);
   if(k==='arrived') return st==='arrived';
   if(k==='photos') return lotNeedsPhotos(s);
+  if(k==='ready') return lotReadyPhotos(s);
   if(k==='repair') return lotNeedsRepair(s);
   if(k==='requests') return lotReqsOf(s).length>0;
   if(k==='todo') return !!(s&&!s.empty&&(lotNoteParts(s.note).text||(s.todo||[]).some(t=>t!=='MAP'||!s.track)));
@@ -4072,7 +4108,7 @@ function lotSideHtml(hasHits){
 let lotHitIdx=0;
 // a search looks in the yard too; a filter alone steps through the lot spots (a unit in the yard is also on its home spot)
 function lotHits(){ if(!lotFiltering()) return []; const q=!!lotMapQuery.trim(); return lotSpots().concat(q?lotYardSpots():[]).filter(s=>!s.empty&&lotSpotMatches(s)); }
-const LOT_FILTER_NONE={off:'No units off the lot',incoming:'Nothing inbound (OTW)',arrived:'No arrived units waiting',photos:'No units need photos',repair:'No units need repair',requests:'No open requests',todo:'No notes or to-dos'};
+const LOT_FILTER_NONE={off:'No units off the lot',incoming:'Nothing inbound (OTW)',arrived:'No arrived units waiting',photos:'No units need photos',ready:'No units are ready for photos',repair:'No units need repair',requests:'No open requests',todo:'No notes or to-dos'};
 function lotBeaconsSvg(){
   const hits=lotHits(); if(!hits.length) return '';
   const cur=hits[Math.min(lotHitIdx,hits.length-1)], many=hits.length>12;   // past 12 hits only the current one pulses (the rest keep the steady ring)
@@ -4088,7 +4124,7 @@ function lotHitsHtml(){
     <button class="lm-iconbtn" onclick="lotHitStep(-1)" aria-label="Previous match" ${n<2?'disabled':''}>${svg(I.chevL)}</button>
     <button class="lm-hits-t" onclick="lotHitStep(0)" aria-label="Show match ${i+1} of ${n}: ${lotEsc(what)}"><b>${i+1} of ${n}</b><span>${lotEsc(what)}</span></button>
     <button class="lm-iconbtn" onclick="lotHitStep(1)" aria-label="Next match" ${n<2?'disabled':''}>${svg(I.chevR)}</button>
-    <span class="sr-only" role="status">${n} ${n===1?'match':'matches'}</span></div>${side}`;
+    ${lotMapFilter==='ready'&&!phListOpen?`<button class="btn lm-hits-list" onclick="phToggleList(true)">${svg(I.clipboard)} List</button>`:''}<span class="sr-only" role="status">${n} ${n===1?'match':'matches'}</span></div>${side}`;
 }
 function lotHitStep(d){
   const hits=lotHits(); if(!hits.length) return;
@@ -4189,7 +4225,7 @@ function pkPanelHtml(){ const l=pkUnits(); if(!l.length) return '';
 Object.assign(window,{pkStart,pkStop,pkStep,pkSel,pkGo,pkOn,pkState,kindsFetch});
 function lotStallSvg(s){
   const st=lotSpotState(s), x=LOT_OX+s.x+1.5, y=LOT_OY+s.y+1.5, w=s.w-3, h=s.h-3, tall=s.tall;
-  const status=s.status, marks=s.empty?[]:[st==='away'&&'off',lotNeedsPhotos(s)&&'P',lotNeedsRepair(s)&&'R'].filter(Boolean), req=lotReqsOf(s).length>0;
+  const status=lotStat(s), ready=lotReadyPhotos(s), marks=s.empty?[]:[st==='away'&&'off',(ready||lotNeedsPhotos(s))&&'P',lotNeedsRepair(s)&&'R'].filter(Boolean), req=lotReqsOf(s).length>0;
   const MK=11, MG=2, mkW=marks.length?marks.length*(MK+MG):0;
   const pk=!!(s.empty&&!s.yard&&pkMarks&&pkMarks.has(s.cell)), sp=!pk&&s.empty&&!pkStock&&spCan(s), dim=pkStock?!pk:lotFiltering()&&!lotSpotMatches(s);
   const cls=`lm-st st-${st}${pk&&pkStock?' pick':''}${pk?' can':sp?' tap':''}${s.pend?' pend-'+s.pend:''}${status?' ss-'+status:''}${dim?' dim':''}${(pkStock?pkCell:lotMapSel)===s.cell?' sel':''}${lotFiltering()&&!dim&&!s.empty?' hit':''}`;
@@ -4197,7 +4233,7 @@ function lotStallSvg(s){
   const nx=!s.belongs&&!s.yard&&(st==='reserved'||st==='open')?lotNextOf(s.cell):null, nxN=nx&&((nx.ok&&nx.ok.stock)||(nx.next&&nx.next.stock));
   const right=s.pend==='out'?'Leaving':{yard:lotModelCode(s),here:lotModelCode(s),away:lotModelCode(s),arrived:'Arrived',incoming:'Inbound',replace:'To place',reserved:nxN?'Next '+nxN:'Reserved',open:nxN?'Next '+nxN:status==='out'?'Not in stock':'Open',empty:''}[st];
   const left=top||(s.empty?(s.yard?(s.customer!=null?(s.tall&&s.h<90?'Cust.':'Customer'):s.stall!=null&&!s.noBeside?STALL_SHORT[s.stallSet]+' '+s.stall:'Open'):pk&&pkStock?'Open':''):lotModelCode(s));
-  const name=s.empty?(s.yard?`${s.yardName} ${s.cell}, open`:pk||sp?'Open space, '+lotSpotWhere(s.cell):'Open space'):s.yard?`Stock ${top}, ${lotModelCode(s)}, ${s.yardName} ${s.cell}`:`${top?'Stock '+top+', ':''}${lotModelCode(s)}, ${LOT_STATE_LABEL[st]}${status?', '+LOT_STATUS[status].short:''}${nxN?`, next ${nxN} ${nx.ok?'approved':'suggested'}`:''}`+`${marks.includes('P')&&status!=='photos'?', needs photos':''}${marks.includes('R')&&status!=='repair'&&status!=='parts'?', needs repair':''}${req?', open request':''}`;
+  const name=s.empty?(s.yard?`${s.yardName} ${s.cell}, open`:pk||sp?'Open space, '+lotSpotWhere(s.cell):'Open space'):s.yard?`Stock ${top}, ${lotModelCode(s)}, ${s.yardName} ${s.cell}`:`${top?'Stock '+top+', ':''}${lotModelCode(s)}, ${LOT_STATE_LABEL[st]}${status?', '+LOT_STATUS[status].short:''}${nxN?`, next ${nxN} ${nx.ok?'approved':'suggested'}`:''}`+`${ready?', ready for photos':marks.includes('P')&&status!=='photos'?', needs photos':''}${marks.includes('R')&&status!=='repair'&&status!=='parts'?', needs repair':''}${req?', open request':''}`;
   const stripe=status&&status!=='out'?status:st;
   const showStripe=!s.empty&&!['open','reserved','empty'].includes(stripe);
   let text='';
@@ -4211,7 +4247,7 @@ function lotStallSvg(s){
     ${showStripe?(tall?`<rect class="stripe sp-${stripe}" x="${x}" y="${y}" width="${w}" height="3.5" rx="1.5"/>`:`<rect class="stripe sp-${stripe}" x="${x}" y="${y}" width="3.5" height="${h}" rx="1.5"/>`):''}
     ${text}
     ${marks.map((m,i)=>{ const n=marks.length, bx=tall?x+w/2-MK/2:x+w-6-(n-i)*(MK+MG)+MG, by=tall?y+h-6-(n-i)*(MK+MG)+MG:y+h/2-MK/2;
-      return `<g class="lm-mk mk-${m}" aria-hidden="true"><rect x="${bx}" y="${by}" width="${MK}" height="${MK}" rx="3"/>${m==='off'?`<svg x="${bx+1.5}" y="${by+1.5}" width="${MK-3}" height="${MK-3}" viewBox="0 0 24 24" fill="none" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">${I.stOff}</svg>`:`<text x="${bx+MK/2}" y="${by+MK/2+.5}" text-anchor="middle" dominant-baseline="central">${m}</text>`}</g>`; }).join('')}
+      return `<g class="lm-mk mk-${m}${m==='P'&&phOn()?ready?' ph-ready':' ph-need':''}" aria-hidden="true"><rect x="${bx}" y="${by}" width="${MK}" height="${MK}" rx="3"/>${m==='off'?`<svg x="${bx+1.5}" y="${by+1.5}" width="${MK-3}" height="${MK-3}" viewBox="0 0 24 24" fill="none" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">${I.stOff}</svg>`:`<text x="${bx+MK/2}" y="${by+MK/2+.5}" text-anchor="middle" dominant-baseline="central">${m}</text>`}</g>`; }).join('')}
     ${req?`<circle class="lm-dot" cx="${x+w-1}" cy="${y+1}" r="3.8"/>`:''}
   </g>`;
 }
@@ -4289,8 +4325,10 @@ function lotSpotCardHtml(cell){
   if(inYard) chips.push(`<button class="lm-chip c-yard" onclick="lotMapSelect('${inYard.cell}',{focus:true})">${stIcon(inYard.yard)}In ${lotEsc(inYard.yardName)} · ${inYard.cell}</button>`);
   else if(s.belongs&&!s.onSpot&&lotIsStaged(s.belongs)) chips.push(`<span class="lm-chip c-yard">${stIcon('staged')}Staged</span>`);
   if(s.pend) chips.unshift(`<span class="lm-chip c-pend">${s.pend==='out'?'Leaving':'Moving…'} · waiting on the Lot Map</span>`);
-  if(s.status) chips.push(`<span class="lm-chip c-${s.status}">${s.status==='sold'?stIcon('sold'):''}${lotStatusLabel(s)}</span>`);
-  if(lotNeedsPhotos(s)&&s.status!=='photos') chips.push(`<span class="lm-chip c-photos"><b class="lm-mk-i mk-P" aria-hidden="true">P</b>Needs photos</span>`);
+  if(lotStat(s)) chips.push(`<span class="lm-chip c-${s.status}">${s.status==='sold'?stIcon('sold'):''}${lotStatusLabel(s)}</span>`);
+  const ph=phOn()?phState(s):null;
+  if(lotNeedsPhotos(s)&&!lotStat(s)) chips.push(`<span class="lm-chip c-photos"><b class="lm-mk-i mk-P${ph?' ph-need':''}" aria-hidden="true">P</b>${ph&&ph.need==='int'?'Needs interior photos':'Needs photos'}</span>`);
+  if(ph&&ph.ready) chips.push(`<span class="lm-chip c-ready"><b class="lm-mk-i mk-P ph-ready" aria-hidden="true">P</b>Ready for photos</span>`);
   if(lotNeedsRepair(s)&&!['repair','parts'].includes(s.status)) chips.push(`<span class="lm-chip c-needr"><b class="lm-mk-i mk-R" aria-hidden="true">R</b>Needs repair</span>`);
   const reqs=lotReqsOf(s), gap=!s.belongs&&!s.yard?lotNextOf(cell):null;
   if(s.soldFrom&&!s.belongs) note.facts.unshift(`#${s.soldFrom} sold`);
@@ -4302,7 +4340,7 @@ function lotSpotCardHtml(cell){
     <h3 class="lm-card-h" tabindex="-1">${s.belongs?'#'+lotEsc(s.belongs)+' · ':''}${title}</h3>${vinOps()&&s.belongs&&vin4(s.belongs)?`<p class="lm-vin muted">${lotEsc(vin4(s.belongs))}</p>`:''}
     ${hit&&hit.kind==='new'&&hit.u.manufacturer?`<div class="muted lm-card-line">${esc(hit.u.manufacturer)}</div>`:''}
     <div class="lm-chips">${chips.join('')}</div>${note.facts.length?`<p class="muted lm-card-line lm-facts">${lotEsc(note.facts.join(' · '))}</p>`:''}
-    ${lotNextHtml(gap)}
+    ${lotNextHtml(gap)}${phCardHtml(s)}
     ${reqs.length?`<div class="lm-card-sec">Open requests</div><ul class="lm-todo lm-reqs">${reqs.map(r=>`<li>${stIcon(r.kind)}<span><b>${lotEsc(REQ_LABEL[r.kind]||r.kind)}</b>${r.by_name?' · '+lotEsc(r.by_name):''}${r.note?' · '+lotEsc(r.note):''}</span></li>`).join('')}</ul>`:''}
     ${todo?`<div class="lm-card-sec">To do</div><ul class="lm-todo">${todo}</ul>`:''}
     ${s.belongs&&lrOpenFor(s.belongs).length?`<div class="lm-card-sec">Repair requested</div><ul class="lm-todo">${lrOpenFor(s.belongs).map(r=>`<li><b>R</b> <span>${lotEsc(r.reason)} · ${lotEsc(r.by_name)}</span></li>`).join('')}</ul>`:''}
@@ -4319,14 +4357,99 @@ function lotSpotCardHtml(cell){
     </div>
   </div>`;
 }
+const PH_WANT={phfull:()=>({need:'full',ready:true}),phint:()=>({need:'int',ready:true}),phoff:x=>({need:x.need||'full',ready:false}),phdone:()=>({need:'',ready:false}),phmore:()=>({need:'int',ready:false})};
+const phUndone=m=>phMoves.some(x=>x.undo_of===m.id&&x.posted&&x.lotso_ok!==false);
+const phLast=stock=>phMoves.find(m=>String(m.stock)===String(stock)&&m.move!=='undo'&&m.posted&&m.lotso_ok!==false&&!phUndone(m))||null;   // newest first
+function phWhen(at){ const t=new Date(at), n=new Date(), d=Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5); return (d===0?'today':d===1?'yesterday':t.toLocaleDateString('en-US',{month:'short',day:'numeric'}))+' '+nuTime(at); }
+function phCanUndo(m){
+  if(!m||!phCan()||(['phdone','phmore'].includes(m.move)&&!lmIsAdmin())||Date.now()-Date.parse(m.at)>24*3600e3) return false;
+  return !phMoves.some(x=>x.id!==m.id&&String(x.stock)===String(m.stock)&&x.move!=='undo'&&x.posted&&x.at>m.at)&&!mvMoves.some(x=>String(x.stock||'')===String(m.stock)&&x.move!=='undo'&&x.posted&&x.at>m.at);
+}
+const phReset=()=>{ phMoves=[]; phPend.clear(); phBusy=''; phErr=null; phAsk=''; phListOpen=false; delete lmLast.photos; };
+function phBtn(stock,move,label,cls=''){ const on=phBusy===stock+move; return `<button class="btn ${cls}" data-ph="${move}" onclick="phPost('${jsq(stock)}','${move}')"${phBusy?' disabled':''}>${on?'Saving…':label}</button>`; }
+// The photo part of a unit's card
+function phCardHtml(s){
+  if(!phCan()||!s||s.yard||s.empty||!s.belongs||s.status==='sold'||lotIsOtw(s)||dealForStock(s.belongs)) return '';
+  const k=String(s.belongs), x=phState(s), m=phLast(k), adm=lmIsAdmin(), pend=phPend.has(k), by=m&&PH_WANT[m.move]({need:x.need}), same=by&&by.need===x.need&&by.ready===x.ready;
+  const err=phErr&&phErr.stock===k?`<p class="ph-err" role="alert">${esc(phErr.msg)}</p>`:'', choose=`<div class="ph-acts">${phBtn(k,'phfull','Full set')}${phBtn(k,'phint','Interior only')}</div>`, wait=pend?`<span class="ph-wait">Waiting on the Lot Map</span>`:'';
+  const undo=same&&phCanUndo(m)?`<button class="link ph-undo" onclick="phUndo('${jsq(m.id)}')"${phBusy?' disabled':''}>${phBusy===k+'undo'?'Undoing…':'Undo'}</button>`:'';
+  let h;
+  if(x.ready) h=`<b class="ph-t">${phWhat(x.need)}</b><p class="muted ph-by">${same?`Marked by ${esc(m.by_name||'someone')}, ${esc(phWhen(m.at))}`:'Marked on the sheet'}</p>${wait}${err}
+    <div class="ph-acts">${adm?phBtn(k,'phdone','All done')+(x.need==='int'?'':phBtn(k,'phmore','Interior still needed')):''}${phBtn(k,'phoff','Not ready')}</div>`;
+  else if(x.need) h=s.onSpot?`<b class="ph-t">Ready for photos?</b><p class="muted ph-by">Walk it first. It should be picture perfect.</p>${wait}${err}${choose}${undo}`:`<p class="muted ph-by">Mark it ready once it’s in its spot.</p>${wait}${err}`;
+  else if(!s.onSpot) h=wait||err?wait+err:'';
+  else h=(same&&(m.move==='phdone')?`<p class="muted ph-by">Photos done, ${esc(m.by_name||'someone')}, ${esc(phWhen(m.at))}</p>${wait}${undo}`:wait)+err+(phAsk===k?`<b class="ph-t">Ready for new photos?</b><p class="muted ph-by">Walk it first. It should be picture perfect.</p>${choose}`:`<button class="link ph-new" onclick="phNew('${jsq(k)}')">Needs new photos</button>`);
+  return h?`<div class="ph-box" role="group" aria-label="Website photos">${h}</div>`:'';
+}
+function phNew(stock){ phAsk=stock; phErr=null; lotCardRefresh(); const b=$('#lmCard [data-ph="phfull"]'); if(b) b.focus({preventScroll:true}); }
+function phPaint(){ if(route==='map'&&$('#lotmap')) lmMapRepaint(); else if(route==='dashboard') opsRerender(); }
+async function phSend(body){
+  if(!navigator.onLine) throw new Error('You’re offline. Try again when you have signal.');
+  const {data}=await supabaseClient.auth.getSession(), tok=data&&data.session&&data.session.access_token; if(!tok) throw new Error('Sign in again, then try once more.');
+  let r; try{ r=await fetch(`${SUPABASE_URL}/functions/v1/post-move`,{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+tok},body:JSON.stringify({...body,name:dealMyName(),sandbox:true})}); }
+  catch(_){ throw new Error('Didn’t save. Check your signal and try again.'); }
+  const j=await r.json().catch(()=>({})); if(!r.ok||!j.ok) throw new Error(j.error||`Didn’t save (error ${r.status}). Try again.`);
+  if(j.move&&j.move.id&&!phMoves.some(m=>m.id===j.move.id)) phMoves=[{at:new Date().toISOString(),posted:true,by_id:dealMe(),by_name:dealMyName(),stock:body.stock,move:body.move,...j.move},...phMoves];
+  setTimeout(()=>{ syncLotPresence(); },8000); setTimeout(phPaint,PH_PEND_MS+500); return j;
+}
+const phFail=(stock,e)=>{ phBusy=''; phErr={stock,msg:String(e&&e.message||e)}; snd('error'); phPaint(); if(!$('#lmCard .ph-err')) toast(phErr.msg,'warn'); };
+async function phPost(stock,move){
+  stock=String(stock); const s=lotSpots().find(x=>String(x.belongs)===stock); if(phBusy||!s||!phCan()||!PH_WANT[move]) return;
+  const was=phState(s), inList=!!(document.activeElement&&document.activeElement.closest('#lmReady'));
+  phBusy=stock+move; phErr=null; phPaint();
+  try{
+    const j=await phSend({move,stock,model:s.model||''}); phBusy=''; phAsk='';
+    phPend.set(stock,{want:PH_WANT[move](was),prev:was,at:Date.now(),id:j.move&&j.move.id});
+    snd('done'); const id=j.move&&j.move.id;
+    toast({phfull:`#${stock} is ready for photos`,phint:`#${stock} is ready for interior photos`,phoff:`#${stock} isn’t ready for photos`,phdone:`#${stock}: photos done`,phmore:`#${stock} still needs interior photos`}[move],'ok',id?{label:'Undo',fn:()=>phUndo(id)}:null);
+    phPaint(); const f=inList?$('#lmReady [data-ph]')||$('#lmReady .lm-iconbtn'):$('#lmCard .lm-card-h'); if(f) f.focus({preventScroll:true});
+  }catch(e){ phFail(stock,e); }
+}
+async function phUndo(id){
+  const m=phMoves.find(x=>x.id===id); if(!m||phBusy) return; const stock=String(m.stock); phBusy=stock+'undo'; phErr=null; phPaint();
+  try{ await phSend({move:'undo',undo_of:id}); const p=phPend.get(stock); phBusy=''; if(p&&p.id===id) phPend.set(stock,{want:p.prev,prev:p.want,at:Date.now(),id:null}); toast(`Undone for #${stock}`,'ok'); phPaint(); }
+  catch(e){ phFail(stock,e); }
+}
+async function phFetch(){
+  if(!supabaseClient||!authUser||!phOn()) return;
+  try{ const {data,error}=await sbx(supabaseClient.from('lot_moves').select('id,at,by_id,by_name,stock,move,posted,undo_of,lotso_ok,lotso_result').eq('area','photos')).order('at',{ascending:false}).limit(200); if(error) throw error;
+    phMoves=data||[]; for(const [k,p] of phPend){ const m=p.id&&phMoves.find(x=>x.id===p.id); if(m&&m.lotso_ok===false){ phPend.delete(k); if(m.by_id===dealMe()) phErr={stock:k,msg:'That didn’t go through: '+lotsoWhy(m.lotso_result)}; } }
+    if(lmChanged('photos',phMoves)) phPaint(); }
+  catch(_){ }
+}
+// Units marked ready, in walking order: row by row, spot by spot; then the ones that aren't in their spot right now
+function phReadyList(){
+  const rows=[], seen=new Set(), out=[], add=(g,s,i)=>{ if(!lotReadyPhotos(s)||seen.has(s.cell)) return; seen.add(s.cell); (s.onSpot?g.items:out).push({s,i,need:phState(s).need}); };
+  for(const g of lotGroups()){ const o=lotRowRep(g.n), x={t:`Row ${g.n}`,sub:o?lotPossessive(o.short)+' lanes':'',items:[]}; g.spots.forEach((s,i)=>add(x,s,i+1)); if(x.items.length) rows.push(x); }
+  const x={t:'Outside the rows',sub:'',items:[]}; lotSpots().slice().sort((a,b)=>a.x-b.x||a.y-b.y).forEach(s=>add(x,s,0)); if(x.items.length) rows.push(x);
+  return {rows,out,n:rows.reduce((a,g)=>a+g.items.length,0)};
+}
+function phAway(s){ const y=lotYardSpots().find(v=>v.belongs===s.belongs); return y?y.stallSet?`${y.yardName}, stall ${y.stall}`:y.yardName:lotIsStaged(s.belongs)?'Staged':LOT_STATE_LABEL[lotSpotState(s)]; }
+function phListHtml(){
+  const L=phReadyList(), adm=lmIsAdmin(), row=(o,sub)=>{ const k=String(o.s.belongs); return `<li class="ph-row"><button class="lm-rep-item" onclick="phGo('${o.s.cell}')"><span class="lm-rep-main"><b>#${esc(k)}</b> <span>${esc(o.s.model||'')}</span></span><span class="lm-rep-sub">${esc(sub)} · <b>${phWhat(o.need)}</b></span>${adm?'':svg(I.chevR)}</button>${adm?`<button class="btn" data-ph="phdone" aria-label="All done with #${esc(k)}" onclick="phPost('${jsq(k)}','phdone')"${phBusy?' disabled':''}>${phBusy===k+'phdone'?'Saving…':'All done'}</button>`:''}</li>`; };
+  return `<div class="lm-key-h lm-rep-h"><div><b id="lmReadyTitle">Ready for photos</b><div class="muted lm-rep-rows">${L.n?plural(L.n,'unit','units')+' in walking order':'None in a spot right now'}</div></div><button class="lm-iconbtn" onclick="phToggleList(false)" aria-label="Close the list">${svg(I.x)}</button></div>
+    ${L.rows.map(g=>`<section class="ph-g"><h3>${esc(g.t)}${g.sub?` <span>${esc(g.sub)}</span>`:''}</h3><ul>${g.items.map(o=>row(o,o.i?'Spot '+o.i:lotSpotWhere(o.s.cell))).join('')}</ul></section>`).join('')}
+    ${L.out.length?`<section class="ph-g"><h3>Ready, not in its spot right now</h3><ul>${L.out.map(o=>row(o,phAway(o.s))).join('')}</ul></section>`:''}
+    ${!L.n&&!L.out.length?`<p class="muted ph-none">Units show here once a rep has walked them and marked them ready.</p>`:''}`;
+}
+function phListPaint(){ const el=$('#lmReady'); if(!el||!phListOpen) return; const t=el.scrollTop, a=document.activeElement, k=a&&el.contains(a)&&(a.getAttribute('aria-label')||a.getAttribute('onclick')); el.innerHTML=phListHtml(); el.scrollTop=t; if(k){ const f=[...el.querySelectorAll('button')].find(b=>b.getAttribute('aria-label')===k||b.getAttribute('onclick')===k); if(f) f.focus({preventScroll:true}); } }
+function phToggleList(force,quiet){
+  const on=typeof force==='boolean'?force:!phListOpen; if(on===phListOpen&&quiet&&!on) return; phListOpen=on;
+  if(on){ if(lotReportOpen) lotMapToggleReport(false); if(lotMapKeyOpen) lotMapToggleKey(); if(lotYardOpen) lotMapToggleYard(); if(lotMapSel) lotMapSelect(null); }
+  const el=$('#lmReady'); if(!el) return; el.classList.toggle('show',on); el.innerHTML=on?phListHtml():''; const h=$('#lmHits'); if(h) h.innerHTML=lotHitsHtml();
+  const f=on?el.querySelector('.lm-iconbtn'):quiet?null:$('.lm-hits-list')||$('.lm-filters .chip.on'); if(f) f.focus({preventScroll:true});
+}
+function phGo(cell){ if(window.innerWidth<820) phToggleList(false,true); lotMapSelect(cell,{focus:true}); }
+Object.assign(window,{phPost,phUndo,phNew,phGo,phToggleList,phFetch,phState,phReadyList,lotReadyPhotos});
 function lotTipHtml(cell){
   const s=lotSpotByCell()[cell]; if(!s||s.empty) return '';
   const st=lotSpotState(s), hit=lotUnitFor(s.belongs);
   const name=hit?(hit.kind==='new'?[unitYear(hit.u),hit.u.productLine,hit.u.model].filter(Boolean).join(' '):usedTitle(hit.u)):s.model;
   const todo=(s.todo||[]).filter(t=>t!=='MAP'&&t!=='P'&&t!=='R').map(t=>LOT_TODO[t]||t);
   const v=vinOps()&&s.belongs?vin4(s.belongs):'', np=lotNoteParts(s.note), note=np.facts.concat(np.text||[]).join(' · ');
-  return `<b>${s.belongs?'#'+lotEsc(s.belongs)+' · ':''}${lotEsc(name)}</b>${v?' · '+lotEsc(v):''}<br>${lotEsc(LOT_STATE_LABEL[st])}${s.status?' · '+lotEsc(LOT_STATUS[s.status].short):''}`
+  return `<b>${s.belongs?'#'+lotEsc(s.belongs)+' · ':''}${lotEsc(name)}</b>${v?' · '+lotEsc(v):''}<br>${lotEsc(LOT_STATE_LABEL[st])}${lotStat(s)?' · '+lotEsc(LOT_STATUS[s.status].short):''}`
     +(lotNeedsPhotos(s)||lotNeedsRepair(s)?`<br>Needs: ${[lotNeedsPhotos(s)&&'photos',lotNeedsRepair(s)&&'repair'].filter(Boolean).join(', ')}`:'')
+    +(lotReadyPhotos(s)?`<br>Ready for photos: ${phWhat(phState(s).need).toLowerCase()}`:'')
     +(lotReqsOf(s).length?`<br>Open request: ${lotEsc(lotReqsOf(s).map(r=>REQ_LABEL[r.kind]||r.kind).join(', '))}`:'')
     +(todo.length?`<br>To do: ${lotEsc(todo.join(', '))}`:'')+(note?`<br><i>${lotEsc(note)}</i>`:'')
     +(s.track?`<br><span class="lm-tip-link">${svg(I.truck)} Shipment tracking: click the spot</span>`:'');
@@ -4452,8 +4575,9 @@ function viewMap(){
     <div class="panel"><div class="empty"><div class="ec">${svg(I.map)}</div><h3>No lot map yet</h3><p>The map appears once the lot map sync has run. Check your connection and try again in a minute.</p><button class="btn" onclick="syncLotPresence()">${svg(I.refresh)} Try again</button></div></div>`;
   const spots=lotSpots().filter(s=>!s.empty);
   // Chip order per role (Taylor, 16 Dec): sales reach for Photos early; service and porters for Inbound and Repair.
-  const FL={all:'All',off:'Off lot',incoming:'Inbound',arrived:'Arrived',photos:'Photos',repair:'Repair',requests:'Requests',todo:'Notes & to-dos'};
-  const filters=(lmRole()==='sales'?['all','arrived','photos','incoming','off','repair','requests','todo']:['all','arrived','incoming','repair','requests','off','todo','photos']).map(k=>[k,FL[k]]);
+  const FL={all:'All',off:'Off lot',incoming:'Inbound',arrived:'Arrived',photos:'Photos',repair:'Repair',requests:'Requests',todo:'Notes & to-dos',ready:'Ready for photos'};
+  if(phOn()) FL.photos='Needs photos';
+  const filters=(lmRole()==='sales'?['all','arrived','photos','ready','incoming','off','repair','requests','todo']:['all','arrived','incoming','repair','requests','off','todo','photos','ready']).filter(k=>k!=='ready'||phOn()).map(k=>[k,FL[k]]);
   const cnt=k=>spots.filter(s=>lotInFilter(s,k)).length;
   const open=lotMapSearchOpen||!!lotMapQuery;
   return `<div class="lotmap" id="lotmap">${lotsoNoteHtml()}
@@ -4478,13 +4602,14 @@ function viewMap(){
         <div class="lm-tip" id="lmTip" role="tooltip"></div>
         ${pkStock?pkCardHtml():lotMapSel?lotSpotCardHtml(lotMapSel):''}
         <div class="lm-key lm-report${lotReportOpen?' show':''}" id="lmReport" role="region" aria-labelledby="lmReportTitle">${lotReportOpen?lotReportHtml():''}</div>
+        <div class="lm-key lm-report lm-ready${phListOpen?' show':''}" id="lmReady" role="region" aria-labelledby="lmReadyTitle">${phListOpen?phListHtml():''}</div>
         <div class="lm-key lm-yard${lotYardOpen?' show':''}" id="lmYard" role="region" aria-label="Service yard">${lotYardOpen?lotYardHtml():''}</div>
         <div class="lm-key${lotMapKeyOpen?' show':''}" id="lmKey" role="region" aria-label="Map key">
           <div class="lm-key-h"><b>Map key</b><button class="lm-iconbtn" onclick="lotMapToggleKey()" aria-label="Close map key">${svg(I.x)}</button></div>
           <div class="lm-keygrid">
             <span><i class="k k-here"></i>In its spot</span><span><i class="k k-away"></i><i class="k k-mk mk-off">${svg(I.stOff)}</i>Off lot</span><span><i class="k k-incoming"></i>Inbound</span><span><i class="k k-arrived"></i>Arrived</span>
             <span><i class="k k-open"></i>Reserved / not in stock</span><span><i class="k k-sold"></i>Sold</span><span><i class="k k-repair"></i>Repair</span><span><i class="k k-parts"></i>Parts hold</span><span><i class="k k-move"></i>Needs moving</span>
-            <span><i class="k k-dot"></i>Open request</span><span><i class="k k-mk mk-P">P</i>Needs photos</span><span><i class="k k-mk mk-R">R</i>Needs repair</span>
+            <span><i class="k k-dot"></i>Open request</span>${phOn()?'<span><i class="k k-mk mk-P ph-need">P</i>Needs photos</span><span><i class="k k-mk mk-P ph-ready">P</i>Ready for photos</span>':'<span><i class="k k-mk mk-P">P</i>Needs photos</span>'}<span><i class="k k-mk mk-R">R</i>Needs repair</span>
             <span class="lm-key-wide">Inbound = OTW on the sheet. Tap a spot for its notes and to-dos.</span>
           </div>
         </div>
@@ -4537,10 +4662,12 @@ function lotMapSelect(cell,opts){
   } else if(prev){ const g=document.querySelector(`#lmCam [data-cell="${prev}"]`); if(g) g.focus({preventScroll:true}); }
 }
 function lotMapSetFilter(k){
+  if(k==='ready'&&lotMapFilter==='ready'&&!lotMapSel){ phToggleList(); return; }
   pkStop(true); { const c=$('#lmCard.pk'); if(c) c.remove(); }
   lotMapFilter=k; lotHitIdx=0; if(lotMapSel) lotMapSelect(null); lotRedraw();
   const chip=document.querySelector(`.lm-filters .chip[onclick*="'${k}'"]`); if(chip&&chip.scrollIntoView) chip.scrollIntoView({block:'nearest',inline:'nearest',behavior:lotReduceMotion()?'auto':'smooth'});
   lotFilterEdges();
+  phToggleList(k==='ready',true);
   if(k!=='all') lotFitHits();
 }
 // Show a filter's matches: fit them all when that still leaves the spots readable, otherwise fly to the first one.
@@ -4560,6 +4687,7 @@ function lotRedraw(){
   cam.innerHTML=lotPlanSvg();
   { const h=$('#lmHits'); if(h) h.innerHTML=lotHitsHtml(); }
   { const rp=$('#lmReport'); if(rp&&lotReportOpen) rp.innerHTML=lotReportHtml(); }
+  phListPaint();
   const sp=lotSpots().filter(s=>!s.empty);
   document.querySelectorAll('.lm-filters .chip').forEach(b=>{ const k=(b.getAttribute('onclick').match(/'(\w+)'/)||[])[1], on=k===lotMapFilter; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on);
     const n=b.querySelector('.lm-n'); if(n) n.textContent=sp.filter(s=>lotInFilter(s,k)).length; });
@@ -4592,6 +4720,7 @@ function lotMapSearch(open){
 }
 function lotMapToggleKey(){
   lotMapKeyOpen=!lotMapKeyOpen;
+  if(lotMapKeyOpen&&phListOpen) phToggleList(false,true);
   if(lotMapKeyOpen&&lotReportOpen) lotMapToggleReport(false);
   if(lotMapKeyOpen&&lotYardOpen) lotMapToggleYard();
   const k=$('#lmKey'), b=$('.lm-bar [aria-controls="lmKey"]');
@@ -4659,6 +4788,7 @@ function wireMap(){
   vp.onkeydown=e=>{
     const g=e.target.closest&&e.target.closest('.lm-st');
     if(g&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); lotMapSelect(g.dataset.cell); }
+    if(e.key==='Escape'&&phListOpen){ e.preventDefault(); phToggleList(false); return; }
     if(e.key==='Escape'&&lotReportOpen){ e.preventDefault(); lotMapToggleReport(false); return; }
     if(e.key==='Escape'&&lotMapKeyOpen){ e.preventDefault(); lotMapToggleKey(); return; }
     if(e.key==='Escape'&&pkStock){ e.preventDefault(); pkStop(); return; }
@@ -8360,7 +8490,7 @@ const GUIDES=[
     {t:'The whole lot', b:'The sales lot, drawn from the lot sheet. Each row shows who looks after it, and your rows are gold.', alt:'A row label ringed on the lot map'},
     {t:'Zoom and move', b:'Pinch or double-tap to zoom, and drag to move around. On a computer, scroll to zoom.', alt:'The lot map ringed'},
     {t:'Filter the map', b:'Tap a filter for units that are off lot, inbound (OTW), arrived, need photos (P) or repair (R), have an open request (yellow dot), or have notes and to-dos, then step through them one by one. Search finds a stock #, a model or the end of a VIN.', alt:'The map filters ringed'},
-    {t:'Tap a spot', b:'Tap any spot for its unit, status, to-dos and notes. Sales and Service can request a move from here; Service and porters can move the unit and see the last 4 of its VIN.', alt:'A spot’s details ringed'},
+    {t:'Tap a spot', b:'Tap any spot for its unit, status, to-dos and notes. Sales and Service can request a move from here; Service and porters can move the unit and see the last 4 of its VIN. In Sandbox, Sales can also mark a unit ready for photos.', alt:'A spot’s details ringed'},
     {t:'Report a repair', b:'Something broken? Tap Lot Repair on the unit’s card, say what’s wrong and add up to 4 photos. Lot Repair gets an email from you, and the unit shows a red R until it’s fixed. In Sandbox, pick Practice, just me, or it really sends.', alt:'The Lot Repair form ringed'},
     {t:'The service yard', b:'Keep going down the Map for the bays, Wash Pad, Power and Staged. A unit in the West or South Bays shows if it’s there for service or delivery. Service and porters can tap an empty stall when a customer’s own rig takes it.', alt:'The West Bays ringed on the Map'},
     {t:'Your status report', b:'Tap the clipboard for your status report: a chip for each group, with counts. Tap a chip to see its units, then a unit to jump to its spot.', alt:'The status report ringed'},
@@ -9401,7 +9531,7 @@ function lmEraseWork(){
   state.deals={list:[],events:[],changes:[],fetchedAt:0,seenAt:null};
   for(const u of state.units||[]){ if(u.seed) for(const k of LIVE_KEYS) u[k]=''; }
   state.usedUnits=[]; state.otherStock=[]; state.lotLayout=null; state.lotPresence={map:{}}; for(const k of ['lotLive','lotSbx','unitKinds','areaSeen']) delete state[k];
-  lmLive=null; lmLiveAt=0; lmVins=new Map(); mvMoves=[]; rqList=[]; lrList=[]; lrUrls.clear(); for(const k in lrDrafts) delete lrDrafts[k]; nuMarks=[]; nuOrder=null; lmPend=[]; lmPendV++; lotNextMemo=null;
+  lmLive=null; lmLiveAt=0; lmVins=new Map(); mvMoves=[]; phReset(); rqList=[]; lrList=[]; lrUrls.clear(); for(const k in lrDrafts) delete lrDrafts[k]; nuMarks=[]; nuOrder=null; lmPend=[]; lmPendV++; lotNextMemo=null;
   lmTeam=null; lmIntake=null; alRows=null; for(const k in lmLast) delete lmLast[k];
 }
 async function lmAccessEnded(){
@@ -9463,7 +9593,7 @@ async function setSandbox(on){
   state.settings.sandbox=on;
   const saved=lmSandboxSave();
   state.deals={list:[],events:[],changes:[],fetchedAt:0,seenAt:null};
-  mvMoves=[]; rqList=[]; nuMarks=[]; lotMapSel=null;
+  mvMoves=[]; phReset(); rqList=[]; nuMarks=[]; lotMapSel=null; if(lotMapFilter==='ready') lotMapFilter='all';
   saveState(); render();
   toast(on?'Sandbox on: practice data from the Sandbox 2026 Lot Map':'Sandbox off: back to the live lot','ok');
   syncLotPresence(); dealsFetch(); movesFetch(); reqFetch(); nuFetch();
@@ -9557,6 +9687,11 @@ async function alGo(a){
   if(a.kind==='ids_old'){ go('settings','intake'); return; }   // the IDS sheet needs a refresh (Admin)
   const tabs=ROLE_TABS[lmRole()], tab=[a.tab,'move','map'].find(t=>tabs.includes(t))||tabs[0];
   if(a.sandbox&&!lmSandbox()){ toast('That’s a Sandbox alert. Turn on Sandbox in Settings to open it.','warn'); return; }
+  if((a.kind==='photo_check'||a.kind==='photo_fail')&&tabs.includes('map')){   // the unit on the Map, or every unit that needs photos
+    phListOpen=false; for(let i=0;i<20&&!lotLayout();i++) await new Promise(r=>setTimeout(r,300));   // the map may still be loading after a cold start
+    if(a.stock) showOnMap(a.stock); else { lotSide='lot'; lotMapFilter='photos'; lotMapQuery=''; lotMapSel=null; go('map'); }
+    return;
+  }
   go(tab); if(!a.deal_id||!tabs.includes('deals')) return;
   for(let i=0;i<20&&!dealById(a.deal_id);i++) await new Promise(r=>setTimeout(r,300));   // deals may still be loading after a cold start
   if(dealById(a.deal_id)) openDeal(a.deal_id); else toast('That deal isn’t on the list anymore','warn');
@@ -10003,6 +10138,7 @@ function mvCanUndo(m,moves,now){
   if(moves.some(x=>x.undo_of===m.id&&x.posted)) return false;
   if(now-Date.parse(m.at)>24*3600e3) return false;
   if(SP_MOVES.includes(m.move)&&moves.some(x=>x.cell===m.cell&&x.posted&&x.move!=='undo'&&x.at>m.at&&!moves.some(y=>y.undo_of===x.id&&y.posted))) return false;   // the space changed again since
+  if(m.stock&&phMoves.some(x=>x.posted&&x.move!=='undo'&&String(x.stock)===String(m.stock)&&x.at>m.at)) return false;   // a photo mark since: Lotso undoes only the last thing it did
   const latest=moves.filter(x=>x.posted&&x.move!=='undo'&&mvUndoKey(x)===mvUndoKey(m)).sort((a,b)=>b.at.localeCompare(a.at))[0];
   return !!latest&&latest.id===m.id;
 }
@@ -10210,8 +10346,8 @@ function lotsoNoteHtml(){
   return t?`<p class="lotso-note" role="status">${svg(I.alert)} ${esc(t)}</p>`:'';
 }
 async function movesFetch(){
-  if(!supabaseClient||!authUser) return;
-  try{ const {data,error}=await sbx(supabaseClient.from('lot_moves').select('*')).order('at',{ascending:false}).limit(40); if(error) throw error; mvMoves=data||[]; if(!lmChanged('moves',mvMoves)) return; if(route==='settings') intakePaint(); if(mvIsOpen()&&mvStep==='sent'){ mvRefresh(); lmLater(); } else opsRerender(); if(route==='map'&&$('#lotmap')) lmMapRepaint(); }
+  if(!supabaseClient||!authUser) return; phFetch();
+  try{ const {data,error}=await sbx(supabaseClient.from('lot_moves').select('*').or('area.is.null,area.neq.photos')).order('at',{ascending:false}).limit(40); if(error) throw error; mvMoves=data||[]; if(!lmChanged('moves',mvMoves)) return; if(route==='settings') intakePaint(); if(mvIsOpen()&&mvStep==='sent'){ mvRefresh(); lmLater(); } else opsRerender(); if(route==='map'&&$('#lotmap')) lmMapRepaint(); }
   catch(_){ }
 }
 function mvResultsHtml(res){
@@ -10934,7 +11070,7 @@ function lotYardHtml(){
 }
 function lotMapToggleYard(){
   lotYardOpen=!lotYardOpen;
-  if(lotYardOpen){ if(lotMapKeyOpen) lotMapToggleKey(); if(lotReportOpen) lotMapToggleReport(false); }
+  if(lotYardOpen){ if(phListOpen) phToggleList(false,true); if(lotMapKeyOpen) lotMapToggleKey(); if(lotReportOpen) lotMapToggleReport(false); }
   const el=$('#lmYard'), b=$('.lm-bar [aria-controls="lmYard"]');
   if(el){ el.classList.toggle('show',lotYardOpen); el.innerHTML=lotYardOpen?lotYardHtml():''; }
   if(b){ b.classList.toggle('on',lotYardOpen); b.setAttribute('aria-expanded',lotYardOpen); }
