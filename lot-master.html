@@ -8327,10 +8327,11 @@ const GUIDES=[
     {t:'Unit cards', b:'Each card shows the stock #, days on the lot and the price. Tap it for the full details. “Off lot” means the unit isn’t on its spot right now.', alt:'A unit card ringed'},
     {t:'Your training queue', b:'Due floorplans first, then your weakest. The count matches the top bar: what’s due for review plus today’s new ones. Your badges sit just below.', alt:'The training queue ringed'},
   ]},
-  {id:'svdash', tab:'dashboard', roles:['service'], title:'Service dashboard', blurb:'What needs service first', icon:'clipboard', v:2, whatsNew:'You can now put the yard’s jobs in order. Tap Change the order.', steps:[
+  {id:'svdash', tab:'dashboard', roles:['service'], title:'Service dashboard', blurb:'What needs service first', icon:'clipboard', v:3, whatsNew:'Open repairs lists what’s been reported. Tap Resolved when one is fixed.', steps:[
     {t:'Start here', b:'The top card says what’s waiting on you: pick-ups today, new change requests and active deals. The gold button jumps to the most urgent list.', alt:'The Service dashboard’s top card ringed'},
     {t:'Next up for the yard', b:'The porters’ job list, in order: each unit, where it is, where it’s going and why. It sorts itself by pick-up time and requests. Tap a job to move it or claim it yourself.', alt:'The Next up for the yard list ringed'},
     {t:'Change the order', b:'Drag a job by its handle, or tap the handle for To top, Up and Down. Tap Save order and the porters see it. Jobs you set stay on top; the rest keep sorting themselves. Back to automatic undoes it.', alt:'The Change the order sheet with a job’s move buttons ringed'},
+    {t:'Open repairs', b:'Reported repairs, oldest first. Tap Resolved when one is fixed: the red R comes off and whoever reported it gets an email. One marked on the sheet by hand has to be cleared there.', alt:'The Open repairs list ringed'},
     {t:'Change requests', b:'When sales edits a deal after the details are in, it lands here. Tap Got it when you’ve seen it and Done when it’s handled, or Open deal for the whole picture.', alt:'A change request with its Got it and Done buttons ringed'},
     {t:'Top priority', b:'The three deals that need you most, ranked by pick-up time and what’s still left to do. Tap one to open its deal.', alt:'The Top priority list ringed'},
     {t:'Service report', b:'Every active deal by stage: Pulled, Service Bay, Wash Pad, Delivery Bay, Holding, Details needed and Not on the map. Tap a stage to see its deals.', alt:'The Service report chips ringed'},
@@ -8355,11 +8356,12 @@ const GUIDES=[
     {t:'Where it’s parked', b:'The Lot Map line uses the same words as the Map: On lot, Inbound, Arrived, To place, Staged or a service area. Show on map takes you to its spot, and Request a move asks the yard team. A sold unit shows its deal here too.', alt:'The Lot Map and Deal lines ringed'},
     {t:'Pitch scripts and brochure', b:'Switch to Pitch Scripts for the top features and what to say, or open the brochure from the Specs tab.', alt:'The Specs and Pitch Scripts tabs ringed'},
   ]},
-  {id:'map', tab:'map', roles:['sales','service','porter'], title:'Map', blurb:'Find units and work your lanes', icon:'map', v:2, whatsNew:'The service yard is on the Map now, with the West and South Bays.', steps:[
+  {id:'map', tab:'map', roles:['sales','service','porter'], title:'Map', blurb:'Find units and work your lanes', icon:'map', v:3, whatsNew:'Something broken? Tap a unit, then Lot Repair, to report it.', steps:[
     {t:'The whole lot', b:'The sales lot, drawn from the lot sheet. Each row shows who looks after it, and your rows are gold.', alt:'A row label ringed on the lot map'},
     {t:'Zoom and move', b:'Pinch or double-tap to zoom, and drag to move around. On a computer, scroll to zoom.', alt:'The lot map ringed'},
     {t:'Filter the map', b:'Tap a filter for units that are off lot, inbound (OTW), arrived, need photos (P) or repair (R), have an open request (yellow dot), or have notes and to-dos, then step through them one by one. Search finds a stock #, a model or the end of a VIN.', alt:'The map filters ringed'},
     {t:'Tap a spot', b:'Tap any spot for its unit, status, to-dos and notes. Sales and Service can request a move from here; Service and porters can move the unit and see the last 4 of its VIN.', alt:'A spot’s details ringed'},
+    {t:'Report a repair', b:'Something broken? Tap Lot Repair on the unit’s card, say what’s wrong and add up to 4 photos. Lot Repair gets an email from you, and the unit shows a red R until it’s fixed. In Sandbox, pick Practice, just me, or it really sends.', alt:'The Lot Repair form ringed'},
     {t:'The service yard', b:'Keep going down the Map for the bays, Wash Pad, Power and Staged. A unit in the West or South Bays shows if it’s there for service or delivery. Service and porters can tap an empty stall when a customer’s own rig takes it.', alt:'The West Bays ringed on the Map'},
     {t:'Your status report', b:'Tap the clipboard for your status report: a chip for each group, with counts. Tap a chip to see its units, then a unit to jump to its spot.', alt:'The status report ringed'},
     {t:'The key', b:'Tap the key button to see what each color and mark on the map means.', alt:'The map key ringed'},
@@ -8380,7 +8382,7 @@ const GUIDES=[
     {t:'Change requests', b:'When sales changes something after the details are in, it shows here. Tap Got it when you’ve seen it and Done when it’s handled.', alt:'A change request on the deal ringed'},
     {t:'Messages and delivery', b:'Ask sales a question right on the deal. Once the customer has the unit, tap Mark delivered, or Delivered, holding for pick-up.', alt:'The deal’s messages ringed'},
   ]},
-  {id:'move', tab:'move', roles:['service','porter'], title:'Move', blurb:'Work the job list and post moves', icon:'move', v:5, whatsNew:'Next up shows the unit, where it is and where it’s going. Tap any job to move it or claim it.', steps:[
+  {id:'move', tab:'move', roles:['service','porter'], title:'Move', blurb:'Work the job list and post moves', icon:'move', v:6, whatsNew:'Something broken? Lot Repair is at the bottom of the move form.', steps:[
     {t:'Start here', b:'The top card says what’s waiting: requests, replacements to place and staged units, with the Bays board below. Tap Bays to open the service yard on the Map.', alt:'The Move tab’s top card ringed'},
     {t:'Next up', b:'The job to do first: the unit, where it is, where it’s going and why. Tap Move it, or Claim it so nobody doubles up. A claim lasts 2 hours.', alt:'The Next up card ringed'},
     {t:'After that', b:'The rest of the jobs, in order. Tap any one to move it or claim it. When Service sets the order, the top card says who did it.', alt:'A job in the list opened, with its buttons ringed'},
@@ -8390,6 +8392,7 @@ const GUIDES=[
     {t:'Mark arrived', b:'When an inbound unit gets here, find it under Expected and tap Mark arrived. Type the last 4 of the VIN from the unit so the right one gets marked. Can’t read it? Post without a match and say why.', alt:'The VIN check ringed'},
     {t:'Requests', b:'Sales and Service ask here, oldest first. Move it opens the move with the spot already picked, and posting it closes the request. Done is for work that isn’t a move.', alt:'A request with Move it and Done ringed'},
     {t:'Check it landed, or undo it', b:'Your move shows on the Map right away while Lotso writes the sheet. The change log says Written to the sheet, or why Lotso couldn’t. Posted by mistake? Tap Undo there within 24 hours.', alt:'The change log with its Undo button ringed'},
+    {t:'Report a repair', b:'Something broken? Tap Lot Repair, say what’s wrong and add photos. Lot Repair gets an email from you, and the unit shows a red R. In Sandbox, pick Practice, just me, or it really sends.', alt:'The Lot Repair button on the move form ringed'},
   ]},
   {id:'settings', tab:'settings', roles:['sales','service','porter'], title:'Settings', blurb:'Your account, notifications and more', icon:'settings', v:3, whatsNew:'Settings is now a menu. Tap a row to open it.', steps:[
     {t:'One menu', b:'Everything is grouped into rows, and each row shows how it’s set now. Tap one to open it, and Settings at the top to come back.', alt:'The Settings menu ringed'},
@@ -8404,7 +8407,7 @@ function gdState(){ if(!state.guides||typeof state.guides!=='object') state.guid
 function gdGuide(id){ return GUIDES.find(g=>g.id===id); }
 function gdForRole(g){ return (g.roles||['sales']).includes(lmRole()); }
 function gdGuides(){ const tabs=ROLE_TABS[lmRole()]||[]; return GUIDES.filter(gdForRole).sort((a,b)=>tabs.indexOf(a.tab)-tabs.indexOf(b.tab)); }   // in the order of the role's tabs
-const GD_PICS='1222b';   // change this whenever the pictures in guides/ change: phones keep every picture they've loaded, by its address
+const GD_PICS='1228a';   // change this whenever the pictures in guides/ change: phones keep every picture they've loaded, by its address
 function gdImg(g,i){ return `${GITHUB_CONFIG.baseUrl}/guides/${g.id}-${i+1}.webp?p=${GD_PICS}`; }
 function gdIsOpen(){ const b=$('#modalBack'); return !!(b&&b.classList.contains('show')&&$('#modalBox .gd')); }
 function openGuide(id,step){
