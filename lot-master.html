@@ -1271,6 +1271,27 @@ html[data-theme="dark"] body.study-focus::before{content:"";position:fixed;left:
   .rate{padding:11px 3px}
   .kv{grid-template-columns:108px 1fr}
 }
+/* ---- iPhone Duo, closed (466x678 upright): iOS keeps an 84px column on the right for the clock and battery, so the
+   tabs stand in it, under the clock, and the page gets the bottom bar's height back. Only this screen matches: other
+   phones are taller for their width, tablets are wider, and while iOS keeps the column to itself the page is 382 wide.
+   The column is navy in both themes because iOS draws the clock in white. 84px is fixed in case no inset is reported. */
+@media (min-width:450px) and (max-width:500px) and (min-aspect-ratio:3/5) and (max-aspect-ratio:4/5) and (pointer:coarse){
+  :root{--side-nav:84px}
+  .app::after{content:"";position:fixed;top:0;bottom:calc(-1 * var(--gap-b,0px));right:0;width:var(--side-nav);background:var(--ink);z-index:45;pointer-events:none}
+  .main{padding-right:var(--side-nav)}
+  .topbar{padding-right:16px}
+  .view,body.study-focus .view{padding-right:15px}
+  .view{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+  .bottom-nav{left:auto;right:0;top:0;width:var(--side-nav);flex-direction:column;justify-content:flex-start;gap:6px;padding:166px 8px calc(8px + env(safe-area-inset-bottom));
+    background:none;border-top:0;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none}
+  .bn-btn{flex:0 1 66px;min-height:44px;justify-content:center;border-radius:14px;color:#c2d0de;font-size:11px;pointer-events:auto}
+  .bn-btn.active{color:#fff;background:var(--brand-fill)}
+  .bn-badge{top:4px}
+  .bn-dot{top:8px;box-shadow:0 0 0 2px var(--ink)}
+  #toast{left:calc((100% - var(--side-nav)) / 2);max-width:calc(100vw - var(--side-nav) - 24px)}
+  .gd-nudge{right:calc(var(--side-nav) + 12px)}
+  .modal-back,div.gate{padding-right:calc(var(--side-nav) + 10px)}   /* sheets and sign-in stay clear of the clock */
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 :focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 /* ---- page transitions (View Transitions API, scoped to the content area) ----
@@ -4557,7 +4578,7 @@ function lotSizeViewport(){
   const vp=$('#lmViewport'); if(!vp) return;
   const sc=appScroller(); if(sc&&sc.scrollTop) sc.scrollTop=0;
   const nav=$('#bottomNav'), shown=nav&&getComputedStyle(nav).display!=='none';
-  const navH=shown?(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bnav-h'))||nav.getBoundingClientRect().height):0;
+  const navH=!shown?0:sideNavOn()?(parseFloat(getComputedStyle(nav).paddingBottom)||8)-8:(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bnav-h'))||nav.getBoundingClientRect().height);
   const top=vp.getBoundingClientRect().top;
   vp.style.height=Math.max(220,Math.floor(window.innerHeight-top-navH-(shown?12:24)))+'px';
 }
@@ -6989,12 +7010,14 @@ function bottomGap(){
   }
   return Math.round(g);
 }
+// The closed iPhone Duo stands the tabs in the clock column instead of along the bottom (see the CSS for that screen).
+function sideNavOn(){ const bn=$('#bottomNav'); return !!(bn&&bn.offsetWidth&&bn.offsetWidth<window.innerWidth/2); }
 function syncChromeVars(){
   const tb=$('.topbar'), bn=$('#bottomNav'), s=document.documentElement.style;
   const g=bn&&bn.offsetHeight?bottomGap():0;
   s.setProperty('--gap-b',g+'px');
   s.setProperty('--topbar-h',(tb?tb.offsetHeight:0)+'px');
-  s.setProperty('--bnav-h',Math.max(0,(bn?bn.offsetHeight:0)-g)+'px');   // the part of the nav that overlaps the window
+  s.setProperty('--bnav-h',(sideNavOn()?0:Math.max(0,(bn?bn.offsetHeight:0)-g))+'px');   // the part of the nav that overlaps the window; none when the tabs stand at the side
 }
 function wireChromeVars(){
   syncChromeVars();
