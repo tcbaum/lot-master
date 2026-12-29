@@ -4033,7 +4033,7 @@ function phSheet(s){   // what the sheet says: {need:'full'|'int'|'', ready}
   const n=lotNoteOf(s), w=n.match(PH_WORDS), need=w?(/interior/i.test(w[0])?'int':'full'):s.status==='photos'?'int':LOT_PHOTO_RE.test(n)?'full':'';
   if(s.onSpot){ const ready=(s.todo||[]).includes('P'); return {need:need||(ready?'full':''),ready}; }
   const P=!!s.reserved&&!/^-DIGM/.test(s.model||'');
-  return {need:need||(P&&['arrived','replace'].includes(lotSpotState(s))?'full':''),ready:P&&!!need};
+  return {need:need||(P&&['arrived','replace'].includes(lotSpotState(s))?'full':''),ready:P&&!!w};   // away: only the words say a rep marked it; a grey "#P … Arrived" was never in its spot
 }
 function phState(s){   // the sheet, or what was just tapped here until the sheet has it
   const a=phSheet(s), p=s&&s.belongs&&!s.yard&&phOn()?phPend.get(String(s.belongs)):null; if(!p) return a;
