@@ -1331,7 +1331,7 @@ html.vt-nav #bottomNav{view-transition-name:lm-bnav}
   ::view-transition-old(*),::view-transition-new(*),::view-transition-group(*){ animation:none!important; }
 }
 /* ---------- Lot map ---------- */
-.lotmap{display:flex;flex-direction:column;gap:10px}
+.lotmap{display:flex;flex-direction:column;gap:10px} #lotsoSlot:empty{display:none}
 /* the Map screen doesn't scroll: a slim title bar, one row of filters, and the map box fills the rest */
 /* front door (sign-in gate): navy stage like the splash, a theme-aware card in front */
 .gate{position:fixed;inset:0;z-index:80;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
@@ -3502,7 +3502,7 @@ async function hydrateImages(root){
   const pending=[];
   for(const el of els){
     const url=el.getAttribute('data-ghsrc'); if(!url) continue;
-    el.removeAttribute('data-ghsrc');
+    el.removeAttribute('data-ghsrc'); el._gh=url;
     const hit=hydratedUrlCache.get(url);
     if(hit){ el.src=hit; el.removeAttribute('data-loading'); } else pending.push([el,url]);
   }
@@ -3611,7 +3611,7 @@ async function syncLotPresence(){
       const changed=JSON.stringify((state.lotPresence||{}).map||{})!==JSON.stringify(map);
       state.lotPresence={map, mapModified:(meta&&meta[0]&&meta[0].file_modified)||null, checkedAt:Date.now()};
       saveState();
-      if(changed&&(route==='dashboard'||route==='browse')){ if(lmDialogOpen()) lmLater(); else render(); }
+      if(changed&&(route==='dashboard'||route==='browse')){ if(lmDialogOpen()) lmLater(); else lmRepaint(); }
     }
     try{   // the Map tab's spot layout (same sync, separate table); missing table or offline = keep the last copy
       const lay=await get(`lot_map_layout?select=layout,synced_at,file_modified&id=eq.${row}`);
@@ -3627,7 +3627,7 @@ async function syncLotPresence(){
         const lchanged=JSON.stringify(((state.lotLayout||{}).layout)||null)!==JSON.stringify(row.layout);
         state.lotLayout={layout:row.layout, syncedAt:row.synced_at||null, fileModified:row.file_modified||null};
         saveState(); if(lchanged) lmLeadSync();
-        if(route==='map'){ if(!$('#lotmap')) render(); else if(lchanged&&lotSouthOn()) lotSouthRefresh(); else if(lchanged){ lotRedraw(); const y=$('#lmYard'); if(y&&lotYardOpen) y.innerHTML=lotYardHtml(); } }
+        if(route==='map'){ if(!$('#lotmap')) render(); else if(lchanged&&lotSouthOn()) lotSouthRefresh(); else if(lchanged){ lotRedraw(); const y=$('#lmYard'); if(y&&lotYardOpen) lmMorph(y,lotYardHtml()); } }
         else if(lchanged) opsRerender();
         if(lchanged&&mvIsOpen()&&mvStep==='sent') mvRefresh();
       }
@@ -4432,7 +4432,7 @@ function phListHtml(){
     ${L.out.length?`<section class="ph-g"><h3>Ready, not in its spot right now</h3><ul>${L.out.map(o=>row(o,phAway(o.s))).join('')}</ul></section>`:''}
     ${!L.n&&!L.out.length?`<p class="muted ph-none">Units show here once a rep has walked them and marked them ready.</p>`:''}`;
 }
-function phListPaint(){ const el=$('#lmReady'); if(!el||!phListOpen) return; const t=el.scrollTop, a=document.activeElement, k=a&&el.contains(a)&&(a.getAttribute('aria-label')||a.getAttribute('onclick')); el.innerHTML=phListHtml(); el.scrollTop=t; if(k){ const f=[...el.querySelectorAll('button')].find(b=>b.getAttribute('aria-label')===k||b.getAttribute('onclick')===k); if(f) f.focus({preventScroll:true}); } }
+function phListPaint(){ const el=$('#lmReady'); if(!el||!phListOpen) return; const t=el.scrollTop, a=document.activeElement, k=a&&el.contains(a)&&(a.getAttribute('aria-label')||a.getAttribute('onclick')); lmMorph(el,phListHtml()); if(el.scrollTop!==t) el.scrollTop=t; if(k){ const f=[...el.querySelectorAll('button')].find(b=>b.getAttribute('aria-label')===k||b.getAttribute('onclick')===k); if(f) f.focus({preventScroll:true}); } }
 function phToggleList(force,quiet){
   const on=typeof force==='boolean'?force:!phListOpen; if(on===phListOpen&&quiet&&!on) return; phListOpen=on;
   if(on){ if(lotReportOpen) lotMapToggleReport(false); if(lotMapKeyOpen) lotMapToggleKey(); if(lotYardOpen) lotMapToggleYard(); if(lotMapSel) lotMapSelect(null); }
@@ -4504,12 +4504,12 @@ function lotSouthListHtml(){
 }
 function lotSouthHtml(){
   const have=new Set(lotSouthGroups().map(g=>g.k)); if(lotSouthF!=='all'&&!have.has(lotSouthF)) lotSouthF='all';
-  return `<div class="lotmap ls" id="lotmap">${lotsoNoteHtml()}<div class="lm-bar"><h1>Lot map</h1></div>${lotSidesHtml()}
+  return `<div class="lotmap ls" id="lotmap"><div id="lotsoSlot">${lotsoNoteHtml()}</div><div class="lm-bar"><h1>Lot map</h1></div>${lotSidesHtml()}
     <div class="search ls-search">${svg(I.browse)}<input id="lsq" type="search" placeholder="Stock # or model" value="${esc(lotSouthQ)}" aria-label="Find a unit on South Lot" enterkeyhint="search" autocomplete="off" oninput="lotSouthQ=this.value;lotSouthRefresh()"></div>
     <div class="lm-filters" role="group" aria-label="Show">${LS_CHIPS.filter(([k])=>k==='all'||have.has(k)).map(([k,t])=>`<button class="chip${lotSouthF===k?' on':''}" data-k="${k}" aria-pressed="${lotSouthF===k}" onclick="lotSouthSet('${k}')">${t}</button>`).join('')}</div>
     <div id="lmSouth">${lotSouthListHtml()}</div></div>`;
 }
-function lotSouthRefresh(){ const b=$('#lmSouth'); if(b) b.innerHTML=lotSouthListHtml(); }
+function lotSouthRefresh(){ const b=$('#lmSouth'); if(b) lmMorph(b,lotSouthListHtml()); }
 function lotSouthSet(k){ lotSouthF=k; document.querySelectorAll('.ls .chip[data-k]').forEach(c=>{ const on=c.dataset.k===k; c.classList.toggle('on',on); c.setAttribute('aria-pressed',on); if(on){ const w=c.parentElement; w.scrollLeft=Math.max(0,c.offsetLeft-w.offsetLeft-(w.clientWidth-c.offsetWidth)/2); } }); lotSouthRefresh(); }
 /* A staged unit's next stop (22 Dec): suggested from its deal or an open request, seen by Service only. Porters get the job once
    Service approves it, so nothing on their list is a guess. What was suggested is kept with what was chosen (move_requests.suggested). */
@@ -4580,7 +4580,7 @@ function viewMap(){
   const filters=(lmRole()==='sales'?['all','arrived','photos','ready','incoming','off','repair','requests','todo']:['all','arrived','incoming','repair','requests','off','todo','photos','ready']).filter(k=>k!=='ready'||phOn()).map(k=>[k,FL[k]]);
   const cnt=k=>spots.filter(s=>lotInFilter(s,k)).length;
   const open=lotMapSearchOpen||!!lotMapQuery;
-  return `<div class="lotmap" id="lotmap">${lotsoNoteHtml()}
+  return `<div class="lotmap" id="lotmap"><div id="lotsoSlot">${lotsoNoteHtml()}</div>
     <div class="lm-bar${open?' searching':''}">
       ${open?`<div class="search lm-search">${svg(I.browse)}<input id="lmq" type="search" placeholder="Stock # or model" value="${esc(lotMapQuery)}" aria-label="Find a unit on the lot" enterkeyhint="search"><button class="lm-iconbtn lm-search-x" onclick="lotMapSearch(false)" aria-label="Close search">${svg(I.x)}</button></div>`
         :`<h1>Lot map</h1><button class="lm-iconbtn" onclick="lotMapSearch(true)" aria-label="Find a unit on the lot">${svg(I.browse)}</button>`}
@@ -4684,9 +4684,9 @@ function lotFilterEdges(){ const f=$('.lm-filters'); if(!f) return; const more=f
   f.classList.toggle('more-r',more>4&&f.scrollLeft<more-4); f.classList.toggle('more-l',more>4&&f.scrollLeft>4); }
 function lotRedraw(){
   const cam=$('#lmCam'); if(!cam) return;
-  cam.innerHTML=lotPlanSvg();
-  { const h=$('#lmHits'); if(h) h.innerHTML=lotHitsHtml(); }
-  { const rp=$('#lmReport'); if(rp&&lotReportOpen) rp.innerHTML=lotReportHtml(); }
+  lmMorph(cam,lotPlanSvg());
+  { const h=$('#lmHits'); if(h) lmMorph(h,lotHitsHtml()); }
+  { const rp=$('#lmReport'); if(rp&&lotReportOpen) lmMorph(rp,lotReportHtml()); }
   phListPaint();
   const sp=lotSpots().filter(s=>!s.empty);
   document.querySelectorAll('.lm-filters .chip').forEach(b=>{ const k=(b.getAttribute('onclick').match(/'(\w+)'/)||[])[1], on=k===lotMapFilter; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on);
@@ -4697,9 +4697,9 @@ function lotRedraw(){
 function lotCardRefresh(){
   const c=$('#lmCard'); if(!c||!lotMapSel||pkStock||c.classList.contains('pk')) return;
   const html=lotSpotCardHtml(lotMapSel), t=document.createElement('template'); t.innerHTML=html.trim(); const n=t.content.firstElementChild;
-  if(!n||n.outerHTML===c.outerHTML) return;
-  const had=c.contains(document.activeElement), top=c.scrollTop; n.style.cssText=c.style.cssText; c.replaceWith(n); n.scrollTop=top;
-  if(had){ const h=n.querySelector('.lm-card-h'); if(h) h.focus({preventScroll:true}); }
+  if(!n) return;
+  const had=c.contains(document.activeElement); c.setAttribute('aria-label',n.getAttribute('aria-label')||''); lmMorphKids(c,n);   // the same card: its entrance and its side of the map stay as they are
+  if(had&&!c.contains(document.activeElement)){ const h=c.querySelector('.lm-card-h'); if(h) h.focus({preventScroll:true}); }
 }
 // The map box takes exactly the height left between the filters and the bottom nav, so the screen never scrolls.
 function lotSizeViewport(){
@@ -4965,7 +4965,7 @@ function liveApply(d){
     if(JSON.stringify(state.usedUnits||[])!==JSON.stringify(d.usedUnits||[])){ state.usedUnits=d.usedUnits||[]; changed=true; }
     if(changed) saveState();
   }
-  if(changed&&(route==='dashboard'||route==='browse')){ if(lmDialogOpen()) lmLater(); else render(); }
+  if(changed&&(route==='dashboard'||route==='browse')){ if(lmDialogOpen()) lmLater(); else lmRepaint(); }
 }
 let ghSyncStatus={ lastSyncAt:null, lastError:null, unitCount:0 };
 // scope='background' (auto, on boot) never surfaces an error to the rep; scope='force'
@@ -5262,21 +5262,21 @@ function renderNav(){
   const dc=dueCounts();
   const me=lotMyRep(), an=me?lotAreaNew(me):null, mapDot=!!(an&&an.count&&!an.first);
   const dl=dealsBadgeCount(), rq=rqBadgeCount(), sp=syncProblem();
-  const side=$('#sideNav'); side.innerHTML=navItems().map(n=>`
+  const side=$('#sideNav'); lmMorph(side,navItems().map(n=>`
     <button class="nav-btn ${route===n.id?'active':''}" ${route===n.id?'aria-current="page"':''} onclick="go('${n.id}')">
       ${svg(n.icon)}<span>${n.label}</span>
       ${n.id==='settings'&&sp?`<span class="nav-dot sync-${sp.kind}" aria-hidden="true"></span><span class="sr-only">, ${esc(sp.text)}</span>`:''}${n.id==='study'&&dc.total?`<span class="nav-badge">${dc.total}</span>`:''}${n.id==='deals'&&dl?`<span class="nav-badge" aria-label="${dl} deal${dl!==1?'s':''} with updates">${dl}</span>`:''}${n.id==='map'&&mapDot?`<span class="nav-dot" aria-label="New in your lanes"></span>`:''}${n.id==='move'&&rq?`<span class="nav-badge" aria-label="${rq} request${rq!==1?'s':''} waiting">${rq}</span>`:''}
-    </button>`).join('');
+    </button>`).join(''));
   const bn=$('#bottomNav');
-  bn.innerHTML=navItems().map(n=>`
+  lmMorph(bn,navItems().map(n=>`
     <button class="bn-btn ${route===n.id?'active':''}" ${route===n.id?'aria-current="page"':''} onclick="go('${n.id}')">
       ${n.id==='settings'&&sp?`<span class="bn-dot sync-${sp.kind}" aria-hidden="true"></span><span class="sr-only">, ${esc(sp.text)}</span>`:''}${n.id==='study'&&dc.total?`<span class="bn-badge">${dc.total}</span>`:''}${n.id==='deals'&&dl?`<span class="bn-badge" aria-label="${dl} deal${dl!==1?'s':''} with updates">${dl}</span>`:''}${n.id==='map'&&mapDot?`<span class="bn-dot" aria-label="New in your lanes"></span>`:''}${n.id==='move'&&rq?`<span class="bn-badge" aria-label="${rq} request${rq!==1?'s':''} waiting">${rq}</span>`:''}
       ${svg(n.icon)}<span>${n.label.split(' ')[0]}</span>
-    </button>`).join('');
+    </button>`).join(''));
   $('#tbDue').textContent=dc.total+' due';
   $('#tbDue').hidden=lmRole()!=='sales'||!!lmRoleGate();
   const bs=$('#brandSub'); if(bs) bs.textContent=lmRoleGate()?'':{sales:'Floorplan Trainer',service:'Service and Yard',porter:'Yard Moves'}[lmRole()];
-  const tm=$('#tbMode'), sm=$('#sideMode'); if(tm) tm.innerHTML=modeChipHtml(); if(sm) sm.innerHTML=modeChipHtml()+alBellHtml(true); const tb=$('#tbBell'); if(tb) tb.innerHTML=alBellHtml(false);
+  const tm=$('#tbMode'), sm=$('#sideMode'); if(tm) lmMorph(tm,modeChipHtml()); if(sm) lmMorph(sm,modeChipHtml()+alBellHtml(true)); const tb=$('#tbBell'); if(tb) lmMorph(tb,alBellHtml(false));
   document.documentElement.classList.toggle('al-tight',lmIsAdmin());   // Admin's longer chip: the bell takes the due pill's place on a phone (Study's badge has the same number)
   document.documentElement.classList.toggle('sbx',lmSandbox());
 }
@@ -5291,6 +5291,12 @@ function render(){
   roleRouteOk();
   renderNav();
   const v=$('#view');
+  if(lmSoft&&lastRendered===route&&['dashboard','deals','move'].includes(route)&&!lmDialogOpen()){
+    if(Date.now()-(render._at||0)>1200) v.classList.remove('stagger');   // news during the entrance doesn't cut it short
+    lmMorph(v,(storageOK?'':storageBanner())+(route==='deals'?viewDeals():route==='move'?viewMove():lmRole()==='service'?viewServiceDash():viewDashboard()));
+    if(route==='deals') dealsMarkSeen();
+    hydrateImages(v); return;
+  }
   if(!storageOK){
     v.innerHTML=storageBanner();
   } else v.innerHTML='';
@@ -5317,7 +5323,7 @@ function render(){
   if(route==='browse') fitBrowseLogoRow();
   wireCenterLift();
   hydrateImages(v);
-  lastRendered=route;
+  lastRendered=route; render._at=Date.now();
   clearTimeout(render._gd); render._gd=setTimeout(gdNudge,500);
 }
 function storageBanner(){
@@ -8051,11 +8057,48 @@ window.zbGo=zbGo;
 let lmStale=false;
 const lmDialogOpen=()=>{ const b=$('#modalBack'); return !!(b&&b.classList.contains('show')); };
 function lmLater(){ lmStale=true; }
+/* Live updates without a flash (28 Dec). A background refresh used to rebuild what it touched with innerHTML: entrances replayed, pictures
+   blinked, and a tap could land on a button that had just been thrown away. lmMorph changes only what's different and leaves the rest
+   of the page alone, with its focus, scroll, typing and running animations. render() still rebuilds: use lmRepaint() when the news
+   came from somewhere else and the person did nothing. */
+const lmKey=n=>n.nodeType===1?n.id||n.getAttribute('data-cell')||n.getAttribute('data-k')||n.getAttribute('data-lr-row')||n.getAttribute('data-uid')||'':'';
+function lmMorph(el,html){ const t=el.cloneNode(false); t.innerHTML=html; lmMorphKids(el,t); }
+function lmMorphNode(a,b){
+  if(a.nodeType!==1){ if(a.nodeValue!==b.nodeValue) a.nodeValue=b.nodeValue; return; }
+  if(a.isEqualNode(b)&&a.nodeName!=='INPUT') return;
+  const img=a.nodeName==='IMG', samePic=img&&((a._gh&&a._gh===b.getAttribute('data-ghsrc'))||(a.dataset.lr&&a.dataset.lr===b.getAttribute('data-lr')));   // already showing it: the new copy only has the placeholder
+  const pic=k=>samePic&&['src','data-ghsrc','data-loading','class'].includes(k);
+  for(const {name,value} of [...b.attributes]) if(!pic(name)&&a.getAttribute(name)!==value) a.setAttribute(name,value);
+  for(const {name} of [...a.attributes]) if(!b.hasAttribute(name)&&!pic(name)&&name!=='style'&&!(name==='open'&&a.nodeName==='DETAILS')) a.removeAttribute(name);   // style and an opened section are set while the app runs
+  lmMorphKids(a,b);
+  if(/^(INPUT|TEXTAREA|SELECT)$/.test(a.nodeName)&&a!==document.activeElement){ if(a.value!==b.value) a.value=b.value; if(a.checked!==b.checked) a.checked=b.checked; }
+}
+function lmMorphKids(a,b){
+  const left=new Set(a.childNodes), keyed=new Map(); for(const c of a.childNodes){ const k=lmKey(c); if(k) keyed.set(c.nodeName+k,[...(keyed.get(c.nodeName+k)||[]),c]); }
+  let cur=a.firstChild; const next=()=>{ while(cur&&!left.has(cur)) cur=cur.nextSibling; };
+  for(const n of [...b.childNodes]){
+    next(); const k=lmKey(n); let m=null;
+    if(k) m=(keyed.get(n.nodeName+k)||[]).find(c=>left.has(c))||null;
+    else { const cls=x=>x.nodeType===1?x.getAttribute('class')||'':'', tap=x=>x.nodeType===1?x.getAttribute('onclick'):null; let near=null;   // something that does one thing never turns into something that does another: a tap in progress can't land on the wrong job
+      for(let c=cur;c;c=c.nextSibling){ if(!left.has(c)||c.nodeName!==n.nodeName||lmKey(c)||tap(c)!==tap(n)) continue; if(cls(c)===cls(n)){ m=c; break; } if(!near&&c===cur&&cls(c).split(' ')[0]===cls(n).split(' ')[0]) near=c; }
+      m=m||near; }
+    if(!m){ a.insertBefore(n,cur); continue; }
+    left.delete(m); if(m===cur) cur=cur.nextSibling; else a.insertBefore(m,cur);
+    lmMorphNode(m,n);
+  }
+  for(const c of left) c.remove();
+}
+let lmSoft=false;
+function lmRepaint(){
+  if(route==='map'){ renderNav(); lmMapRepaint(); return; }
+  const sc=appScroller(), top=sc.scrollTop; lmSoft=true; try{ render(); } finally{ lmSoft=false; } if(sc.scrollTop!==top) sc.scrollTop=top;
+}
+Object.assign(window,{lmMorph,lmRepaint});
 function lmMapRepaint(){ if(route!=='map') return; if(!$('#lotmap')) render(); else if(lotSouthOn()) lotSouthRefresh(); else lotRedraw(); }
 function lmCatchUp(){
   if(!lmStale||lmDialogOpen()) return; lmStale=false;
   if(route==='map') lmMapRepaint();
-  else if(['deals','move','dashboard','browse'].includes(route)){ const sc=appScroller(), top=sc.scrollTop; render(); sc.scrollTop=top; }
+  else if(['deals','move','dashboard','browse'].includes(route)) lmRepaint();
 }
 if('MutationObserver' in window) new MutationObserver(lmCatchUp).observe(document.getElementById('modalBack'),{attributes:true,attributeFilter:['class']});
 Object.assign(window,{lmLater,lmCatchUp});
@@ -8086,6 +8129,7 @@ Object.assign(window,{lmLater,lmCatchUp});
       const top=open[open.length-1];
       setTimeout(()=>{ if(isOpen(top)&&!top.contains(document.activeElement)){ const f=top.querySelector('.modal-x,.zoom-x,button,a[href]'); if(f) try{ f.focus({preventScroll:true}); }catch(_){} } },40);
     }
+    if(!open.length){ const a=document.activeElement; if(a&&layers.some(l=>l.contains(a))) a.blur(); }   // never leave the focus inside a closed sheet
     if(!open.length&&opener){
       let back=opener; opener=null;
       if(!back.isConnected&&back.dataset&&back.dataset.uid) back=document.querySelector(`[data-uid="${CSS.escape(back.dataset.uid)}"]`);
@@ -8832,7 +8876,7 @@ function dealsRefresh(){
   if(mvIsOpen()&&mvStep==='sent') mvRefresh();   // the "Deal moved to…" step
   if(dealIsOpen()||mvIsOpen()||rqIsOpen()||lrIsOpen()){ lmLater(); return; }
   if(route==='map') lmMapRepaint();   // a deal changes what a spot shows
-  if((route==='deals'||route==='move'||(route==='dashboard'&&lmRole()==='service'))&&!(route==='move'&&document.activeElement&&document.activeElement.id==='mvq')){ const v=$('#view'); if(v){ const sc=appScroller(), top=sc.scrollTop; render(); sc.scrollTop=top; } }
+  if((route==='deals'||route==='move'||(route==='dashboard'&&lmRole()==='service'))&&!(route==='move'&&document.activeElement&&document.activeElement.id==='mvq')) lmRepaint();
 }
 
 /* ---- what counts as news for this person ---- */
@@ -8994,7 +9038,7 @@ function dealRefreshSheet(focusSel){
   const body=box.querySelector('.modal-body'), top=body?body.scrollTop:0;
   const activeSel=focusSel||(document.activeElement&&document.activeElement.id?'#'+document.activeElement.id:null);
   const note=($('#dlNote')||{}).value||'', stOpen=!!(box.querySelector('.dl-stagebox')||{}).open;
-  box.innerHTML=dealSheetHtml(d); hydrateImages(box);
+  lmMorph(box,dealSheetHtml(d)); hydrateImages(box);
   { const n=box.querySelector('#dlNote'); if(n&&note) n.value=note; const sb=box.querySelector('.dl-stagebox'); if(sb&&stOpen) sb.open=true; }
   const nb=box.querySelector('.modal-body'); if(nb) nb.scrollTop=top;
   const f=activeSel&&box.querySelector(activeSel); if(f) f.focus({preventScroll:true});
@@ -9665,11 +9709,12 @@ async function alFetch(){
 }
 function alRender(){
   const box=$('#modalBox'), top=box.querySelector('.al-list')?box.scrollTop:0, now=Date.now(), rows=alRows||[];
-  box.innerHTML=`<div class="modal-body al"><div class="al-head"><h2 style="font-size:20px;margin:0">Alerts</h2><button class="lm-iconbtn" onclick="alClose()" aria-label="Close alerts">${svg(I.x||I.close)}</button></div>
+  const html=`<div class="modal-body al"><div class="al-head"><h2 style="font-size:20px;margin:0">Alerts</h2><button class="lm-iconbtn" onclick="alClose()" aria-label="Close alerts">${svg(I.x||I.close)}</button></div>
     ${alUnread()?`<button class="btn" style="min-height:44px;margin-top:10px" onclick="alReadAll()">Mark all read</button>`:''}
     ${alRows==null?`<p class="muted" role="status" style="margin-top:14px">${alErr?'Couldn’t load your alerts. Check your connection; they’ll load when it’s back.':'Loading…'}</p>`
     :rows.length?`<ul class="al-list">${rows.map(a=>`<li><button class="al-row${a.read_at?'':' new'}" onclick="alTap('${a.id}')"><span class="al-dot" aria-hidden="true"></span><span class="al-m"><span class="al-t">${a.read_at?'':'<span class="sr-only">New: </span>'}${esc(a.title)}</span>${a.body?`<span>${esc(a.body)}</span>`:''}${a.for_label?`<span>${esc(a.for_label)}</span>`:''}</span><span class="al-when">${nuAgo(a.created_at,now)}</span></button></li>`).join('')}</ul>`
     :`<p class="muted" style="margin-top:14px">${lmSandbox()?'Nothing yet. Sales, requests and arrivals will show here.':'Nothing yet. Alerts come from Sandbox for now. Turn on Sandbox in Settings to get them.'}</p>`}</div>`;
+  if(box.querySelector('.modal-body.al')) lmMorph(box,html); else box.innerHTML=html;
   box.scrollTop=top;
 }
 function alShow(){ if(!alOn()) return; alOpen=true; $('#modalBox').setAttribute('aria-label','Alerts'); alRender(); $('#modalBack').classList.add('show'); alFetch(); setTimeout(()=>{ const b=$('#modalBox .al .lm-iconbtn'); if(b) b.focus({preventScroll:true}); },20); }
@@ -10334,7 +10379,7 @@ function lmChanged(k,v){ let j; try{ j=JSON.stringify(v); }catch(_){ return true
 window.lmChanged=lmChanged;
 async function lotsoHealthFetch(){
   if(!supabaseClient||!authUser||!lmSandbox()) return;
-  try{ const {data,error}=await supabaseClient.from('lotso_health').select('queued,oldest_at,seen_at').eq('id',1).maybeSingle(); if(error) throw error; lotsoHealth=data||null; if((route==='move'||route==='map')&&lmChanged('lotsoNote',lotsoNoteHtml())) render(); }catch(_){ }
+  try{ const {data,error}=await supabaseClient.from('lotso_health').select('queued,oldest_at,seen_at').eq('id',1).maybeSingle(); if(error) throw error; lotsoHealth=data||null; if((route==='move'||route==='map')&&lmChanged('lotsoNote',lotsoNoteHtml())){ if(route==='move') lmRepaint(); else { const n=$('#lotsoSlot'); if(n){ lmMorph(n,lotsoNoteHtml()); if(!lotSouthOn()&&$('#lmViewport')){ lotSizeViewport(); lotMapCam=lotCamClamp(lotMapCam); lotCamApply(); } } } } }catch(_){ }
 }
 function lotsoNoteHtml(){
   const h=lotsoHealth; if(!h||!lmSandbox()) return '';
@@ -10369,7 +10414,7 @@ function mvOpen(stock){
   setTimeout(()=>{ const f=$('#modalBox .mv .mv-pick:not([disabled])'); if(f) f.focus({preventScroll:true}); },30);
 }
 function mvClose(){ $('#modalBack').classList.remove('show'); $('#modalBox').setAttribute('aria-label','Details'); mvStock=null; if(route==='move') render(); }
-function mvRefresh(focusSel){ const box=$('#modalBox'); if(!box||!mvIsOpen()) return; const top=box.scrollTop; box.innerHTML=mvSheetHtml(); hydrateImages(box); box.scrollTop=top; const f=focusSel&&box.querySelector(focusSel); if(f) f.focus({preventScroll:true}); }
+function mvRefresh(focusSel){ const box=$('#modalBox'); if(!box||!mvIsOpen()) return; const top=box.scrollTop; if(mvStep==='sent'&&!focusSel&&box.querySelector('.modal-body.mv')) lmMorph(box,mvSheetHtml()); else box.innerHTML=mvSheetHtml(); hydrateImages(box); box.scrollTop=top; const f=focusSel&&box.querySelector(focusSel); if(f) f.focus({preventScroll:true}); }
 function mvSheetHtml(){
   const u=mvUnits().find(x=>x.stock===mvStock)||{stock:mvStock,model:'',where:null};
   const inv=mvInv(u.stock), im=inv&&unitImg(inv), d=dealForStock(u.stock), sb=lmSandbox();
@@ -10811,11 +10856,11 @@ async function reqFetch(){
   }catch(_){ }
 }
 function opsRerender(){
-  if(mvIsOpen()||rqIsOpen()) { if(rqIsOpen()) rqRefresh(); lmLater(); return; }
+  if(mvIsOpen()||rqIsOpen()) { if(rqIsOpen()) rqRefresh(null,true); lmLater(); return; }
   if(route==='move'){ const a=document.activeElement;
-    if(a&&a.id==='mvq'){ const el=$('#mvRest'); if(el){ el.innerHTML=mvRestHtml(); hydrateImages(el); } return; }   // typing in search: leave it alone
-    const sc=appScroller(), top=sc.scrollTop; render(); sc.scrollTop=top; }
-  else if(route==='dashboard'&&lmRole()==='service'){ const sc=appScroller(), top=sc.scrollTop; render(); sc.scrollTop=top; }
+    if(a&&a.id==='mvq'){ const el=$('#mvRest'); if(el){ lmMorph(el,mvRestHtml()); hydrateImages(el); } return; }   // typing in search: leave it alone
+    lmRepaint(); }
+  else if(route==='dashboard') lmRepaint();   // Sales too: Your Lanes keeps up with the map
 }
 function rqIsOpen(){ const b=$('#modalBack'); return !!(b&&b.classList.contains('show')&&$('#modalBox .rq')); }
 function rqUnitTitle(stock){ const u=mvUnits().find(x=>x.stock===String(stock)), inv=mvInv(stock); return u?mvTitle(u):inv?unitTitle(inv):'#'+stock; }
@@ -10832,7 +10877,7 @@ function reqOpen(stock,ev){
 }
 function reqClose(){ $('#modalBack').classList.remove('show'); $('#modalBox').setAttribute('aria-label','Details'); rqStock=null;
   const back=rqFrom; rqFrom=null; if(back) openDetail(...back); else if(route==='move') opsRerender(); }
-function rqRefresh(focusSel){ const box=$('#modalBox'); if(!box||!rqIsOpen()) return; const top=box.scrollTop; box.innerHTML=rqSheetHtml(); hydrateImages(box); box.scrollTop=top; const f=focusSel&&box.querySelector(focusSel); if(f) f.focus({preventScroll:true}); }
+function rqRefresh(focusSel,soft){ const box=$('#modalBox'); if(!box||!rqIsOpen()) return; const top=box.scrollTop; if(soft) lmMorph(box,rqSheetHtml()); else box.innerHTML=rqSheetHtml(); hydrateImages(box); box.scrollTop=top; const f=focusSel&&box.querySelector(focusSel); if(f) f.focus({preventScroll:true}); }
 function rqSyncBtn(){ const b=$('#rqSend'); if(b) b.disabled=!(rqKind&&(rqKind!=='arrange'||rqNote.trim().length>=3)); }
 function rqSheetHtml(){
   const stock=rqStock, inv=mvInv(stock), im=inv&&unitImg(inv), u=mvUnits().find(x=>x.stock===stock), open=rqOpenFor(stock);
