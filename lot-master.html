@@ -2204,7 +2204,9 @@ html[data-theme="dark"] .lm-road{fill:color-mix(in srgb,var(--page) 55%,#000)}
 .ph-t{display:block;font-size:14.5px}.ph-by{margin:2px 0 0;font-size:13px}.ph-wait{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:600;color:var(--amber-ink)}.ph-err{margin:8px 0 0;font-size:14px;color:var(--clay-ink)}
 .ph-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.ph-acts .btn{min-height:44px;flex:1 1 auto;justify-content:center}
 .ph-box .link{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0;border:0;background:none;color:var(--brand-ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.ph-box .link:focus-visible{outline:3px solid var(--brand-ink);outline-offset:2px;border-radius:6px}
+.ph-box .link:focus-visible,.ph-link:focus-visible{outline:3px solid var(--brand-ink);outline-offset:-2px;border-radius:8px}
+.ph-foot{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;margin:4px 0 -8px;font-size:13px} .ph-foot .muted{padding-top:8px}.ph-foot .muted+.ph-undo{padding-top:8px}
+.ph-link{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0;border:0;background:none;color:var(--muted);font:inherit;font-size:13px;font-weight:500;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .lm-ready{padding-bottom:10px}.ph-g h3{margin:12px 0 6px;font-size:13.5px}.ph-g h3 span{font-weight:500;color:var(--muted)}.ph-g ul{list-style:none;margin:0;padding:0}
 .ph-row{display:flex;align-items:stretch;gap:6px;margin-bottom:6px}.ph-row .lm-rep-item{flex:1;min-width:0;margin:0}.ph-row .btn{min-height:44px;flex:none;padding-inline:12px;font-size:13px}.ph-none{margin:10px 0}
 .lm-hits-list{min-height:44px;padding-inline:12px}
@@ -4354,7 +4356,7 @@ function lotSpotCardHtml(cell){
       ${lrBtnHtml(s.belongs,'lm-open')}
       ${s.track?`<a class="btn lm-open" href="${lotEsc(s.track)}" target="_blank" rel="noopener">${svg(I.truck)} Track shipment</a>`:''}
       ${open?`<button class="btn lm-open" onclick="${open}">${svg(I.browse)} Open unit</button>`:''}
-    </div>
+    </div>${phFootHtml(s)}
   </div>`;
 }
 const PH_WANT={phfull:()=>({need:'full',ready:true}),phint:()=>({need:'int',ready:true}),phoff:x=>({need:x.need||'full',ready:false}),phdone:()=>({need:'',ready:false}),phmore:()=>({need:'int',ready:false})};
@@ -4378,10 +4380,18 @@ function phCardHtml(s){
     <div class="ph-acts">${adm?phBtn(k,'phdone','All done')+(x.need==='int'?'':phBtn(k,'phmore','Interior still needed')):''}${phBtn(k,'phoff','Not ready')}</div>`;
   else if(x.need) h=s.onSpot?`<b class="ph-t">Ready for photos?</b><p class="muted ph-by">Walk it first. It should be picture perfect.</p>${wait}${err}${choose}${undo}`:`<p class="muted ph-by">Mark it ready once it’s in its spot.</p>${wait}${err}`;
   else if(!s.onSpot) h=wait||err?wait+err:'';
-  else h=(same&&(m.move==='phdone')?`<p class="muted ph-by">Photos done, ${esc(m.by_name||'someone')}, ${esc(phWhen(m.at))}</p>${wait}${undo}`:wait)+err+(phAsk===k?`<b class="ph-t">Ready for new photos?</b><p class="muted ph-by">Walk it first. It should be picture perfect.</p>${choose}`:`<button class="link ph-new" onclick="phNew('${jsq(k)}')">Needs new photos</button>`);
+  else h=phAsk===k?'':wait||err?wait+err:'';   // nothing needed: one quiet line at the foot of the card (phFootHtml)
   return h?`<div class="ph-box" role="group" aria-label="Website photos">${h}</div>`:'';
 }
-function phNew(stock){ phAsk=stock; phErr=null; lotCardRefresh(); const b=$('#lmCard [data-ph="phfull"]'); if(b) b.focus({preventScroll:true}); }
+// A unit that has its photos (29 Dec): who finished them, and the rare "Needs new photos", in one small line under the buttons.
+function phFootHtml(s){
+  if(!phCan()||!s||s.yard||s.empty||!s.belongs||!s.onSpot||s.status==='sold'||dealForStock(s.belongs)) return '';
+  const k=String(s.belongs), x=phState(s), m=phLast(k); if(x.need||x.ready) return '';
+  if(phAsk===k) return `<div class="ph-box" role="group" aria-label="New photos"><b class="ph-t">Ready for new photos?</b><p class="muted ph-by">Walk it first. It should be picture perfect.</p>${phErr&&phErr.stock===k?`<p class="ph-err" role="alert">${esc(phErr.msg)}</p>`:''}<div class="ph-acts">${phBtn(k,'phfull','Full set')}${phBtn(k,'phint','Interior only')}</div><button class="ph-link" onclick="phNew('')"${phBusy?' disabled':''}>Never mind</button></div>`;
+  const done=m&&m.move==='phdone', undo=done&&phCanUndo(m);
+  return `<div class="ph-foot">${done?`<span class="muted">Photos done, ${esc(m.by_name||'someone')}, ${esc(phWhen(m.at))}</span>`:''}${undo?`<button class="ph-link ph-undo" onclick="phUndo('${jsq(m.id)}')"${phBusy?' disabled':''}>${phBusy===k+'undo'?'Undoing…':'Undo'}</button>`:`<button class="ph-link ph-new" onclick="phNew('${jsq(k)}')">Needs new photos</button>`}</div>`;
+}
+function phNew(stock){ phAsk=stock; phErr=null; lotCardRefresh(); const b=$(stock?'#lmCard [data-ph="phfull"]':'#lmCard .ph-new'); if(b){ b.focus({preventScroll:true}); const x=b.closest('.ph-box,.ph-foot'); if(x&&x.scrollIntoView) x.scrollIntoView({block:'nearest'}); } }
 function phPaint(){ if(route==='map'&&$('#lotmap')) lmMapRepaint(); else if(route==='dashboard') opsRerender(); }
 async function phSend(body){
   if(!navigator.onLine) throw new Error('You’re offline. Try again when you have signal.');
@@ -4395,14 +4405,14 @@ async function phSend(body){
 const phFail=(stock,e)=>{ phBusy=''; phErr={stock,msg:String(e&&e.message||e)}; snd('error'); phPaint(); if(!$('#lmCard .ph-err')) toast(phErr.msg,'warn'); };
 async function phPost(stock,move){
   stock=String(stock); const s=lotSpots().find(x=>String(x.belongs)===stock); if(phBusy||!s||!phCan()||!PH_WANT[move]) return;
-  const was=phState(s), inList=!!(document.activeElement&&document.activeElement.closest('#lmReady'));
+  const was=phState(s), asked=phAsk===stock, inList=!!(document.activeElement&&document.activeElement.closest('#lmReady'));
   phBusy=stock+move; phErr=null; phPaint();
   try{
     const j=await phSend({move,stock,model:s.model||''}); phBusy=''; phAsk='';
     phPend.set(stock,{want:PH_WANT[move](was),prev:was,at:Date.now(),id:j.move&&j.move.id});
     snd('done'); const id=j.move&&j.move.id;
     toast({phfull:`#${stock} is ready for photos`,phint:`#${stock} is ready for interior photos`,phoff:`#${stock} isn’t ready for photos`,phdone:`#${stock}: photos done`,phmore:`#${stock} still needs interior photos`}[move],'ok',id?{label:'Undo',fn:()=>phUndo(id)}:null);
-    phPaint(); const f=inList?$('#lmReady [data-ph]')||$('#lmReady .lm-iconbtn'):$('#lmCard .lm-card-h'); if(f) f.focus({preventScroll:true});
+    phPaint(); const f=inList?$('#lmReady [data-ph]')||$('#lmReady .lm-iconbtn'):$('#lmCard .lm-card-h'); if(f) f.focus({preventScroll:true}); if(asked&&$('#lmCard')) $('#lmCard').scrollTop=0;   // it moved from the foot to the top
   }catch(e){ phFail(stock,e); }
 }
 async function phUndo(id){
@@ -4650,7 +4660,7 @@ function lotCardClear(cell){ const c=$('#lmCard'), g=document.querySelector(`#lm
   c.classList.remove('flip'); const a=c.getBoundingClientRect(), b=g.getBoundingClientRect(); if(b.right>a.left&&b.left<a.right&&b.bottom>a.top-14&&b.top<a.bottom+14) c.classList.add('flip'); }
 function lotMapSelect(cell,opts){
   if(pkStock){ if(cell) pkSel(cell); return; }   // picking a space: only the open ones answer
-  const prev=lotMapSel; lotMapSel=cell;
+  const prev=lotMapSel; lotMapSel=cell; if(prev!==cell) phAsk='';
   const box=$('#lmViewport'); if(!box) return;
   const old=$('#lmCard'); if(old) old.remove();
   document.querySelectorAll('#lmCam .lm-st.sel').forEach(g=>g.classList.remove('sel'));
