@@ -1605,6 +1605,7 @@ body:has(#modalBack.show) .gd-nudge,body:has(#pdfBack.show) .gd-nudge,body:has(#
 .dl-stagebox .dl-steps .dl-step:first-child{padding-top:10px}
 .dl-stagebox .dl-steps .dl-step:first-child::before{top:36px}
 .dl-acts-note{font-size:12.5px;align-self:center}
+.dl-acts-off{margin:8px 0 0;font-size:13px}
 .dl-msgs-h{display:flex;align-items:center;gap:6px}
 .dl-msgs{list-style:none;margin:8px 0 10px;padding:0;display:grid;gap:8px}
 .dl-msgs li{display:flex;flex-direction:column;gap:2px;padding:9px 12px;border-radius:12px;background:var(--brand-soft);font-size:14px;max-width:92%}
@@ -3802,7 +3803,7 @@ const LM_PEND_MS=5*60000;
 function lotRaw(fn){ lmRawDepth++; try{ return fn(); } finally{ lmRawDepth--; } }
 const SP_MOVES=['spset','spopen','spput'];   // a space changed on the Map (26 Dec)
 const lmPendKey=p=>p.stock?'s'+p.stock:p.cell?'c'+p.cell:'t'+p.area+p.stall;
-function lmPendAdd(p){ if(!p||!['lot','service','wash','bay','power','staged','arrived','occupy','free','replace',...SP_MOVES].includes(p.move)) return;
+function lmPendAdd(p){ if(!p||!['lot','service','wash','bay','power','staged','arrived','occupy','free','replace','left',...SP_MOVES].includes(p.move)) return;
   lmPend=lmPend.filter(x=>lmPendKey(x)!==lmPendKey(p));
   lmPend.push({stock:p.stock?String(p.stock):null,model:p.model||'',move:p.move,area:p.area||null,stall:p.stall||null,cell:p.cell||null,there:!!p.there,note:p.note||'',at:Date.now(),sandbox:!!lmSandbox()});
   lmPendV++; setTimeout(()=>{ lmPendV++; try{ render(); }catch(_){ } },LM_PEND_MS+500); }
@@ -3812,6 +3813,7 @@ function lmPendDone(p){   // has the sheet caught up with this pending move?
     if(p.move==='occupy'||p.move==='free'){ const t=stallGet(p.area,p.stall); return !!t&&(p.move==='occupy')===(t.customer!=null); }
     if(p.move==='arrived'){ const u=mvUnits().find(x=>x.stock===p.stock); return !u||(u.where!=='spotw'&&u.where!=='dupotw'); }
     if(SP_MOVES.includes(p.move)) return spConfirmed(p);
+    if(p.move==='left') return !dealWhere(p.stock);
     return mvConfirmed(p.stock,p.move,p.area,p.stall);
   });
 }
@@ -3843,6 +3845,7 @@ function lmPendApply(raw,list){
     if(p.move==='occupy'||p.move==='free'){ const sp=((A[p.area]||{}).spots||[]).find(x=>x.stall===p.stall); if(sp){ sp.customer=p.move==='occupy'?(p.note||''):null; sp.pend='in'; } continue; }
     if(p.move==='spset'||p.move==='spopen'){ const sp=L.spots.find(x=>x.cell===p.cell); if(!sp) continue; spBlank(sp); if(p.move==='spset'){ delete sp.empty; Object.assign(sp,{model:p.model,reserved:true,pend:'in'}); } continue; }
     const stk=p.stock; if(!stk) continue;
+    if(p.move==='left'){ leave(stk); const S=L.south||{}; for(const k of ['sold','needs','incoming']) if(S[k]) S[k]=S[k].filter(u=>String(u.stock)!==stk); for(const g of L.dups||[]) if(g.units) g.units=g.units.filter(u=>String(u.stock)!==stk); continue; }
     if(p.move==='spput'){ const sp=L.spots.find(x=>x.cell===p.cell), old=L.spots.find(x=>x!==sp&&String(x.belongs||'')===stk); if(!sp) continue; const was=old&&{...old};
       for(const g of L.dups||[]) if(g.units) g.units=g.units.filter(u=>String(u.stock)!==stk); for(const k of ['needs','incoming']) if(L.south&&L.south[k]) L.south[k]=L.south[k].filter(u=>String(u.stock)!==stk);
       if(old){ spBlank(old); if(old.tall){ delete old.empty; old.model=was.model; } }
@@ -4393,14 +4396,18 @@ function phFootHtml(s){
 }
 function phNew(stock){ phAsk=stock; phErr=null; lotCardRefresh(); const b=$(stock?'#lmCard [data-ph="phfull"]':'#lmCard .ph-new'); if(b){ b.focus({preventScroll:true}); const x=b.closest('.ph-box,.ph-foot'); if(x&&x.scrollIntoView) x.scrollIntoView({block:'nearest'}); } }
 function phPaint(){ if(route==='map'&&$('#lotmap')) lmMapRepaint(); else if(route==='dashboard') opsRerender(); }
-async function phSend(body){
+async function pmSend(body){
   if(!navigator.onLine) throw new Error('You’re offline. Try again when you have signal.');
   const {data}=await supabaseClient.auth.getSession(), tok=data&&data.session&&data.session.access_token; if(!tok) throw new Error('Sign in again, then try once more.');
   let r; try{ r=await fetch(`${SUPABASE_URL}/functions/v1/post-move`,{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+tok},body:JSON.stringify({...body,name:dealMyName(),sandbox:true})}); }
   catch(_){ throw new Error('Didn’t save. Check your signal and try again.'); }
   const j=await r.json().catch(()=>({})); if(!r.ok||!j.ok) throw new Error(j.error||`Didn’t save (error ${r.status}). Try again.`);
+  setTimeout(()=>{ syncLotPresence(); },8000); return j;
+}
+async function phSend(body){
+  const j=await pmSend(body);
   if(j.move&&j.move.id&&!phMoves.some(m=>m.id===j.move.id)) phMoves=[{at:new Date().toISOString(),posted:true,by_id:dealMe(),by_name:dealMyName(),stock:body.stock,move:body.move,...j.move},...phMoves];
-  setTimeout(()=>{ syncLotPresence(); },8000); setTimeout(phPaint,PH_PEND_MS+500); return j;
+  setTimeout(phPaint,PH_PEND_MS+500); return j;
 }
 const phFail=(stock,e)=>{ phBusy=''; phErr={stock,msg:String(e&&e.message||e)}; snd('error'); phPaint(); if(!$('#lmCard .ph-err')) toast(phErr.msg,'warn'); };
 async function phPost(stock,move){
@@ -9064,7 +9071,7 @@ function dealSheetHtml(d){
   if(dealMode==='edit') return `<div class="modal-body deal">${head}${dealFormHtml(d)}</div>`;
   if(dealMode==='assign') return `<div class="modal-body deal">${head}${dealAssignHtml(d)}</div>`;
   if(dealMode==='start') return `<div class="modal-body deal">${head}</div>`;
-  return `<div class="modal-body deal">${head}${dealFlagHtml(d)}${dealStageBoxHtml(d)}${dealActionsHtml(d,mine,role)}${dealDetailsHtml(d,mine)}${dealItemsHtml(d,role)}${dealChangesHtml(d,role,mine)}${dealNoteHtml(d)}${dealTimelineHtml(d)}${dealFooterHtml(d,mine,role)}</div>`;
+  return `<div class="modal-body deal">${head}${dealFlagHtml(d)}${dealStillOnHtml(d)}${dealStageBoxHtml(d)}${dealActionsHtml(d,mine,role)}${dealDetailsHtml(d,mine)}${dealItemsHtml(d,role)}${dealChangesHtml(d,role,mine)}${dealNoteHtml(d)}${dealTimelineHtml(d)}${dealFooterHtml(d,mine,role)}</div>`;
 }
 function dealFlagHtml(d){
   if(!dealActive(d)||!d.flag||d.flag==='dismissed') return '';
@@ -9098,6 +9105,52 @@ function dealStagesHtml(d){
     return `<li class="dl-step ${st}"${st==='cur'?' aria-current="step"':''}><span class="dl-step-dot">${stIcon(k==='delivered'&&d.hold&&!complete?'hold':k)}</span><span><b><span class="sr-only">${st==='done'?'Done: ':st==='cur'?'Now: ':'Next: '}</span>${esc(label)}</b>${meta?`<span class="muted">${esc(meta)}</span>`:''}</span></li>`;
   }).join('')}</ol>`;
 }
+/* Delivered clears the sheet (29 Dec, Sandbox): once the customer has the unit, Lotso takes it off wherever the Lot Map has it and off
+   the Sold Units list. It goes straight to Lotso, never to GroupMe. Holding for pick-up leaves it there until Picked up. */
+const dealLeftP=new Map(), dealLeftErr=new Map();   // by deal: the post under way (its move id), and why the last one failed
+function dealWhere(stock){   // where the sheet has a unit now, in words; '' when it's off the sheet
+  const k=String(stock||''), out=[]; if(!k) return '';
+  const y=lotYardSpots().find(v=>v.onSpot&&String(v.belongs)===k);
+  if(y) out.push(y.stallSet?`${STALL_SHORT[y.stallSet]||y.yardName} ${y.stall}`:y.yard==='wash'?'the Wash Pad':y.yardName);
+  if(lotIsStaged(k)) out.push('Staged');
+  if(lotSpots().some(x=>x.onSpot&&String(x.stock||x.belongs)===k)) out.push('its spot');
+  if((((lotLayout()||{}).south||{}).sold||[]).some(x=>String(x.stock)===k)) out.push('the Sold Units list');
+  return out.join(' and ');
+}
+const dealOnMap=d=>d&&d.sandbox&&lmSandbox()?dealWhere(d.stock):'';
+function dealStillOnHtml(d){
+  if(!d.completed_at||d.stage!=='delivered'||dealForStock(d.stock)) return '';
+  const w=dealOnMap(d), err=dealLeftErr.get(d.id); if(!w) return '';
+  return `<div class="dl-flag" role="status">${svg(I.alert)}<div><b>#${esc(d.stock)} is still on the Lot Map</b><p>${err?esc(err)+' ':''}Still showing: ${esc(w)}. The customer has the unit, so it can come off.</p>
+    <button class="btn" onclick="dealTakeOff('${esc(d.id)}',this)">Take it off the map</button></div></div>`;
+}
+function dealLeave(d){   // the deal is saved: the unit's turn. Resolves to the move's id, or null when it didn't go through
+  const stock=String(d.stock), model=lotModelOf(stock)||d.model||'';
+  dealLeftErr.delete(d.id); lmPendAdd({stock,model,move:'left'});
+  const p=pmSend({move:'left',stock,model}).then(j=>{ if(j.move&&!mvMoves.some(m=>m.id===j.move.id)) mvMoves=[j.move,...mvMoves]; return j.move&&j.move.id||null; },
+    e=>{ lmPendDrop({stock}); dealLeftErr.set(d.id,String(e&&e.message||e)); snd('error'); toast(`#${stock} is still on the Lot Map. ${dealLeftErr.get(d.id)}`,'warn'); return null; });
+  dealLeftP.set(d.id,p); return p.then(id=>{ dealLeftPaint(d.id); return id; });
+}
+function dealLeftPaint(id){ if(dealIsOpen()&&dealOpenId===id&&dealMode==='view') dealRefreshSheet(); if(route==='map'||route==='move'||route==='dashboard') lmRepaint(); }
+async function dealTakeOff(id,btn){
+  const d=dealById(id); if(!d) return; if(btn) btn.disabled=true;
+  if(await dealLeave(d)){ snd('done'); toast(`#${d.stock} is coming off the Lot Map`,'ok',{label:'Undo',fn:()=>dealLeftUndo(id,d.stock)}); } else if(btn) btn.disabled=false;
+}
+async function dealLeftUndo(id,stock,moveId){
+  const p=dealLeftP.get(id), mid=moveId||(p&&await p); dealLeftP.delete(id); if(!mid) return;
+  try{ const j=await pmSend({move:'undo',undo_of:mid}); if(j.move) mvMoves=[j.move,...mvMoves]; lmPendDrop({stock}); toast(`#${stock} is going back on the Lot Map`,'ok'); }
+  catch(e){ snd('error'); toast(`#${stock} is still off the Lot Map. ${String(e&&e.message||e)}`,'warn'); }
+  dealLeftPaint(id);
+}
+// Reopened later: the unit goes back too, if its leaving was the last thing done with it, in the past 24 hours
+async function dealLeftBack(d){
+  const p=dealLeftP.get(d.id); if(p) await p;
+  let rows=[]; try{ const {data,error}=await sbx(supabaseClient.from('lot_moves').select('id,at,stock,move,posted,undo_of,lotso_ok')).eq('stock',String(d.stock)).order('at',{ascending:false}).limit(8); if(error) throw error; rows=(data||[]).filter(m=>String(m.stock)===String(d.stock)&&m.posted); }catch(_){ }
+  const m=rows.find(x=>x.move!=='undo'); if(!m||m.move!=='left'||m.lotso_ok===false||rows.some(x=>x.undo_of===m.id)) return;
+  if(Date.now()-Date.parse(m.at)<24*3600e3) return dealLeftUndo(d.id,d.stock,m.id);
+  if(!dealOnMap(d)) toast(`Deal reopened. #${d.stock} is off the Lot Map: if it’s still here, type it back onto the sheet.`,'warn');
+}
+window.dealTakeOff=dealTakeOff;
 // One gold action at most: whatever moves this deal along next for this person.
 function dealActionsHtml(d,mine,role){
   if(!dealActive(d)){
@@ -9115,7 +9168,8 @@ function dealActionsHtml(d,mine,role){
     acts.push(`<button class="btn" onclick="dealDeliver(true)">Delivered, holding for pick-up</button>`);
   }
   if(!acts.length) return '';
-  return `<div class="dl-acts">${acts.join('')}</div>`;
+  const w=dealOnMap(d), hold=d.stage==='delivered'&&d.hold, can=hold||DEAL_ORDER[d.stage]>=DEAL_ORDER.bay||d.flag==='gone';
+  return `<div class="dl-acts">${acts.join('')}</div>${w&&can?`<p class="muted dl-acts-off">${hold?'Picked up':'Mark delivered'} also takes #${esc(d.stock)} off ${esc(w)}.${hold?'':' Holding for pick-up leaves it there.'}</p>`:''}`;
 }
 function dealDetailsHtml(d,mine){
   const rows=[];
@@ -9448,18 +9502,23 @@ async function dealSetStage(k){
 async function dealDeliver(hold){
   const d=dealById(dealOpenId); if(!d) return;
   const now=new Date().toISOString(), before={stage:d.stage,hold:!!d.hold,flag:d.flag||null,stage_at:{...(d.stage_at||{})},completed_at:d.completed_at||null};
-  await dealWrite(async()=>{ await dealPatch(d.id,{stage:'delivered',hold:!!hold,flag:null,stage_at:{...(d.stage_at||{}),delivered:now},completed_at:hold?null:now}); await dealLog(d.id,'delivered',{stage:'delivered',text:hold?'hold':null}); },
-    hold?'Delivered, holding for pick-up':'Delivered. The deal is complete.',{sound:hold?'done':'delivered',undo:()=>dealUndo(d.id,before)});
+  const off=!hold&&!!dealOnMap(d);
+  const ok=await dealWrite(async()=>{ await dealPatch(d.id,{stage:'delivered',hold:!!hold,flag:null,stage_at:{...(d.stage_at||{}),delivered:now},completed_at:hold?null:now}); await dealLog(d.id,'delivered',{stage:'delivered',text:hold?'hold':null}); },
+    hold?'Delivered, holding for pick-up':off?`Delivered. #${d.stock} is coming off the Lot Map.`:'Delivered. The deal is complete.',{sound:hold?'done':'delivered',undo:()=>dealUndo(d.id,before)});
+  if(ok&&!hold&&d.sandbox&&lmSandbox()) await dealLeave(d);
 }
 async function dealPickedUp(){
   const d=dealById(dealOpenId); if(!d) return;
   const now=new Date().toISOString(), before={hold:!!d.hold,picked_up_at:d.picked_up_at||null,completed_at:d.completed_at||null};
-  await dealWrite(async()=>{ await dealPatch(d.id,{hold:false,picked_up_at:now,completed_at:now}); await dealLog(d.id,'pickup'); },'Picked up. The deal is complete.',{sound:'delivered',undo:()=>dealUndo(d.id,before)});
+  const off=!!dealOnMap(d);
+  const ok=await dealWrite(async()=>{ await dealPatch(d.id,{hold:false,picked_up_at:now,completed_at:now}); await dealLog(d.id,'pickup'); },off?`Picked up. #${d.stock} is coming off the Lot Map.`:'Picked up. The deal is complete.',{sound:'delivered',undo:()=>dealUndo(d.id,before)});
+  if(ok&&d.sandbox&&lmSandbox()) await dealLeave(d);
 }
 // Undo from the toast: put the deal back exactly as it was.
 async function dealUndo(id,before){
-  await dealWrite(async()=>{ await dealPatch(id,before); await dealLog(id,'reopen',{stage:before.stage||null,text:'undo'}); },'Undone. The deal is active again.',{sound:null});
+  const d=dealById(id), ok=await dealWrite(async()=>{ await dealPatch(id,before); await dealLog(id,'reopen',{stage:before.stage||null,text:'undo'}); },'Undone. The deal is active again.',{sound:null});
   if(dealIsOpen()&&dealOpenId===id) dealRefreshSheet();
+  if(ok&&d&&dealLeftP.has(id)) await dealLeftUndo(id,d.stock);   // and the unit goes back where it stood
 }
 window.dealUndo=dealUndo;
 async function dealCancel(sure){
@@ -9471,7 +9530,8 @@ async function dealReopen(){
   const d=dealById(dealOpenId); if(!d) return;
   if(dealForStock(d.stock)){ toast(`Stock #${d.stock} already has an active deal`,'warn'); return; }
   const back=['bay','wash','pulled','sold'].find(k=>(d.stage_at||{})[k])||'sold';
-  await dealWrite(async()=>{ await dealPatch(d.id,{stage:back,completed_at:null,picked_up_at:null,hold:false}); await dealLog(d.id,'reopen',{stage:back}); },'Deal reopened');
+  const ok=await dealWrite(async()=>{ await dealPatch(d.id,{stage:back,completed_at:null,picked_up_at:null,hold:false}); await dealLog(d.id,'reopen',{stage:back}); },'Deal reopened');
+  if(ok&&d.sandbox&&lmSandbox()) await dealLeftBack(d);
 }
 async function dealDismissFlag(){
   const d=dealById(dealOpenId); if(!d) return;
@@ -10175,6 +10235,7 @@ function mvPostLabel(m){
   const where=m.area&&m.stall?`${STALL_SHORT[m.area]||m.area} ${m.stall}`:'';
   if(m.move==='undo'){ const o=mvMoves.find(x=>x.id===m.undo_of); return 'Undo · '+(o?mvPostLabel(o):'a move'); }
   if(m.move==='arrived') return mvPerIds(m)?'Arrived, from IDS':'Arrived';
+  if(m.move==='left') return 'Left with its customer';
   if(m.move==='add') return 'Added to '+((String(m.text||'').match(/added to (.+?), (?:inbound|arrived)/)||[])[1]||'the map');
   if(m.move==='replace') return `${/ assigned to /.test(m.text||'')?'Goes in':'Next for'} ${lotSpotWhere(m.cell)}`;
   if(m.move==='spset') return `${lotSpotWhere(m.cell)}: set for this model`;
@@ -10189,7 +10250,7 @@ const mvUndoKey=m=>m.stock?'s'+m.stock:m.cell?'c'+m.cell:(m.area&&m.stall?'t'+m.
 const mvPerIds=m=>m.move==='arrived'&&/ per IDS \(/.test(m.text||'');   // marked arrived from the IDS date (Settings > Inventory intake)
 function mvCanUndo(m,moves,now){
   if(!((m&&(m.move==='add'||mvPerIds(m))&&lmIsAdmin())||(!(m&&m.move==='add')&&['service','porter'].includes(lmRole())))||!lmSandbox()) return false;   // an added unit: Admin only
-  if(!m||!m.id||!m.posted||!m.sandbox||m.move==='undo'||m.lotso_ok===false||!mvUndoKey(m)||(m.move==='replace'&&!rpCan())||(SP_MOVES.includes(m.move)&&!lmIsAdmin())) return false;
+  if(!m||!m.id||!m.posted||!m.sandbox||m.move==='undo'||m.move==='left'||m.lotso_ok===false||!mvUndoKey(m)||(m.move==='replace'&&!rpCan())||(SP_MOVES.includes(m.move)&&!lmIsAdmin())) return false;
   if(moves.some(x=>x.undo_of===m.id&&x.posted)) return false;
   if(now-Date.parse(m.at)>24*3600e3) return false;
   if(SP_MOVES.includes(m.move)&&moves.some(x=>x.cell===m.cell&&x.posted&&x.move!=='undo'&&x.at>m.at&&!moves.some(y=>y.undo_of===x.id&&y.posted))) return false;   // the space changed again since
@@ -10372,6 +10433,7 @@ function mvStatusSheet(m){
   if(m.id&&mvMoves.some(x=>x.undo_of===m.id&&x.posted)) return ['muted','Undone'];
   const stallPost=m.move==='occupy'||m.move==='free';
   if(stallPost){ const t=stallGet(m.area,m.stall); if(t&&(m.move==='occupy')===(t.customer!=null)) return ['mint','On the map']; }
+  else if(m.move==='left'){ if(!dealWhere(m.stock)) return ['mint','Off the map']; }   // undone from its deal, so the two stay together
   else if(m.move==='add'){ if(mvUnits().some(x=>x.stock===String(m.stock))) return ['mint','On the map']; }
   else if(m.move==='arrived'){ const u=mvUnits().find(x=>x.stock===String(m.stock)); if(u&&u.where!=='spotw'&&u.where!=='dupotw') return ['mint','On the map']; }
   else if(SP_MOVES.includes(m.move)?spConfirmed(m):mvConfirmed(m.stock,m.move,m.area,m.stall)) return ['mint','On the map'];
@@ -11080,7 +11142,7 @@ function mvRestHtml(){
   if(mvQuery.trim()) return '';
   const ds=dealsState(), reqs=rqReady(), mine=mvMoves.filter(m=>m.by_id===dealMe()).slice(0,8);
   const waiting=mine.filter(m=>mvStatus(m)[0]==='amber'||mvStatus(m)[0]==='clay');
-  const rows=list=>list.map(m=>{ const [k,t]=mvStatus(m); return `<div class="mv-move"><span class="mv-move-i">${m.move==='occupy'||m.move==='free'?svg(I.customer):m.move==='arrived'?svg(I.check):m.move==='undo'?svg(I.undo):stIcon(m.move==='replace'||m.move==='add'||SP_MOVES.includes(m.move)?'lot':m.move)}</span>${m.stock?`<span class="sv-tag">#${esc(m.stock)}</span>`:''}<span class="mv-move-t"><b>${esc((m.model?m.model+' · ':'')+mvPostLabel(m))}</b><span class="muted">${esc(dealFmtWhen(m.at))} · ${esc(m.by_name||'')}${m.move==='arrived'&&m.vin_check&&m.vin_check!=='match'?' · VIN not checked':''}</span><span class="dl-chip ${k} mv-move-chip">${t}</span></span>${mvCanUndo(m,mvMoves,Date.now())?`<button class="btn mv-undo" onclick="mvUndoAsk('${esc(m.id)}')" aria-label="Undo ${esc(mvUndoWhat(m))}">Undo</button>`:''}</div>`; }).join('');
+  const rows=list=>list.map(m=>{ const [k,t]=mvStatus(m); return `<div class="mv-move"><span class="mv-move-i">${m.move==='occupy'||m.move==='free'?svg(I.customer):m.move==='arrived'?svg(I.check):m.move==='undo'?svg(I.undo):stIcon(m.move==='left'?'delivered':m.move==='replace'||m.move==='add'||SP_MOVES.includes(m.move)?'lot':m.move)}</span>${m.stock?`<span class="sv-tag">#${esc(m.stock)}</span>`:''}<span class="mv-move-t"><b>${esc((m.model?m.model+' · ':'')+mvPostLabel(m))}</b><span class="muted">${esc(dealFmtWhen(m.at))} · ${esc(m.by_name||'')}${m.move==='arrived'&&m.vin_check&&m.vin_check!=='match'?' · VIN not checked':''}</span><span class="dl-chip ${k} mv-move-chip">${t}</span></span>${mvCanUndo(m,mvMoves,Date.now())?`<button class="btn mv-undo" onclick="mvUndoAsk('${esc(m.id)}')" aria-label="Undo ${esc(mvUndoWhat(m))}">Undo</button>`:''}</div>`; }).join('');
   const groups=[['pulled','Pulled','Sold and off the retail lot: next stop, a service bay.'],['service','Service Bay','In inspection: next stop, the wash pad.'],['wash','Wash Pad','Being detailed: next stop, the delivery bay.']]
     .map(([k,t,sub])=>[k,t,sub,ds.list.filter(d=>dealActive(d)&&d.stage===k).sort(dealByPickup)]).filter(g=>g[3].length);
   const card=d=>{ const v=vin4(d.stock); let h=dealCardHtml(d).replace(`onclick="openDeal('${d.id}')"`,`onclick="mvOpen('${esc(d.stock)}')"`).replace('aria-label="Deal for stock','aria-label="Move stock');
