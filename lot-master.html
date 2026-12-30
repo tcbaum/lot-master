@@ -9,7 +9,7 @@
 <meta name="color-scheme" content="dark" />
 <style>html.booting{color-scheme:dark}html.booting,html.booting body{background:#0a111a!important}</style>
 <!-- Which version this is (UTC). A running copy compares it with the one online: see "Staying current". Change it with every release. -->
-<meta name="lm-build" content="2026-12-30T03:19Z" />
+<meta name="lm-build" content="2026-12-30T19:54Z" />
 <title>Lot Master — Floorplan Trainer</title>
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -2186,6 +2186,9 @@ html[data-theme="dark"] .lm-road{fill:color-mix(in srgb,var(--page) 55%,#000)}
 .lm-st.pick .bg{fill:var(--mint-soft);stroke:var(--mint-ink);stroke-dasharray:none;stroke-width:1.8}.lm-st.pick .lm-t1{fill:var(--mint-ink)}
 .lm-st.pick.sel .bg{stroke:var(--brand-ink);stroke-width:2.8}
 .lm-st.ss-sold .bg{fill:var(--clay-soft)}
+.lm-st.is-out .bg{fill:var(--mint-soft);stroke:var(--mint-ink)}   /* the sheet's green: out of stock / not in inventory */
+.lm-st.is-out .lm-t1.soft,.lm-st.is-out .lm-t2{fill:var(--text)}
+.lm-st .stripe.sp-out{fill:var(--mint-ink)}
 .lm-st.ss-repair .bg,.lm-st.ss-move .bg{fill:var(--amber-soft)}
 .lm-st.ss-parts .bg{fill:var(--sky-soft)}
 .lm-dot{fill:var(--amber);stroke:var(--amber-ink);stroke-width:1.3}
@@ -2271,6 +2274,7 @@ html[data-theme="dark"] .lm-road{fill:color-mix(in srgb,var(--page) 55%,#000)}
 .lm-chip.c-here{background:var(--mint-soft);color:var(--mint-ink);border-color:transparent}
 .lm-chip.c-away,.lm-chip.c-repair,.lm-chip.c-move{background:var(--amber-soft);color:var(--amber-ink);border-color:transparent}
 .lm-chip.c-sold{background:var(--clay-soft);color:var(--clay-ink);border-color:transparent}
+.lm-chip.c-out{background:var(--mint-soft);color:var(--mint-ink);border-color:transparent}
 .lm-chip.c-incoming,.lm-chip.c-arrived,.lm-chip.c-parts{background:var(--sky-soft);color:var(--brand-ink);border-color:transparent}
 .lm-card-sec{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 0 4px}
 .lm-todo{margin:0;padding-left:18px;font-size:13.5px}
@@ -2293,6 +2297,7 @@ html[data-theme="dark"] .lm-road{fill:color-mix(in srgb,var(--page) 55%,#000)}
 .k-incoming{border-style:dashed!important;border-color:var(--sky)!important;background:var(--sky-soft)!important}
 .k-arrived{border-color:var(--sky)!important;background:var(--sky-soft)!important}
 .k-open{border-style:dotted!important;border-color:var(--muted)!important;background:transparent!important}
+.k-out{background:var(--mint-soft)!important;border-color:var(--mint-ink)!important;box-shadow:inset 4px 0 0 var(--mint-ink)}
 .k-sold{background:var(--clay-soft)!important;box-shadow:inset 4px 0 0 var(--clay)}
 .k-repair{background:var(--amber-soft)!important;box-shadow:inset 4px 0 0 var(--amber)}
 .k-parts{background:var(--sky-soft)!important;box-shadow:inset 4px 0 0 var(--sky)}
@@ -4246,13 +4251,14 @@ function lotStallSvg(s){
   const status=lotStat(s), ready=lotReadyPhotos(s), marks=s.empty?[]:[st==='away'&&'off',(ready||lotNeedsPhotos(s))&&'P',lotNeedsRepair(s)&&'R'].filter(Boolean), req=lotReqsOf(s).length>0;
   const MK=11, MG=2, mkW=marks.length?marks.length*(MK+MG):0;
   const pk=!!(s.empty&&!s.yard&&pkMarks&&pkMarks.has(s.cell)), sp=!pk&&s.empty&&!pkStock&&spCan(s), dim=pkStock?!pk:lotFiltering()&&!lotSpotMatches(s);
-  const cls=`lm-st st-${st}${pk&&pkStock?' pick':''}${pk?' can':sp?' tap':''}${s.pend?' pend-'+s.pend:''}${status?' ss-'+status:''}${dim?' dim':''}${(pkStock?pkCell:lotMapSel)===s.cell?' sel':''}${lotFiltering()&&!dim&&!s.empty?' hit':''}`;
-  const top=s.belongs||'';
   const nx=!s.belongs&&!s.yard&&(st==='reserved'||st==='open')?lotNextOf(s.cell):null, nxN=nx&&((nx.ok&&nx.ok.stock)||(nx.next&&nx.next.stock));
-  const right=s.pend==='out'?'Leaving':{yard:lotModelCode(s),here:lotModelCode(s),away:lotModelCode(s),arrived:'Arrived',incoming:'Inbound',replace:'To place',reserved:nxN?'Next '+nxN:'Reserved',open:nxN?'Next '+nxN:status==='out'?'Not in stock':'Open',empty:''}[st];
+  const isOut=status==='out'&&!nxN&&(st==='reserved'||st==='open');   // green on the sheet, and no unit of that model is waiting
+  const cls=`lm-st st-${st}${isOut?' is-out':''}${pk&&pkStock?' pick':''}${pk?' can':sp?' tap':''}${s.pend?' pend-'+s.pend:''}${status?' ss-'+status:''}${dim?' dim':''}${(pkStock?pkCell:lotMapSel)===s.cell?' sel':''}${lotFiltering()&&!dim&&!s.empty?' hit':''}`;
+  const top=s.belongs||'';
+  const right=s.pend==='out'?'Leaving':{yard:lotModelCode(s),here:lotModelCode(s),away:lotModelCode(s),arrived:'Arrived',incoming:'Inbound',replace:'To place',reserved:nxN?'Next '+nxN:isOut?'Not in stock':'Reserved',open:nxN?'Next '+nxN:isOut?'Not in stock':'Open',empty:''}[st];
   const left=top||(s.empty?(s.yard?(s.customer!=null?(s.tall&&s.h<90?'Cust.':'Customer'):s.stall!=null&&!s.noBeside?STALL_SHORT[s.stallSet]+' '+s.stall:'Open'):pk&&pkStock?'Open':''):lotModelCode(s));
   const name=s.empty?(s.yard?`${s.yardName} ${s.cell}, open`:pk||sp?'Open space, '+lotSpotWhere(s.cell):'Open space'):s.yard?`Stock ${top}, ${lotModelCode(s)}, ${s.yardName} ${s.cell}`:`${top?'Stock '+top+', ':''}${lotModelCode(s)}, ${LOT_STATE_LABEL[st]}${status?', '+LOT_STATUS[status].short:''}${nxN?`, next ${nxN} ${nx.ok?'approved':'suggested'}`:''}`+`${ready?', ready for photos':marks.includes('P')&&status!=='photos'?', needs photos':''}${marks.includes('R')&&status!=='repair'&&status!=='parts'?', needs repair':''}${req?', open request':''}`;
-  const stripe=status&&status!=='out'?status:st;
+  const stripe=isOut?'out':status&&status!=='out'?status:st;
   const showStripe=!s.empty&&!['open','reserved','empty'].includes(stripe);
   let text='';
   if(tall){ if(left) text=`<text class="lm-t1" x="${x+w/2}" y="${y+h/2}" transform="rotate(-90 ${x+w/2} ${y+h/2})" text-anchor="middle" dominant-baseline="central">${lotEsc(left)}</text>`; }
@@ -4638,7 +4644,7 @@ function viewMap(){
           <div class="lm-key-h"><b>Map key</b><button class="lm-iconbtn" onclick="lotMapToggleKey()" aria-label="Close map key">${svg(I.x)}</button></div>
           <div class="lm-keygrid">
             <span><i class="k k-here"></i>In its spot</span><span><i class="k k-away"></i><i class="k k-mk mk-off">${svg(I.stOff)}</i>Off lot</span><span><i class="k k-incoming"></i>Inbound</span><span><i class="k k-arrived"></i>Arrived</span>
-            <span><i class="k k-open"></i>Reserved / not in stock</span><span><i class="k k-sold"></i>Sold</span><span><i class="k k-repair"></i>Repair</span><span><i class="k k-parts"></i>Parts hold</span><span><i class="k k-move"></i>Needs moving</span>
+            <span><i class="k k-open"></i>Reserved</span><span><i class="k k-out"></i>Not in stock</span><span><i class="k k-sold"></i>Sold</span><span><i class="k k-repair"></i>Repair</span><span><i class="k k-parts"></i>Parts hold</span><span><i class="k k-move"></i>Needs moving</span>
             <span><i class="k k-dot"></i>Open request</span>${phOn()?'<span><i class="k k-mk mk-P ph-need">P</i>Needs photos</span><span><i class="k k-mk mk-P ph-ready">P</i>Ready for photos</span>':'<span><i class="k k-mk mk-P">P</i>Needs photos</span>'}<span><i class="k k-mk mk-R">R</i>Needs repair</span>
             <span class="lm-key-wide">Inbound = OTW on the sheet. Tap a spot for its notes and to-dos.</span>
           </div>
