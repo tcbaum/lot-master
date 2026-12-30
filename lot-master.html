@@ -8,6 +8,8 @@
      Keep this first, ahead of the icons and the web font, so it applies before anything can be drawn. -->
 <meta name="color-scheme" content="dark" />
 <style>html.booting{color-scheme:dark}html.booting,html.booting body{background:#0a111a!important}</style>
+<!-- Which version this is (UTC). A running copy compares it with the one online: see "Staying current". Change it with every release. -->
+<meta name="lm-build" content="2026-12-30T03:19Z" />
 <title>Lot Master — Floorplan Trainer</title>
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -304,8 +306,8 @@ html[data-theme="dark"] .glass{--glass-hi:rgba(255,255,255,.07);background:color
 @media (prefers-reduced-motion: reduce){ .stock-toggle .trk,.stock-toggle .trk::after{transition:none} }
 /* Tap targets: controls drawn smaller than 44x44 get an invisible hit area grown to 44px around them (WCAG 2.5.5),
    so they're easier to hit on the lot without changing how anything looks. */
-:where(.tb-theme,.mode-chip,.dash-pulse-icon-btn,.dash-pulse-view-all,.chip,.stock-toggle,.fpill-solo,.bcrumb-back,.bcrumb-seg){position:relative}
-:where(.tb-theme,.mode-chip,.dash-pulse-icon-btn,.dash-pulse-view-all,.chip,.stock-toggle,.fpill-solo,.bcrumb-back,.bcrumb-seg,.modal-x,.modal-nav,.modal-zoom-pill)::before{
+:where(.tb-theme,.tb-up,.mode-chip,.dash-pulse-icon-btn,.dash-pulse-view-all,.chip,.stock-toggle,.fpill-solo,.bcrumb-back,.bcrumb-seg){position:relative}
+:where(.tb-theme,.tb-up,.mode-chip,.dash-pulse-icon-btn,.dash-pulse-view-all,.chip,.stock-toggle,.fpill-solo,.bcrumb-back,.bcrumb-seg,.modal-x,.modal-nav,.modal-zoom-pill)::before{
   content:"";position:absolute;pointer-events:inherit;   /* follow the button: a closed modal's hit areas must not catch taps */
   top:min(0px,calc((100% - 44px) / 2));bottom:min(0px,calc((100% - 44px) / 2));left:min(0px,calc((100% - 44px) / 2));right:min(0px,calc((100% - 44px) / 2))}
 .search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--faint)}
@@ -1204,6 +1206,12 @@ html[data-theme="dark"] body.study-focus::before{content:"";position:fixed;left:
 .theme-toggle svg{width:18px;height:18px}
 .tb-theme{background:var(--card-2);border:1px solid var(--line);color:var(--text);width:34px;height:34px;border-radius:9px;display:grid;place-items:center;flex:none}
 .tb-theme svg{width:18px;height:18px}
+.tb-up{height:34px;padding:0 14px;border:0;border-radius:17px;background:var(--brand-fill);color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer;flex:none}
+.tb-up:focus-visible{outline:3px solid var(--brand-ink);outline-offset:2px}
+.tb-up[hidden],.side-up[hidden]{display:none}
+.lm-stale .tb-theme,.lm-stale .topbar .tb-due{display:none}   /* it takes their place on a narrow top bar; the theme is in Settings too */
+.side-up{background:var(--brand-fill);border-color:var(--brand-fill);color:#fff;margin-bottom:8px;min-height:44px}
+.set-ver{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 4px 0;font-size:13px;color:var(--muted)}
 .tb-actions{display:flex;align-items:center;gap:9px}
 
 .section-gap{height:18px}
@@ -1935,8 +1943,8 @@ button.lr-ph{cursor:zoom-in}
 .ls-row:focus-visible,.ls-link:focus-visible{outline:3px solid var(--brand-ink);outline-offset:1px}
 .ls-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.ls-t{line-height:1.45}.ls-t b{font-size:14.5px}.ls-sub{font-size:13px}
 .ls-tag{flex:none}
-.ls-item.trk{display:flex;align-items:center;gap:4px}.ls-item.trk .ls-row{flex:1;min-width:0}
-.ls-link{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;color:var(--brand-ink)}.ls-link svg{width:19px;height:19px}
+.ls-item.trk{display:flex;flex-wrap:wrap;align-items:center;gap:0 4px}.ls-item.trk .ls-row{flex:1 1 0;width:auto;min-width:0}.ls-item.trk>:not(.ls-row,.ls-link){flex:1 0 100%}
+.ls-link{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;color:var(--brand-ink)}.ls-link svg{width:19px;height:19px}button.ls-link{border:0;background:none;cursor:pointer;padding:0}
 .ls-stop{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:0 2px 10px}.ls-stop>span{display:flex;flex-direction:column;gap:1px;min-width:0}.ls-stop b{font-size:13.5px}.ls-stop .muted{font-size:13px}.ls-next{flex:none}
 @media (min-width:820px){ .ls-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px} }
 .rp-list{display:flex;flex-direction:column;gap:8px}
@@ -2269,6 +2277,7 @@ html[data-theme="dark"] .lm-road{fill:color-mix(in srgb,var(--page) 55%,#000)}
 .lm-note{margin:0;font-size:13.5px;color:var(--text)}
 .lm-card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .lm-open{min-height:44px;text-decoration:none}
+.lm-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:8px 0}.lm-top .lm-chips{margin:0;flex:0 1 auto;min-width:0}.lm-top .lm-open{flex:none}
 .lm-tip-link{display:inline-flex;align-items:center;gap:5px;color:var(--brand-ink);font-weight:600;margin-top:3px}
 .lm-tip-link svg{width:14px;height:14px}
 .lm-key{position:absolute;left:10px;top:10px;width:min(330px,calc(100% - 74px));max-height:calc(100% - 20px);overflow:auto;z-index:4;display:none;
@@ -2328,6 +2337,7 @@ html[data-theme="dark"] .lm-road{fill:color-mix(in srgb,var(--page) 55%,#000)}
     <div id="sideMode" class="side-mode"></div>
     <nav id="sideNav"></nav>
     <div class="nav-spacer"></div>
+    <button class="theme-toggle side-up" id="sideUp" onclick="upGo()" hidden></button>
     <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle light or dark theme">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg>
       <span>Light / dark</span>
@@ -2346,6 +2356,7 @@ html[data-theme="dark"] .lm-road{fill:color-mix(in srgb,var(--page) 55%,#000)}
         <button class="tb-theme" onclick="toggleTheme()" aria-label="Toggle light or dark theme">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg>
         </button>
+        <button class="tb-up" id="tbUp" onclick="upGo()" hidden>Update</button>
         <span id="tbBell"></span>
         <span id="tbMode"></span>
         <span class="tb-due" id="tbDue">0 due</span>
@@ -3980,6 +3991,8 @@ function lotUnitFor(stock){
   const u=unitOfStock(st); if(u) return {kind:'new',u};
   const v=usedUnitsList().find(x=>String(x.stock)===st); return v?{kind:'used',u:v}:null;
 }
+// Opening a unit from the Map: its details, or its floorplan when only the model is known. '' when Lot Master doesn't have either
+function lotOpenJs(stock){ const h=lotUnitFor(stock); return h&&h.kind==='used'?`openUsedDetail('${jsq(h.u.stock)}')`:h||(stock&&unitByMapModel(stock))?`openStock('${jsq(String(stock))}')`:''; }
 function lotLineOf(model){ const m=String(model||'').toUpperCase(); for(const [re,name] of LOT_BRANDS) if(re.test(m)) return name; return ''; }
 function lotModelCode(s){
   const hit=s&&lotUnitFor(s.belongs);
@@ -4338,13 +4351,13 @@ function lotSpotCardHtml(cell){
   const reqs=lotReqsOf(s), gap=!s.belongs&&!s.yard?lotNextOf(cell):null;
   if(s.soldFrom&&!s.belongs) note.facts.unshift(`#${s.soldFrom} sold`);
   const todo=(s.todo||[]).filter(t=>(t!=='MAP'||!s.track)&&t!=='P'&&t!=='R').map(t=>`<li><b>${lotEsc(t)}</b> ${lotEsc(LOT_TODO[t]||'')}</li>`).join('');
-  const open=hit&&hit.kind==='used'?`openUsedDetail('${jsq(hit.u.stock)}')`:hit||(s.belongs&&unitByMapModel(s.belongs))?`openStock('${jsq(s.belongs)}')`:'';
+  const open=lotOpenJs(s.belongs);
   return `<div class="lm-card" id="lmCard" role="region" aria-label="Spot details">
     <button class="lm-card-x" onclick="lotMapSelect(null)" aria-label="Close spot details">${svg(I.x)}</button>
     <div class="lm-card-where">${lotEsc(lotSpotWhere(cell))}</div>
     <h3 class="lm-card-h" tabindex="-1">${s.belongs?'#'+lotEsc(s.belongs)+' · ':''}${title}</h3>${vinOps()&&s.belongs&&vin4(s.belongs)?`<p class="lm-vin muted">${lotEsc(vin4(s.belongs))}</p>`:''}
     ${hit&&hit.kind==='new'&&hit.u.manufacturer?`<div class="muted lm-card-line">${esc(hit.u.manufacturer)}</div>`:''}
-    <div class="lm-chips">${chips.join('')}</div>${note.facts.length?`<p class="muted lm-card-line lm-facts">${lotEsc(note.facts.join(' · '))}</p>`:''}
+    ${open?`<div class="lm-top"><div class="lm-chips">${chips.join('')}</div><button class="btn lm-open" onclick="${open}">${svg(I.browse)} Open unit</button></div>`:`<div class="lm-chips">${chips.join('')}</div>`}${note.facts.length?`<p class="muted lm-card-line lm-facts">${lotEsc(note.facts.join(' · '))}</p>`:''}
     ${lotNextHtml(gap)}${phCardHtml(s)}
     ${reqs.length?`<div class="lm-card-sec">Open requests</div><ul class="lm-todo lm-reqs">${reqs.map(r=>`<li>${stIcon(r.kind)}<span><b>${lotEsc(REQ_LABEL[r.kind]||r.kind)}</b>${r.by_name?' · '+lotEsc(r.by_name):''}${r.note?' · '+lotEsc(r.note):''}</span></li>`).join('')}</ul>`:''}
     ${todo?`<div class="lm-card-sec">To do</div><ul class="lm-todo">${todo}</ul>`:''}
@@ -4358,7 +4371,6 @@ function lotSpotCardHtml(cell){
       ${s.belongs&&rqCanRequest()?`<button class="btn lm-open" onclick="reqOpen('${jsq(s.belongs)}')">${svg(I.speech)} Request${rqOpenFor(s.belongs).length?' · '+rqOpenFor(s.belongs).length+' open':''}</button>`:''}
       ${lrBtnHtml(s.belongs,'lm-open')}
       ${s.track?`<a class="btn lm-open" href="${lotEsc(s.track)}" target="_blank" rel="noopener">${svg(I.truck)} Track shipment</a>`:''}
-      ${open?`<button class="btn lm-open" onclick="${open}">${svg(I.browse)} Open unit</button>`:''}
     </div>${phFootHtml(s)}
   </div>`;
 }
@@ -4517,7 +4529,8 @@ function lotSouthListHtml(){
   return groups.map(g=>`<section class="panel sv-panel ls-group"><h2>${esc(g.t)} <span class="dl-count">${g.list.length}</span></h2><ul class="ls-list">${g.list.map(u=>{
     const tag=lotSouthTag(g,u,units), note=g.k==='offprop'?(u.note||'').replace(/\s*-[A-Z]{2,3}\s*$/,'').replace(/^Return EST/i,'Back'):lotNoteParts(u.note).text, v=vinOps()?vin4(u.stock):'', nx=g.k==='staged'&&svc&&stgGated()?stgNext(u.stock):null, ok=mover||rqCanRequest();
     const sub=[v,...lrOpenFor(u.stock).map(r=>'Needs repair: '+r.reason),note].filter(Boolean).map(esc).join(' · ');
-    return `<li class="ls-item${u.track?' trk':''}"><button class="ls-row" ${ok?`onclick="${mover?'mvOpen':'reqOpen'}('${esc(u.stock)}')"`:'disabled'}><span class="ls-main"><span class="ls-t"><span class="sv-tag">#${esc(u.stock)}</span> <b>${esc(name(u))}</b></span>${sub?`<span class="muted ls-sub">${sub}</span>`:''}</span>${tag?`<span class="dl-chip muted ls-tag">${stIcon(tag[0])}${esc(tag[1])}</span>`:''}</button>${g.k==='staged'&&svc&&stgGated()?stgRowHtml(u.stock,nx):''}${pick.has(String(u.stock))&&(g.k==='needs'||g.k==='incoming')?`<div class="ls-stop"><span><b>No space yet</b><span class="muted">Porters place it once you pick one.</span></span><button class="btn ls-next" onclick="pkStart('${esc(u.stock)}')" aria-label="Pick a space for #${esc(u.stock)}">Pick a space</button></div>`:''}${u.track?`<a class="ls-link" href="${esc(u.track)}" target="_blank" rel="noopener" aria-label="Track shipment of #${esc(u.stock)}" title="Track shipment">${svg(I.truck)}</a>`:''}</li>`; }).join('')}</ul></section>`).join('');
+    const open=lotOpenJs(u.stock), side=(open?`<button class="ls-link ls-open" onclick="${open}" aria-label="Open unit #${esc(u.stock)}" title="Open unit">${svg(I.browse)}</button>`:'')+(u.track?`<a class="ls-link" href="${esc(u.track)}" target="_blank" rel="noopener" aria-label="Track shipment of #${esc(u.stock)}" title="Track shipment">${svg(I.truck)}</a>`:'');
+    return `<li class="ls-item${side?' trk':''}"><button class="ls-row" ${ok?`onclick="${mover?'mvOpen':'reqOpen'}('${esc(u.stock)}')"`:'disabled'}><span class="ls-main"><span class="ls-t"><span class="sv-tag">#${esc(u.stock)}</span> <b>${esc(name(u))}</b></span>${sub?`<span class="muted ls-sub">${sub}</span>`:''}</span>${tag?`<span class="dl-chip muted ls-tag">${stIcon(tag[0])}${esc(tag[1])}</span>`:''}</button>${side}${g.k==='staged'&&svc&&stgGated()?stgRowHtml(u.stock,nx):''}${pick.has(String(u.stock))&&(g.k==='needs'||g.k==='incoming')?`<div class="ls-stop"><span><b>No space yet</b><span class="muted">Porters place it once you pick one.</span></span><button class="btn ls-next" onclick="pkStart('${esc(u.stock)}')" aria-label="Pick a space for #${esc(u.stock)}">Pick a space</button></div>`:''}</li>`; }).join('')}</ul></section>`).join('');
 }
 function lotSouthHtml(){
   const have=new Set(lotSouthGroups().map(g=>g.k)); if(lotSouthF!=='all'&&!have.has(lotSouthF)) lotSouthF='all';
@@ -8410,6 +8423,7 @@ function setMenuHtml(){
     <div class="set-g">${row('guides',I.book,'Guides',left?`${left} to see`:'')}<button class="set-row" onclick="openFeedback()"><span class="set-ic">${svg(I.speech)}</span><span class="set-l">Send feedback</span><span class="set-c">${svg(I.chevR)}</span></button>${row('data',I.disk,'Data and storage',ghSyncStatus.lastError&&!ghSyncStatus.lastSyncAt?'Didn’t update':ghSyncStatus.lastSyncAt?`${nuAgo(new Date(ghSyncStatus.lastSyncAt).toISOString(),Date.now())}`:'')}</div>
     ${a?`<h2 class="set-h">Admin</h2><div class="set-g">${row('view',I.eye,'View as',ROLE_LABEL[lmRole()])}${row('team',I.people,'Team',lmTeam&&lmTeam.length?`${lmTeam.length} people`:'')}${row('intake',I.clipboard||I.layers,'Inventory intake',intakeCount()?`${intakeCount()} waiting`:'')}</div>
     <div class="set-g set-sw">${maintHtml()}</div>`:''}
+    ${upVerHtml()}
   </div>`;
 }
 function setSandboxHtml(sb){ return `<div class="sbx-row"><span class="set-ic">${svg(I.flask)}</span><div><b>Sandbox</b><p class="muted">${sb?'On: the practice map, deals and moves. Real ones aren’t touched.':'Practice on a separate map, deals and moves.'}</p></div>
@@ -11358,7 +11372,7 @@ function fbContext(){
     screen:FB_SCREENS[fbPrevRoute]||fbPrevRoute||'',
     unit:u?`${unitYear(u)||''} ${u.manufacturer||''} ${u.productLine||''} ${u.model||''}${u.stock?' · Stk #'+u.stock:''}`.replace(/\s+/g,' ').trim():'',
     device:`${dev} · ${innerWidth}×${innerHeight} · ${standalone?'home-screen app':'browser'} · ${document.documentElement.dataset.theme==='dark'?'dark':'light'}`,
-    app:`Lot Master · ${LF_SEED_VERSION} · ${state.units.length} units`,
+    app:`Lot Master · ${LM_BUILD||'no version'} · ${LF_SEED_VERSION} · ${state.units.length} units`,
     repName:currentRepName?currentRepName():'',
   };
 }
@@ -12244,6 +12258,67 @@ BRAND_LOGOS.access = ghImg(GITHUB_CONFIG.baseUrl+'/logos/winnebago-access-logo.p
 BRAND_LOGOS.microminnie = ghImg(GITHUB_CONFIG.baseUrl+'/logos/winnebago-micro-minnie-logo.png','class="mfg-logo-img"');
 BRAND_LOGOS.thrive = ghImg(GITHUB_CONFIG.baseUrl+'/logos/winnebago-thrive-logo.png','class="mfg-logo-img"');
 
+/* ---------- Staying current (29 Dec) ----------
+   An iPhone can open the home-screen app from an old saved copy, days behind. So on opening, and on coming back to it, Lot Master reads
+   the first lines of the page online and compares the lm-build stamp. Newer online: it reloads itself when nothing is going on,
+   otherwise an Update button shows. It never reloads twice for the same version on its own, so a phone that keeps handing out the
+   old copy can't loop; Update then uses a new address that no saved copy fits. */
+const LM_BUILD=(document.querySelector('meta[name="lm-build"]')||{}).content||'', UP_EVERY=2*60000, UP_AWAY=60000;
+let upNew='', upAt=0, upHideAt=0, upTouched=false, upGoing=false, upSaid='';
+const upNote=(k,v)=>{ try{ if(v===undefined) return sessionStorage.getItem(k); if(v===null) sessionStorage.removeItem(k); else sessionStorage.setItem(k,v); return v; }catch(_){ return undefined; } };   // undefined: can't be remembered
+async function upOnline(){   // the version online, '' when it can't tell
+  const c=new AbortController(), t=setTimeout(()=>c.abort(),8000);
+  try{
+    const res=await fetch(location.pathname+'?check='+Date.now(),{cache:'no-store',signal:c.signal}); if(!res.ok||!res.body) return '';
+    const rd=res.body.getReader(), td=new TextDecoder(); let s='';
+    while(s.length<8000){ const {done,value}=await rd.read(); if(done) break; s+=td.decode(value,{stream:true}); const m=s.match(/name="lm-build" content="([^"]+)"/); if(m) return m[1]; }
+    return '';
+  }catch(_){ return ''; }finally{ clearTimeout(t); c.abort(); }
+}
+function upIdle(when){   // nothing to interrupt: not touched since opening or coming back, nothing open, typed or half done
+  if(upTouched||!storageOK||session||mvBusy||dealBusy||phBusy||lmDialogOpen()||pkStock||document.querySelector('.zoom-back.show,.pdf-back.show,.zoom-back[aria-hidden="false"]')) return false;
+  if([...document.querySelectorAll('input:not([type=checkbox]):not([type=radio]),textarea')].some(e=>e.value!==e.defaultValue&&e.offsetParent)) return false;
+  return when==='open'?!location.hash&&!location.search:!gateActive();   // a code from the email is typed after a trip to Mail
+}
+async function upCheck(when){   // when: 'open', 'back' (after a minute or more away), or nothing: only show the button
+  if(!LM_BUILD||upGoing) return ''; upAt=Date.now();
+  const v=await upOnline(); if(!v) return ''; if(!(v>LM_BUILD)){ upNew=''; upPaint(); return v; }
+  upNew=v; if(when&&upNote('lm-up')!==v&&upIdle(when)) await upGo(when); else upPaint(); return v;
+}
+async function upGo(when){
+  if(upGoing) return; upGoing=true; upPaint(); const tried=upNote('lm-up')===upNew;
+  try{   // the whole new page first, over the saved copy; a slow or lost signal just leaves things as they are
+    const c=new AbortController(), t=setTimeout(()=>c.abort(),20000); try{ const res=await fetch(location.pathname,{cache:'reload',signal:c.signal}); if(!res.ok) throw 0; await res.text(); }finally{ clearTimeout(t); }
+    if(when&&!upIdle(when)){ upGoing=false; upPaint(); return; }
+    if(when&&upNote('lm-up',upNew)===undefined){ upGoing=false; upPaint(); return; }   // can't remember having tried: leave it to the button
+    upNote('lm-up',upNew); upNote('lm-up-route',route);
+    clearTimeout(saveTimer); if(storageOK&&db) await idbPut('app','state',JSON.parse(JSON.stringify(state)));
+    if(tried) location.replace(location.pathname+'?v='+encodeURIComponent(upNew)); else location.reload();
+  }catch(_){ upGoing=false; upPaint(); if(!when) toast('Couldn’t get the new version. Check your signal and try again.','warn'); }
+}
+function upPaint(){
+  const on=!!upNew, tb=$('#tbUp'), sd=$('#sideUp'); document.documentElement.classList.toggle('lm-stale',on);
+  if(tb){ tb.hidden=!on; tb.disabled=upGoing; tb.textContent=upGoing?'Updating…':'Update'; tb.setAttribute('aria-label',upGoing?'Updating Lot Master':'Update Lot Master to the newest version'); }
+  if(sd){ sd.hidden=!on; sd.disabled=upGoing; sd.innerHTML=`${svg(I.refresh)}<span>${upGoing?'Updating…':'Update Lot Master'}</span>`; }
+  if(on&&!upGoing&&upSaid!==upNew&&!gateActive()&&!document.getElementById('app-splash')){ upSaid=upNew; toast('A newer version is ready. Tap Update when you can.'); }
+  const el=$('#setVer'); if(el) el.outerHTML=upVerHtml();
+}
+const upDay=v=>{ const d=new Date(v); return isNaN(d)?'unknown':d.toLocaleString([],{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}); };
+let upSay='';
+function upVerHtml(){ return `<div class="set-ver" id="setVer"><span role="status">Version ${esc(upDay(LM_BUILD))}${upSay?`<br>${esc(upSay)}`:''}</span><button class="btn" onclick="${upNew?'upGo()':'upAsk(this)'}" ${upGoing?'disabled':''}>${upGoing?'Updating…':upNew?'Update':'Check for updates'}</button></div>`; }
+async function upAsk(btn){ if(btn) btn.disabled=true; const v=await upCheck(); upSay=!v?'Couldn’t check. Try again with a signal.':upNew?'A newer version is ready.':'Up to date.'; upPaint(); const b=$('#setVer button'); if(b) b.focus({preventScroll:true}); setTimeout(()=>{ upSay=''; },8000); }
+function upStart(){
+  if(/^\?v=/.test(location.search)) history.replaceState(history.state,'',location.pathname+location.hash);
+  if(upNote('lm-up')&&!(upNote('lm-up')>LM_BUILD)){ const was=upNote('lm-up-route'); upNote('lm-up',null); if(was&&was!=='dashboard'){ route=was; } }   // updated: back to the tab they were on
+  upNote('lm-up-route',null);
+  for(const e of ['pointerdown','keydown']) document.addEventListener(e,()=>{ upTouched=true; },true);
+  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState!=='visible'){ upHideAt=Date.now(); return; }
+    upTouched=false; if(Date.now()-upAt>UP_EVERY) upCheck(upHideAt&&Date.now()-upHideAt>UP_AWAY?'back':''); });
+  setInterval(()=>{ if(document.visibilityState==='visible') upCheck(); },30*60000);
+  upCheck('open');
+}
+Object.assign(window,{upGo,upAsk,upCheck});
+
 /* ---------- Boot ---------- */
 // Purely cosmetic entrance, floored at 1.3s — right when the last blueprint line and
 // title fade begin — so the 0.6s exit transition overlaps their tail end instead of
@@ -12262,6 +12337,7 @@ function hideSplash(){
   ensureProgress();
   applyTheme();
   wireGlobal();
+  upStart();                // is this copy the newest one?
   render();                 // instant render from whatever's already in IndexedDB (empty on a device that's never synced)
   hideSplash();              // real content is up as of the line above — nothing further to wait on but the splash's own short cosmetic pacing
   initSupabase();            // account library (device-cached after first load) + saved-session restore — non-blocking
