@@ -54,7 +54,11 @@
         "Convertible dining table | Exterior TV, quad-step entry"
       ],
       "specs": {
-        "slides": 4
+        "slides": 4,
+        "hitch": 3700,
+        "fresh": 98,
+        "gray": 106,
+        "black": 106
       }
     },
     {
@@ -112,7 +116,9 @@
         "fresh": 98,
         "gray": 106,
         "black": 53,
-        "slides": 3
+        "slides": 3,
+        "hitch": 2400,
+        "gvwr": 14995
       }
     },
     {
@@ -227,7 +233,12 @@
         "Olympic queen | 66\"×80\", hutch by the door"
       ],
       "specs": {
-        "slides": 2
+        "slides": 2,
+        "hitch": 925,
+        "gvwr": 10950,
+        "fresh": 71,
+        "gray": 106,
+        "black": 53
       }
     },
     {
@@ -437,6 +448,7 @@
         "fresh": 48,
         "gray": 106,
         "black": 53,
+        "sleeps": 4,
         "slides": 2
       }
     },
@@ -527,7 +539,8 @@
         "fresh": 45,
         "gray": 90,
         "black": 45,
-        "slides": 1
+        "slides": 1,
+        "awning": "18'"
       }
     },
     {
@@ -538,7 +551,7 @@
       "type": "Travel Trailer",
       "year": 2027,
       "price": null,
-      "weight": 6608,
+      "weight": 6978,
       "length": "29' 11\"",
       "imagePath": "alliance-delta/delta-258fk.png",
       "brochure": "brochures/alliance-delta.pdf",
@@ -554,7 +567,10 @@
         "fresh": 45,
         "gray": 90,
         "black": 45,
-        "slides": 2
+        "slides": 2,
+        "hitch": 740,
+        "gvwr": 8850,
+        "awning": "19'"
       }
     },
     {
@@ -584,7 +600,9 @@
         "fresh": 45,
         "gray": 90,
         "black": 45,
-        "slides": 1
+        "sleeps": 4,
+        "slides": 1,
+        "awning": "21'"
       }
     },
     {
@@ -614,7 +632,9 @@
         "fresh": 45,
         "gray": 90,
         "black": 45,
-        "slides": 2
+        "sleeps": 3,
+        "slides": 2,
+        "awning": "19'"
       }
     },
     {
@@ -644,7 +664,9 @@
         "fresh": 45,
         "gray": 90,
         "black": 45,
-        "slides": 1
+        "sleeps": 8,
+        "slides": 1,
+        "awning": "20'"
       }
     },
     {
@@ -704,7 +726,8 @@
         "fresh": 45,
         "gray": 82,
         "black": 45,
-        "slides": 1
+        "slides": 1,
+        "awning": "21'"
       }
     },
     {
@@ -764,7 +787,8 @@
         "fresh": 45,
         "gray": 90,
         "black": 45,
-        "slides": 2
+        "slides": 2,
+        "awning": "8' 6\" + 12'"
       }
     },
     {
@@ -794,7 +818,8 @@
         "fresh": 45,
         "gray": 45,
         "black": 45,
-        "slides": 1
+        "slides": 1,
+        "awning": "18'"
       }
     },
     {
@@ -805,7 +830,7 @@
       "type": "Travel Trailer",
       "year": 2027,
       "price": null,
-      "weight": null,
+      "weight": 5950,
       "length": "25' 11\"",
       "imagePath": "alliance-delta-ultra-lite/delta-ultra-lite-fk218.png",
       "status": "A",
@@ -822,7 +847,10 @@
         "fresh": 45,
         "gray": 82,
         "black": 45,
-        "slides": 2
+        "sleeps": 2,
+        "slides": 2,
+        "hitch": 807,
+        "gvwr": 7950
       }
     },
     {
@@ -852,7 +880,9 @@
         "fresh": 45,
         "gray": 74,
         "black": 45,
-        "slides": 1
+        "sleeps": 3,
+        "slides": 1,
+        "awning": "19'"
       }
     },
     {
@@ -882,7 +912,8 @@
         "fresh": 45,
         "gray": 82,
         "black": 45,
-        "slides": 1
+        "slides": 1,
+        "awning": "19'"
       }
     },
     {
@@ -912,7 +943,8 @@
         "fresh": 45,
         "gray": 82,
         "black": 45,
-        "slides": 1
+        "slides": 1,
+        "awning": "19'"
       }
     },
     {
@@ -942,7 +974,9 @@
         "fresh": 45,
         "gray": 82,
         "black": 45,
-        "slides": 1
+        "sleeps": 7,
+        "slides": 1,
+        "awning": "19'"
       }
     },
     {
@@ -1077,7 +1111,8 @@
         "fresh": 98,
         "gray": 106,
         "black": 106,
-        "slides": 3
+        "slides": 3,
+        "hitch": 2832
       }
     },
     {
@@ -1102,7 +1137,7 @@
         "King bed | Large closet with W/D prep"
       ],
       "specs": {
-        "hitch": 2032,
+        "hitch": 2873,
         "gvwr": 18000,
         "fresh": 98,
         "gray": 106,
@@ -1268,8 +1303,8 @@
       "type": "Travel Trailer",
       "year": 2027,
       "price": null,
-      "weight": null,
-      "length": null,
+      "weight": 14814,
+      "length": "48' 6\"",
       "imagePath": "grand-design-foundation/foundation-42gd.png",
       "status": "A",
       "keyFeatures": [
@@ -1281,7 +1316,14 @@
         "Two entry doors"
       ],
       "specs": {
-        "slides": 2
+        "sleeps": 6,
+        "slides": 2,
+        "hitch": 2402,
+        "gvwr": 18000,
+        "fresh": 83,
+        "gray": 106,
+        "black": 53,
+        "awning": "20' + 14'"
       }
     },
     {
@@ -1772,7 +1814,8 @@
         "fresh": 37,
         "gray": 45,
         "black": 37,
-        "slides": 1
+        "slides": 1,
+        "hitch": 525
       },
       "fpFeatures": [
         "Centrally Placed Theater Dinette in Main Slide",
@@ -1885,7 +1928,8 @@
         "fresh": 37,
         "gray": 45,
         "black": 37,
-        "slides": 1
+        "slides": 1,
+        "hitch": 560
       },
       "fpFeatures": [
         "Murphy Bed Convenience",
@@ -2427,7 +2471,9 @@
         "40\" exterior TV | Optional"
       ],
       "specs": {
-        "slides": 2
+        "sleeps": 6,
+        "slides": 2,
+        "gvwr": 14500
       }
     },
     {
@@ -2451,7 +2497,13 @@
         "40\" exterior TV | Optional"
       ],
       "specs": {
-        "slides": 2
+        "sleeps": 5,
+        "slides": 2,
+        "gvwr": 22000,
+        "fresh": 79,
+        "gray": 66,
+        "black": 45,
+        "awning": "13'"
       }
     },
     {
@@ -2466,7 +2518,12 @@
       "length": "33' 9\"",
       "status": "A",
       "specs": {
-        "slides": 2
+        "sleeps": 5,
+        "slides": 2,
+        "gvwr": 19500,
+        "fresh": 79,
+        "gray": 66,
+        "black": 45
       }
     },
     {
@@ -2491,7 +2548,13 @@
         "40\" exterior TV | Optional"
       ],
       "specs": {
-        "slides": 1
+        "sleeps": 4,
+        "slides": 1,
+        "gvwr": 12125,
+        "fresh": 35,
+        "gray": 34,
+        "black": 34,
+        "awning": "16'"
       }
     },
     {
@@ -2503,7 +2566,7 @@
       "year": 2026,
       "price": null,
       "weight": 12125,
-      "length": "15' 8\"",
+      "length": "25' 8\"",
       "imagePath": "lineage-series-m/lineage-25tk.png",
       "status": "A",
       "keyFeatures": [
@@ -2515,7 +2578,13 @@
         "40\" exterior TV | Optional"
       ],
       "specs": {
-        "slides": 1
+        "sleeps": 4,
+        "slides": 1,
+        "gvwr": 12125,
+        "fresh": 35,
+        "gray": 34,
+        "black": 34,
+        "awning": "16'"
       }
     },
     {
@@ -2528,7 +2597,15 @@
       "price": null,
       "weight": null,
       "length": "20' 11\"",
-      "status": "A"
+      "status": "A",
+      "specs": {
+        "sleeps": 2,
+        "slides": 0,
+        "gvwr": 9950,
+        "fresh": 34,
+        "gray": 23,
+        "awning": "11' 6\""
+      }
     },
     {
       "id": "grand-design-lineage-series-vt-lvt2",
@@ -2540,7 +2617,12 @@
       "price": null,
       "weight": null,
       "length": "20' 11\"",
-      "status": "A"
+      "status": "A",
+      "specs": {
+        "sleeps": 2,
+        "gvwr": 9950,
+        "awning": "11' 6\""
+      }
     },
     {
       "id": "grand-design-lineage-series-vp-lvp1",
@@ -2563,7 +2645,13 @@
         "Swing-arm TV"
       ],
       "specs": {
-        "slides": 0
+        "sleeps": 4,
+        "slides": 0,
+        "gvwr": 9350,
+        "fresh": 31,
+        "gray": 26,
+        "black": 12,
+        "awning": "13'"
       }
     },
     {
@@ -2587,7 +2675,9 @@
         "Swing-arm TV"
       ],
       "specs": {
-        "slides": 0
+        "sleeps": 2,
+        "slides": 0,
+        "gvwr": 9350
       }
     },
     {
@@ -2609,7 +2699,17 @@
         "Theater seating | 40\" TV in the entertainment center",
         "Washer/dryer prep | In the garage",
         "60\"×80\" queen | King optional"
-      ]
+      ],
+      "specs": {
+        "sleeps": 6,
+        "slides": 3,
+        "hitch": 2300,
+        "gvwr": 16400,
+        "fresh": 98,
+        "gray": 52,
+        "black": 104,
+        "awning": "18' + 10' (optional)"
+      }
     },
     {
       "id": "grand-design-momentum-g-class-325g",
@@ -2630,7 +2730,16 @@
         "Kitchen island | Flip-up counter extension",
         "60 gal fuel station",
         "60\"×80\" queen | King optional"
-      ]
+      ],
+      "specs": {
+        "sleeps": 6,
+        "slides": 2,
+        "hitch": 2638,
+        "gvwr": 18000,
+        "fresh": 140,
+        "gray": 104,
+        "black": 52
+      }
     },
     {
       "id": "grand-design-momentum-g-class-350g",
@@ -2651,7 +2760,16 @@
         "Kitchen island | Pantry",
         "Washer/dryer prep | In the garage",
         "60\"×80\" queen"
-      ]
+      ],
+      "specs": {
+        "sleeps": 5,
+        "slides": 3,
+        "hitch": 2600,
+        "gvwr": 18000,
+        "fresh": 98,
+        "gray": 52,
+        "black": 104
+      }
     },
     {
       "id": "grand-design-momentum-g-class-363g",
@@ -2672,7 +2790,16 @@
         "Overhead bed | Above the garage",
         "Washer/dryer prep",
         "60\"×80\" queen | King optional"
-      ]
+      ],
+      "specs": {
+        "sleeps": 9,
+        "slides": 2,
+        "hitch": 3100,
+        "gvwr": 19000,
+        "fresh": 98,
+        "gray": 102,
+        "black": 52
+      }
     },
     {
       "id": "grand-design-momentum-g-class-394g",
@@ -2693,7 +2820,16 @@
         "Theater seating",
         "Kitchen island | Pull-out counter extension",
         "Washer/dryer prep | In the garage"
-      ]
+      ],
+      "specs": {
+        "sleeps": 7,
+        "slides": 3,
+        "hitch": 3500,
+        "gvwr": 22500,
+        "fresh": 98,
+        "gray": 104,
+        "black": 52
+      }
     },
     {
       "id": "grand-design-momentum-g-class-travel-trailer-21g",
@@ -2714,7 +2850,16 @@
         "60\"×80\" queen | In a slide",
         "40\" TV",
         "8 cu ft fridge"
-      ]
+      ],
+      "specs": {
+        "sleeps": 6,
+        "slides": 1,
+        "hitch": 1056,
+        "gvwr": 11000,
+        "fresh": 90,
+        "gray": 74,
+        "black": 39
+      }
     },
     {
       "id": "grand-design-momentum-g-class-travel-trailer-25g",
@@ -2735,7 +2880,16 @@
         "40\" TV",
         "Outdoor cooktop",
         "8 cu ft fridge"
-      ]
+      ],
+      "specs": {
+        "sleeps": 6,
+        "slides": 2,
+        "hitch": 1400,
+        "gvwr": 13000,
+        "fresh": 90,
+        "gray": 78,
+        "black": 39
+      }
     },
     {
       "id": "grand-design-momentum-g-class-travel-trailer-27g",
@@ -2756,7 +2910,16 @@
         "60\"×80\" queen | Front wardrobes",
         "Spice rack",
         "8 cu ft fridge"
-      ]
+      ],
+      "specs": {
+        "sleeps": 6,
+        "slides": 1,
+        "hitch": 1500,
+        "gvwr": 13000,
+        "fresh": 90,
+        "gray": 78,
+        "black": 39
+      }
     },
     {
       "id": "grand-design-momentum-g-class-travel-trailer-29gs",
@@ -2777,7 +2940,16 @@
         "Happi-Jac rollover sofas | Optional",
         "Flip-up counter extension",
         "60\"×80\" queen"
-      ]
+      ],
+      "specs": {
+        "sleeps": 6,
+        "slides": 2,
+        "hitch": 1500,
+        "gvwr": 13000,
+        "fresh": 90,
+        "gray": 78,
+        "black": 39
+      }
     },
     {
       "id": "grand-design-momentum-g-class-travel-trailer-31g",
@@ -2798,7 +2970,16 @@
         "Happi-Jac rollover sofas | Optional",
         "Pantry",
         "60\"×80\" queen"
-      ]
+      ],
+      "specs": {
+        "sleeps": 6,
+        "slides": 2,
+        "hitch": 1572,
+        "gvwr": 13000,
+        "fresh": 90,
+        "gray": 37,
+        "black": 76
+      }
     },
     {
       "id": "grand-design-momentum-mav-travel-trailer-17mav",
@@ -2819,7 +3000,15 @@
         "8 cu ft fridge",
         "Front bath",
         "No slide"
-      ]
+      ],
+      "specs": {
+        "sleeps": 2,
+        "hitch": 873,
+        "gvwr": 9950,
+        "fresh": 90,
+        "gray": 74,
+        "black": 37
+      }
     },
     {
       "id": "grand-design-momentum-mav-travel-trailer-22mav",
@@ -2840,7 +3029,15 @@
         "Euro chairs",
         "Ramp door patio | Pull-down screen",
         "17' awning"
-      ]
+      ],
+      "specs": {
+        "sleeps": 5,
+        "hitch": 943,
+        "gvwr": 9950,
+        "fresh": 90,
+        "gray": 74,
+        "black": 37
+      }
     },
     {
       "id": "grand-design-momentum-mav-travel-trailer-24mav",
@@ -2873,7 +3070,15 @@
         "8 cu ft fridge",
         "Unobstructed pass-through storage",
         "19' awning"
-      ]
+      ],
+      "specs": {
+        "sleeps": 6,
+        "hitch": 1187,
+        "gvwr": 11000,
+        "fresh": 90,
+        "gray": 74,
+        "black": 37
+      }
     },
     {
       "id": "grand-design-momentum-mav-travel-trailer-28mav",
@@ -2927,7 +3132,15 @@
       "imagePath": "grand-design-momentum-mav/mav-30mav.png",
       "status": "A",
       "keyFeatures": null,
-      "brochure": null
+      "brochure": null,
+      "specs": {
+        "sleeps": 6,
+        "hitch": 1400,
+        "gvwr": 12000,
+        "fresh": 90,
+        "gray": 74,
+        "black": 37
+      }
     },
     {
       "id": "grand-design-momentum-luxury-344m",
@@ -2948,7 +3161,17 @@
         "20 cu ft fridge",
         "Overhead bed | Above the garage",
         "60\"×80\" queen | King optional"
-      ]
+      ],
+      "specs": {
+        "sleeps": 6,
+        "slides": 3,
+        "hitch": 3500,
+        "gvwr": 19000,
+        "fresh": 140,
+        "gray": 104,
+        "black": 52,
+        "awning": "18' + 10'"
+      }
     },
     {
       "id": "grand-design-momentum-luxury-351ms",
@@ -2969,7 +3192,16 @@
         "Fireplace | TV above it",
         "Washer/dryer prep | Front closet",
         "Slide-top dresser | TV prep above"
-      ]
+      ],
+      "specs": {
+        "sleeps": 6,
+        "slides": 3,
+        "hitch": 3000,
+        "gvwr": 19000,
+        "fresh": 140,
+        "gray": 52,
+        "black": 104
+      }
     },
     {
       "id": "grand-design-momentum-luxury-381ms",
@@ -2990,7 +3222,16 @@
         "Fireplace | TV above it",
         "Washer/dryer prep | Front closet",
         "20 cu ft fridge"
-      ]
+      ],
+      "specs": {
+        "sleeps": 6,
+        "slides": 3,
+        "hitch": 3726,
+        "gvwr": 23500,
+        "fresh": 140,
+        "gray": 52,
+        "black": 104
+      }
     },
     {
       "id": "grand-design-momentum-luxury-392m",
@@ -3011,7 +3252,16 @@
         "20 cu ft fridge",
         "Washer/dryer prep",
         "60\"×80\" queen | King optional"
-      ]
+      ],
+      "specs": {
+        "sleeps": 9,
+        "slides": 3,
+        "hitch": 3650,
+        "gvwr": 23500,
+        "fresh": 140,
+        "gray": 104,
+        "black": 52
+      }
     },
     {
       "id": "grand-design-momentum-luxury-395mt",
@@ -3041,7 +3291,8 @@
         "awning": "14' + 11' + 12'",
         "fresh": 140,
         "gray": 78,
-        "black": 78
+        "black": 78,
+        "slides": 3
       },
       "fpFeatures": [
         "Hideaway Entertainment Wall",
@@ -3071,7 +3322,16 @@
         "Pull-out counter extension",
         "Washer/dryer prep",
         "60 gal fuel station"
-      ]
+      ],
+      "specs": {
+        "sleeps": 7,
+        "slides": 3,
+        "hitch": 3760,
+        "gvwr": 23500,
+        "fresh": 140,
+        "gray": 104,
+        "black": 52
+      }
     },
     {
       "id": "grand-design-momentum-luxury-399m",
@@ -3092,7 +3352,16 @@
         "Hybrid desk/dinette",
         "Washer/dryer prep",
         "60 gal fuel station"
-      ]
+      ],
+      "specs": {
+        "sleeps": 5,
+        "slides": 3,
+        "hitch": 3406,
+        "gvwr": 23500,
+        "fresh": 140,
+        "gray": 104,
+        "black": 52
+      }
     },
     {
       "id": "grand-design-reflection-travel-trailer-317rsts",
@@ -3435,7 +3704,8 @@
         "fresh": 74,
         "gray": 78,
         "black": 39,
-        "slides": 4
+        "slides": 4,
+        "hitch": 2400
       },
       "fpFeatures": [
         "Rear Kitchen w/ Most Functional Countertop in it's Class",
@@ -3995,7 +4265,7 @@
       "type": "Fifth Wheel",
       "year": 2027,
       "price": null,
-      "weight": 9442,
+      "weight": 9600,
       "length": "34' 5\"",
       "imagePath": "grand-design-reflection-150-series/reflection-150-series-299mb.png",
       "brochure": "brochures/reflection-150-series-299mb.pdf",
@@ -4015,7 +4285,8 @@
         "fresh": 55,
         "gray": 78,
         "black": 39,
-        "slides": 2
+        "slides": 2,
+        "hitch": 1780
       },
       "fpFeatures": [
         "Smallest Midbunk in the Reflection Line-Up",
@@ -4032,7 +4303,7 @@
       "type": "Fifth Wheel",
       "year": 2027,
       "price": null,
-      "weight": null,
+      "weight": 9500,
       "length": "34' 2\"",
       "imagePath": "grand-design-reflection-150-series/reflection-150-series-310rl.png",
       "brochure": "brochures/reflection-150-series-310rl.pdf",
@@ -4052,7 +4323,8 @@
         "fresh": 55,
         "gray": 78,
         "black": 39,
-        "slides": 2
+        "slides": 2,
+        "hitch": 1500
       },
       "fpFeatures": [
         "L-Shaped Sofa in an Under 35' Unit",
@@ -4400,7 +4672,7 @@
       "type": "Fifth Wheel",
       "year": 2027,
       "price": null,
-      "weight": null,
+      "weight": 14000,
       "length": "36' 11\"",
       "imagePath": "grand-design-solitude/solitude-320rk.png",
       "status": "A",
@@ -4412,7 +4684,16 @@
         "Washer/dryer prep",
         "Pet dish"
       ],
-      "brochure": null
+      "brochure": null,
+      "specs": {
+        "sleeps": 4,
+        "slides": 3,
+        "hitch": 2400,
+        "gvwr": 19000,
+        "fresh": 83,
+        "gray": 106,
+        "black": 53
+      }
     },
     {
       "id": "grand-design-solitude-394ro",
@@ -4434,7 +4715,15 @@
         "Dishwasher prep | Pull-out cutting board",
         "Trundle bed sofa | 55\" TV"
       ],
-      "brochure": null
+      "brochure": null,
+      "specs": {
+        "sleeps": 6,
+        "slides": 4,
+        "gvwr": 23500,
+        "fresh": 83,
+        "gray": 159,
+        "black": 53
+      }
     },
     {
       "id": "grand-design-transcend-245rlt",
@@ -4813,7 +5102,14 @@
         "9' awning"
       ],
       "specs": {
-        "slides": 0
+        "sleeps": 2,
+        "slides": 0,
+        "hitch": 350,
+        "gvwr": 4420,
+        "fresh": 37,
+        "gray": 39,
+        "black": 37,
+        "awning": "9'"
       }
     },
     {
@@ -4838,7 +5134,14 @@
       ],
       "brochure": null,
       "specs": {
-        "slides": 0
+        "sleeps": 2,
+        "slides": 0,
+        "hitch": 562,
+        "gvwr": 4420,
+        "fresh": 37,
+        "gray": 39,
+        "black": 37,
+        "awning": "9'"
       }
     },
     {
@@ -4887,7 +5190,13 @@
       ],
       "brochure": null,
       "specs": {
-        "slides": 0
+        "slides": 0,
+        "hitch": 672,
+        "gvwr": 6995,
+        "fresh": 56,
+        "gray": 78,
+        "black": 39,
+        "awning": "17'"
       }
     },
     {
@@ -4903,7 +5212,12 @@
       "imagePath": "grand-design-transcend-one/transcend-one-131dl.png",
       "status": "A",
       "specs": {
-        "slides": 0
+        "slides": 0,
+        "hitch": 398,
+        "fresh": 37,
+        "gray": 37,
+        "black": 37,
+        "awning": "9'"
       }
     },
     {
@@ -5496,7 +5810,10 @@
       ],
       "brochure": "brochures/access-single-axle-brochure.pdf",
       "specs": {
+        "sleeps": 6,
         "slides": 0,
+        "hitch": 472,
+        "gvwr": 5100,
         "fresh": 49,
         "gray": 40,
         "black": 40
@@ -5524,7 +5841,10 @@
       ],
       "brochure": "brochures/access-single-axle-brochure.pdf",
       "specs": {
+        "sleeps": 4,
         "slides": 0,
+        "hitch": 410,
+        "gvwr": 5100,
         "fresh": 49,
         "gray": 40,
         "black": 40
@@ -5552,10 +5872,12 @@
       ],
       "brochure": "brochures/access-single-axle-brochure.pdf",
       "specs": {
+        "sleeps": 5,
         "slides": 0,
         "fresh": 49,
         "gray": 40,
-        "black": 40
+        "black": 40,
+        "awning": "14'"
       }
     },
     {
@@ -5580,10 +5902,12 @@
       ],
       "brochure": "brochures/access-single-axle-brochure.pdf",
       "specs": {
+        "sleeps": 4,
         "slides": 0,
         "fresh": 49,
         "gray": 40,
-        "black": 40
+        "black": 40,
+        "awning": "14'"
       }
     },
     {
@@ -5608,7 +5932,14 @@
       ],
       "brochure": "brochures/access-tandem-axle-brochure.pdf",
       "specs": {
-        "slides": 1
+        "sleeps": 4,
+        "slides": 1,
+        "hitch": 782,
+        "gvwr": 8800,
+        "fresh": 60,
+        "gray": 98,
+        "black": 49,
+        "awning": "16'"
       }
     },
     {
@@ -5633,7 +5964,13 @@
       ],
       "brochure": "brochures/access-tandem-axle-brochure.pdf",
       "specs": {
-        "slides": 1
+        "sleeps": 4,
+        "slides": 1,
+        "gvwr": 8800,
+        "fresh": 60,
+        "gray": 49,
+        "black": 49,
+        "awning": "19'"
       }
     },
     {
@@ -5658,7 +5995,10 @@
       ],
       "brochure": "brochures/access-tandem-axle-brochure.pdf",
       "specs": {
-        "slides": 1
+        "sleeps": 7,
+        "slides": 1,
+        "gvwr": 8800,
+        "awning": "19'"
       }
     },
     {
@@ -5683,7 +6023,12 @@
       ],
       "brochure": "brochures/access-tandem-axle-brochure.pdf",
       "specs": {
-        "slides": 1
+        "sleeps": 5,
+        "slides": 1,
+        "gvwr": 8800,
+        "fresh": 60,
+        "gray": 98,
+        "black": 49
       }
     },
     {
@@ -5708,7 +6053,14 @@
       ],
       "brochure": "brochures/access-tandem-axle-brochure.pdf",
       "specs": {
-        "slides": 1
+        "sleeps": 8,
+        "slides": 1,
+        "hitch": 968,
+        "gvwr": 8800,
+        "fresh": 60,
+        "gray": 98,
+        "black": 49,
+        "awning": "19'"
       }
     },
     {
@@ -5733,7 +6085,14 @@
       ],
       "brochure": "brochures/access-tandem-axle-brochure.pdf",
       "specs": {
-        "slides": 1
+        "sleeps": 8,
+        "slides": 1,
+        "hitch": 992,
+        "gvwr": 10400,
+        "fresh": 60,
+        "gray": 49,
+        "black": 49,
+        "awning": "19'"
       }
     },
     {
@@ -5810,7 +6169,11 @@
       "specs": {
         "slides": 0,
         "hitch": 350,
-        "gvwr": 5500
+        "gvwr": 5500,
+        "fresh": 31,
+        "gray": 25,
+        "black": 25,
+        "awning": "13'"
       }
     },
     {
@@ -5931,7 +6294,11 @@
       "specs": {
         "slides": 1,
         "hitch": 406,
-        "gvwr": 5500
+        "gvwr": 5500,
+        "fresh": 31,
+        "gray": 25,
+        "black": 25,
+        "awning": "15'"
       }
     },
     {
@@ -5958,7 +6325,11 @@
       "specs": {
         "slides": 1,
         "hitch": 405,
-        "gvwr": 5500
+        "gvwr": 5500,
+        "fresh": 31,
+        "gray": 25,
+        "black": 25,
+        "awning": "15'"
       }
     },
     {
@@ -5985,7 +6356,11 @@
       "specs": {
         "slides": 1,
         "hitch": 476,
-        "gvwr": 5500
+        "gvwr": 5500,
+        "fresh": 31,
+        "gray": 25,
+        "black": 25,
+        "awning": "15'"
       }
     },
     {
@@ -6091,9 +6466,14 @@
         "No slide | 22' 11\", 4,840 lb dry"
       ],
       "specs": {
+        "sleeps": 3,
         "slides": 0,
         "hitch": 586,
-        "gvwr": 6000
+        "gvwr": 6000,
+        "fresh": 49,
+        "gray": 40,
+        "black": 40,
+        "awning": "14'"
       }
     },
     {
@@ -6118,9 +6498,14 @@
         "Pantry | Pull-out, removable shelves"
       ],
       "specs": {
+        "sleeps": 5,
         "slides": 1,
         "hitch": 650,
-        "gvwr": 8000
+        "gvwr": 8000,
+        "fresh": 60,
+        "gray": 49,
+        "black": 49,
+        "awning": "17'"
       }
     },
     {
@@ -6199,9 +6584,14 @@
         "Front Olympic queen | 66\"×80\""
       ],
       "specs": {
+        "sleeps": 4,
         "slides": 1,
         "hitch": 700,
-        "gvwr": 8800
+        "gvwr": 8800,
+        "fresh": 60,
+        "gray": 98,
+        "black": 49,
+        "awning": "19'"
       }
     },
     {
@@ -6253,9 +6643,14 @@
         "Corner shower | 34\"×34\""
       ],
       "specs": {
+        "sleeps": 6,
         "slides": 1,
         "hitch": 978,
-        "gvwr": 8800
+        "gvwr": 8800,
+        "fresh": 60,
+        "gray": 98,
+        "black": 49,
+        "awning": "16'"
       }
     },
     {
