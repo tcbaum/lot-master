@@ -9,7 +9,7 @@
 <meta name="color-scheme" content="dark" />
 <style>html.booting{color-scheme:dark}html.booting,html.booting body{background:#0a111a!important}</style>
 <!-- Which version this is (UTC). A running copy compares it with the one online: see "Staying current". Change it with every release. -->
-<meta name="lm-build" content="2026-12-31T21:21Z" />
+<meta name="lm-build" content="2026-12-31T23:48Z" />
 <title>Lot Master — Floorplan Trainer</title>
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -5119,7 +5119,7 @@ const TAXONOMY=[
     {b:'Reflection', lines:['Reflection 100-Series','Reflection 150-Series','Reflection 5th Wheel','Reflection Travel Trailer']},
     {b:'Influence',  lines:['Influence']},
     {b:'Solitude',   lines:['Solitude']},
-    {b:'Momentum',   lines:['Momentum G-Class','Momentum G-Class Travel Trailer','Momentum Luxury','Momentum MAV Travel Trailer']},
+    {b:'Momentum',   lines:['Momentum G-Class','Momentum G-Class Travel Trailer','Momentum Luxury','Momentum MAV Travel Trailer','Momentum MAV Fifth Wheel']},
     {b:'Lineage',    lines:['Lineage Series E','Lineage Series F','Lineage Series M','Lineage Series VP','Lineage Series VT']},
   ]},
   {mf:'Alliance', brands:[
@@ -5145,7 +5145,7 @@ const LINE_MAP={
   influence:['Influence','Influence'], solitude:['Solitude','Solitude'],
   lineageseriese:['Lineage','Lineage Series E'], lineageseriesf:['Lineage','Lineage Series F'], lineageseriesm:['Lineage','Lineage Series M'], lineageseriesvt:['Lineage','Lineage Series VT'], lineageseriesvp:['Lineage','Lineage Series VP'],
   momentumgclass:['Momentum','Momentum G-Class'], momentumluxury:['Momentum','Momentum Luxury'],
-  momentumgclasstraveltrailer:['Momentum','Momentum G-Class Travel Trailer'], momentummavtraveltrailer:['Momentum','Momentum MAV Travel Trailer'],
+  momentumgclasstraveltrailer:['Momentum','Momentum G-Class Travel Trailer'], momentummavtraveltrailer:['Momentum','Momentum MAV Travel Trailer'], momentummavfifthwheel:['Momentum','Momentum MAV Fifth Wheel'],
   reflection:['Reflection','Reflection 5th Wheel'], reflectiontraveltrailer:['Reflection','Reflection Travel Trailer'],
   reflection100series:['Reflection','Reflection 100-Series'], reflection150series:['Reflection','Reflection 150-Series'],
   transcend:['Transcend','Transcend'], transcendlite:['Transcend','Transcend Lite'], transcendone:['Transcend','Transcend One'], transcendxplor:['Transcend','Transcend XPLOR'],
@@ -12278,6 +12278,7 @@ LINE_LOGOS['reflection|reflectiontraveltrailer'] = ghImg(GITHUB_CONFIG.baseUrl+'
 LINE_LOGOS['momentum|momentumluxury'] = ghImg(GITHUB_CONFIG.baseUrl+'/logos/grand-design-momentum-logo.png','class="mfg-logo-img"');
 LINE_LOGOS['momentum|momentumgclass'] = ghImg(GITHUB_CONFIG.baseUrl+'/logos/grand-design-momentum-g-class-logo.png','class="mfg-logo-img"');
 LINE_LOGOS['momentum|momentummavtraveltrailer'] = ghImg(GITHUB_CONFIG.baseUrl+'/logos/grand-design-momentum-mav-logo.png','class="mfg-logo-img"');
+LINE_LOGOS['momentum|momentummavfifthwheel'] = ghImg(GITHUB_CONFIG.baseUrl+'/logos/grand-design-momentum-mav-logo.png','class="mfg-logo-img"');
 LINE_LOGOS['momentum|momentumgclasstraveltrailer'] = ghImg(GITHUB_CONFIG.baseUrl+'/logos/momentum-g-class-tt-logo.png','class="mfg-logo-img"');
 // Single-line brand (per LINE_MAP: foundation:['Foundation','Foundation']) — brand-level only, matching the Paradigm/Valor/Influence/Solitude pattern.
 BRAND_LOGOS.foundation = ghImg(GITHUB_CONFIG.baseUrl+'/logos/grand-design-foundation-logo.png','class="mfg-logo-img"');
