@@ -9,7 +9,7 @@
 <meta name="color-scheme" content="dark" />
 <style>html.booting{color-scheme:dark}html.booting,html.booting body{background:#0a111a!important}</style>
 <!-- Which version this is (UTC). A running copy compares it with the one online: see "Staying current". Change it with every release. -->
-<meta name="lm-build" content="2026-12-30T19:54Z" />
+<meta name="lm-build" content="2026-12-31T01:32Z" />
 <title>Lot Master — Floorplan Trainer</title>
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -3691,7 +3691,7 @@ let lotMapCam=null, lotMapSel=null, lotMapQuery='', lotMapFilter='all';
 /* Each numbered row on the Map belongs to a rep (set by Taylor, Dec 2026). The signed-in rep's email picks "my area". */
 const LOT_REPS=[
   {id:'aaronc', name:'Aaron Card',      short:'Aaron C.', first:'Aaron', email:'aaronc@clearcreekrvs.com',  rows:[1,2]},
-  {id:'taylorb',name:'Taylor Baum',     short:'Taylor',   first:'Taylor',email:'taylorb@clearcreekrvs.com', rows:[3,4]},
+  {id:'taylorb',name:'Taylor Baum',     short:'Taylor',   first:'Taylor',email:'taylorb@clearcreekrvs.com', rows:[3,4], lines:/^(WB|DELTA)/},   // Winnebago and Delta are his in any new lane (30 Dec)
   {id:'aarons', name:'Aaron Shumake',   short:'Aaron S.', first:'Aaron', email:'aarons@clearcreekrvs.com',  rows:[5,6]},
   {id:'brookew',name:'Brooke Walraven', short:'Brooke',   first:'Brooke',email:'brookew@clearcreekrvs.com', rows:[7,8,9]},
 ];
@@ -3709,6 +3709,29 @@ async function kindsFetch(now){
   catch(_){ }
 }
 function lotRowRep(n){ return LOT_REPS.find(r=>r.rows.includes(n))||null; }
+// Whose space it is (30 Dec): units get moved between lanes, so the lane alone doesn't say. A rep's own lines come first (not in the used
+// lanes), then the lane it's in. With no lane title over it, the lane right beside it; the front row and the sales office belong to nobody.
+const lotGap=(a,b)=>Math.hypot(Math.max(0,a.x-(b.x+b.w),b.x-(a.x+a.w)),Math.max(0,a.y-(b.y+b.h),b.y-(a.y+a.h)));
+function lotLooseSpot(s){   // a space outside every lane: {at: where, in words, lane}
+  const l=lotLayout(), office=((l&&l.blocks)||[]).find(b=>b.kind==='office');
+  if(s.r<=5) return {at:'Front, by the road',lane:null};
+  if(office&&lotGap(s,office)<=160) return {at:'Beside the sales office',lane:null};
+  let lane=null, best=60; for(const g of lotGroups()) for(const x of g.spots){ const d=lotGap(s,x); if(d<best){ best=d; lane=g; } }
+  const area=Object.values((l&&l.areas)||{}).map(a=>({a,d:Math.min(...[a.box,...(a.spots||[])].filter(x=>x&&x.x!=null).map(x=>lotGap(s,x))),side:[a.box,...(a.spots||[])].some(x=>x&&x.x!=null&&x.y<s.y+s.h&&x.y+x.h>s.y)})).filter(x=>x.d<=110).sort((x,y)=>y.side-x.side||x.d-y.d)[0];   // one beside it before one above or below
+  return {at:area?`By ${/^(Power|Staged)$/.test(area.a.name)?'':'the '}${area.a.name}`:lane?`Next to Row ${lane.n}`:'On the sheet at '+s.cell,lane};
+}
+function lotSpaceRep(s,g){
+  if(!s) return null; if(g===undefined) g=lotGroups().find(x=>x.spots.some(y=>y.cell===s.cell))||null;
+  const lane=g||lotLooseSpot(s).lane; if(!lane) return null;
+  return (!LOT_USED_ROWS.includes(lane.n)&&LOT_REPS.find(r=>r.lines&&r.lines.test(s.model||'')))||lotRowRep(lane.n);
+}
+function lotRepSpots(rep){   // every space that's theirs, in walking order; `else` = outside their own rows
+  const gs=lotGroups(), inLane=new Set(), out=[];
+  for(const g of gs) g.spots.forEach((s,i)=>{ inLane.add(s.cell); if(lotSpaceRep(s,g)===rep) out.push({s,row:g.n,spot:i+1,where:`Row ${g.n}, spot ${i+1}`,else:!rep.rows.includes(g.n)}); });
+  for(const s of lotSpots()) if(!s.empty&&!inLane.has(s.cell)&&lotSpaceRep(s,null)===rep) out.push({s,row:0,spot:0,where:lotLooseSpot(s).at,else:true});
+  return out;
+}
+function lotRepRowsText(rep,r){ return lotRowsText(rep.rows)+(r&&r.more?` + ${r.more} elsewhere`:''); }
 function lotMyRep(){ const e=String((authUser&&authUser.email)||storedAuthEmail()||'').toLowerCase(); return LOT_REPS.find(r=>r.email===e)||null; }
 function lotRowsText(rows){ return rows.length===1?`Row ${rows[0]}`:`Rows ${rows.slice(0,-1).join(', ')} & ${rows[rows.length-1]}`; }
 function lotPossessive(name){ return /s$/i.test(name)?name+'\u2019':name+'\u2019s'; }
@@ -3728,18 +3751,17 @@ const LOT_REPORT_CATS=[
 ];
 function lotAreaReport(rep){
   if(!rep||!lotLayout()) return null;
-  const groups=lotGroups().filter(g=>rep.rows.includes(g.n));
   const cats=LOT_REPORT_CATS.filter(c=>!c.sb||phOn()).map(c=>({...c,items:[]}));
-  let spots=0;
-  for(const g of groups) g.spots.forEach((s,i)=>{
-    if(s.empty) return; spots++;
+  let spots=0, more=0;
+  for(const o of lotRepSpots(rep)){
+    const s=o.s; if(s.empty) continue; spots++; if(o.else) more++;
     const st=lotSpotState(s);
-    for(const c of cats) if(c.test(s,st)) c.items.push({cell:s.cell,stock:s.belongs||'',model:lotModelCode(s),row:g.n,spot:i+1,
+    for(const c of cats) if(c.test(s,st)) c.items.push({cell:s.cell,stock:s.belongs||'',model:lotModelCode(s),row:o.row,spot:o.spot,where:o.where,
       detail:c.k==='todo'?(s.todo||[]).filter(t=>!['P','R','MAP'].includes(t)).map(t=>LOT_TODO[t]||t).join(', '):c.k==='notes'?lotNoteParts(s.note).text:c.k==='incoming'&&s.track?'Tracking link':phOn()&&(c.k==='photos'||c.k==='ready')?phWhat(phState(s).need):'',
       key:`${c.k}|${s.cell}|${s.belongs||''}`});
-  });
+  }
   const todo=cats.filter(c=>c.k!=='ready'), keys=todo.flatMap(c=>c.items.map(i=>i.key));
-  return {rep,cats:cats.filter(c=>c.items.length),shown:cats.filter(c=>c.pri||c.items.length),spots,keys,total:new Set(todo.flatMap(c=>c.items.map(i=>i.cell))).size};
+  return {rep,cats:cats.filter(c=>c.items.length),shown:cats.filter(c=>c.pri||c.items.length),spots,more,keys,total:new Set(todo.flatMap(c=>c.items.map(i=>i.cell))).size};
 }
 // "New since you last looked": keys the rep hasn't seen in their report yet (none counted until they've opened it once).
 function lotAreaNew(rep){
@@ -3764,13 +3786,13 @@ function lotReportHtml(){
   const list=open?`<section class="lm-rep-list" id="lmRepList" aria-label="${esc(open.label)}">
       ${open.items.map(i=>`<button class="lm-rep-item" onclick="lotReportGo('${i.cell}')">
         <span class="lm-rep-main"><b>${i.stock?'#'+esc(i.stock):esc(i.model||'Spot')}</b>${i.stock&&i.model?` <span>${esc(i.model)}</span>`:''}${fresh&&fresh.has(i.cell)?` <em class="lm-rep-new">New</em>`:''}</span>
-        <span class="lm-rep-sub">Row ${i.row}, spot ${i.spot}${i.detail?' · '+esc(i.detail):''}</span>
+        <span class="lm-rep-sub">${esc(i.where)}${i.detail?' · '+esc(i.detail):''}</span>
         ${svg(I.chevR)}</button>`).join('')}</section>`:'';
   const body=!r?`<p class="muted">The lot map hasn't loaded yet.</p>`
-    :`${filters}${!r.cats.length?`<div class="lm-rep-clear">${svg(I.check)}<span><b>All clear.</b> Nothing in ${lotRowsText(rep.rows)} needs attention right now.</span></div>`
+    :`${filters}${!r.cats.length?`<div class="lm-rep-clear">${svg(I.check)}<span><b>All clear.</b> Nothing in ${lotRepRowsText(rep,r)} needs attention right now.</span></div>`
       :open?list:`<p class="muted lm-rep-hint">Tap a group to see its units.</p>`}`;
   return `<div class="lm-key-h lm-rep-h"><div><b id="lmReportTitle">${esc(lotPossessive(rep.first===rep.short?rep.first:rep.short))} status report</b>
-      <div class="muted lm-rep-rows">${lotRowsText(rep.rows)}${r?` · ${r.spots} unit${r.spots!==1?'s':''}`:''}</div></div>
+      <div class="muted lm-rep-rows">${lotRepRowsText(rep,r)}${r?` · ${r.spots} unit${r.spots!==1?'s':''}`:''}</div></div>
       <button class="lm-iconbtn" onclick="lotMapToggleReport()" aria-label="Close status report">${svg(I.x)}</button></div>
     <div class="lm-rep-tabs" role="group" aria-label="Whose lanes">${tabs}</div>
     <div class="lm-rep-body">${body}</div>`;
@@ -3800,7 +3822,7 @@ function lotAreaDashHtml(){
   const nw=lotAreaNew(me), r=nw.report; if(!r) return '';
   const fresh=!nw.first?nw.freshCells:null;
   return `<div class="panel lm-dash">
-    <div class="panel-head"><h3>${svg(I.map)} Your Lanes</h3><span class="sub">${lotRowsText(me.rows)} · ${r.spots} units</span></div>
+    <div class="panel-head"><h3>${svg(I.map)} Your Lanes</h3><span class="sub">${lotRepRowsText(me,r)} · ${r.spots} units</span></div>
     <div class="panel-pad">
       <div class="lm-rep-filters">${r.shown.map(c=>{const n=c.items.length, isNew=fresh&&c.items.some(i=>fresh.has(i.cell));
         return `<button class="lm-rep-f${n?'':' zero'}" ${n?`onclick="openMyAreaReport('${c.k}')"`:'disabled'}><span class="lm-rep-f-l">${esc(c.label)}${isNew?'<i class="lm-rep-dot" role="img" aria-label="new"></i>':''}</span><b>${n}</b></button>`;}).join('')}</div>
@@ -4329,11 +4351,9 @@ function lotBldgText(b){
 }
 function lotSpotWhere(cell){
   { const y=lotYardSpots().find(s=>s.cell===cell); if(y) return y.stallSet?`${y.yardName} \u00b7 stall ${y.stall}`:`${YARD_NAMES[y.yard]||y.yardName} \u00b7 ${cell}`; }
-  for(const g of lotGroups()){ const i=g.spots.findIndex(s=>s.cell===cell); if(i>=0){ const o=lotRowRep(g.n); return `Row ${g.n}, spot ${i+1}${o?' \u00b7 '+lotPossessive(o.short)+' lanes':''}`; } }
-  const l=lotLayout(), s=lotSpotByCell()[cell], b=l&&(l.blocks||[]).find(x=>x.kind==='office');
-  if(s&&s.r<=5) return 'Front, by the road';
-  if(s&&b) return 'Beside the sales office';
-  return 'On the sheet at '+cell;
+  for(const g of lotGroups()){ const i=g.spots.findIndex(s=>s.cell===cell); if(i>=0){ const o=lotSpaceRep(g.spots[i],g); return `Row ${g.n}, spot ${i+1}${o?' \u00b7 '+lotPossessive(o.short)+(o.rows.includes(g.n)?' lanes':' space'):''}`; } }
+  const s=lotSpotByCell()[cell]; if(!s) return 'On the sheet at '+cell;
+  const o=lotSpaceRep(s,null); return lotLooseSpot(s).at+(o?' \u00b7 '+lotPossessive(o.short)+' space':'');
 }
 function lotSpotCardHtml(cell){
   const s=lotSpotByCell()[cell]; if(!s) return '';
