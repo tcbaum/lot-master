@@ -9,7 +9,7 @@
 <meta name="color-scheme" content="dark" />
 <style>html.booting{color-scheme:dark}html.booting,html.booting body{background:#0a111a!important}</style>
 <!-- Which version this is (UTC). A running copy compares it with the one online: see "Staying current". Change it with every release. -->
-<meta name="lm-build" content="2026-12-31T01:32Z" />
+<meta name="lm-build" content="2026-12-31T21:21Z" />
 <title>Lot Master — Floorplan Trainer</title>
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -863,6 +863,7 @@ html[data-theme="dark"] body.study-focus::before{content:"";position:fixed;left:
 .spec-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 10px}
 .spec-tile{background:var(--card-2);border-radius:var(--radius-sm);padding:7px 6px 6px;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
 .spec-v{font-family:var(--display);font-size:.9rem;font-weight:700;color:var(--text);line-height:1.15;white-space:nowrap}
+.spec-v.multi{font-size:.78rem;white-space:normal;margin:auto 0}.spec-v.multi>span{display:inline-block;white-space:nowrap}.spec-v.tanks{font-size:.8rem;margin:auto 0}.spec-v.tanks.big{font-size:.72rem;letter-spacing:-.025em}
 .spec-v small{font-size:.68rem;font-weight:600;color:var(--muted)}
 .spec-l{font-size:.64rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-top:2px;line-height:1.15}
 .key-features-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
@@ -6103,13 +6104,13 @@ function unitSpecStrip(u){
     s.sleeps?['Sleeps',n(s.sleeps)]:null,
     s.slides!=null?['Slides',n(s.slides)]:null,
     u.length?['Length',esc(fmtLength(u))]:null,
-    s.awning?['Awning',n(s.awning)]:null,
+    s.awning?['Awning',String(s.awning).split(/\s*\+\s*/).map((p,i,a)=>{ const m=/^(.*?)\s*(\(.+\))?$/.exec(p); return `<span>${esc(m[1])}${i<a.length-1&&!m[2]?' +':''}</span>${m[2]?` <small>${esc(m[2])}${i<a.length-1?' +':''}</small>`:''}`; }).join(' ')]:null,   // several awnings break between lengths, never inside one
     u.weight?['Dry wt',n(u.weight)+'<small> lb</small>']:null,
     s.hitch?['Hitch',n(s.hitch)+'<small> lb</small>']:null,
     s.gvwr?['GVWR',n(s.gvwr)+'<small> lb</small>']:null,
     (s.fresh||s.gray||s.black)?['F/G/B gal','<span aria-label="Fresh '+n(s.fresh)+', gray '+n(s.gray)+', black '+n(s.black)+'">'+n(s.fresh)+'<small>/</small>'+n(s.gray)+'<small>/</small>'+n(s.black)+'</span>']:null,
   ].filter(Boolean);
-  return `<div class="spec-strip" role="list" aria-label="Brochure specs">${tiles.map(([l,v])=>`<div class="spec-tile" role="listitem"${l==='F/G/B gal'?' title="Fresh / gray / black tanks, gallons"':''}><span class="spec-v">${v}</span><span class="spec-l">${l}</span></div>`).join('')}</div>`;
+  return `<div class="spec-strip" role="list" aria-label="Brochure specs">${tiles.map(([l,v])=>`<div class="spec-tile" role="listitem"${l==='F/G/B gal'?' title="Fresh / gray / black tanks, gallons"':''}><span class="spec-v${l==='Awning'&&String(s.awning).length>8?' multi':l==='F/G/B gal'?([s.fresh,s.gray,s.black].join('').length>7?' tanks big':' tanks'):''}">${v}</span><span class="spec-l">${l}</span></div>`).join('')}</div>`;
 }
 // Shared by the Study card's revealed side and Browse's detail modal. opts.specs=false leaves the spec strip out.
 function keyFeaturesGrid(u,opts){
