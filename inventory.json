@@ -1814,6 +1814,7 @@
         "fresh": 37,
         "gray": 45,
         "black": 37,
+        "sleeps": 2,
         "slides": 1,
         "hitch": 525
       },
@@ -1924,10 +1925,11 @@
       ],
       "specs": {
         "gvwr": 6395,
-        "awning": "18'",
+        "awning": "17'",
         "fresh": 37,
         "gray": 45,
         "black": 37,
+        "sleeps": 5,
         "slides": 1,
         "hitch": 560
       },
@@ -2355,7 +2357,8 @@
         "fresh": 83,
         "gray": 106,
         "black": 106,
-        "slides": 3
+        "slides": 3,
+        "hitch": 2600
       },
       "fpFeatures": [
         "True Residential King Bed 76x80”",
@@ -2473,7 +2476,11 @@
       "specs": {
         "sleeps": 6,
         "slides": 2,
-        "gvwr": 14500
+        "gvwr": 14500,
+        "fresh": 41,
+        "gray": 43,
+        "black": 28,
+        "awning": "16'"
       }
     },
     {
@@ -2620,7 +2627,10 @@
       "status": "A",
       "specs": {
         "sleeps": 2,
+        "slides": 0,
         "gvwr": 9950,
+        "fresh": 34,
+        "gray": 23,
         "awning": "11' 6\""
       }
     },
@@ -2677,7 +2687,11 @@
       "specs": {
         "sleeps": 2,
         "slides": 0,
-        "gvwr": 9350
+        "gvwr": 9350,
+        "fresh": 31,
+        "gray": 26,
+        "black": 12,
+        "awning": "13'"
       }
     },
     {
@@ -2702,14 +2716,22 @@
       ],
       "specs": {
         "sleeps": 6,
-        "slides": 3,
         "hitch": 2300,
         "gvwr": 16400,
+        "awning": "18' + 10' (optional)",
         "fresh": 98,
         "gray": 52,
         "black": 104,
-        "awning": "18' + 10' (optional)"
-      }
+        "slides": 3
+      },
+      "brochure": "brochures/momentum-g-class-fw-320g.pdf",
+      "fpFeatures": [
+        "15cu ft. Refrigerator",
+        "Theater Seating Across from Entertainment Center w/ Fireplace",
+        "Rockford Fosgate Speakers w/ Powered Sub",
+        "Half Bathroom in Garage",
+        "Dual Optional Awnings for Extended Hosting Space G"
+      ]
     },
     {
       "id": "grand-design-momentum-g-class-325g",
@@ -2733,13 +2755,23 @@
       ],
       "specs": {
         "sleeps": 6,
-        "slides": 2,
         "hitch": 2638,
         "gvwr": 18000,
+        "awning": "14' + 16' + 8'",
         "fresh": 140,
         "gray": 104,
-        "black": 52
-      }
+        "black": 52,
+        "slides": 2
+      },
+      "brochure": "brochures/momentum-g-class-fw-325g.pdf",
+      "fpFeatures": [
+        "15' Minimal Obstructed Storage with Mo Flip-Up Slide",
+        "30' of Unobstructed Door-Side Awning Coverage",
+        "Door-Side Fuel Station",
+        "Banded TPMS",
+        "3/4 Ton Towable with Room for 4-Seat SxS",
+        "Pet-Friendly Features 25G"
+      ]
     },
     {
       "id": "grand-design-momentum-g-class-350g",
@@ -2763,13 +2795,22 @@
       ],
       "specs": {
         "sleeps": 5,
-        "slides": 3,
         "hitch": 2600,
         "gvwr": 18000,
+        "awning": "18' + 12' (optional)",
         "fresh": 98,
         "gray": 52,
-        "black": 104
-      }
+        "black": 104,
+        "slides": 3
+      },
+      "brochure": "brochures/momentum-g-class-fw-350g.pdf",
+      "fpFeatures": [
+        "15 Cu Ft. Refrigerator",
+        "Theater Seating Across from Entertainment Center w/ Fireplace",
+        "Rockford Fosgate Speakers w/ Powered Sub",
+        "Half Bathroom in Garage",
+        "Dual Optional Awnings for Extended Hosting Space G"
+      ]
     },
     {
       "id": "grand-design-momentum-g-class-363g",
@@ -2793,13 +2834,23 @@
       ],
       "specs": {
         "sleeps": 9,
-        "slides": 2,
         "hitch": 3100,
         "gvwr": 19000,
+        "awning": "16' + 14' + 8'",
         "fresh": 98,
         "gray": 102,
-        "black": 52
-      }
+        "black": 52,
+        "slides": 2
+      },
+      "brochure": "brochures/momentum-g-class-fw-363g.pdf",
+      "fpFeatures": [
+        "Tandem axle model under 42’",
+        "No door-side slide obstruction",
+        "Sleeping capacity for 9",
+        "Open living/kitchen area with huge windows overlooking the camp side",
+        "Improved exterior storage",
+        "New Worry-Free Composite Roof w/ Lifetime Warranty"
+      ]
     },
     {
       "id": "grand-design-momentum-g-class-394g",
@@ -2823,13 +2874,23 @@
       ],
       "specs": {
         "sleeps": 7,
-        "slides": 3,
         "hitch": 3500,
         "gvwr": 22500,
+        "awning": "14' + 12' + 8'",
         "fresh": 98,
         "gray": 104,
-        "black": 52
-      }
+        "black": 52,
+        "slides": 3
+      },
+      "brochure": "brochures/momentum-g-class-fw-394g.pdf",
+      "fpFeatures": [
+        "Seating for 5 plus dedicated dinette",
+        "Extra-deep drawer storage below pantry storage",
+        "Swivel Desk/Dinette",
+        "Pull out pantry w/ pull out counter top",
+        "Retractable Countertop",
+        "Space Save 1/2 bath"
+      ]
     },
     {
       "id": "grand-design-momentum-g-class-travel-trailer-21g",
@@ -2858,7 +2919,8 @@
         "gvwr": 11000,
         "fresh": 90,
         "gray": 74,
-        "black": 39
+        "black": 39,
+        "awning": "19'"
       }
     },
     {
@@ -2888,7 +2950,8 @@
         "gvwr": 13000,
         "fresh": 90,
         "gray": 78,
-        "black": 39
+        "black": 39,
+        "awning": "19'"
       }
     },
     {
@@ -2918,7 +2981,8 @@
         "gvwr": 13000,
         "fresh": 90,
         "gray": 78,
-        "black": 39
+        "black": 39,
+        "awning": "18'"
       }
     },
     {
@@ -2948,7 +3012,8 @@
         "gvwr": 13000,
         "fresh": 90,
         "gray": 78,
-        "black": 39
+        "black": 39,
+        "awning": "18'"
       }
     },
     {
@@ -2978,7 +3043,8 @@
         "gvwr": 13000,
         "fresh": 90,
         "gray": 37,
-        "black": 76
+        "black": 76,
+        "awning": "18'"
       }
     },
     {
@@ -3005,10 +3071,20 @@
         "sleeps": 2,
         "hitch": 873,
         "gvwr": 9950,
+        "awning": "13'",
         "fresh": 90,
         "gray": 74,
-        "black": 37
-      }
+        "black": 37,
+        "slides": 0
+      },
+      "brochure": "brochures/momentum-mav-17mav.pdf",
+      "fpFeatures": [
+        "Huge front bath with incredible linen/ wardrobe storage",
+        "Residential murphy bed w/built-in storage/nightstand",
+        "Functional space-saver flip down benches w/table",
+        "11'+ Garage model under 23'",
+        "Versatile space to haul anything from a motorcycle to kayaks with most half-ton trucks"
+      ]
     },
     {
       "id": "grand-design-momentum-mav-travel-trailer-22mav",
@@ -3034,10 +3110,21 @@
         "sleeps": 5,
         "hitch": 943,
         "gvwr": 9950,
+        "awning": "17'",
         "fresh": 90,
         "gray": 74,
-        "black": 37
-      }
+        "black": 37,
+        "slides": 0
+      },
+      "brochure": "brochures/momentum-mav-22mav.pdf",
+      "fpFeatures": [
+        "24\" Beaver Tail",
+        "84\" Interior Height, 77\" Toy Height for Loading",
+        "101\" Wide Body",
+        "JBL Sound System",
+        "Strong Wall Construction",
+        "Rear Screen Pull-down"
+      ]
     },
     {
       "id": "grand-design-momentum-mav-travel-trailer-24mav",
@@ -3075,10 +3162,21 @@
         "sleeps": 6,
         "hitch": 1187,
         "gvwr": 11000,
+        "awning": "19'",
         "fresh": 90,
         "gray": 74,
-        "black": 37
-      }
+        "black": 37,
+        "slides": 0
+      },
+      "brochure": "brochures/momentum-mav-27mav.pdf",
+      "fpFeatures": [
+        "24\" Beaver Tail",
+        "84\" Interior Height, 77\" Toy Height for Loading",
+        "2nd A/C Prep",
+        "JBL Sound System",
+        "Strong Wall Construction",
+        "Rear Screen Pull-Down"
+      ]
     },
     {
       "id": "grand-design-momentum-mav-travel-trailer-28mav",
@@ -3108,7 +3206,8 @@
         "awning": "19'",
         "fresh": 90,
         "gray": 74,
-        "black": 37
+        "black": 37,
+        "slides": 1
       },
       "fpFeatures": [
         "Walk around queen bed w/hidden nightstands",
@@ -3132,15 +3231,26 @@
       "imagePath": "grand-design-momentum-mav/mav-30mav.png",
       "status": "A",
       "keyFeatures": null,
-      "brochure": null,
+      "brochure": "brochures/momentum-mav-30mav.pdf",
       "specs": {
         "sleeps": 6,
         "hitch": 1400,
         "gvwr": 12000,
+        "awning": "19'",
         "fresh": 90,
         "gray": 74,
-        "black": 37
-      }
+        "black": 37,
+        "slides": 1
+      },
+      "fpFeatures": [
+        "Walk Around Queen Bed w/ Hidden Night Stands",
+        "Built-in Mudroom w/ Coat and Shoe Storage",
+        "Huge L- Shaped Kitchen w/ Pass-thru Screen Into Garage",
+        "Flip-up Bar in Garage",
+        "Comfortable Sleeping for 6",
+        "First separate garage MAV model (11’)",
+        "Full Pass-Thru Storage"
+      ]
     },
     {
       "id": "grand-design-momentum-luxury-344m",
@@ -3164,14 +3274,22 @@
       ],
       "specs": {
         "sleeps": 6,
-        "slides": 3,
         "hitch": 3500,
         "gvwr": 19000,
+        "awning": "18' + 10'",
         "fresh": 140,
         "gray": 104,
         "black": 52,
-        "awning": "18' + 10'"
-      }
+        "slides": 3
+      },
+      "brochure": "brochures/momentum-luxury-344m.pdf",
+      "fpFeatures": [
+        "Residential layout under 40'",
+        "Incredible counterspace & cabinet storage",
+        "Swivel desk/dinette for multi-purpose use",
+        "Residential pull-out pantry",
+        "L-Shape with theater"
+      ]
     },
     {
       "id": "grand-design-momentum-luxury-351ms",
@@ -3195,13 +3313,22 @@
       ],
       "specs": {
         "sleeps": 6,
-        "slides": 3,
         "hitch": 3000,
         "gvwr": 19000,
+        "awning": "18' + 10'",
         "fresh": 140,
         "gray": 52,
-        "black": 104
-      }
+        "black": 104,
+        "slides": 3
+      },
+      "brochure": "brochures/momentum-luxury-351ms.pdf",
+      "fpFeatures": [
+        "4-Seater Sofa for Entertaining Purposes",
+        "11' Garage with Additional 1/2 Bathroom",
+        "Dual Entry Master Bath",
+        "Enlarged Linen for Kitchen or Bathroom Storage",
+        "Combined 28' of Awning Space"
+      ]
     },
     {
       "id": "grand-design-momentum-luxury-381ms",
@@ -3225,13 +3352,23 @@
       ],
       "specs": {
         "sleeps": 6,
-        "slides": 3,
         "hitch": 3726,
         "gvwr": 23500,
+        "awning": "18' + 14'",
         "fresh": 140,
         "gray": 52,
-        "black": 104
-      }
+        "black": 104,
+        "slides": 3
+      },
+      "brochure": "brochures/momentum-luxury-381ms.pdf",
+      "fpFeatures": [
+        "Full Bath + 1/2 Bath",
+        "Under 40' + Double Axle",
+        "Dual Entry Master Bath",
+        "Huge Linen Storage",
+        "Spacious Bed Room",
+        "Insignia Range"
+      ]
     },
     {
       "id": "grand-design-momentum-luxury-392m",
@@ -3255,13 +3392,22 @@
       ],
       "specs": {
         "sleeps": 9,
-        "slides": 3,
         "hitch": 3650,
         "gvwr": 23500,
+        "awning": "18' + 16'",
         "fresh": 140,
         "gray": 104,
-        "black": 52
-      }
+        "black": 52,
+        "slides": 3
+      },
+      "brochure": "brochures/momentum-luxury-392m.pdf",
+      "fpFeatures": [
+        "Residential Layout with Huge Garage Capacity",
+        "Incredible Counterspace & Cabinet Storage",
+        "Swivel Desk/Dinette for Multi-Purpose Use",
+        "Residential Pull-Out Pantry",
+        "Huge 17' Garage"
+      ]
     },
     {
       "id": "grand-design-momentum-luxury-395mt",
@@ -3325,13 +3471,23 @@
       ],
       "specs": {
         "sleeps": 7,
-        "slides": 3,
         "hitch": 3760,
         "gvwr": 23500,
+        "awning": "14' + 12' + 11'",
         "fresh": 140,
         "gray": 104,
-        "black": 52
-      }
+        "black": 52,
+        "slides": 3
+      },
+      "brochure": "brochures/momentum-luxury-396db.pdf",
+      "fpFeatures": [
+        "Full Second Bath in Garage",
+        "Hideaway Entertainment Wall",
+        "Full-Swivel Kitchen Table",
+        "Elegant Dresser",
+        "Optimal Linen Deep Storage",
+        "Deep Drawer Storage"
+      ]
     },
     {
       "id": "grand-design-momentum-luxury-399m",
@@ -3355,13 +3511,24 @@
       ],
       "specs": {
         "sleeps": 5,
-        "slides": 3,
         "hitch": 3406,
         "gvwr": 23500,
+        "awning": "14' + 12' + 9'",
         "fresh": 140,
         "gray": 104,
-        "black": 52
-      }
+        "black": 52,
+        "slides": 3
+      },
+      "brochure": "brochures/momentum-luxury-399m.pdf",
+      "fpFeatures": [
+        "Party Patio Outdoor Kitchen",
+        "Zero Gravity Weather Proof Platform",
+        "Hideaway Entertainment Wall",
+        "Full-Swivel Kitchen Table",
+        "Elegant Dresser",
+        "Optimal Linen Deep Storage",
+        "Deep Drawer Storage"
+      ]
     },
     {
       "id": "grand-design-reflection-travel-trailer-317rsts",
@@ -4692,7 +4859,8 @@
         "gvwr": 19000,
         "fresh": 83,
         "gray": 106,
-        "black": 53
+        "black": 53,
+        "awning": "18' + 11'"
       }
     },
     {
@@ -4722,7 +4890,8 @@
         "gvwr": 23500,
         "fresh": 83,
         "gray": 159,
-        "black": 53
+        "black": 53,
+        "awning": "14' 5\" + 13' + 7'"
       }
     },
     {
@@ -4830,6 +4999,7 @@
         "fresh": 56,
         "gray": 78,
         "black": 39,
+        "sleeps": 2,
         "slides": 2
       },
       "fpFeatures": [
@@ -5165,7 +5335,8 @@
       ],
       "brochure": "brochures/transcend-one-161db.pdf",
       "specs": {
-        "slides": 1
+        "slides": 1,
+        "awning": "15'"
       }
     },
     {
@@ -5212,8 +5383,10 @@
       "imagePath": "grand-design-transcend-one/transcend-one-131dl.png",
       "status": "A",
       "specs": {
+        "sleeps": 2,
         "slides": 0,
         "hitch": 398,
+        "gvwr": 4420,
         "fresh": 37,
         "gray": 37,
         "black": 37,
@@ -5402,6 +5575,7 @@
         "fresh": 56,
         "gray": 39,
         "black": 57,
+        "sleeps": 3,
         "slides": 1
       },
       "fpFeatures": [
@@ -5816,7 +5990,8 @@
         "gvwr": 5100,
         "fresh": 49,
         "gray": 40,
-        "black": 40
+        "black": 40,
+        "awning": "12'"
       }
     },
     {
@@ -5847,7 +6022,8 @@
         "gvwr": 5100,
         "fresh": 49,
         "gray": 40,
-        "black": 40
+        "black": 40,
+        "awning": "12'"
       }
     },
     {
@@ -5997,7 +6173,11 @@
       "specs": {
         "sleeps": 7,
         "slides": 1,
+        "hitch": 875,
         "gvwr": 8800,
+        "fresh": 58,
+        "gray": 98,
+        "black": 49,
         "awning": "19'"
       }
     },
@@ -6025,10 +6205,12 @@
       "specs": {
         "sleeps": 5,
         "slides": 1,
+        "hitch": 850,
         "gvwr": 8800,
         "fresh": 60,
         "gray": 98,
-        "black": 49
+        "black": 49,
+        "awning": "16'"
       }
     },
     {
@@ -6117,7 +6299,13 @@
       ],
       "brochure": "brochures/access-tandem-axle-brochure.pdf",
       "specs": {
-        "slides": 1
+        "sleeps": 6,
+        "slides": 1,
+        "hitch": 954,
+        "gvwr": 8800,
+        "fresh": 58,
+        "black": 49,
+        "awning": "19'"
       }
     },
     {
@@ -6142,7 +6330,13 @@
       ],
       "brochure": "brochures/access-tandem-axle-brochure.pdf",
       "specs": {
-        "slides": 1
+        "sleeps": 7,
+        "slides": 1,
+        "hitch": 1000,
+        "gvwr": 10400,
+        "fresh": 58,
+        "black": 49,
+        "awning": "19'"
       }
     },
     {
@@ -6167,6 +6361,7 @@
         "Pantry | Beside the bunks"
       ],
       "specs": {
+        "sleeps": 5,
         "slides": 0,
         "hitch": 350,
         "gvwr": 5500,
@@ -6198,9 +6393,14 @@
         "No slide | 22' 4\", 4,000 lb dry"
       ],
       "specs": {
+        "sleeps": 3,
         "slides": 0,
         "hitch": 425,
-        "gvwr": 5500
+        "gvwr": 5500,
+        "fresh": 31,
+        "gray": 25,
+        "black": 25,
+        "awning": "15'"
       }
     },
     {
@@ -6225,9 +6425,14 @@
         "No slide | 22' 4\", 3,964 lb dry"
       ],
       "specs": {
+        "sleeps": 3,
         "slides": 0,
         "hitch": 402,
-        "gvwr": 5500
+        "gvwr": 5500,
+        "fresh": 31,
+        "gray": 25,
+        "black": 25,
+        "awning": "15'"
       }
     },
     {
@@ -6252,9 +6457,14 @@
         "No slide | 22' 4\", 4,100 lb dry"
       ],
       "specs": {
+        "sleeps": 3,
         "slides": 0,
         "hitch": 460,
-        "gvwr": 5500
+        "gvwr": 5500,
+        "fresh": 31,
+        "gray": 25,
+        "black": 25,
+        "awning": "15'"
       }
     },
     {
@@ -6292,6 +6502,7 @@
         "10 cu ft fridge"
       ],
       "specs": {
+        "sleeps": 3,
         "slides": 1,
         "hitch": 406,
         "gvwr": 5500,
@@ -6323,6 +6534,7 @@
         "10 cu ft fridge"
       ],
       "specs": {
+        "sleeps": 3,
         "slides": 1,
         "hitch": 405,
         "gvwr": 5500,
@@ -6354,6 +6566,7 @@
         "Nightstands and wardrobes"
       ],
       "specs": {
+        "sleeps": 3,
         "slides": 1,
         "hitch": 476,
         "gvwr": 5500,
@@ -6385,9 +6598,14 @@
         "6,000 lb GVWR"
       ],
       "specs": {
+        "sleeps": 5,
         "slides": 1,
         "hitch": 415,
-        "gvwr": 6000
+        "gvwr": 6000,
+        "fresh": 31,
+        "gray": 25,
+        "black": 25,
+        "awning": "15'"
       }
     },
     {
@@ -6412,9 +6630,14 @@
         "6,000 lb GVWR"
       ],
       "specs": {
+        "sleeps": 5,
         "slides": 1,
         "hitch": 475,
-        "gvwr": 6000
+        "gvwr": 6000,
+        "fresh": 31,
+        "gray": 25,
+        "black": 25,
+        "awning": "15'"
       }
     },
     {
@@ -6439,9 +6662,14 @@
         "6,000 lb GVWR"
       ],
       "specs": {
+        "sleeps": 5,
         "slides": 1,
         "hitch": 628,
-        "gvwr": 6000
+        "gvwr": 6000,
+        "fresh": 31,
+        "gray": 25,
+        "black": 25,
+        "awning": "15'"
       }
     },
     {
@@ -6530,9 +6758,14 @@
         "Pull-out trash and recycling"
       ],
       "specs": {
+        "sleeps": 4,
         "slides": 1,
         "hitch": 632,
-        "gvwr": 8000
+        "gvwr": 8000,
+        "fresh": 60,
+        "gray": 49,
+        "black": 49,
+        "awning": "16'"
       }
     },
     {
@@ -6557,9 +6790,14 @@
         "Pull-out trash and recycling"
       ],
       "specs": {
+        "sleeps": 2,
         "slides": 1,
         "hitch": 776,
-        "gvwr": 8000
+        "gvwr": 8000,
+        "fresh": 60,
+        "gray": 98,
+        "black": 49,
+        "awning": "18'"
       }
     },
     {
@@ -6616,9 +6854,13 @@
         "Pantry | Pull-out, removable shelves"
       ],
       "specs": {
+        "sleeps": 6,
         "slides": 1,
         "hitch": 750,
-        "gvwr": 8800
+        "gvwr": 8800,
+        "fresh": 60,
+        "black": 49,
+        "awning": "19'"
       }
     },
     {
@@ -6675,9 +6917,14 @@
         "Flip-up counter extension"
       ],
       "specs": {
+        "sleeps": 6,
         "slides": 1,
         "hitch": 920,
-        "gvwr": 8800
+        "gvwr": 8800,
+        "fresh": 60,
+        "gray": 98,
+        "black": 49,
+        "awning": "17'"
       }
     },
     {
@@ -6702,9 +6949,14 @@
         "30\"×40\" shower | Hidden pantry in the entertainment center"
       ],
       "specs": {
+        "sleeps": 4,
         "slides": 2,
         "hitch": 940,
-        "gvwr": 10400
+        "gvwr": 10400,
+        "fresh": 60,
+        "gray": 49,
+        "black": 49,
+        "awning": "11' + 12'"
       }
     }
   ],
