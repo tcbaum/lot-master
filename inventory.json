@@ -1,6 +1,6 @@
 {
-  "version": "inv-2026.12-201-brochures",
-  "unitCount": 201,
+  "version": "inv-2026.12-202-brochures",
+  "unitCount": 202,
   "brochures": {
     "Avenue": {
       "file": "brochures/alliance-avenue.pdf",
@@ -2337,7 +2337,7 @@
       "type": "Fifth Wheel",
       "year": 2027,
       "price": null,
-      "weight": 15180,
+      "weight": 15300,
       "length": "41' 10\"",
       "imagePath": "grand-design-influence/influence-3705rd.png",
       "status": "A",
@@ -2781,7 +2781,7 @@
       "type": "Fifth Wheel Toy Hauler",
       "year": 2027,
       "price": null,
-      "weight": 12950,
+      "weight": 13400,
       "length": "39' 9\"",
       "imagePath": "grand-design-momentum-g-class-5th-wheel/momentum-g-class-350g.png",
       "status": "A",
@@ -5335,7 +5335,13 @@
       ],
       "brochure": "brochures/transcend-one-161db.pdf",
       "specs": {
+        "sleeps": 6,
         "slides": 1,
+        "hitch": 458,
+        "gvwr": 5500,
+        "fresh": 37,
+        "gray": 74,
+        "black": 39,
         "awning": "15'"
       }
     },
@@ -5361,6 +5367,7 @@
       ],
       "brochure": null,
       "specs": {
+        "sleeps": 4,
         "slides": 0,
         "hitch": 672,
         "gvwr": 6995,
@@ -6050,6 +6057,8 @@
       "specs": {
         "sleeps": 5,
         "slides": 0,
+        "hitch": 500,
+        "gvwr": 5100,
         "fresh": 49,
         "gray": 40,
         "black": 40,
@@ -6080,6 +6089,8 @@
       "specs": {
         "sleeps": 4,
         "slides": 0,
+        "hitch": 450,
+        "gvwr": 5100,
         "fresh": 49,
         "gray": 40,
         "black": 40,
@@ -6957,6 +6968,31 @@
         "gray": 49,
         "black": 49,
         "awning": "11' + 12'"
+      }
+    },
+    {
+      "id": "grand-design-momentum-mav-fifth-wheel-390mav",
+      "manufacturer": "Grand Design",
+      "brand": "Momentum MAV Fifth Wheel",
+      "model": "390MAV",
+      "type": "Fifth Wheel Toy Hauler",
+      "year": 2027,
+      "price": null,
+      "weight": 13500,
+      "length": "44' 8\"",
+      "imagePath": "grand-design-momentum-mav-fifth-wheel/momentum-mav-390mav.png",
+      "status": "A",
+      "keyFeatures": null,
+      "brochure": null,
+      "specs": {
+        "sleeps": 5,
+        "slides": 1,
+        "hitch": 2950,
+        "gvwr": 20000,
+        "fresh": 140,
+        "gray": 104,
+        "black": 52,
+        "awning": "18' + 12'"
       }
     }
   ],
