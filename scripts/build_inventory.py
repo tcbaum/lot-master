@@ -28,9 +28,9 @@ from datetime import datetime, timezone
 
 import openpyxl
 
-TYPE = {"TT": "Travel Trailer", "FW": "Fifth Wheel", "FWTH": "Fifth Wheel Toy Hauler",
-        "TTTH": "Travel Trailer Toy Hauler", "C": "Class C Motorhome", "B": "Class B Motorhome",
-        "A": "Class A Motorhome"}
+TYPE = {"TT": "Travel Trailer", "FW": "Fifth Wheel", "FWTH": "Fifth Wheel Toy Hauler", "FWH": "Fifth Wheel Toy Hauler",
+        "TTTH": "Travel Trailer Toy Hauler", "C": "Class C Motorhome", "MC": "Class C Motorhome",
+        "B": "Class B Motorhome", "MB": "Class B Motorhome", "A": "Class A Motorhome"}
 
 
 def clean(v):
@@ -195,6 +195,11 @@ def main(xlsx, inv_path):
             if sib and sib.get("imagePath") and sib["model"].lower() in sib["imagePath"].rsplit("/", 1)[-1]:
                 folder, file = sib["imagePath"].rsplit("/", 1)
                 img = f"{folder}/{file.replace(sib['model'].lower(), k[2].lower())}"
+            if not img:   # first floorplan of a new brand line: its picture sits in the line's own folder
+                folder = re.sub(r"[^a-z0-9]+", "-", f"{k[0]}-{k[1]}".lower()).strip("-")
+                hit = sorted(f for f in (os.listdir(folder) if os.path.isdir(folder) else [])
+                             if re.search(rf"(^|[^a-z0-9]){re.escape(k[2].lower())}\.(png|jpe?g|webp)$", f.lower()))
+                img = f"{folder}/{hit[0]}" if hit else None
             t = clean(get("type")) or ""
             u = {"id": uid, "manufacturer": k[0], "brand": k[1], "model": k[2], "type": TYPE.get(t, t),
                  "year": spec["year"], "price": None, "weight": spec["weight"], "length": spec["length"],
